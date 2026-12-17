@@ -1,13 +1,16 @@
 {
-  "generated_utc": "2026-12-17T16:59:34.237872+00:00",
+  "generated_utc": "2026-12-17T17:20:58.884563+00:00",
   "branch": "main",
-  "commit_count": 3,
+  "commit_count": 6,
   "commits": [
+    "aaec6b1 Make private push manifest commit-independent",
+    "d1ae8a9 Exclude push manifest from its own file list so it is reproducible",
+    "8732566 Phase 2D: product acceptance, demonstration and submission readiness",
     "d063ac7 Phase 2C: Adoption Toolkit, model card, Phase 2C findings and release-approval packet",
     "cdfd977 Record first-push manifest artifact (push still not authorized)",
     "fda336f Phase 2C: local release engineering for the PawDividend simulation-only sandbox"
   ],
-  "tracked_or_stageable_files": 265,
+  "tracked_or_stageable_files": 308,
   "ignored_paths": {
     "data/": true,
     "artifacts/private/": true,
