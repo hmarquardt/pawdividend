@@ -9,6 +9,10 @@
   "compatibility_flags": ["python_workers"],
   "workers_dev": true,
   "preview_urls": false,
+  // B3 (owner-authorized): dedicated hostname attached to this Worker only.
+  "routes": [
+    { "pattern": "pawdividend.elasticbanana.com", "custom_domain": true }
+  ],
   "assets": {
     "directory": "../../dist",
     "binding": "ASSETS",

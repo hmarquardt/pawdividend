@@ -19,6 +19,17 @@ A workspace is one SQLite database: the tables in `src/pawdividend/db.py` plus t
 2. Restore into a fresh database: `restore_workspace(bundle, target_path)`. It creates the schema and rows, re-computes the fingerprint and returns `{"verification": {"passed": true, ...}}`.
 3. Verify independently: open the restored file with the standalone app (`python scripts/run_pawdividend_app.py` after placing it, or `_workspace_app` as in the script) and check `GET /api/operator/reconcile` returns `reconciled_exact: true`.
 
+## Phase 3 — verified against the deployed Worker (2026-12-17)
+
+The Cloudflare export path below is **no longer unverified**. It was executed against `pawdividend.elasticbanana.com`; evidence in `artifacts/public/phase3_cloud_export_restore.json` (17/17 checks).
+
+Measured facts that differ from a naive reading of the docs:
+
+- **Export reads durable (cold) storage.** Immediately after a write the archive contains an *empty* `main.sqlite` (4,096 B) and an empty `main.sqlite-wal` (32 B) — the latest writes are not yet in the exported snapshot. Once the Durable Object goes idle and its state is flushed, the same request returns a populated `main.sqlite-wal`. In our run the populated archive appeared after **65.4 s of idle time** (8 attempts at 8 s intervals); a separate earlier observation showed the same after ~100 s. **Poll the export until `main.sqlite-wal` is non-trivial before trusting it**; an empty archive does not mean an empty workspace. Calling `ctx.storage.sync()` at the end of each Worker request did not shorten this lag in our test.
+- **Selecting the object:** `durable_object_name=<session token>` **plus `jurisdiction=none`**; omitting `jurisdiction` returned HTTP 400 for us. `cf durable-objects export --worker pawdividend --class WorkspaceDurableObject --name <token>` (CLI 1.0) works when `CLOUDFLARE_API_TOKEN` is set (it does not reuse the wrangler OAuth login) and prints `{"file": …, "incomplete": false}`.
+- **Archive layout confirmed:** `main.sqlite`, `main.sqlite-wal`, `BOOKMARK.txt`; no `INCOMPLETE.txt` on complete exports. `PRAGMA integrity_check` = ok; 10 workspace tables present; `sqlite_sequence` internal table also present.
+- **Restore result:** restored into a fresh standalone SQLite database; 10 table counts, MYR/USD ledger bucket balances and reconciliation matched exactly and equalled the live HTTP `/api/operator/reconcile` response.
+
 ## B. Export a Durable Object database (Cloudflare → standalone)
 
 > **Status: procedure documented from Cloudflare documentation on 2026-12-17; not executed.** Running it needs a deployed Worker and Durable Object, which belongs to the authorised deployment phase. Treat every step here as **unverified live** and record the outcome the first time it is run.
@@ -93,8 +104,8 @@ No multi-cloud orchestration, no scheduled backup service, no point-in-time rete
 
 | Item | Why deferred |
 |---|---|
-| Running `cf durable-objects export` against a real object | Needs a deployed Worker and object. **Local equivalent verified in Phase 2F:** the workerd Durable Object SQLite file from `pywrangler dev` was located, `PRAGMA integrity_check` = ok, exported through the storage port and restored into a fresh standalone database — record counts, MYR/USD balances and reconciliation matched (`artifacts/public/phase2f_workers_runtime_validation.json`) |
-| `BOOKMARK.txt` / `INCOMPLETE.txt` handling on a real export | Same |
-| Cold-storage lag between a write and an export | Needs live measurement |
+| Running `cf durable-objects export` against a real object | **Verified Phase 3** (REST + CLI, see above). Local equivalent verified in Phase 2F: the workerd Durable Object SQLite file from `pywrangler dev` was located, `PRAGMA integrity_check` = ok, exported through the storage port and restored into a fresh standalone database — record counts, MYR/USD balances and reconciliation matched (`artifacts/public/phase2f_workers_runtime_validation.json`) |
+| `BOOKMARK.txt` / `INCOMPLETE.txt` handling on a real export | **Verified Phase 3** — bookmark present, no `INCOMPLETE.txt`; `INCOMPLETE.txt` path itself not triggered |
+| Cold-storage lag between a write and an export | **Measured Phase 3** — populated archive after 65.4 s idle (empty before) |
 | Account-level export limits | Not published in retrievable docs |
 | Whether `PRAGMA foreign_keys` and trigger DDL behave identically on DO SQLite | Needs live object; locally emulated only |

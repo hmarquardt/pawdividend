@@ -29,7 +29,7 @@
   ],
   "publishing_mechanism": "Gated CI from hmarquardt/pawdividend main (validate job + manual workflow_dispatch deploy_production=true); no deploy target configured yet",
   "deployment_workflow": {
-    "platform": "cloudflare_workers_python_spike (preferred, not deployed; standalone sqlite default; see doc/cloudflare-compatibility-spike.md)",
+    "platform": "cloudflare_workers_python (deployed 2026-12-17 to pawdividend.elasticbanana.com; simulation only)",
     "workflow_path": ".github/workflows/ci.yml",
     "gate": "PAWDIVIDEND_DEPLOY_ENABLED=false; manual dispatch with deploy_production=true on main after validate",
     "target": "pawdividend",
@@ -77,5 +77,12 @@
     "simulation-only",
     "hackathon",
     "elastic-banana"
-  ]
+  ],
+  "deployed_demo": {
+    "url": "https://pawdividend.elasticbanana.com/",
+    "deployed_at": "2026-12-17",
+    "mode": "sandbox_simulated_only",
+    "worker": "pawdividend",
+    "evidence": "reports/phase-3-deployment.md"
+  }
 }

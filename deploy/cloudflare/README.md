@@ -1,6 +1,6 @@
-# Cloudflare Python Worker (validated locally; NOT deployed)
+# Cloudflare Python Worker (deployed 2026-12-17)
 
-Hosts `pawdividend.elasticbanana.com` on Cloudflare Python Workers with FastAPI ASGI, Static Assets and one SQLite-backed Durable Object per browser workspace. **Validated on the real local Workers runtime (`pywrangler dev`, workerd) — 30/30 checks** (`scripts/40_workers_runtime_validation.py`). Nothing has been deployed or provisioned. The standalone FastAPI + SQLite deployment remains the reference and default.
+Hosts **https://pawdividend.elasticbanana.com/** on Cloudflare Python Workers with FastAPI ASGI, Static Assets and one SQLite-backed Durable Object per browser workspace. Validated locally on `pywrangler dev` (30/30) and live (25/25); real cloud export/restore verified (17/17). The standalone FastAPI + SQLite deployment remains the reference and default.
 
 ## Files
 
@@ -15,7 +15,7 @@ Hosts `pawdividend.elasticbanana.com` on Cloudflare Python Workers with FastAPI 
 
 ```bash
 # 1. build the static surface the Worker serves (index.html, static/, version.json, ...)
-uv run python scripts/30_build_release_artifact.py
+PAWDIVIDEND_COMMIT_SHA=$(git rev-parse HEAD) uv run python scripts/30_build_release_artifact.py
 # 2. stage runtime modules + bundled advisory artifact into deploy/cloudflare (gitignored copies)
 uv run python scripts/41_stage_cloudflare_worker.py
 # 3. install Pyodide wheels and start workerd
@@ -32,6 +32,23 @@ uv run python scripts/40_workers_runtime_validation.py --base-url http://127.0.0
 ```
 
 If runtime code changes, re-run `scripts/41_stage_cloudflare_worker.py` (and restart `pywrangler dev`).
+
+## Deploy (owner-authorized; see doc/cloudflare-release-runbook.md)
+
+```bash
+cd deploy/cloudflare
+rm -rf .venv .venv-workers     # REQUIRED: otherwise the bundle is 88 MiB and deploy fails the 63.9 MiB limit
+npx --yes wrangler@4.175.0 deploy    # attaches pawdividend.elasticbanana.com via wrangler.jsonc routes
+```
+
+The Worker ships ~41.5 MiB uncompressed (10.7 MiB gzip, 1,870 modules). Validate the live site with:
+
+```bash
+uv run python scripts/40_workers_runtime_validation.py --base-url https://pawdividend.elasticbanana.com   --skip-local-export --out artifacts/public/phase3_live_validation.json
+uv run python scripts/42_cloud_export_restore.py --account-id <account-id>   # real DO export -> standalone restore
+```
+
+Export note: the Cloudflare export reflects cold storage; poll it until `main.sqlite-wal` is populated (observed after ~65 s idle). See `doc/data-portability.md`.
 
 ## What exists only locally
 

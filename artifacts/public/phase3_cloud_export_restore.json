@@ -1,0 +1,311 @@
+{
+ "generated_at": "2026-12-17T18:50:15.202871+00:00",
+ "base_url": "https://pawdividend.elasticbanana.com",
+ "namespace": {
+  "id": "6267cb2f28894c53b619b5587e6d5688",
+  "name": "pawdividend_WorkspaceDurableObject",
+  "use_sqlite": true
+ },
+ "export_api": "GET /accounts/{account_id}/workers/durable_objects/namespaces/{id}/export?durable_object_name=...",
+ "checks_passed": 17,
+ "checks_total": 17,
+ "checks": [
+  {
+   "check": "namespace found in existing account",
+   "passed": true,
+   "detail": {
+    "id": "6267cb2f28894c53b619b5587e6d5688",
+    "name": "pawdividend_WorkspaceDurableObject",
+    "script": "pawdividend",
+    "class": "WorkspaceDurableObject",
+    "use_sqlite": true
+   }
+  },
+  {
+   "check": "session created over TLS",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "synthetic gift recorded before export",
+   "passed": true,
+   "detail": {
+    "contribution_id": "cnt_f669ac2cf4944c0d95650c371c2e72aa"
+   }
+  },
+  {
+   "check": "live reconcile PASS before export",
+   "passed": true,
+   "detail": {
+    "issues": 0
+   }
+  },
+  {
+   "check": "Cloudflare export endpoint returned 200 zip",
+   "passed": true,
+   "detail": {
+    "status": 200,
+    "bytes": 214926,
+    "content_type": "application/zip"
+   }
+  },
+  {
+   "check": "export becomes populated once the Durable Object is idle (cold-storage freshness)",
+   "passed": true,
+   "detail": {
+    "attempts": 8,
+    "waited_seconds": 65.4,
+    "first_attempt": {
+     "attempt": 1,
+     "status": 200,
+     "bytes": 4806,
+     "entries": {
+      "main.sqlite": 4096,
+      "main.sqlite-wal": 32,
+      "BOOKMARK.txt": 60
+     }
+    }
+   }
+  },
+  {
+   "check": "export contains main.sqlite",
+   "passed": true,
+   "detail": [
+    "main.sqlite",
+    "main.sqlite-wal",
+    "BOOKMARK.txt"
+   ]
+  },
+  {
+   "check": "export is complete (no INCOMPLETE.txt)",
+   "passed": true,
+   "detail": {
+    "incomplete_marker_present": false
+   }
+  },
+  {
+   "check": "export carries BOOKMARK.txt (point-in-time marker)",
+   "passed": true,
+   "detail": {
+    "bookmark_present": true
+   }
+  },
+  {
+   "check": "exported database integrity_check ok",
+   "passed": true,
+   "detail": {
+    "integrity": "ok",
+    "tables": [
+     "animals",
+     "audit_log",
+     "campaigns",
+     "contributions",
+     "funding_needs",
+     "ledger_entries",
+     "match_reservations",
+     "organizations",
+     "receipts",
+     "sqlite_sequence",
+     "users"
+    ]
+   }
+  },
+  {
+   "check": "exported database is the seeded workspace (has users/contributions/ledger_entries)",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "cloud export restored into standalone SQLite",
+   "passed": true,
+   "detail": {
+    "passed": true,
+    "mismatches": [],
+    "tables_compared": 10,
+    "currencies_compared": 2
+   }
+  },
+  {
+   "check": "record counts preserved after cloud export/restore",
+   "passed": true,
+   "detail": {
+    "users": 6,
+    "organizations": 5,
+    "animals": 18,
+    "funding_needs": 21,
+    "campaigns": 3,
+    "contributions": 7,
+    "match_reservations": 6,
+    "ledger_entries": 31,
+    "receipts": 8,
+    "audit_log": 35
+   }
+  },
+  {
+   "check": "per-currency balances preserved after cloud export/restore",
+   "passed": true,
+   "detail": {
+    "MYR": {
+     "charitable_restricted": 123000,
+     "platform_operating": 9250,
+     "sponsor_match_pool": 97000
+    },
+    "USD": {
+     "charitable_restricted": 20000,
+     "platform_operating": 0,
+     "sponsor_match_pool": 30000
+    }
+   }
+  },
+  {
+   "check": "reconciliation PASS on standalone restore of cloud export",
+   "passed": true,
+   "detail": {
+    "reconciled_exact": true,
+    "invariant_zero_overspend": true,
+    "invariant_charitable_net_matches_needs": true,
+    "overspend_violations": 0,
+    "need_overfund_violations": 0,
+    "issues": 0
+   }
+  },
+  {
+   "check": "cloud export matches live HTTP reconciliation",
+   "passed": true,
+   "detail": {
+    "exported": {
+     "MYR": {
+      "charitable_restricted": 123000,
+      "platform_operating": 9250,
+      "sponsor_match_pool": 97000
+     },
+     "USD": {
+      "charitable_restricted": 20000,
+      "platform_operating": 0,
+      "sponsor_match_pool": 30000
+     }
+    },
+    "http": {
+     "MYR": {
+      "charitable_restricted": 123000,
+      "platform_operating": 9250,
+      "sponsor_match_pool": 97000
+     },
+     "USD": {
+      "charitable_restricted": 20000,
+      "platform_operating": 0,
+      "sponsor_match_pool": 30000
+     }
+    }
+   }
+  },
+  {
+   "check": "fingerprint comparison reports no mismatches",
+   "passed": true,
+   "detail": {
+    "passed": true,
+    "mismatches": [],
+    "tables_compared": 10,
+    "currencies_compared": 2
+   }
+  }
+ ],
+ "detail": {
+  "status": 200,
+  "export_wait_seconds": 65.4,
+  "export_attempts": 8,
+  "freshness_observations": [
+   {
+    "attempt": 1,
+    "status": 200,
+    "bytes": 4806,
+    "entries": {
+     "main.sqlite": 4096,
+     "main.sqlite-wal": 32,
+     "BOOKMARK.txt": 60
+    }
+   },
+   {
+    "attempt": 2,
+    "status": 200,
+    "bytes": 4806,
+    "entries": {
+     "main.sqlite": 4096,
+     "main.sqlite-wal": 32,
+     "BOOKMARK.txt": 60
+    }
+   },
+   {
+    "attempt": 3,
+    "status": 200,
+    "bytes": 4806,
+    "entries": {
+     "main.sqlite": 4096,
+     "main.sqlite-wal": 32,
+     "BOOKMARK.txt": 60
+    }
+   },
+   {
+    "attempt": 4,
+    "status": 200,
+    "bytes": 4806,
+    "entries": {
+     "main.sqlite": 4096,
+     "main.sqlite-wal": 32,
+     "BOOKMARK.txt": 60
+    }
+   }
+  ],
+  "zip_entries": [
+   "main.sqlite",
+   "main.sqlite-wal",
+   "BOOKMARK.txt"
+  ],
+  "zip_bytes": 214926,
+  "zip_sha256": "fdc51b2f314148adf54189ef5a331f23dfdba4b47ef784f2f657afab34639b2f",
+  "record_counts": {
+   "users": 6,
+   "organizations": 5,
+   "animals": 18,
+   "funding_needs": 21,
+   "campaigns": 3,
+   "contributions": 7,
+   "match_reservations": 6,
+   "ledger_entries": 31,
+   "receipts": 8,
+   "audit_log": 35
+  },
+  "ledger_bucket_net_cents": {
+   "MYR": {
+    "charitable_restricted": 123000,
+    "platform_operating": 9250,
+    "sponsor_match_pool": 97000
+   },
+   "USD": {
+    "charitable_restricted": 20000,
+    "platform_operating": 0,
+    "sponsor_match_pool": 30000
+   }
+  },
+  "reconciliation": {
+   "reconciled_exact": true,
+   "invariant_zero_overspend": true,
+   "invariant_charitable_net_matches_needs": true,
+   "overspend_violations": 0,
+   "need_overfund_violations": 0,
+   "issues": 0
+  },
+  "http_balances": {
+   "MYR": {
+    "charitable_restricted": 123000,
+    "platform_operating": 9250,
+    "sponsor_match_pool": 97000
+   },
+   "USD": {
+    "charitable_restricted": 20000,
+    "platform_operating": 0,
+    "sponsor_match_pool": 30000
+   }
+  }
+ }
+}

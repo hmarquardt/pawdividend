@@ -46,6 +46,7 @@ Runtime-only (no research stack): `pip install -r requirements-serving.txt`.
 - **Phase 0A/0B research** — complete; leakage-audited splits and honest negative results on donor-targeting ML.
 - **Phase 1 sandbox, Phase 2B remediation, Phase 2B-R independent reverification** — local candidate accepted for review; every Critical/High financial and isolation finding holds under independent adversarial testing.
 - **Phase 2C** — local release engineering: licensing package, SBOM, WPS-01…WPS-28 compliance (`check-build --browser`: 0 errors), hardened headers, admission controls, advisory comparator integration, integration API, economics sensitivity, CI gate.
+- **Phase 3 (live demonstration)** — deployed to **https://pawdividend.elasticbanana.com/** on Cloudflare Python Workers (Durable Objects + Static Assets); live validation 25/25, real DO export → standalone SQLite restore 17/17. Simulation only. See [reports/phase-3-deployment.md](reports/phase-3-deployment.md).
 - **Phase 2D** — product acceptance (four personas, targeted UX fixes, advisory comparator now visible in the UI), competition-requirements archive scaffolding, private-push readiness, hosting recommendation (Fly.io, ≈US$3–5/month), demo plan/storyboard, write-up draft, notebook verification procedure, Pixel 9a acceptance checklist.
 - **Blocked:** public deployment, competition submission, live fundraising. See [Phase 2C packet](reports/phase-2c-release-approval-packet.md) and [Phase 2D decision brief](reports/phase-2d-decision-brief.md).
 
@@ -55,6 +56,7 @@ Runtime-only (no research stack): `pip install -r requirements-serving.txt`.
 - [Audit remediation register](doc/audit-remediation-register.md) · [Remaining blockers](reports/phase-2br-remaining-blockers.md)
 - [Competition verification](research/phase-2c-competition-verification.md) · [Compliance checklist](research/competition-compliance-checklist.md)
 - [Adoption toolkit](doc/adoption-toolkit/README.md) — practical guidance for organizations deploying PawDividend, starting with the [deployment quickstart](doc/adoption-toolkit/00-deployment-quickstart.md)
+- **Live demonstration:** https://pawdividend.elasticbanana.com/ · [Phase 3 deployment record](reports/phase-3-deployment.md)
 - [Phase 2F findings](reports/phase-2f-findings.md) · [Owner checklist](reports/phase-2f-owner-checklist.md) · [Cloudflare release runbook](doc/cloudflare-release-runbook.md)
 - [Phase 2E findings](reports/phase-2e-findings.md) · [Cloudflare compatibility spike](doc/cloudflare-compatibility-spike.md) · [Data portability](doc/data-portability.md)
 - [Phase 2D findings](reports/phase-2d-findings.md) · [Phase 2D decision brief](reports/phase-2d-decision-brief.md) · [Owner checklist](reports/phase-2d-owner-checklist.md) · [Hosting recommendation](doc/hosting-recommendation.md) · [Provenance checklist](doc/provenance-confirmation-checklist.md) · [Write-up draft](reports/phase-2d-writeup-draft.md)

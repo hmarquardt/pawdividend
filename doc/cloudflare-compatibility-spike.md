@@ -42,6 +42,17 @@ Static Assets (`/`, `/static/app.js`, `/version.json`, `/api/health`) · session
 - Production limits and billing; cold-start behaviour on Cloudflare's edge hardware.
 - Multi-statement atomicity: on real Durable Objects each `sql.exec` is atomic and our adapter strips `BEGIN IMMEDIATE`; a failure mid-request could leave earlier writes committed. The validation flows all ended consistent; wrapping write requests in `ctx.storage.transactionSync` is the hardening step to do at deployment.
 
+## Phase 3 — deployed and verified (2026-12-17)
+
+**Live:** https://pawdividend.elasticbanana.com/ (custom domain on the existing Elastic Banana account; `pawdividend.hmarquardt.workers.dev` also serves). Deployed with `npx wrangler@4.175.0 deploy` from `deploy/cloudflare`. Full record: `reports/phase-3-deployment.md`.
+
+- **Worker size blocker found and fixed:** the first `pywrangler deploy` failed with *exceeded the uncompressed size limit of 63.9 MiB* (88.3 MiB) because wrangler bundled the project-local `.venv` and `.venv-workers`. Removing both before deploy → 41.5 MiB / 10.7 MiB gzip, 1,870 modules.
+- **Headers:** the Worker now wraps every response (assets and API) with the standalone header set — CSP, HSTS, X-Frame-Options DENY, nosniff, Referrer-Policy, Permissions-Policy, COOP/CORP, `X-Robots-Tag: noindex` on `/api/*`. Cookies carry `Secure; HttpOnly; SameSite=Lax`.
+- **Measured production numbers:** cold request to a brand-new Durable Object ≈ **4.3 s** (Pyodide boot + imports + seed; second object 3.9 s); warm bootstrap ≈ **75 ms**; five concurrent new users **5.5 s**; wrangler-reported Worker startup 471–672 ms. Per-isolate memory/CPU not available through the CLI/OAuth token — confirm in the dashboard.
+- **Live validation:** `scripts/40_workers_runtime_validation.py --base-url https://pawdividend.elasticbanana.com --skip-local-export` → **25/25** (`artifacts/public/phase3_live_validation.json`): four personas, accounting, live-payment refusal, tax toggle refusal, reconciliation PASS, exports, workspace isolation, five concurrent users.
+- **Real cloud export → standalone restore:** `scripts/42_cloud_export_restore.py` → **17/17** (`artifacts/public/phase3_cloud_export_restore.json`). REST export with `durable_object_name` + `jurisdiction=none`; archive `main.sqlite` + `main.sqlite-wal` + `BOOKMARK.txt`, no `INCOMPLETE.txt`; restored into fresh standalone SQLite with identical counts, MYR/USD balances and reconciliation. **Freshness:** immediately after writes the export is an empty database (4 KB main, 32 B WAL); the populated archive appeared after **65.4 s idle** (8 polls). `ctx.storage.sync()` per request did not shorten the lag. `cf durable-objects export` (CLI 1.0) works with `CLOUDFLARE_API_TOKEN` and prints `incomplete: false`.
+- **Still not verified / limitations:** per-isolate memory/CPU and billing plan (dashboard only); `INCOMPLETE.txt` and bookmark/timestamp export variants; multi-statement atomicity (wrap writes in `ctx.storage.transactionSync` before relying on all-or-nothing multi-statement writes).
+
 ## Decision
 
 | Path | Verdict |

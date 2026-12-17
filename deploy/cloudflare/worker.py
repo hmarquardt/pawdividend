@@ -75,7 +75,18 @@ class WorkspaceDurableObject(DurableObject):
     async def fetch(self, request):
         if self._asgi is None:
             self._asgi = self._build()
-        return await self._asgi.fetch(request)
+        response = await self._asgi.fetch(request)
+        # Flush pending SQLite writes so the object's durable (cold) storage reflects
+        # this request; the Cloudflare export API reads that durable state (Phase 3).
+        try:
+            sync = getattr(self.ctx.storage, "sync", None)
+            if sync is not None:
+                pending = sync()
+                if hasattr(pending, "__await__"):
+                    await pending
+        except Exception:
+            pass
+        return response
 
 
 class Default(WorkerEntrypoint):
@@ -109,13 +120,33 @@ class Default(WorkerEntrypoint):
             parts.insert(2, "Secure")
         return "; ".join(parts)
 
+    @staticmethod
+    def _harden(response, path: str):
+        """Attach the same hardened header set the standalone FastAPI middleware uses."""
+        from pawdividend.config import CONTENT_SECURITY_POLICY
+
+        headers = dict(response.headers)
+        headers.setdefault("content-security-policy", CONTENT_SECURITY_POLICY)
+        headers["x-content-type-options"] = "nosniff"
+        headers["x-frame-options"] = "DENY"
+        headers["referrer-policy"] = "no-referrer"
+        headers["permissions-policy"] = (
+            "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+        )
+        headers["cross-origin-opener-policy"] = "same-origin"
+        headers["cross-origin-resource-policy"] = "same-origin"
+        headers["strict-transport-security"] = "max-age=31536000"
+        if path.startswith("/api/"):
+            headers["x-robots-tag"] = "noindex, nofollow"
+        return Response(response.body, headers=headers, status=response.status)
+
     async def fetch(self, request):
         parsed = urlparse(request.url)
         path = parsed.path
         secure_cookie = parsed.scheme == "https"
         if path == "/api/session":
             token = self._cookie_token(request) or secrets.token_hex(16)
-            return Response(
+            response = Response(
                 json.dumps({"simulated_only": True, "expires_in_seconds": 1800}),
                 headers={
                     "content-type": "application/json",
@@ -124,21 +155,23 @@ class Default(WorkerEntrypoint):
                 },
                 status=200,
             )
+            return self._harden(response, path)
         if path == "/api/health":
-            return Response(
+            response = Response(
                 json.dumps({"status": "ok", "mode": "sandbox_simulated_only",
                             "live_fundraising_enabled": False}),
                 headers={"content-type": "application/json", "cache-control": "no-store"},
                 status=200,
             )
+            return self._harden(response, path)
         if not path.startswith("/api/"):
-            return await self.env.ASSETS.fetch(request)
+            return self._harden(await self.env.ASSETS.fetch(request), path)
         token = self._cookie_token(request)
         new_session = token is None
         token = token or secrets.token_hex(16)
         response = await self.env.WORKSPACE.getByName(token).fetch(request)
-        if not new_session:
-            return response
-        headers = dict(response.headers)
-        headers["set-cookie"] = self._cookie_header(token, secure_cookie)
-        return Response(response.body, headers=headers, status=response.status)
+        if new_session:
+            headers = dict(response.headers)
+            headers["set-cookie"] = self._cookie_header(token, secure_cookie)
+            response = Response(response.body, headers=headers, status=response.status)
+        return self._harden(response, path)

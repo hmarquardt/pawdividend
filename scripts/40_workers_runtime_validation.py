@@ -87,6 +87,9 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--base-url", default="http://127.0.0.1:8787")
     ap.add_argument("--state-dir", default=str(DEFAULT_STATE_DIR))
+    ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--skip-local-export", action="store_true",
+                    help="Remote target: skip reading the local workerd state dir (use the cloud export test instead).")
     args = ap.parse_args()
     rec = Recorder()
     base = args.base_url.rstrip("/")
@@ -220,8 +223,13 @@ def main() -> None:
     state_dir = Path(args.state_dir)
     with tempfile.TemporaryDirectory() as tmp_name:
         tmp = Path(tmp_name)
-        exported = locate_do_database(state_dir, contribution_id, tmp) if state_dir.exists() else None
-        if exported is None:
+        exported = None if args.skip_local_export else (
+            locate_do_database(state_dir, contribution_id, tmp) if state_dir.exists() else None
+        )
+        if args.skip_local_export:
+            detail["export"] = {"skipped": "local workerd state export skipped; see cloud export test"}
+            rec.check("local Durable Object state export skipped (remote target)", True, {"target": base})
+        elif exported is None:
             rec.check("Durable Object SQLite export located and restored standalone", False, {"reason": "no workerd DO sqlite file found", "state_dir": str(state_dir)})
         else:
             conn = sqlite3.connect(str(exported))
@@ -254,9 +262,10 @@ def main() -> None:
         "timings_ms": rec.timings,
         "detail": detail,
     }
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(payload, indent=1))
-    print(f"{passed}/{len(rec.checks)} checks passed -> {OUT}")
+    out_path = Path(args.out)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(payload, indent=1))
+    print(f"{passed}/{len(rec.checks)} checks passed -> {out_path}")
     for c in rec.checks:
         if not c["passed"]:
             print("FAILED:", c["check"], json.dumps(c.get("detail"))[:300])
