@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T21:37:34.120176+00:00",
+ "generated_at": "2026-12-17T22:31:22.055356+00:00",
  "runtime": "pywrangler dev (workerd) \u2014 real Python Workers runtime, SQLite-backed Durable Objects, Static Assets",
  "base_url": "https://pawdividend.elasticbanana.com",
  "checks_passed": 25,
@@ -34,7 +34,7 @@
    "detail": {
     "project": "pawdividend",
     "parent_brand": "Elastic Banana",
-    "commit": "2fb78dcb344cd836e352fe76a8176fbd3ddf5aae",
+    "commit": "82ba28270340a08d997b19e5acac8f1d98f906bc",
     "mode": "sandbox_simulated_only"
    }
   },
@@ -57,7 +57,7 @@
    "check": "donor gift: 1:1 match and receipt separation",
    "passed": true,
    "detail": {
-    "contribution_id": "cnt_89237c4a494b4980860827c47c4fd93a",
+    "contribution_id": "cnt_46d0b0045475477d87309fd613eda7d7",
     "matched_cents": 5000,
     "donor_gift_cents": 5000,
     "sponsor_match_info_cents": 5000
@@ -89,7 +89,7 @@
    "check": "sponsor campaign created on Durable Object",
    "passed": true,
    "detail": {
-    "campaign_id": "cmp_b06c1b5735184071b44069e550f7b801",
+    "campaign_id": "cmp_2d81d851fd2f4b7c831b5d12c323c7e3",
     "status": "active"
    }
   },
@@ -97,7 +97,7 @@
    "check": "animal intake with advisory comparator",
    "passed": true,
    "detail": {
-    "animal_id": "anm_7f68c98d92284fcb967a8048474bf435",
+    "animal_id": "anm_4fe91b307e5f47ee85e57eef4928728a",
     "band": "Typical range (Austin comparator)"
    }
   },
@@ -105,7 +105,7 @@
    "check": "funding need submitted pending review",
    "passed": true,
    "detail": {
-    "need_id": "need_6bf46b8da88d434ab0411f2b93f5e9e3"
+    "need_id": "need_ca95f6df7b7748ccb05f1ebeafa74b92"
    }
   },
   {
@@ -225,107 +225,107 @@
  "timings_ms": [
   {
    "label": "health",
-   "ms": 684.0
+   "ms": 1400.2
   },
   {
    "label": "index-html",
-   "ms": 71.6
+   "ms": 1325.0
   },
   {
    "label": "app-js",
-   "ms": 69.2
+   "ms": 90.8
   },
   {
    "label": "version-json",
-   "ms": 51.7
+   "ms": 183.4
   },
   {
    "label": "session-create",
-   "ms": 71.7
+   "ms": 81.6
   },
   {
    "label": "bootstrap-first(warm DO)",
-   "ms": 11871.1
+   "ms": 3620.5
   },
   {
    "label": "donor-gift",
-   "ms": 149.0
+   "ms": 170.7
   },
   {
    "label": "donor-gift-replay",
-   "ms": 101.2
+   "ms": 114.1
   },
   {
    "label": "donor-gift-failed",
-   "ms": 123.0
+   "ms": 189.3
   },
   {
    "label": "donor-gift-live-refused",
-   "ms": 84.8
+   "ms": 90.5
   },
   {
    "label": "sponsor-preview",
-   "ms": 85.3
+   "ms": 103.5
   },
   {
    "label": "sponsor-create-campaign",
-   "ms": 109.4
+   "ms": 104.7
   },
   {
    "label": "rescuer-animal",
-   "ms": 160.7
+   "ms": 106.1
   },
   {
    "label": "rescuer-need",
-   "ms": 98.7
+   "ms": 101.2
   },
   {
    "label": "operator-approve-need",
-   "ms": 110.8
+   "ms": 137.7
   },
   {
    "label": "operator-tax-toggle-refused",
-   "ms": 73.6
+   "ms": 178.3
   },
   {
    "label": "reconcile-after-gift",
-   "ms": 149.5
+   "ms": 107.2
   },
   {
    "label": "operator-reversal",
-   "ms": 104.9
+   "ms": 87.8
   },
   {
    "label": "operator-expire-settle",
-   "ms": 144.3
+   "ms": 117.3
   },
   {
    "label": "reconcile-after-settle",
-   "ms": 126.1
+   "ms": 102.5
   },
   {
    "label": "export-csv",
-   "ms": 88.1
+   "ms": 113.9
   },
   {
    "label": "export-json",
-   "ms": 82.4
+   "ms": 85.2
   },
   {
    "label": "bootstrap-first-workspace-after-flows",
-   "ms": 221.5
+   "ms": 99.9
   },
   {
    "label": "session-second-browser",
-   "ms": 539.1
+   "ms": 137.4
   },
   {
    "label": "bootstrap-second-browser",
-   "ms": 3881.5
+   "ms": 4281.5
   },
   {
    "label": "five-concurrent-users",
-   "ms": 9595.9
+   "ms": 6060.3
   }
  ],
  "detail": {

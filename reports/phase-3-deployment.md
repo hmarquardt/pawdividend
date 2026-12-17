@@ -1,5 +1,7 @@
 # Phase 3 — demonstration deployment (Cloudflare Python Workers)
 
+> **Superseded revision note:** the Worker was redeployed in the Phase 3 closeout (atomic transactions). Current deployed code revision is `82ba282`; see `reports/phase-3-closeout.md` and `artifacts/public/phase3_revision_state.json`. This file remains the record of the first deployment and its evidence.
+
 **Date:** 2026-12-17. **Live URL:** https://pawdividend.elasticbanana.com/ (simulation only; live fundraising, real payments and official tax receipts remain disabled).
 
 ## 1. What was authorized and what was done

@@ -1,14 +1,15 @@
 {
- "generated_at": "2026-12-17T18:50:15.202871+00:00",
+ "generated_at": "2026-12-17T22:32:51.201392+00:00",
  "base_url": "https://pawdividend.elasticbanana.com",
  "namespace": {
   "id": "6267cb2f28894c53b619b5587e6d5688",
   "name": "pawdividend_WorkspaceDurableObject",
   "use_sqlite": true
  },
- "export_api": "GET /accounts/{account_id}/workers/durable_objects/namespaces/{id}/export?durable_object_name=...",
- "checks_passed": 17,
- "checks_total": 17,
+ "export_api": "GET /accounts/{account_id}/workers/durable_objects/namespaces/{id}/export?durable_object_name=...&jurisdiction=none",
+ "freshness_method": "poll until exported DB contains expected contribution id/idempotency key, receipt, ledger postings, live balances and reconciled_exact (not file size)",
+ "checks_passed": 20,
+ "checks_total": 20,
  "checks": [
   {
    "check": "namespace found in existing account",
@@ -30,7 +31,7 @@
    "check": "synthetic gift recorded before export",
    "passed": true,
    "detail": {
-    "contribution_id": "cnt_f669ac2cf4944c0d95650c371c2e72aa"
+    "contribution_id": "cnt_4fba0540ce3f4175b18b5811e2ff373f"
    }
   },
   {
@@ -41,28 +42,46 @@
    }
   },
   {
+   "check": "live ledger has expected postings for the gift",
+   "passed": true,
+   "detail": {
+    "posting_count": 3,
+    "receipts": 1
+   }
+  },
+  {
    "check": "Cloudflare export endpoint returned 200 zip",
    "passed": true,
    "detail": {
     "status": 200,
-    "bytes": 214926,
-    "content_type": "application/zip"
+    "bytes": 214926
    }
   },
   {
-   "check": "export becomes populated once the Durable Object is idle (cold-storage freshness)",
+   "check": "export freshness confirmed by transaction identifiers, balances and reconciliation (not file size)",
    "passed": true,
    "detail": {
     "attempts": 8,
-    "waited_seconds": 65.4,
-    "first_attempt": {
-     "attempt": 1,
-     "status": 200,
-     "bytes": 4806,
-     "entries": {
-      "main.sqlite": 4096,
-      "main.sqlite-wal": 32,
-      "BOOKMARK.txt": 60
+    "waited_seconds": 63.2,
+    "detail": {
+     "contribution_present": true,
+     "idempotency_key_matches": true,
+     "receipts_for_contribution": 1,
+     "ledger_postings_match": true,
+     "posting_count": 3,
+     "balances_match_live_reconcile": true,
+     "reconciled_exact": true,
+     "record_counts": {
+      "users": 6,
+      "organizations": 5,
+      "animals": 18,
+      "funding_needs": 21,
+      "campaigns": 3,
+      "contributions": 7,
+      "match_reservations": 6,
+      "ledger_entries": 31,
+      "receipts": 8,
+      "audit_log": 35
      }
     }
    }
@@ -94,26 +113,52 @@
    "check": "exported database integrity_check ok",
    "passed": true,
    "detail": {
-    "integrity": "ok",
-    "tables": [
-     "animals",
-     "audit_log",
-     "campaigns",
-     "contributions",
-     "funding_needs",
-     "ledger_entries",
-     "match_reservations",
-     "organizations",
-     "receipts",
-     "sqlite_sequence",
-     "users"
-    ]
+    "integrity": "ok"
    }
   },
   {
-   "check": "exported database is the seeded workspace (has users/contributions/ledger_entries)",
+   "check": "export contains the expected contribution id and idempotency key",
    "passed": true,
-   "detail": null
+   "detail": {
+    "contribution_id": "cnt_4fba0540ce3f4175b18b5811e2ff373f"
+   }
+  },
+  {
+   "check": "export contains the expected receipt and ledger postings",
+   "passed": true,
+   "detail": {
+    "postings": 3
+   }
+  },
+  {
+   "check": "export balances equal live HTTP reconciliation",
+   "passed": true,
+   "detail": {
+    "http": {
+     "MYR": {
+      "charitable_restricted": 123000,
+      "platform_operating": 9250,
+      "sponsor_match_pool": 97000
+     },
+     "USD": {
+      "charitable_restricted": 20000,
+      "platform_operating": 0,
+      "sponsor_match_pool": 30000
+     }
+    }
+   }
+  },
+  {
+   "check": "exported reconciliation fingerprint PASS",
+   "passed": true,
+   "detail": {
+    "reconciled_exact": true,
+    "invariant_zero_overspend": true,
+    "invariant_charitable_net_matches_needs": true,
+    "overspend_violations": 0,
+    "need_overfund_violations": 0,
+    "issues": 0
+   }
   },
   {
    "check": "cloud export restored into standalone SQLite",
@@ -170,36 +215,6 @@
    }
   },
   {
-   "check": "cloud export matches live HTTP reconciliation",
-   "passed": true,
-   "detail": {
-    "exported": {
-     "MYR": {
-      "charitable_restricted": 123000,
-      "platform_operating": 9250,
-      "sponsor_match_pool": 97000
-     },
-     "USD": {
-      "charitable_restricted": 20000,
-      "platform_operating": 0,
-      "sponsor_match_pool": 30000
-     }
-    },
-    "http": {
-     "MYR": {
-      "charitable_restricted": 123000,
-      "platform_operating": 9250,
-      "sponsor_match_pool": 97000
-     },
-     "USD": {
-      "charitable_restricted": 20000,
-      "platform_operating": 0,
-      "sponsor_match_pool": 30000
-     }
-    }
-   }
-  },
-  {
    "check": "fingerprint comparison reports no mismatches",
    "passed": true,
    "detail": {
@@ -212,57 +227,114 @@
  ],
  "detail": {
   "status": 200,
-  "export_wait_seconds": 65.4,
+  "export_wait_seconds": 63.2,
   "export_attempts": 8,
   "freshness_observations": [
    {
     "attempt": 1,
     "status": 200,
     "bytes": 4806,
-    "entries": {
-     "main.sqlite": 4096,
-     "main.sqlite-wal": 32,
-     "BOOKMARK.txt": 60
+    "fresh": false,
+    "freshness": {
+     "reason": "schema not yet present in exported database",
+     "contribution_present": null,
+     "idempotency_key_matches": null,
+     "receipts_for_contribution": null,
+     "ledger_postings_match": null,
+     "balances_match_live_reconcile": null,
+     "reconciled_exact": null
     }
    },
    {
     "attempt": 2,
     "status": 200,
     "bytes": 4806,
-    "entries": {
-     "main.sqlite": 4096,
-     "main.sqlite-wal": 32,
-     "BOOKMARK.txt": 60
+    "fresh": false,
+    "freshness": {
+     "reason": "schema not yet present in exported database",
+     "contribution_present": null,
+     "idempotency_key_matches": null,
+     "receipts_for_contribution": null,
+     "ledger_postings_match": null,
+     "balances_match_live_reconcile": null,
+     "reconciled_exact": null
     }
    },
    {
     "attempt": 3,
     "status": 200,
     "bytes": 4806,
-    "entries": {
-     "main.sqlite": 4096,
-     "main.sqlite-wal": 32,
-     "BOOKMARK.txt": 60
+    "fresh": false,
+    "freshness": {
+     "reason": "schema not yet present in exported database",
+     "contribution_present": null,
+     "idempotency_key_matches": null,
+     "receipts_for_contribution": null,
+     "ledger_postings_match": null,
+     "balances_match_live_reconcile": null,
+     "reconciled_exact": null
     }
    },
    {
-    "attempt": 4,
+    "attempt": 8,
     "status": 200,
-    "bytes": 4806,
-    "entries": {
-     "main.sqlite": 4096,
-     "main.sqlite-wal": 32,
-     "BOOKMARK.txt": 60
+    "bytes": 214926,
+    "fresh": true,
+    "freshness": {
+     "reason": null,
+     "contribution_present": true,
+     "idempotency_key_matches": true,
+     "receipts_for_contribution": 1,
+     "ledger_postings_match": true,
+     "balances_match_live_reconcile": true,
+     "reconciled_exact": true
     }
    }
   ],
+  "expected": {
+   "contribution_id": "cnt_4fba0540ce3f4175b18b5811e2ff373f",
+   "idempotency_key": "phase3-cloud-export-2260c021",
+   "postings": [
+    [
+     "charitable_restricted",
+     "allocation",
+     5000,
+     "credit"
+    ],
+    [
+     "charitable_restricted",
+     "settled_payment",
+     5000,
+     "credit"
+    ],
+    [
+     "sponsor_match_pool",
+     "allocation",
+     5000,
+     "debit"
+    ]
+   ],
+   "receipts": 1,
+   "http_balances": {
+    "MYR": {
+     "charitable_restricted": 123000,
+     "platform_operating": 9250,
+     "sponsor_match_pool": 97000
+    },
+    "USD": {
+     "charitable_restricted": 20000,
+     "platform_operating": 0,
+     "sponsor_match_pool": 30000
+    }
+   }
+  },
   "zip_entries": [
    "main.sqlite",
    "main.sqlite-wal",
    "BOOKMARK.txt"
   ],
   "zip_bytes": 214926,
-  "zip_sha256": "fdc51b2f314148adf54189ef5a331f23dfdba4b47ef784f2f657afab34639b2f",
+  "zip_sha256": "b9ef9c8ccc22e158149753e69d90680109bfffb1ec8508e25598517a3c08e734",
   "record_counts": {
    "users": 6,
    "organizations": 5,
