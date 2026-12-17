@@ -1,8 +1,11 @@
 {
-  "generated_utc": "2026-12-17T18:05:06.805592+00:00",
+  "generated_utc": "2026-12-17T18:23:42.142948+00:00",
   "branch": "main",
-  "commit_count": 16,
+  "commit_count": 19,
   "commits": [
+    "6640302 Refresh private push manifest (Phase 2F)",
+    "ff46ec7 Phase 2F: validate the app on the real local Workers runtime (pywrangler/workerd)",
+    "13b93a2 Refresh git history audit (Phase 2E final)",
     "85e2293 Refresh private push manifest (Phase 2E wrap-up)",
     "6228a78 Phase 2E wrap-up: track .env.example, document storage backend and Cloudflare files",
     "a6ef5ea Refresh git history audit (Phase 2E)",
@@ -20,7 +23,7 @@
     "cdfd977 Record first-push manifest artifact (push still not authorized)",
     "fda336f Phase 2C: local release engineering for the PawDividend simulation-only sandbox"
   ],
-  "tracked_or_stageable_files": 328,
+  "tracked_or_stageable_files": 335,
   "ignored_paths": {
     "data/": true,
     "artifacts/private/": true,
