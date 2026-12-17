@@ -118,8 +118,8 @@
   {
    "path": "src/pawdividend/storage.py",
    "role": "server",
-   "sha256": "e13a1ba853c48cb960697b5153d4810bbb31181b2a8f11475f92d59ddcd59a20",
-   "bytes": "18861"
+   "sha256": "3621444b10d5a5bcfb691db4db81fb16b5e03d75d2056c8959aa700731e9a1e1",
+   "bytes": "21048"
   },
   {
    "path": "src/pawdividend/sustainability.py",
@@ -355,7 +355,7 @@
    "static/styles.css": "8ab5c656aed0083d6d80d0e391d57d2e90873b1921cb889ed5016cc73ea55cc0",
    "static/sw.js": "1bc2d72ac02a50be4044cbdf27137174f9ddf06e095577bf4fabc6663f737433",
    "sw.js": "1bc2d72ac02a50be4044cbdf27137174f9ddf06e095577bf4fabc6663f737433",
-   "version.json": "218e5e8dc651c5ad8a23b6f79935baf5c6df2b3202d7ebc7ffea46d77490ce6e"
+   "version.json": "ab2e52e80456db7b960f9a366dde7a7da4f6b389d3662ae94bec6df9ff8815fa"
   }
  }
 }

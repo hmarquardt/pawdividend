@@ -11,6 +11,9 @@ DOCS = (
     "README.md", "01-marketing-playbook.md", "02-sponsor-pitch-sheet.md",
     "03-operating-economics-guide.md", "04-launch-readiness-checklist.md",
     "05-campaign-starter-kit.md",
+    "06-one-page-marketing-guide.md",
+    "07-sponsor-outreach-suggestions.md",
+    "08-operator-implementation-guide.md",
 )
 
 

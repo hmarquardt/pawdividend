@@ -16,6 +16,9 @@ DOCS = [
     ("03-operating-economics-guide.md", "03 — Illustrative operating economics guide"),
     ("04-launch-readiness-checklist.md", "04 — Launch readiness checklist"),
     ("05-campaign-starter-kit.md", "05 — Campaign starter kit"),
+    ("06-one-page-marketing-guide.md", "06 — One-page marketing guide"),
+    ("07-sponsor-outreach-suggestions.md", "07 — Sponsor outreach suggestions"),
+    ("08-operator-implementation-guide.md", "08 — Operator implementation guide"),
 ]
 CSS = """
 @page { size: A4; margin: 16mm; }

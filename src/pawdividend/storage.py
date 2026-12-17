@@ -356,8 +356,12 @@ class DurableObjectSqlAdapter:
 
     backend = "cloudflare_durable_object"
 
-    def __init__(self, sql: Any) -> None:
+    def __init__(self, sql: Any, transaction_runner: Any = None) -> None:
         self._sql = sql
+        # Real Durable Objects: ``ctx.storage.transactionSync`` (a JS function taking a
+        # synchronous callback). The Worker entry wires it here so every endpoint call
+        # runs as one all-or-nothing transaction (Phase 3 closeout).
+        self._transaction_runner = transaction_runner
 
     def _raw_exec(self, query: str, bindings: tuple[Any, ...]) -> list[dict[str, Any]]:
         try:
@@ -371,6 +375,53 @@ class DurableObjectSqlAdapter:
             return []
         rows = result.to_array() if hasattr(result, "to_array") else result
         return [dict(row) for row in rows]
+
+    @staticmethod
+    def _js_callback(fn: Any) -> Any:
+        """Convert a Python callable to something a JS function can call synchronously."""
+        try:  # Pyodide in Workers
+            from pyodide.ffi import create_proxy  # type: ignore[import-not-found]
+
+            return create_proxy(fn)
+        except Exception:  # standalone tests pass plain Python callables
+            return fn
+
+    def run_atomic(self, operation: Any) -> Any:
+        """Run ``operation`` as one synchronous all-or-nothing transaction.
+
+        * Real Durable Object: wrapped in ``ctx.storage.transactionSync`` — any exception
+          rolls every write in the operation back, then the original error is re-raised.
+        * Emulator: uses the explicit begin/commit/rollback hooks, giving the same
+          semantics for local tests.
+        * SQLite adapter: business code manages its own BEGIN IMMEDIATE transaction.
+        """
+        if self._transaction_runner is None:
+            self._begin()
+            try:
+                result = operation()
+            except BaseException:
+                self._rollback()
+                raise
+            self._commit()
+            return result
+        holder: dict[str, Any] = {}
+
+        def _callback() -> None:
+            try:
+                holder["value"] = operation()
+            except BaseException as exc:  # propagate to JS so transactionSync rolls back
+                holder["error"] = exc
+                raise
+            return None
+
+        try:
+            self._transaction_runner(self._js_callback(_callback))
+        except Exception as exc:
+            if "error" in holder:
+                raise holder["error"]
+            message = str(exc) or type(exc).__name__
+            raise StorageError(message, integrity=_integrity_like(message)) from exc
+        return holder.get("value")
 
     def _begin(self) -> None:
         if hasattr(self._sql, "begin"):

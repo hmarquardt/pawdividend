@@ -18,6 +18,7 @@ Shape:
 
 from __future__ import annotations
 
+import contextvars
 import json
 import secrets
 from urllib.parse import urlparse
@@ -28,11 +29,25 @@ from workers import DurableObject, Response, WorkerEntrypoint, asgi
 # threadpool (anyio.to_thread); in this single-threaded, per-object-serialised runtime
 # the call is executed inline instead. Must run before FastAPI/Starlette are imported
 # so that `fastapi.routing` binds the inline version.
+# Per-request (per-coroutine-task) transaction runner. A module global is NOT safe:
+# several Durable Objects run in the same Python isolate concurrently and each has
+# its own ctx.storage ("different Durable Object" I/O errors).
+_CURRENT_TX_RUNNER: contextvars.ContextVar = contextvars.ContextVar(
+    "pawdividend_tx_runner", default=None
+)
+
 try:  # pragma: no cover - Workers-only
     import starlette.concurrency as _starlette_concurrency
 
     async def _run_inline(func, *args, **kwargs):
-        return func(*args, **kwargs)
+        # Phase 3 closeout: every synchronous FastAPI endpoint runs inside ONE
+        # Durable Object transactionSync transaction. Endpoints are fully synchronous
+        # (no awaits), so the JS transaction callback completes synchronously; an
+        # exception anywhere rolls every write of that request back.
+        runner = _CURRENT_TX_RUNNER.get()
+        if runner is None:
+            return func(*args, **kwargs)
+        return runner(lambda: func(*args, **kwargs))
 
     _starlette_concurrency.run_in_threadpool = _run_inline
 except Exception:  # pragma: no cover - standalone imports without starlette
@@ -49,13 +64,15 @@ class WorkspaceDurableObject(DurableObject):
         self.ctx = ctx
         self.env = env
         self._asgi = None
+        self._adapter = None
 
     def _seed_if_empty(self, adapter: DurableObjectSqlAdapter) -> None:
         row = adapter.execute(
             "SELECT COUNT(*) AS n FROM sqlite_master WHERE type='table' AND name='users'"
         ).fetchone()
         if row is None or int(row["n"]) == 0:
-            adapter.executescript(SEED_SQL)
+            # Seed atomically: a Durable Object is either fully seeded or empty.
+            adapter.run_atomic(lambda: adapter.executescript(SEED_SQL))
             adapter.commit()
 
     def _build(self):
@@ -64,18 +81,26 @@ class WorkspaceDurableObject(DurableObject):
         from pawdividend.intelligence import IntelligenceService
         from pawdividend.privacy import PrivacyService
 
-        adapter = DurableObjectSqlAdapter(self.ctx.storage.sql)
+        adapter = DurableObjectSqlAdapter(
+            self.ctx.storage.sql,
+            transaction_runner=getattr(self.ctx.storage, "transactionSync", None),
+        )
         self._seed_if_empty(adapter)
         workspace = _workspace_app(
             None, IntelligenceService(), PrivacyService(), storage=adapter
         )
+        self._adapter = adapter
         entry = asgi.entrypoint(workspace)
         return entry(self.ctx, self.env)
 
     async def fetch(self, request):
         if self._asgi is None:
             self._asgi = self._build()
-        response = await self._asgi.fetch(request)
+        token = _CURRENT_TX_RUNNER.set(self._adapter.run_atomic)
+        try:
+            response = await self._asgi.fetch(request)
+        finally:
+            _CURRENT_TX_RUNNER.reset(token)
         # Flush pending SQLite writes so the object's durable (cold) storage reflects
         # this request; the Cloudflare export API reads that durable state (Phase 3).
         try:

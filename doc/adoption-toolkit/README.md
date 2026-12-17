@@ -14,6 +14,9 @@ Practical, openly licensed (CC BY 4.0) resources for an animal welfare organizat
 | 03 | [Illustrative operating economics guide](03-operating-economics-guide.md) | Replace the placeholder figures with your own hosting, volunteer and payment costs |
 | 04 | [Launch readiness checklist](04-launch-readiness-checklist.md) | What must be true before a first real campaign |
 | 05 | [Campaign starter kit](05-campaign-starter-kit.md) | Campaign structure, need categories, sample copy, consent and disclosure wording, reconciliation routine |
+| 06 | [One-page marketing guide](06-one-page-marketing-guide.md) | The core message, audiences, a launch week and how to know it is working |
+| 07 | [Sponsor outreach suggestions](07-sponsor-outreach-suggestions.md) | Who to approach first, a small specific ask, message templates and honest answers to objections |
+| 08 | [Operator implementation guide](08-operator-implementation-guide.md) | Roles, a seven-step implementation path, daily routine, settings that matter and records to keep |
 
 ## Printable and downloadable formats
 
