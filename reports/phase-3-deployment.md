@@ -20,13 +20,13 @@ Public repository release was **not** done: the GitHub repository remains privat
 | Item | Value |
 |---|---|
 | Worker | `pawdividend` (Python Workers, FastAPI ASGI in SQLite-backed Durable Object `WorkspaceDurableObject`, Static Assets for `dist/`) |
-| Deploy versions (sequence) | `8de78135` first deploy · `040b2bc4` custom domain route · `8a0be5a2` security headers wrapper · `72a296b5` storage sync attempt · **final version** see final deploy note at the end |
+| Deploy versions (sequence) | `8de78135` first deploy · `040b2bc4` custom domain route · `8a0be5a2` security headers wrapper · `72a296b5` storage sync attempt · **`21343d43-fa24-416f-a8df-4cb103556398` (final, deployed from commit `2fb78dc`)** |
 | Worker startup time reported by wrangler | 471–672 ms across deploys |
 | Bundle | 41.5 MiB uncompressed / 10.7 MiB gzip, 1,870 modules (after excluding local `.venv`/`.venv-workers`) |
 | Durable Object namespace | `pawdividend_WorkspaceDurableObject` (`6267cb2f28894c53b619b5587e6d5688`, `use_sqlite: true`) in the existing account |
 | Workers.dev URL | `https://pawdividend.hmarquardt.workers.dev` (also live) |
 | Custom domain | `https://pawdividend.elasticbanana.com/` |
-| `/version.json` commit | equals the deployed commit (verified after final deploy) |
+| `/version.json` commit | `2fb78dcb344cd836e352fe76a8176fbd3ddf5aae` — matches the deployed commit; verified live after the final deploy (subsequent commits only record evidence/docs) |
 | Cost | Workers paid plan US$5/month + negligible DO SQLite usage (a handful of tiny objects). No D1/KV/R2/Containers. Teardown: `npx wrangler@4 delete --name pawdividend` + remove DNS record. |
 
 ### Blocker hit and fixed during deploy
@@ -74,3 +74,8 @@ The export API returns the object's **durable (cold) storage** state. Immediatel
 6. `PAWDIVIDEND_DEPLOY_ENABLED` and CI secrets (B5) are not configured; a scoped API token created by the owner is required.
 7. Competition materials (official Kaggle pages), Pixel 9a manual checklist, notebook/video/write-up remain open owner actions. **No Kaggle submission was made.**
 8. GitHub repository remains **private**; public release is a separate owner decision.
+
+## 5. Final state
+
+- Final Worker version `21343d43-fa24-416f-a8df-4cb103556398` (commit `2fb78dc`); re-ran the live validation against it: **25/25 passed**; `/version.json` reports commit `2fb78dc`, `/api/health` reports `live_fundraising_enabled: false`, cookie is `Secure; HttpOnly; SameSite=Lax`, HSTS and X-Frame-Options present.
+- GitHub `hmarquardt/pawdividend` is **private** and contains the full history through this commit.
