@@ -1,19 +1,24 @@
 {
  "schema": "pawdividend.private_push_manifest.v1",
- "generated_utc": "2026-12-17T18:03:10.448517+00:00",
+ "generated_utc": "2026-12-17T18:05:06.484362+00:00",
  "repository": "hmarquardt/pawdividend (private)",
  "branch": "main",
  "tag": "phase-2c-local-baseline",
  "remotes_configured": [],
  "push_authorized": false,
  "authorization_note": "NOT AUTHORIZED. Requires doc/provenance-confirmation-checklist.md items 1-7.",
- "file_count": 326,
- "total_bytes": 9150916,
+ "file_count": 327,
+ "total_bytes": 9152929,
  "files": [
   {
    "path": ".dockerignore",
    "sha256": "6220511e71abac21f725dfbb533fd8745efb812a20ce947f6ac0f90ab648a6ba",
    "bytes": 141
+  },
+  {
+   "path": ".env.example",
+   "sha256": "16dcb6202bc7459679296290d24fab112aaa409482d46d89b20e885cf2811ea5",
+   "bytes": 1179
   },
   {
    "path": ".github/workflows/ci.yml",
@@ -22,8 +27,8 @@
   },
   {
    "path": ".gitignore",
-   "sha256": "8f0e68d7f770a625c5549ae8fd8644f939d1e136ad11c5419529028a770d4edc",
-   "bytes": 777
+   "sha256": "f22b1654cd585932cb363cd5ae394aa8c36ccd10299c1e9de09b1c33c3442630",
+   "bytes": 791
   },
   {
    "path": ".python-version",
@@ -357,8 +362,8 @@
   },
   {
    "path": "artifacts/public/phase2c_git_history_audit.json",
-   "sha256": "b1c15ff93e403197f1c842b3b5b2d4e8af14284d037fe51afb0b9d6b5a29048d",
-   "bytes": 1155
+   "sha256": "cfa6f4bdd5b889ea07c3fa7be42689b38d35d71e251e07eb36f638eb2f01d4d9",
+   "bytes": 1382
   },
   {
    "path": "artifacts/public/phase2c_runtime_release_manifest.json",
@@ -467,8 +472,8 @@
   },
   {
    "path": "artifacts/public/phase2e_adapter_suite_evidence.json",
-   "sha256": "627bf2fb4bc2a50d27acbbe2298bcec0c5dd9c07bfc5b234ca1c0a040bd8deb9",
-   "bytes": 1332
+   "sha256": "2d15a9cce5dec982defa78836dadaa378099baf59de56ee2734a210f3d570f78",
+   "bytes": 1403
   },
   {
    "path": "artifacts/public/phase2e_do_adapter_api_evidence.json",
@@ -597,8 +602,8 @@
   },
   {
    "path": "doc/adr-0002-hosting-and-runtime-architecture.md",
-   "sha256": "5d0bab86ff333aa1710629ece499f16eca120bcdc0bfd356ce82682b97924152",
-   "bytes": 5961
+   "sha256": "e70715211aca69b5f3e066dbf26a78dbd0150f21c8d8bc96c69b45a8770c5c05",
+   "bytes": 5976
   },
   {
    "path": "doc/advisory-model-card.md",
@@ -697,7 +702,7 @@
   },
   {
    "path": "doc/provenance-confirmation-checklist.md",
-   "sha256": "81ff89ad97f922203b3b20653beca9d453eb0b66c98f25bb716f1d81ae59fafa",
+   "sha256": "8fc98dc5ac176e0c1b44ceb29fa22fe6799b858d5abdbb9a111dd1f1d6cab47f",
    "bytes": 2938
   },
   {
@@ -712,8 +717,8 @@
   },
   {
    "path": "doc/release-allowlist.md",
-   "sha256": "de0ea394787d2b075b3e6ac684a47c89a8fff46a6ece5eb12d98138e9168cdfe",
-   "bytes": 4205
+   "sha256": "889acba6dc7aa34a6b4f14a79e9297086b09c70f9caa42b9b789fbee6f8c9653",
+   "bytes": 4712
   },
   {
    "path": "doc/web-project-standard-compliance.md",
