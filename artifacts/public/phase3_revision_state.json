@@ -1,0 +1,79 @@
+{
+ "generated_at": "2026-12-17T22:33:42.361632+00:00",
+ "base_url": "https://pawdividend.elasticbanana.com",
+ "deployed_code_revision": "82ba28270340a08d997b19e5acac8f1d98f906bc",
+ "repository_head": "865a0fd4f3a98a91a996f3010118bd2c8acab4a2",
+ "commits_after_deployed_revision": [
+  {
+   "commit": "865a0fd4f3a98a91a996f3010118bd2c8acab4a2",
+   "subject": "Phase 3 closeout evidence: local 30/30 after transactionSync, live 25/25, content-based cloud export/restore 20/20, closeout report",
+   "files": [
+    "README.md",
+    "artifacts/public/phase2c_runtime_release_manifest.json",
+    "artifacts/public/phase3_cloud_export_restore.json",
+    "artifacts/public/phase3_live_validation.json",
+    "reports/phase-3-closeout.md",
+    "reports/phase-3-deployment.md"
+   ]
+  }
+ ],
+ "runtime_files_changed_since_deploy": [],
+ "runtime_file_count": 51,
+ "checks_passed": 6,
+ "checks_total": 6,
+ "checks": [
+  {
+   "check": "live /version.json is sandbox-only",
+   "passed": true,
+   "detail": {
+    "project": "pawdividend",
+    "parent_brand": "Elastic Banana",
+    "commit": "82ba28270340a08d997b19e5acac8f1d98f906bc",
+    "mode": "sandbox_simulated_only"
+   }
+  },
+  {
+   "check": "deployed commit exists in local git",
+   "passed": true,
+   "detail": {
+    "deployed": "82ba28270340a08d997b19e5acac8f1d98f906bc"
+   }
+  },
+  {
+   "check": "deployed commit is an ancestor of HEAD",
+   "passed": true,
+   "detail": {
+    "deployed": "82ba28270340a08d997b19e5acac8f1d98f906bc",
+    "head": "865a0fd4f3a98a91a996f3010118bd2c8acab4a2"
+   }
+  },
+  {
+   "check": "no runtime-allowlist file changed after the deployed commit",
+   "passed": true,
+   "detail": {
+    "runtime_changed": [],
+    "commits_since_deploy": 1
+   }
+  },
+  {
+   "check": "no uncommitted runtime-allowlist changes",
+   "passed": true,
+   "detail": {
+    "dirty_runtime": []
+   }
+  },
+  {
+   "check": "every commit since the deploy is documentation/evidence/scripting only",
+   "passed": true,
+   "detail": {
+    "commits": [
+     {
+      "commit": "865a0fd4",
+      "subject": "Phase 3 closeout evidence: local 30/30 after transactionSync, live 25/25, content-based cloud export/restore 20/20, closeout report"
+     }
+    ]
+   }
+  }
+ ],
+ "statement": "Deployed code revision 82ba2827 is an ancestor of HEAD 865a0fd4; 1 later commit(s) touch documentation/evidence only; no runtime allowlist file changed since deploy."
+}

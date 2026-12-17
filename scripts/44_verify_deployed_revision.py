@@ -31,7 +31,11 @@ def main() -> int:
     ap.add_argument("--base-url", default="https://pawdividend.elasticbanana.com")
     ap.add_argument("--out", default=str(OUT))
     args = ap.parse_args()
-    with urllib.request.urlopen(args.base_url.rstrip("/") + "/version.json", timeout=30) as resp:
+    request = urllib.request.Request(
+        args.base_url.rstrip("/") + "/version.json",
+        headers={"User-Agent": "pawdividend-revision-check/1.0", "Cache-Control": "no-cache"},
+    )
+    with urllib.request.urlopen(request, timeout=30) as resp:
         version = json.load(resp)
     deployed = version.get("commit", "")
     head = git("rev-parse", "HEAD").strip()
