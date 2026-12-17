@@ -1,8 +1,11 @@
 {
-  "generated_utc": "2026-12-17T17:28:59.577446+00:00",
+  "generated_utc": "2026-12-17T18:03:20.061507+00:00",
   "branch": "main",
-  "commit_count": 10,
+  "commit_count": 13,
   "commits": [
+    "ca56f77 Refresh private push manifest for Phase 2E tracked files",
+    "75bab8a Phase 2E: Cloudflare compatibility spike, storage port and data portability",
+    "e8bc33f Refresh git history audit (Phase 2D final state)",
     "d883ec3 Document deployment skeleton files; point decision brief at the Phase 2D findings report; refresh push manifest",
     "ddee381 Refresh git history audit for Phase 2D findings commit",
     "b1f5787 Add Phase 2D completion report (findings) and refresh harness evidence",
@@ -14,7 +17,7 @@
     "cdfd977 Record first-push manifest artifact (push still not authorized)",
     "fda336f Phase 2C: local release engineering for the PawDividend simulation-only sandbox"
   ],
-  "tracked_or_stageable_files": 309,
+  "tracked_or_stageable_files": 327,
   "ignored_paths": {
     "data/": true,
     "artifacts/private/": true,
