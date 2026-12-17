@@ -1,0 +1,30 @@
+{
+ "generated_at": "2026-12-17T23:44:54.822245+00:00",
+ "widths": {
+  "390": {
+   "overflow": false,
+   "scrollWidth": 390,
+   "innerWidth": 390,
+   "smallTargets": []
+  },
+  "768": {
+   "overflow": false,
+   "scrollWidth": 768,
+   "innerWidth": 768,
+   "smallTargets": []
+  },
+  "1280": {
+   "overflow": false,
+   "scrollWidth": 1280,
+   "innerWidth": 1280,
+   "smallTargets": []
+  },
+  "1920": {
+   "overflow": false,
+   "scrollWidth": 1920,
+   "innerWidth": 1920,
+   "smallTargets": []
+  }
+ },
+ "console_errors": []
+}

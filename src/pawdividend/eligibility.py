@@ -9,6 +9,8 @@ SELECT fn.*, o.legal_name AS org_name, o.jurisdiction AS org_jurisdiction,
        o.verification_status AS org_verification_status,
        COALESCE(a.state_region, o.state_region) AS state_region,
        a.fictional_name AS animal_name,
+       a.image_filename AS animal_image_filename,
+       a.species AS animal_species,
        CASE
            WHEN o.verification_status != 'verified' OR o.currency != fn.currency THEN NULL
            WHEN a.id IS NOT NULL AND a.organization_id != o.id THEN NULL

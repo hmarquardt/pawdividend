@@ -133,7 +133,7 @@ function renderCampaignStrip() {
   const ordered = [...state.bootstrap.campaigns].sort((a, b) => Number(isOpen(b)) - Number(isOpen(a)));
   for (const c of ordered) {
     const rem = availablePool(c);
-    const card = el("div", "card");
+    const card = el("div", isOpen(c) ? "card campaign-card" : "card campaign-card is-closed");
     const status = c.status === "active" && !isOpen(c) ? "expired, awaiting review" : c.status.replaceAll("_", " ");
     card.appendChild(el("div", "badge-row")).appendChild(
       el("span", isOpen(c) ? "badge" : "badge badge-dark", `${status} (${c.currency})`)
@@ -157,6 +157,15 @@ function renderCampaignStrip() {
   }
 }
 
+function bestMatchFor(need) {
+  let best = 0;
+  for (const c of state.bootstrap.campaigns) {
+    if (!isOpen(c) || c.currency !== need.currency) continue;
+    best = Math.max(best, Math.min(c.max_match_per_contrib_cents, availablePool(c)));
+  }
+  return best;
+}
+
 function renderDonorNeeds() {
   const grid = document.getElementById("needs-grid");
   clear(grid);
@@ -166,41 +175,46 @@ function renderDonorNeeds() {
 
   for (const n of approvedNeeds) {
     const card = el("article", "card animal-card");
-    const portrait = el("div", "portrait-wrap");
-    if (n.image_filename) {
+    const media = el("div", "portrait-wrap");
+    const portraitFile = n.animal_image_filename || n.image_filename;
+    if (portraitFile) {
       const img = document.createElement("img");
-      img.src = `/static/demo_images/${encodeURIComponent(n.image_filename)}`;
-      img.alt = `Synthetic portrait of ${n.animal_name || n.title}`;
-      portrait.appendChild(img);
+      img.src = `/static/demo_images/${encodeURIComponent(portraitFile)}`;
+      img.alt = `Illustration of ${n.animal_name || n.title} — fictional demonstration profile`;
+      img.loading = "lazy";
+      media.appendChild(img);
     } else {
-      portrait.appendChild(el("span", "muted small", "No photo — still ranked on documented care"));
+      media.appendChild(el("span", "portrait-placeholder", "Fictional profile · no illustration supplied — still ranked on documented care"));
     }
-    card.appendChild(portrait);
+    card.appendChild(media);
 
-    const badges = el("div", "badge-row");
-    badges.appendChild(el("span", "badge", n.need_scope === "shared_shelter" ? "Shared Shelter" : (n.species || "Species not recorded")));
-    badges.appendChild(el("span", "badge badge-warn", `Urgency: ${n.urgency_tier.toUpperCase()}`));
-    if (n.entity_type === "independent_rescuer") {
-      badges.appendChild(el("span", "badge badge-dark", "Charity-Administered Rescuer"));
-    }
-    card.appendChild(badges);
+    const body = el("div", "need-body");
+    const tags = el("div", "need-tags");
+    tags.appendChild(el("span", "tag", n.need_scope === "shared_shelter" ? "Shared shelter" : (n.animal_species || n.species || "Species not recorded")));
+    tags.appendChild(el("span", "tag tag-urgent", `Urgency: ${n.urgency_tier.toUpperCase()}`));
+    if (n.entity_type === "independent_rescuer") tags.appendChild(el("span", "tag", "Charity-administered rescuer"));
+    body.appendChild(tags);
 
-    card.appendChild(el("h3", "", n.animal_name ? `${n.animal_name} — ${n.title}` : n.title));
-    card.appendChild(el("p", "muted small", `${n.org_name} (${n.state_region})`));
+    body.appendChild(el("h3", "", n.animal_name ? `${n.animal_name} — ${n.title}` : n.title));
+    body.appendChild(el("p", "org-line", `${n.org_name} (${n.state_region})`));
+    body.appendChild(el("p", "welfare-line", "Ranked by documented care need"));
 
-    card.appendChild(el("p", "muted small", "Priority reflects documented welfare needs."));
     const cur = n.currency;
     const pct = Math.min(100, Math.round((100 * n.funded_cents) / Math.max(1, n.target_cents)));
     const track = el("div", "progress-track");
     const fill = el("div", "progress-fill");
     fill.style.width = `${pct}%`;
     track.appendChild(fill);
-    card.appendChild(track);
-    card.appendChild(
-      el("div", "small", `Funded: ${fmtMoney(n.funded_cents, cur)} of ${fmtMoney(n.target_cents, cur)} (${pct}%) • Remaining: ${fmtMoney(n.remaining_cents, cur)}`)
-    );
+    body.appendChild(track);
+    const amounts = el("div", "need-amounts");
+    amounts.appendChild(el("span", "", `${fmtMoney(n.funded_cents, cur)} of ${fmtMoney(n.target_cents, cur)} · ${pct}%`));
+    amounts.appendChild(el("strong", "", n.remaining_cents > 0 ? `${fmtMoney(n.remaining_cents, cur)} left` : "Fully funded"));
+    body.appendChild(amounts);
+    const match = bestMatchFor(n);
+    body.appendChild(el("p", match > 0 ? "match-avail" : "match-avail no-match",
+      match > 0 ? `Sponsor match open: up to ${fmtMoney(match, cur)} per gift (1:1, simulated)` : "No sponsor match open right now — your gift is still recorded to this need"));
 
-    const selectBtn = el("button", "btn btn-primary", n.remaining_cents > 0 ? "Select for Sandbox Gift" : "Fully Funded (Designated Locked)");
+    const selectBtn = el("button", "btn btn-primary", n.remaining_cents > 0 ? "Support this need" : "Fully funded");
     selectBtn.type = "button";
     selectBtn.disabled = n.remaining_cents <= 0;
     selectBtn.addEventListener("click", () => {
@@ -210,8 +224,8 @@ function renderDonorNeeds() {
       updateGiftPreview();
       document.getElementById("donor-checkout-aside").scrollIntoView({ behavior: "smooth" });
     });
-    card.appendChild(selectBtn);
-
+    body.appendChild(selectBtn);
+    card.appendChild(body);
     grid.appendChild(card);
   }
 }
@@ -347,20 +361,34 @@ function renderOperatorPanels() {
   const kpi = document.getElementById("reconcile-summary");
   clear(kpi);
   if (!rec) return;
-  const metrics = [
-    ["Reconciliation", rec.reconciled_exact ? "PASS" : "FAIL"],
-    ...Object.entries(rec.by_currency).flatMap(([currency, totals]) => [
-      [`Restricted balance (${currency})`, fmtMoney(totals.charitable_restricted_net_cents, currency)],
-      [`Operating allowance (${currency})`, fmtMoney(totals.buckets.platform_operating.net_cents, currency)],
-    ]),
-    ["Active Needs Approved", String(state.bootstrap.needs.filter((n) => n.eligibility_status === "approved").length)],
-  ];
-  for (const [k, v] of metrics) {
-    const c = el("div", "kpi-card");
-    c.appendChild(el("div", "small muted", k));
-    c.appendChild(el("div", "kpi-value", v));
-    kpi.appendChild(c);
+  const statusCard = el("div", rec.reconciled_exact ? "kpi-card kpi-status" : "kpi-card kpi-status is-fail");
+  statusCard.appendChild(el("div", "kpi-label", "Reconciliation"));
+  statusCard.appendChild(el("div", "kpi-value", rec.reconciled_exact ? "PASS" : "FAIL"));
+  kpi.appendChild(statusCard);
+  for (const [currency, totals] of Object.entries(rec.by_currency).sort(([a], [b]) => a.localeCompare(b))) {
+    const card = el("div", "kpi-card kpi-currency");
+    const head = el("div", "kpi-currency-head");
+    head.appendChild(el("span", "", currency));
+    head.appendChild(el("span", "", "Ledger balances"));
+    card.appendChild(head);
+    const rows = el("div", "kpi-rows");
+    const entries = [
+      ["Restricted charitable balance", fmtMoney(totals.charitable_restricted_net_cents, currency)],
+      ["Operating allowance (separate)", fmtMoney(totals.buckets.platform_operating.net_cents, currency)],
+    ];
+    for (const [label, value] of entries) {
+      const row = el("div", "kpi-row");
+      row.appendChild(el("span", "kpi-row-label", label));
+      row.appendChild(el("span", "kpi-row-value", value));
+      rows.appendChild(row);
+    }
+    card.appendChild(rows);
+    kpi.appendChild(card);
   }
+  const countCard = el("div", "kpi-card kpi-count");
+  countCard.appendChild(el("div", "kpi-label", "Active needs approved"));
+  countCard.appendChild(el("div", "kpi-value", String(state.bootstrap.needs.filter((n) => n.eligibility_status === "approved").length)));
+  kpi.appendChild(countCard);
 
   const orgBox = document.getElementById("operator-orgs-list");
   clear(orgBox);
@@ -548,6 +576,46 @@ async function loadResearchDashboard() {
     }
   } catch (err) {
     showToast(err.message, true);
+  }
+}
+
+function setWorkspaceState(mode, message) {
+  document.body.dataset.workspaceState = mode;
+  const box = document.getElementById("workspace-state");
+  const loading = document.getElementById("workspace-state-loading");
+  const error = document.getElementById("workspace-error");
+  if (mode === "loading") { box.hidden = false; loading.hidden = false; error.hidden = true; return; }
+  if (mode === "ready") { loading.hidden = true; error.hidden = true; box.hidden = true; return; }
+  box.hidden = false; loading.hidden = true; error.hidden = false;
+  const preview = mode === "preview";
+  document.getElementById("workspace-error-title").textContent = preview
+    ? "This is a static design preview"
+    : "The workspace could not open yet";
+  document.getElementById("workspace-error-detail").textContent = message || "";
+  document.getElementById("btn-retry-boot").hidden = preview;
+  document.getElementById("btn-open-session-inline").hidden = preview;
+}
+
+async function bootWorkspace() {
+  if (STATIC_PREVIEW) {
+    document.getElementById("btn-reopen-session").hidden = true;
+    setWorkspaceState("preview",
+      "You are looking at the static build of the interface, so no sandbox workspace is attached. " +
+      "Open https://pawdividend.elasticbanana.com/ to use the working simulated sandbox, or run " +
+      "scripts/run_pawdividend_app.py locally.");
+    return;
+  }
+  setWorkspaceState("loading");
+  try {
+    await apiFetch("/api/session", { method: "POST" });
+    await refreshBootstrap();
+    setWorkspaceState("ready");
+  } catch (err) {
+    setWorkspaceState("error",
+      (err.message || "The sandbox server did not respond.") +
+      " Check your connection and press Try again. If your session expired, open a new sandbox session.");
+    document.getElementById("btn-reopen-session").hidden = false;
+    showToast(err.message || "Workspace unavailable", true);
   }
 }
 
@@ -833,13 +901,15 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("role-select").value = state.userId;
   const initialTab = Object.keys(roleForTab).find(tab => roleForTab[tab] === state.userId) || "donor";
   switchTab(initialTab);
-  if (STATIC_PREVIEW) {
-    document.getElementById("btn-reopen-session").hidden = true;
-    showToast("Static preview build: run the local PawDividend server for the interactive workspace.");
-  } else {
-    apiFetch("/api/session", { method: "POST" }).then(refreshBootstrap).catch((err) => {
-      document.getElementById("btn-reopen-session").hidden = false;
-      showToast(err.message, true);
-    });
-  }
+
+  document.getElementById("btn-retry-boot").addEventListener("click", () => bootWorkspace());
+  document.getElementById("btn-open-session-inline").addEventListener("click", async () => {
+    try {
+      await apiFetch("/api/session", { method: "POST" });
+      await bootWorkspace();
+    } catch (err) {
+      setWorkspaceState("error", err.message);
+    }
+  });
+  bootWorkspace();
 });

@@ -1,12 +1,12 @@
 {
-  "name": "PawDividend Simulated Sandbox",
+  "name": "PawDividend \u2014 Care, not popularity.",
   "short_name": "PawDividend",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#f6f4ee",
-  "theme_color": "#0e4d45",
-  "description": "Simulated, charity-operated sponsor-matched pet care fundraising sandbox from Elastic Banana. No real payments.",
+  "background_color": "#f5f2ea",
+  "theme_color": "#101b2e",
+  "description": "Simulated sponsor-matched pet care fundraising sandbox from Elastic Banana. No real payments.",
   "icons": [
     {
       "src": "/static/icon-192.png",

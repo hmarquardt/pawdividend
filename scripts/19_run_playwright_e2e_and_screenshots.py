@@ -129,7 +129,7 @@ def run_playwright_e2e(capture_screenshots: bool = True) -> dict[str, Any]:
                 page.get_by_text("Approved need: Fictional mobile intake treatment").wait_for()
                 page.click("#tab-btn-donor")
                 card = page.locator(".animal-card").filter(has_text="Fictional mobile intake treatment")
-                card.get_by_role("button", name="Select for Sandbox Gift").click()
+                card.get_by_role("button").first.click()
                 page.fill("#donate-amount", "2.00")
                 page.click("#btn-submit-donation")
                 page.locator("#receipt-output").get_by_text("RM 2.00", exact=False).first.wait_for()
@@ -157,7 +157,7 @@ def run_playwright_e2e(capture_screenshots: bool = True) -> dict[str, Any]:
                 dpage.click("#tab-btn-operator")
                 dpage.wait_for_selector("#reconcile-summary .kpi-card")
                 rec_text = dpage.text_content("#reconcile-summary") or ""
-                assert "PASS" in rec_text and "(MYR)" in rec_text and "(USD)" in rec_text
+                assert "PASS" in rec_text and "MYR" in rec_text and "USD" in rec_text
                 assert dpage.locator("#operator-campaigns-list").get_by_text("Mobile-only sponsor campaign", exact=False).count() == 0
                 assert dpage.locator("#operator-pending-needs").get_by_text("Fictional mobile intake treatment", exact=False).count() == 0
                 second_context = browser.new_context()
@@ -190,8 +190,8 @@ def run_playwright_e2e(capture_screenshots: bool = True) -> dict[str, Any]:
                 dpage.get_by_text("Approved need: Desktop fictional clinic visit").wait_for()
                 dpage.click("#tab-btn-donor")
                 dpage.locator(".animal-card").filter(has_text="Desktop fictional clinic visit").get_by_role(
-                    "button", name="Select for Sandbox Gift",
-                ).click()
+                    "button",
+                ).first.click()
                 dpage.fill("#donate-amount", "3.00")
                 dpage.click("#btn-submit-donation")
                 dpage.locator("#receipt-output").get_by_text("RM 3.00", exact=False).first.wait_for()

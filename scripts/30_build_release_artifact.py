@@ -44,7 +44,7 @@ SERVER_MODULES = (
 SHARED_MODULES = ("aifurgood/__init__.py", "aifurgood/config.py", "aifurgood/governance.py")
 STATIC_FILES = (
     "app.js", "analytics.js", "index.html", "styles.css", "sw.js", "manifest.json",
-    "social-card.png", "icon-192.png", "icon-512.png",
+    "hero-cat.png", "social-card.png", "icon-192.png", "icon-512.png",
 )
 
 
@@ -109,7 +109,7 @@ def build_dist(destination: Path) -> dict:
     for name in ("manifest.json", "sw.js"):
         shutil.copy2(STATIC_DIR / name, destination / name)
     for name in ("app.js", "analytics.js", "styles.css", "sw.js", "manifest.json",
-                 "social-card.png", "icon-192.png", "icon-512.png"):
+                 "hero-cat.png", "social-card.png", "icon-192.png", "icon-512.png"):
         shutil.copy2(STATIC_DIR / name, static_out / name)
     (static_out / "demo_images").mkdir(exist_ok=True)
     for portrait in sorted((STATIC_DIR / "demo_images").glob("pet_*.png")):

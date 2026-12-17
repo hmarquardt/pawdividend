@@ -169,7 +169,7 @@ def mobile_journey(browser, base_url: str, console_errors: list, page_errors: li
     page.click("#tab-btn-donor")
     page.wait_for_timeout(300)
     card = page.locator(".animal-card").filter(has_text="Fictional mobile dental review need")
-    card.get_by_role("button", name="Select for Sandbox Gift").click()
+    card.get_by_role("button").first.click()
     page.wait_for_timeout(200)
     page.fill("#donate-amount", "4.00")
     page.click("#btn-submit-donation")
@@ -222,7 +222,7 @@ def desktop_journey(second_browser, first_browser, base_url: str,
     reconcile_text = page.text_content("#reconcile-summary") or ""
     record(
         "BROWSER-desktop.a operator sees currency-segregated reconciliation",
-        "PASS" in reconcile_text and "(MYR)" in reconcile_text and "(USD)" in reconcile_text,
+        "PASS" in reconcile_text and "MYR" in reconcile_text and "USD" in reconcile_text,
         {"reconcile_text": reconcile_text[:260]},
     )
     campaigns = page.text_content("#operator-campaigns-list") or ""
@@ -287,7 +287,7 @@ def desktop_journey(second_browser, first_browser, base_url: str,
     page.select_option("#role-select", "usr_donor_1")
     page.wait_for_timeout(300)
     page.locator(".animal-card").filter(has_text="Fictional desktop clinic review need").get_by_role(
-        "button", name="Select for Sandbox Gift").click()
+        "button").first.click()
     page.wait_for_timeout(200)
     page.fill("#donate-amount", "7.00")
     page.click("#btn-submit-donation")
