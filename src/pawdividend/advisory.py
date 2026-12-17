@@ -104,6 +104,22 @@ def _tree_leaf(tree: dict[str, Any], values: list[float]) -> float:
     return float(node["leaf_value"])
 
 
+def _bundled_artifact() -> dict[str, Any] | None:
+    """Phase 2F: Cloudflare Python Workers bundle assets as modules, not a filesystem.
+
+    The deployable Worker ships ``advisory_artifact.ADVISORY_MODEL_JSON`` generated
+    from the same public-domain artifact. Standalone mode reads the JSON file first.
+    """
+    try:
+        from advisory_artifact import ADVISORY_MODEL_JSON  # type: ignore[import-not-found]
+    except ImportError:
+        return None
+    try:
+        return json.loads(ADVISORY_MODEL_JSON)
+    except json.JSONDecodeError:
+        return None
+
+
 class AdoptionOutcomeComparator:
     """Pure-Python scorer for the exported public-domain Austin comparator."""
 
@@ -117,8 +133,10 @@ class AdoptionOutcomeComparator:
         try:
             payload = json.loads(self.artifact_path.read_text(encoding="utf-8"))
         except FileNotFoundError:
-            self._error = f"artifact not found: {self.artifact_path.name}"
-            return
+            payload = _bundled_artifact()
+            if payload is None:
+                self._error = f"artifact not found: {self.artifact_path.name}"
+                return
         except (json.JSONDecodeError, OSError) as exc:
             self._error = f"artifact unreadable: {type(exc).__name__}"
             return

@@ -1,0 +1,446 @@
+{
+ "generated_at": "2026-12-17T18:20:34.291174+00:00",
+ "runtime": "pywrangler dev (workerd) \u2014 real Python Workers runtime, SQLite-backed Durable Objects, Static Assets",
+ "base_url": "http://127.0.0.1:8787",
+ "checks_passed": 30,
+ "checks_total": 30,
+ "checks": [
+  {
+   "check": "health 200 and live fundraising disabled",
+   "passed": true,
+   "detail": {
+    "status": "ok",
+    "mode": "sandbox_simulated_only",
+    "live_fundraising_enabled": false
+   }
+  },
+  {
+   "check": "index.html served by Workers Static Assets",
+   "passed": true,
+   "detail": {
+    "bytes": 21958
+   }
+  },
+  {
+   "check": "static app.js served",
+   "passed": true,
+   "detail": {
+    "bytes": 37841
+   }
+  },
+  {
+   "check": "version.json",
+   "passed": true,
+   "detail": {
+    "project": "pawdividend",
+    "parent_brand": "Elastic Banana",
+    "commit": "local-uncommitted",
+    "mode": "sandbox_simulated_only"
+   }
+  },
+  {
+   "check": "session cookie issued",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "bootstrap served from SQLite-backed Durable Object",
+   "passed": true,
+   "detail": {
+    "needs": 19,
+    "campaigns": 3,
+    "recent_contributions": 3,
+    "need_01_funded_cents": 16000
+   }
+  },
+  {
+   "check": "donor gift: 1:1 match and receipt separation",
+   "passed": true,
+   "detail": {
+    "contribution_id": "cnt_55c7463112cb43b1842babd4c85ea279",
+    "matched_cents": 5000,
+    "donor_gift_cents": 5000,
+    "sponsor_match_info_cents": 5000
+   }
+  },
+  {
+   "check": "idempotent replay returns the same contribution",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "failed payment issues no receipt and no match",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "live payment outcome refused (422)",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "sponsor preview with EXP-008 disclaimer",
+   "passed": true,
+   "detail": {
+    "status": 200
+   }
+  },
+  {
+   "check": "sponsor campaign created on Durable Object",
+   "passed": true,
+   "detail": {
+    "campaign_id": "cmp_a3be091278824dec90da140df8935a40",
+    "status": "active"
+   }
+  },
+  {
+   "check": "animal intake with advisory comparator",
+   "passed": true,
+   "detail": {
+    "animal_id": "anm_89310f330a1a431981bd54444255a5ae",
+    "band": "Typical range (Austin comparator)"
+   }
+  },
+  {
+   "check": "funding need submitted pending review",
+   "passed": true,
+   "detail": {
+    "need_id": "need_3b9ef9af484d476eac08f9cdf8e8e5e7"
+   }
+  },
+  {
+   "check": "operator approves need",
+   "passed": true,
+   "detail": {
+    "status": 200
+   }
+  },
+  {
+   "check": "official tax receipt toggle refused (400)",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "reconciliation PASS after gift",
+   "passed": true,
+   "detail": {
+    "issues": 0
+   }
+  },
+  {
+   "check": "reversal issues correction notice",
+   "passed": true,
+   "detail": {
+    "receipt_type": "correction_notice",
+    "donor_gift_cents": -5000
+   }
+  },
+  {
+   "check": "early close settles campaign with reversion grants",
+   "passed": true,
+   "detail": {
+    "status": "expired_settled",
+    "grants": 3
+   }
+  },
+  {
+   "check": "reconciliation PASS after reversal and settlement",
+   "passed": true,
+   "detail": {
+    "issues": 0,
+    "currencies": [
+     "MYR",
+     "USD"
+    ]
+   }
+  },
+  {
+   "check": "ledger CSV export contains operating bucket",
+   "passed": true,
+   "detail": {
+    "bytes": 10905
+   }
+  },
+  {
+   "check": "ledger JSON export simulated_only",
+   "passed": true,
+   "detail": {
+    "entries": 43
+   }
+  },
+  {
+   "check": "second browser workspace is isolated",
+   "passed": true,
+   "detail": {
+    "workspace_a_campaign_status": "expired_settled",
+    "workspace_b_campaign_status": "active",
+    "workspace_a_seed_funded": 16000,
+    "workspace_b_need_01_funded_cents": 16000
+   }
+  },
+  {
+   "check": "five concurrent users each get a workspace and a matched gift",
+   "passed": true,
+   "detail": [
+    {
+     "index": 0,
+     "session": 200,
+     "contribute": 200,
+     "matched": 100
+    },
+    {
+     "index": 1,
+     "session": 200,
+     "contribute": 200,
+     "matched": 100
+    },
+    {
+     "index": 2,
+     "session": 200,
+     "contribute": 200,
+     "matched": 100
+    },
+    {
+     "index": 3,
+     "session": 200,
+     "contribute": 200,
+     "matched": 100
+    },
+    {
+     "index": 4,
+     "session": 200,
+     "contribute": 200,
+     "matched": 100
+    }
+   ]
+  },
+  {
+   "check": "Integrity check on exported Durable Object database",
+   "passed": true,
+   "detail": {
+    "integrity": "ok",
+    "file": "c77c7812ee7aea7977720016bec9cca5797457af1024ed306adb5ba124dc49e8.sqlite"
+   }
+  },
+  {
+   "check": "Durable Object export restored into standalone SQLite",
+   "passed": true,
+   "detail": {
+    "passed": true,
+    "mismatches": [],
+    "tables_compared": 10,
+    "currencies_compared": 2
+   }
+  },
+  {
+   "check": "record counts preserved across export/restore",
+   "passed": true,
+   "detail": {
+    "users": 6,
+    "organizations": 5,
+    "animals": 19,
+    "funding_needs": 22,
+    "campaigns": 4,
+    "contributions": 8,
+    "match_reservations": 6,
+    "ledger_entries": 43,
+    "receipts": 10,
+    "audit_log": 42
+   }
+  },
+  {
+   "check": "per-currency balances preserved across export/restore",
+   "passed": true,
+   "detail": {
+    "MYR": {
+     "charitable_restricted": 215000,
+     "platform_operating": 10250,
+     "sponsor_match_pool": 20000
+    },
+    "USD": {
+     "charitable_restricted": 20000,
+     "platform_operating": 0,
+     "sponsor_match_pool": 30000
+    }
+   }
+  },
+  {
+   "check": "reconciliation PASS on restored standalone database",
+   "passed": true,
+   "detail": {
+    "reconciled_exact": true,
+    "invariant_zero_overspend": true,
+    "invariant_charitable_net_matches_needs": true,
+    "overspend_violations": 0,
+    "need_overfund_violations": 0,
+    "issues": 0
+   }
+  },
+  {
+   "check": "exported database matches live HTTP reconciliation",
+   "passed": true,
+   "detail": {
+    "exported": {
+     "MYR": {
+      "charitable_restricted": 215000,
+      "platform_operating": 10250,
+      "sponsor_match_pool": 20000
+     },
+     "USD": {
+      "charitable_restricted": 20000,
+      "platform_operating": 0,
+      "sponsor_match_pool": 30000
+     }
+    },
+    "http": {
+     "MYR": {
+      "charitable_restricted": 215000,
+      "platform_operating": 10250,
+      "sponsor_match_pool": 20000
+     },
+     "USD": {
+      "charitable_restricted": 20000,
+      "platform_operating": 0,
+      "sponsor_match_pool": 30000
+     }
+    }
+   }
+  }
+ ],
+ "timings_ms": [
+  {
+   "label": "health",
+   "ms": 15.4
+  },
+  {
+   "label": "index-html",
+   "ms": 7.0
+  },
+  {
+   "label": "app-js",
+   "ms": 4.8
+  },
+  {
+   "label": "version-json",
+   "ms": 4.0
+  },
+  {
+   "label": "session-create",
+   "ms": 4.4
+  },
+  {
+   "label": "bootstrap-first(warm DO)",
+   "ms": 1340.8
+  },
+  {
+   "label": "donor-gift",
+   "ms": 18.6
+  },
+  {
+   "label": "donor-gift-replay",
+   "ms": 6.1
+  },
+  {
+   "label": "donor-gift-failed",
+   "ms": 8.2
+  },
+  {
+   "label": "donor-gift-live-refused",
+   "ms": 7.6
+  },
+  {
+   "label": "sponsor-preview",
+   "ms": 6.9
+  },
+  {
+   "label": "sponsor-create-campaign",
+   "ms": 9.6
+  },
+  {
+   "label": "rescuer-animal",
+   "ms": 15.9
+  },
+  {
+   "label": "rescuer-need",
+   "ms": 7.7
+  },
+  {
+   "label": "operator-approve-need",
+   "ms": 6.8
+  },
+  {
+   "label": "operator-tax-toggle-refused",
+   "ms": 5.3
+  },
+  {
+   "label": "reconcile-after-gift",
+   "ms": 13.1
+  },
+  {
+   "label": "operator-reversal",
+   "ms": 9.2
+  },
+  {
+   "label": "operator-expire-settle",
+   "ms": 14.1
+  },
+  {
+   "label": "reconcile-after-settle",
+   "ms": 10.4
+  },
+  {
+   "label": "export-csv",
+   "ms": 8.1
+  },
+  {
+   "label": "export-json",
+   "ms": 9.1
+  },
+  {
+   "label": "bootstrap-first-workspace-after-flows",
+   "ms": 9.8
+  },
+  {
+   "label": "session-second-browser",
+   "ms": 4.7
+  },
+  {
+   "label": "bootstrap-second-browser",
+   "ms": 86.7
+  },
+  {
+   "label": "five-concurrent-users",
+   "ms": 333.3
+  }
+ ],
+ "detail": {
+  "export": {
+   "file": "c77c7812ee7aea7977720016bec9cca5797457af1024ed306adb5ba124dc49e8.sqlite",
+   "statement_count": 184,
+   "record_counts": {
+    "users": 6,
+    "organizations": 5,
+    "animals": 19,
+    "funding_needs": 22,
+    "campaigns": 4,
+    "contributions": 8,
+    "match_reservations": 6,
+    "ledger_entries": 43,
+    "receipts": 10,
+    "audit_log": 42
+   },
+   "ledger_bucket_net_cents": {
+    "MYR": {
+     "charitable_restricted": 215000,
+     "platform_operating": 10250,
+     "sponsor_match_pool": 20000
+    },
+    "USD": {
+     "charitable_restricted": 20000,
+     "platform_operating": 0,
+     "sponsor_match_pool": 30000
+    }
+   }
+  }
+ }
+}

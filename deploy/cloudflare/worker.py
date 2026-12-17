@@ -18,9 +18,25 @@ Shape:
 
 from __future__ import annotations
 
+import json
 import secrets
+from urllib.parse import urlparse
 
 from workers import DurableObject, Response, WorkerEntrypoint, asgi
+
+# Phase 2F: Python Workers have no threads. Starlette dispatches sync endpoints to a
+# threadpool (anyio.to_thread); in this single-threaded, per-object-serialised runtime
+# the call is executed inline instead. Must run before FastAPI/Starlette are imported
+# so that `fastapi.routing` binds the inline version.
+try:  # pragma: no cover - Workers-only
+    import starlette.concurrency as _starlette_concurrency
+
+    async def _run_inline(func, *args, **kwargs):
+        return func(*args, **kwargs)
+
+    _starlette_concurrency.run_in_threadpool = _run_inline
+except Exception:  # pragma: no cover - standalone imports without starlette
+    pass
 
 from pawdividend.storage import DurableObjectSqlAdapter
 from seed_data import SEED_SQL
@@ -53,7 +69,8 @@ class WorkspaceDurableObject(DurableObject):
         workspace = _workspace_app(
             None, IntelligenceService(), PrivacyService(), storage=adapter
         )
-        return asgi.entrypoint(workspace)
+        entry = asgi.entrypoint(workspace)
+        return entry(self.ctx, self.env)
 
     async def fetch(self, request):
         if self._asgi is None:
@@ -62,25 +79,66 @@ class WorkspaceDurableObject(DurableObject):
 
 
 class Default(WorkerEntrypoint):
-    async def fetch(self, request):
-        from urllib.parse import urlparse
+    """Edge router: sessions, health, static assets and per-workspace Durable Objects."""
 
-        path = urlparse(request.url).path
-        if not path.startswith("/api/"):
-            return await self.env.ASSETS.fetch(request)
-        token = None
-        for part in (request.headers.get("cookie") or "").split(";"):
+    @staticmethod
+    def _cookie_token(request) -> str | None:
+        headers = request.headers
+        raw = ""
+        try:
+            raw = headers.get("cookie") or headers.get("Cookie") or ""
+        except Exception:
+            raw = ""
+        if not raw:
+            try:
+                raw = ", ".join(str(v) for k, v in headers.items() if str(k).lower() == "cookie")
+            except Exception:
+                raw = ""
+        for part in str(raw).split(";"):
             name, _, value = part.strip().partition("=")
             if name == COOKIE and value:
-                token = value
-                break
+                return value
+        return None
+
+    @staticmethod
+    def _cookie_header(token: str, secure: bool = True) -> str:
+        # Secure is set on every HTTPS request (all deployed traffic); omitted only for
+        # plain-http local development so browsers and test clients will send it back.
+        parts = [f"{COOKIE}={token}", "Path=/", "HttpOnly", "SameSite=Lax", "Max-Age=1800"]
+        if secure:
+            parts.insert(2, "Secure")
+        return "; ".join(parts)
+
+    async def fetch(self, request):
+        parsed = urlparse(request.url)
+        path = parsed.path
+        secure_cookie = parsed.scheme == "https"
+        if path == "/api/session":
+            token = self._cookie_token(request) or secrets.token_hex(16)
+            return Response(
+                json.dumps({"simulated_only": True, "expires_in_seconds": 1800}),
+                headers={
+                    "content-type": "application/json",
+                    "cache-control": "no-store",
+                    "set-cookie": self._cookie_header(token, secure_cookie),
+                },
+                status=200,
+            )
+        if path == "/api/health":
+            return Response(
+                json.dumps({"status": "ok", "mode": "sandbox_simulated_only",
+                            "live_fundraising_enabled": False}),
+                headers={"content-type": "application/json", "cache-control": "no-store"},
+                status=200,
+            )
+        if not path.startswith("/api/"):
+            return await self.env.ASSETS.fetch(request)
+        token = self._cookie_token(request)
         new_session = token is None
         token = token or secrets.token_hex(16)
         response = await self.env.WORKSPACE.getByName(token).fetch(request)
         if not new_session:
             return response
         headers = dict(response.headers)
-        headers["set-cookie"] = (
-            f"{COOKIE}={token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=1800"
-        )
+        headers["set-cookie"] = self._cookie_header(token, secure_cookie)
         return Response(response.body, headers=headers, status=response.status)

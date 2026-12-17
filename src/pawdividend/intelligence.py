@@ -31,7 +31,14 @@ class IntelligenceService:
     def estimate_photo_quality(self, image_path: Path | None) -> dict[str, Any]:
         if image_path is None:
             return {"rule_score": None, "has_photo": False}
-        with Image.open(image_path) as image:
+        try:
+            image_handle = Image.open(image_path)
+        except FileNotFoundError:
+            # Phase 2F: runtimes without a filesystem (Cloudflare Python Workers) bundle
+            # assets as modules; the selected synthetic portrait cannot be decoded here.
+            return {"rule_score": None, "has_photo": True,
+                    "photo_note": "portrait not decodable in this runtime"}
+        with image_handle as image:
             width, height = image.size
             if image.format != "PNG" or width * height > 4_000_000 or min(width, height) < 2:
                 raise ValueError("Unsupported synthetic portrait.")

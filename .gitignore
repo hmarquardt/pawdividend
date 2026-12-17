@@ -62,3 +62,14 @@ logs/
 dist/
 *.db-wal
 *.db-shm
+
+# Cloudflare Workers local build artefacts (staged by scripts/41, never committed)
+deploy/cloudflare/pawdividend/
+deploy/cloudflare/aifurgood/
+deploy/cloudflare/python_modules/
+deploy/cloudflare/.venv-workers/
+deploy/cloudflare/.venv/
+deploy/cloudflare/.wrangler/
+deploy/cloudflare/pylock.toml
+deploy/cloudflare/uv.lock
+deploy/cloudflare/advisory_artifact.py

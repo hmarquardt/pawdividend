@@ -93,7 +93,7 @@ No multi-cloud orchestration, no scheduled backup service, no point-in-time rete
 
 | Item | Why deferred |
 |---|---|
-| Running `cf durable-objects export` against a real object | Needs a deployed Worker and object |
+| Running `cf durable-objects export` against a real object | Needs a deployed Worker and object. **Local equivalent verified in Phase 2F:** the workerd Durable Object SQLite file from `pywrangler dev` was located, `PRAGMA integrity_check` = ok, exported through the storage port and restored into a fresh standalone database — record counts, MYR/USD balances and reconciliation matched (`artifacts/public/phase2f_workers_runtime_validation.json`) |
 | `BOOKMARK.txt` / `INCOMPLETE.txt` handling on a real export | Same |
 | Cold-storage lag between a write and an export | Needs live measurement |
 | Account-level export limits | Not published in retrievable docs |

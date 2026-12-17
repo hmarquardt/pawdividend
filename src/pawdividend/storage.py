@@ -216,7 +216,9 @@ def portable_dump_statements(conn: sqlite3.Connection) -> list[str]:
             statements.append(f'INSERT INTO "{table}" ({col_list}) VALUES ({values});')
     statements.extend(sql for _, sql in indexes)
     statements.extend(sql for _, sql in triggers)
-    return statements
+    # sqlite_master stores DDL without a trailing semicolon; make every statement
+    # self-delimiting so a newline-joined script splits back into the same list.
+    return [s.strip() if s.strip().endswith(";") else s.strip() + ";" for s in statements]
 
 
 def _is_transaction_control(sql: str) -> str | None:

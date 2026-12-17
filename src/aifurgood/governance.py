@@ -7,13 +7,20 @@ import importlib.metadata
 import json
 import platform
 import re
-import resource
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-import psutil
+try:  # Phase 2F: POSIX-only; absent in Cloudflare Python Workers (Pyodide)
+    import resource
+except ImportError:  # pragma: no cover - Workers runtime
+    resource = None  # type: ignore[assignment]
+
+try:  # Phase 2F: optional; absent in Pyodide
+    import psutil
+except ImportError:  # pragma: no cover - Workers runtime
+    psutil = None  # type: ignore[assignment]
 
 from aifurgood.config import ARTIFACTS_PUBLIC_DIR, PROJECT_ROOT, RESEARCH_DIR
 
@@ -167,6 +174,8 @@ def validate_experiment_record(
 
 def get_process_peak_rss_mb() -> float:
     """Return actual OS process peak resident set size in MiB."""
+    if resource is None:  # pragma: no cover - Workers runtime
+        raise RuntimeError("resource usage is not available in this runtime")
     maxrss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     if sys.platform == "darwin":
         return round(maxrss / (1024.0 * 1024.0), 2)
@@ -175,6 +184,8 @@ def get_process_peak_rss_mb() -> float:
 
 def get_current_rss_mb() -> float:
     """Return current OS process resident set size in MiB."""
+    if psutil is None:  # pragma: no cover - Workers runtime
+        raise RuntimeError("process memory is not available in this runtime")
     return round(psutil.Process().memory_info().rss / (1024.0 * 1024.0), 2)
 
 

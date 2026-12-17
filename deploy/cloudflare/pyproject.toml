@@ -9,6 +9,9 @@ dependencies = [
     "pydantic==2.14.4",
     "starlette==1.10.0",
     "anyio==4.16.0",
+    "numpy",
+    "pillow",
+    "cryptography",
 ]
 
 [dependency-groups]

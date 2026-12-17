@@ -22,8 +22,8 @@
   {
    "path": "src/pawdividend/advisory.py",
    "role": "server",
-   "sha256": "0b47b0ab7632b28ce43653bbb4909b755bb41363af7638d44adcb3461a78d589",
-   "bytes": "8656"
+   "sha256": "66c7697cfd4579f09c52199815a1831757241d3b1a75efb8eb70f6bbe466ff78",
+   "bytes": "9309"
   },
   {
    "path": "src/pawdividend/allocation_research.py",
@@ -70,8 +70,8 @@
   {
    "path": "src/pawdividend/intelligence.py",
    "role": "server",
-   "sha256": "86d2ba23ceaa165195ed025e026bece0bfe48e16b012ee3b71869abef67fe270",
-   "bytes": "4682"
+   "sha256": "73913083ed7f3d77e6e027a4c739375087ee0ca3c7b52b0a69fa53a9f2da3908",
+   "bytes": "5082"
   },
   {
    "path": "src/pawdividend/ledger.py",
@@ -118,8 +118,8 @@
   {
    "path": "src/pawdividend/storage.py",
    "role": "server",
-   "sha256": "87c47ff3cffda64a47259c9119a0522eeb977c41c3bfc1f8d61ae512e74106ae",
-   "bytes": "18629"
+   "sha256": "e13a1ba853c48cb960697b5153d4810bbb31181b2a8f11475f92d59ddcd59a20",
+   "bytes": "18861"
   },
   {
    "path": "src/pawdividend/sustainability.py",
@@ -142,8 +142,8 @@
   {
    "path": "src/aifurgood/governance.py",
    "role": "server",
-   "sha256": "03a3f8a9a00642ec8ac6f0d8c8101cadf98a71c2bbd20cacb6bf504d119212ce",
-   "bytes": "8984"
+   "sha256": "26c7ea2feef361f8bba88d891f1c07e8cf3d6350933e0c0e84da1b9506ba0e44",
+   "bytes": "9605"
   },
   {
    "path": "src/pawdividend/static/app.js",
