@@ -25,7 +25,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--owner-approved", action="store_true")
     args = ap.parse_args()
-    files = [f for f in git("ls-files").splitlines() if f]
+    own = OUT.as_posix()
+    files = [f for f in git("ls-files").splitlines() if f and f != own]
     entries = []
     for f in files:
         raw = Path(f).read_bytes()

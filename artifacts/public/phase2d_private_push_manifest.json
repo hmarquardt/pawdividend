@@ -1,16 +1,21 @@
 {
  "schema": "pawdividend.private_push_manifest.v1",
- "generated_utc": "2026-12-17T17:17:04.878324+00:00",
+ "generated_utc": "2026-12-17T17:20:51.413899+00:00",
  "repository": "hmarquardt/pawdividend (private)",
  "branch": "main",
- "commit": "d063ac79bde4b349567480bf3d5aff1f5d571a4e",
+ "commit": "8732566a6147a5e84f29f41c8974fd4ca9195857",
  "tag": "phase-2c-local-baseline",
  "remotes_configured": [],
  "push_authorized": false,
  "authorization_note": "NOT AUTHORIZED. Requires doc/provenance-confirmation-checklist.md items 1-7.",
- "file_count": 265,
- "total_bytes": 5926733,
+ "file_count": 307,
+ "total_bytes": 8921737,
  "files": [
+  {
+   "path": ".dockerignore",
+   "sha256": "6220511e71abac21f725dfbb533fd8745efb812a20ce947f6ac0f90ab648a6ba",
+   "bytes": 141
+  },
   {
    "path": ".github/workflows/ci.yml",
    "sha256": "b4529a34e73d4ac12f0f696cf44ce010b4dc7d50a32cef67d4c814d3ac5f815b",
@@ -32,6 +37,11 @@
    "bytes": 2669
   },
   {
+   "path": "Dockerfile",
+   "sha256": "8b9a52a6ef5604f504b541340015c8e50d922f99e6f05453a583b997954c805f",
+   "bytes": 1174
+  },
+  {
    "path": "LICENSE",
    "sha256": "739b13e311a84bac4a03cd43d03ff2580b8d5e733920afa846124dd5c633ce90",
    "bytes": 1532
@@ -43,8 +53,8 @@
   },
   {
    "path": "README.md",
-   "sha256": "182a297b18c02b20faf51e3e24ef5852edca19437fbf63974fd09a30940cdf33",
-   "bytes": 5829
+   "sha256": "5aed223c017300a7709e013730bf4cc80335453ccf83f1404dd747a8f429ba6d",
+   "bytes": 6645
   },
   {
    "path": "THIRD_PARTY_NOTICES.md",
@@ -353,18 +363,108 @@
   },
   {
    "path": "artifacts/public/phase2c_runtime_release_manifest.json",
-   "sha256": "5084b46eaa50ed204049f68d6fe5b3cf49af213f4d3ae065bc7fad3acaa4f137",
+   "sha256": "74885bc0e57278118d7dc7b044888dc642a83db0ed99c6041f2042b026a88143",
    "bytes": 13039
   },
   {
    "path": "artifacts/public/phase2c_sbom.json",
-   "sha256": "eb7c3fdafd3971e2bd73fc6883b57d28f7a736ad7fb639e2007f1e421096da8e",
+   "sha256": "74ae9f5accd5fcc1920262bca74a3b5baedad9b896da8fea8e2f1c12d5968a39",
    "bytes": 11925
   },
   {
    "path": "artifacts/public/phase2c_web_standard_check_build.json",
    "sha256": "9d60eb2442047d34f404e80843f60508c2c3379168ea986549fa3cd6b0864935",
    "bytes": 106
+  },
+  {
+   "path": "artifacts/public/phase2d_journey_review/journey_observations.json",
+   "sha256": "1e9d6a166d6d56dcb4f239cd95c225e96dd77b186465ed4382daeafc20759335",
+   "bytes": 24114
+  },
+  {
+   "path": "artifacts/public/phase2d_journey_review/screenshots/donor-checkout-prefilled.png",
+   "sha256": "a43d14f6c42a27ca44db99c19ae8c958679abd4ddfbcd53b59f44fd9586c2bf8",
+   "bytes": 136263
+  },
+  {
+   "path": "artifacts/public/phase2d_journey_review/screenshots/donor-gift-preview.png",
+   "sha256": "d7870f7d0f0d4312c0a2359c8e83fdb08da3c27f3a79c26abe552e855885314c",
+   "bytes": 137415
+  },
+  {
+   "path": "artifacts/public/phase2d_journey_review/screenshots/donor-needs-grid.png",
+   "sha256": "cefa480221ea0495aea9c9b311fd4f2cf91e227d0b4bf7a0c1c5d73784af6ebc",
+   "bytes": 162949
+  },
+  {
+   "path": "artifacts/public/phase2d_journey_review/screenshots/donor-receipt.png",
+   "sha256": "af0fdb388d00712e78ae189d580fc9ab59ed8279da02be45295e3027026de20f",
+   "bytes": 165771
+  },
+  {
+   "path": "artifacts/public/phase2d_journey_review/screenshots/judge-landing-desktop.png",
+   "sha256": "cefa480221ea0495aea9c9b311fd4f2cf91e227d0b4bf7a0c1c5d73784af6ebc",
+   "bytes": 162949
+  },
+  {
+   "path": "artifacts/public/phase2d_journey_review/screenshots/judge-landing-mobile.png",
+   "sha256": "70b0c7cd9888b8be64312b0ba8e959e3172b02e8c6e7dea8fefff12ea7adc23b",
+   "bytes": 92202
+  },
+  {
+   "path": "artifacts/public/phase2d_journey_review/screenshots/judge-research-panel.png",
+   "sha256": "65c477989c9af0428ee4199e03f266c11269acbeda7a2f73ded0ac0af7a40ab4",
+   "bytes": 167190
+  },
+  {
+   "path": "artifacts/public/phase2d_journey_review/screenshots/operator-after-approval.png",
+   "sha256": "5c04ec883da0631acffcf23513f149aa7509967e541eaad73537294606101745",
+   "bytes": 171467
+  },
+  {
+   "path": "artifacts/public/phase2d_journey_review/screenshots/operator-pending-needs.png",
+   "sha256": "894122e41a6307564dc54796f99c0ee129709097d2e358f2abbd4cc4e43eb297",
+   "bytes": 213974
+  },
+  {
+   "path": "artifacts/public/phase2d_journey_review/screenshots/operator-reconcile-kpis.png",
+   "sha256": "894122e41a6307564dc54796f99c0ee129709097d2e358f2abbd4cc4e43eb297",
+   "bytes": 213974
+  },
+  {
+   "path": "artifacts/public/phase2d_journey_review/screenshots/shelter-intake-forms.png",
+   "sha256": "0fa61c687dc42f54ef1ebcf949a466e2409262b0485f4a60486c604b333af5c1",
+   "bytes": 163826
+  },
+  {
+   "path": "artifacts/public/phase2d_journey_review/screenshots/shelter-intel-after-create.png",
+   "sha256": "d0066a32d26e25ba9ae26e0631d60fb67bd8b15d1dd64910adb32c8864d3ac11",
+   "bytes": 153545
+  },
+  {
+   "path": "artifacts/public/phase2d_journey_review/screenshots/shelter-need-submitted.png",
+   "sha256": "e3576258085b55e529eef445852e0ce7257e55b401418d2ea4a11f832ffa2696",
+   "bytes": 171740
+  },
+  {
+   "path": "artifacts/public/phase2d_journey_review/screenshots/sponsor-campaign-list.png",
+   "sha256": "2bada482275a006b21e001958f6170d12be60907e958f1872677239072c9dcc7",
+   "bytes": 233856
+  },
+  {
+   "path": "artifacts/public/phase2d_journey_review/screenshots/sponsor-form-default.png",
+   "sha256": "3ec9cdcd9534b9fbbefdd9715e7853622d5bd51aaffc3991c26628b6af3b2210",
+   "bytes": 208960
+  },
+  {
+   "path": "artifacts/public/phase2d_journey_review/screenshots/sponsor-form-mobile.png",
+   "sha256": "bad556f0bbb8298a4274e05f7f943fb09cbc4f0897d2fdaeb02be0cfd9392e68",
+   "bytes": 88156
+  },
+  {
+   "path": "artifacts/public/phase2d_journey_review/screenshots/sponsor-preview.png",
+   "sha256": "6f81f9fe9050130f736bd73803d660db810aedc5dd57961756952e207561acf7",
+   "bytes": 239182
   },
   {
    "path": "artifacts/public/screenshots/desktop_impact_dashboard.png",
@@ -407,6 +507,11 @@
    "bytes": 16804
   },
   {
+   "path": "doc/adoption-toolkit/00-deployment-quickstart.md",
+   "sha256": "f6cb17fd0448009263ac9207c76d9e9b2ea939d121b0c4e45c2beb84384b9397",
+   "bytes": 3752
+  },
+  {
    "path": "doc/adoption-toolkit/01-marketing-playbook.md",
    "sha256": "00de97d2dc2c5e44450999a4b80b4d88761622b05cfb3618b2d1269209258e85",
    "bytes": 4808
@@ -433,18 +538,18 @@
   },
   {
    "path": "doc/adoption-toolkit/README.md",
-   "sha256": "a4371ac82996d92cb7620b82b479d7c829885796c614f697b986a136dba474a2",
-   "bytes": 3417
+   "sha256": "a853f9c9c9590ab608cd5806c28032bafc5b770102dfbc037707436b64953b7e",
+   "bytes": 3569
   },
   {
    "path": "doc/adoption-toolkit/adoption-toolkit.pdf",
-   "sha256": "1037079ad446a619e8b28468cb12b3e982ed6c2358e3087deab6e3c72617cf8b",
-   "bytes": 174025
+   "sha256": "4ce686820be6a18e8feb754756e84642028a452cfe5a6062f77add403a529e9c",
+   "bytes": 174261
   },
   {
    "path": "doc/adoption-toolkit/printable/adoption-toolkit-print.html",
-   "sha256": "937a9796c0bd65db6c32db9de7b544a2cdc41bf8e215262761ab5b1602b5a3c8",
-   "bytes": 25815
+   "sha256": "2a61fb4d763c5e24b7581202fd58647caf07342e992bb18cc3ea782ac0be9747",
+   "bytes": 25962
   },
   {
    "path": "doc/adr-0002-hosting-and-runtime-architecture.md",
@@ -463,8 +568,8 @@
   },
   {
    "path": "doc/audit-remediation-register.md",
-   "sha256": "9d3c417796d0f858b230cdc659f6d4708ef31f0152d116bae38cede00bcf186a",
-   "bytes": 65512
+   "sha256": "e9cdde1f3c313833ccbf792c1a4913a69e598e6ebb9710dbff2a2a78f1067ade",
+   "bytes": 66153
   },
   {
    "path": "doc/campaign-beneficiary-transitions.md",
@@ -497,6 +602,11 @@
    "bytes": 5748
   },
   {
+   "path": "doc/hosting-recommendation.md",
+   "sha256": "0332c8a09b31471930f1acd50af2d9c3b25c39b9fd0052803ef1ed4b2aa1280d",
+   "bytes": 6075
+  },
+  {
    "path": "doc/integration-guide.md",
    "sha256": "d4760d0846258d762f520d984e5478fce5f048f821bd325b8ab192df0db65698",
    "bytes": 5412
@@ -507,9 +617,14 @@
    "bytes": 4247
   },
   {
+   "path": "doc/notebook-verification-procedure.md",
+   "sha256": "81b58a14b64c201056b2a6f36eb19338f6dd438f2f5256290c378df719e2586d",
+   "bytes": 4281
+  },
+  {
    "path": "doc/physical-device-acceptance-checklist.md",
-   "sha256": "8307ab2a152f22275f903117d8bbd3d937b49e3edb52b58c3cf8ce334b422227",
-   "bytes": 6105
+   "sha256": "e9c2942b15867ded2fb10ddc28df35dd6e3984f5b93804fffc134ef330489bb3",
+   "bytes": 6480
   },
   {
    "path": "doc/privacy-and-data-retention.md",
@@ -517,9 +632,19 @@
    "bytes": 2940
   },
   {
+   "path": "doc/private-push-runbook.md",
+   "sha256": "62ebaf316c8fa469c3473b55cd91901a55236546ca9770dddce1d13f091d9c8a",
+   "bytes": 2288
+  },
+  {
    "path": "doc/product-definition.md",
    "sha256": "f45bed6e6e5a93c4259b955551d6f58c509726d9ce53f0a2148eacad38089292",
    "bytes": 7110
+  },
+  {
+   "path": "doc/provenance-confirmation-checklist.md",
+   "sha256": "81ff89ad97f922203b3b20653beca9d453eb0b66c98f25bb716f1d81ae59fafa",
+   "bytes": 2938
   },
   {
    "path": "doc/receipt-and-reporting-specification.md",
@@ -540,6 +665,11 @@
    "path": "doc/web-project-standard-compliance.md",
    "sha256": "8814ec89dff6d75776d30d0d1dd09234c17bdb176702246d9433c05f718603bf",
    "bytes": 6915
+  },
+  {
+   "path": "fly.toml",
+   "sha256": "876968d302534437c5b2a3fb43a7aed3c6840ad1871e7a37af07a89254afee97",
+   "bytes": 719
   },
   {
    "path": "notebooks/phase_0a_eda.ipynb",
@@ -687,6 +817,36 @@
    "bytes": 10839
   },
   {
+   "path": "reports/phase-2d-decision-brief.md",
+   "sha256": "c6c509bf7eb2a12ff4ca5e8fe91889c278252792c22048ffbcfa669775fb3d93",
+   "bytes": 5911
+  },
+  {
+   "path": "reports/phase-2d-demo-plan.md",
+   "sha256": "ba4ff8fec2c02108e723e3ccc904831a5ef600b3e76a99beef47e9296aa0c488",
+   "bytes": 3400
+  },
+  {
+   "path": "reports/phase-2d-demo-storyboard.md",
+   "sha256": "5a0a4266f463097cdab351799c56f924627cd2955a47368ac2264ea386f42a57",
+   "bytes": 4115
+  },
+  {
+   "path": "reports/phase-2d-owner-checklist.md",
+   "sha256": "699c8fe8ff3030c6485c20b080b5a58bb3e2e5692cbdda137e9e7b9b40029d37",
+   "bytes": 3463
+  },
+  {
+   "path": "reports/phase-2d-product-acceptance.md",
+   "sha256": "4677fff2c4b1e33cdaf3b8d505924bfa884b2b26a787e2785e6359c8149a5aee",
+   "bytes": 6879
+  },
+  {
+   "path": "reports/phase-2d-writeup-draft.md",
+   "sha256": "78708f965cdf006117e0543f8a492f29f47ce86bd6340464840c267b960a5b9e",
+   "bytes": 7587
+  },
+  {
    "path": "reports/public-sandbox-threat-model.md",
    "sha256": "ecad0b686b622408ec439b6e32bcedc0cc190600503ff5feb09a926c548d265a",
    "bytes": 13225
@@ -705,6 +865,26 @@
    "path": "research/competition-compliance-checklist.md",
    "sha256": "c574107d5218e27251f6e8776fdbf16138fa78a06aeb9242ca44035331209f42",
    "bytes": 4997
+  },
+  {
+   "path": "research/competition-official/README.md",
+   "sha256": "165b81497700b8acafb27e47e9ecb58585c398064a5b1c0f69375c862dd6e083",
+   "bytes": 2456
+  },
+  {
+   "path": "research/competition-official/archive_manifest.json",
+   "sha256": "b7b52696ee4fe0add49ef005edbdb3b0d9c2250268163fca23e4f23a38d88022",
+   "bytes": 812
+  },
+  {
+   "path": "research/competition-official/secondary-2026-12-17-aicontest.md",
+   "sha256": "30d95bed6f63a0d81d7a7d0569ee42a046466dcc4eea5452d76d5a104e27b97e",
+   "bytes": 2799
+  },
+  {
+   "path": "research/competition-official/secondary-2026-12-17-tavondo.md",
+   "sha256": "f4129a16304492e4c1e807c6e05a587505f0854e418b8dd892b59fc03503323f",
+   "bytes": 1030
   },
   {
    "path": "research/demo-asset-license-register.md",
@@ -750,6 +930,16 @@
    "path": "research/phase-2c-fundraising-economics.md",
    "sha256": "02a72938fb2c179c17d214e7e03a8a6ce22c0f37aaaf97d601c2a51ac7c03101",
    "bytes": 3706
+  },
+  {
+   "path": "research/phase-2d-ai-claims-for-judges.md",
+   "sha256": "92d62d361cf63c8aa9b456ff33251a45ef5fd1b2ed7016bf9a09c16c60b02556",
+   "bytes": 5052
+  },
+  {
+   "path": "research/phase-2d-competition-requirements.md",
+   "sha256": "d024c9e657efef10f432d0114be76a172143b6539a600fffd8771140af439775",
+   "bytes": 4121
   },
   {
    "path": "research/publishing-registry-entry.proposed.json",
@@ -930,6 +1120,21 @@
    "path": "scripts/34_build_adoption_toolkit_printable.py",
    "sha256": "fc7fe9add1094096c56266c954230919c8050d39de29428609d40dc65866f36b",
    "bytes": 5869
+  },
+  {
+   "path": "scripts/35_product_journey_review.py",
+   "sha256": "4c5e194156ee2e289c800aacb23a27a99aff3128e581187edcf2ca2e9c054ec3",
+   "bytes": 7549
+  },
+  {
+   "path": "scripts/36_verify_competition_archive.py",
+   "sha256": "8daadc655e64e908c27a1239c484668ffd61d8ce123d29cc213611206ec084b7",
+   "bytes": 2471
+  },
+  {
+   "path": "scripts/37_build_private_push_manifest.py",
+   "sha256": "51064236c9ee8b084dbbdd7425ef60a7ee892ff0e4689be00eb6efad94743bdb",
+   "bytes": 2099
   },
   {
    "path": "scripts/run_pawdividend_app.py",
@@ -1325,6 +1530,11 @@
    "path": "tests/test_phase2c_web_standard.py",
    "sha256": "45ff7ffe0a54a11fb0debc13235e36979b08013ee0282c4264a711bcb933f899",
    "bytes": 6392
+  },
+  {
+   "path": "tests/test_phase2d_readiness.py",
+   "sha256": "f83cf6f244e1f26f793ff177c911fb069b52141ed69d67b4c3eff176114f0758",
+   "bytes": 3992
   },
   {
    "path": "tests/test_reproducibility.py",
