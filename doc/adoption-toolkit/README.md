@@ -8,6 +8,7 @@ Practical, openly licensed (CC BY 4.0) resources for an animal welfare organizat
 
 | # | Resource | Use it for |
 |---|---|---|
+| 00 | [Deployment quickstart](00-deployment-quickstart.md) | Stand up a simulation pilot yourself: local run, settings, container, pre-launch checks |
 | 01 | [Marketing playbook](01-marketing-playbook.md) | Sponsor acquisition, donor engagement, community partnerships, campaign promotion, sponsor retention, ongoing sustainability |
 | 02 | [Sponsor pitch sheet](02-sponsor-pitch-sheet.md) | One-page, fill-in the blanks conversation starter with a local business or foundation |
 | 03 | [Illustrative operating economics guide](03-operating-economics-guide.md) | Replace the placeholder figures with your own hosting, volunteer and payment costs |

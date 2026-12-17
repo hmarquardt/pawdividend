@@ -121,10 +121,17 @@ function isOpen(c) {
   return c.status === "active" && Date.now() < Date.parse(c.expires_at);
 }
 
+function campaignStatusLabel(c) {
+  if (isOpen(c)) return "active";
+  if (c.status === "active") return "expired, awaiting review";
+  return c.status.replaceAll("_", " ");
+}
+
 function renderCampaignStrip() {
   const strip = document.getElementById("active-campaigns-strip");
   clear(strip);
-  for (const c of state.bootstrap.campaigns) {
+  const ordered = [...state.bootstrap.campaigns].sort((a, b) => Number(isOpen(b)) - Number(isOpen(a)));
+  for (const c of ordered) {
     const rem = availablePool(c);
     const card = el("div", "card");
     const status = c.status === "active" && !isOpen(c) ? "expired, awaiting review" : c.status.replaceAll("_", " ");
@@ -143,7 +150,7 @@ function renderCampaignStrip() {
       el(
         "p",
         "muted small",
-        `Cap: ${fmtMoney(c.max_match_per_contrib_cents, c.currency)}/gift • Reversion Consent: ${c.auto_reversion_consent ? "YES" : "NO"}`
+        `Max 1:1 match: ${fmtMoney(c.max_match_per_contrib_cents, c.currency)} per gift • Unspent funds roll to approved needs: ${c.auto_reversion_consent ? "Yes" : "No"}`
       )
     );
     strip.appendChild(card);
@@ -166,12 +173,12 @@ function renderDonorNeeds() {
       img.alt = `Synthetic portrait of ${n.animal_name || n.title}`;
       portrait.appendChild(img);
     } else {
-      portrait.appendChild(el("span", "muted small", "No portrait"));
+      portrait.appendChild(el("span", "muted small", "No photo — still ranked on documented care"));
     }
     card.appendChild(portrait);
 
     const badges = el("div", "badge-row");
-    badges.appendChild(el("span", "badge", n.need_scope === "shared_shelter" ? "Shared Shelter" : (n.species || "Unspecified")));
+    badges.appendChild(el("span", "badge", n.need_scope === "shared_shelter" ? "Shared Shelter" : (n.species || "Species not recorded")));
     badges.appendChild(el("span", "badge badge-warn", `Urgency: ${n.urgency_tier.toUpperCase()}`));
     if (n.entity_type === "independent_rescuer") {
       badges.appendChild(el("span", "badge badge-dark", "Charity-Administered Rescuer"));
@@ -392,8 +399,13 @@ function renderOperatorPanels() {
       item.appendChild(el("strong", "", n.title));
       item.appendChild(el("div", "small muted", `${n.org_name} (${n.org_verification_status}) • Welfare Score ${(n.welfare_need_score * 100).toFixed(0)}%`));
       const row = el("div", "btn-row");
-      const approveBtn = el("button", "btn btn-primary", "Approve Need");
+      const orgVerified = n.org_verification_status === "verified";
+      const approveBtn = el("button", orgVerified ? "btn btn-primary" : "btn btn-secondary", orgVerified ? "Approve Need" : "Blocked: verify organisation first");
       approveBtn.type = "button";
+      approveBtn.disabled = !orgVerified;
+      if (!orgVerified) {
+        item.appendChild(el("div", "small", "This organisation is not verified yet. Verify it in Organization Verification above before approving its needs."));
+      }
       approveBtn.addEventListener("click", async () => {
         try {
           await apiFetch(`/api/operator/needs/${n.id}/review`, {
@@ -416,7 +428,7 @@ function renderOperatorPanels() {
   clear(opCmps);
   for (const c of state.bootstrap.campaigns) {
     const item = el("div", "info-box");
-    item.appendChild(el("strong", "", `${c.title} [${c.status}]`));
+    item.appendChild(el("strong", "", `${c.title} — ${campaignStatusLabel(c)}`));
     const rem = availablePool(c);
     item.appendChild(el("div", "small muted", `Unused Pool: ${fmtMoney(rem, c.currency)} • Held: ${fmtMoney(c.suspended_pending_cents, c.currency)} • Consent: ${c.auto_reversion_consent ? "YES" : "NO"}`));
     if (["active", "draft_committed", "expired_pending_authorization", "expired_suspended_pending"].includes(c.status)) {
@@ -723,8 +735,20 @@ document.addEventListener("DOMContentLoaded", () => {
       const box = document.getElementById("rescuer-intel-preview");
       box.classList.remove("hidden");
       clear(box);
-      box.appendChild(el("strong", "", `Profile Created (${res.animal.id})`));
-      box.appendChild(el("div", "small", "Add a funding need for this profile below."));
+      box.appendChild(el("strong", "", `Profile saved: ${res.animal.fictional_name}`));
+      box.appendChild(el("div", "small", "Next: add the funding need in section 2. Needs stay hidden from donors until a charity operator approves them."));
+      const care = (res.animal.intelligence && res.animal.intelligence.documented_welfare_need) || {};
+      if (typeof care.documented_welfare_need_score === "number") {
+        box.appendChild(el("div", "small", `Documented-care rules signal: ${Math.round(care.documented_welfare_need_score * 100)}% of a fully documented need, based on the intake data supplied. Human review still required.`));
+      }
+      const adv = res.advisory_comparator || {};
+      if (adv.advisory_available) {
+        const pct = Math.round(Number(adv.comparator_probability || 0) * 100);
+        box.appendChild(el("div", "small", `Advisory comparator (Austin, TX comparison data): ${adv.band_label} — about ${pct}% adopted within 30 days. Research comparison only: it never sets eligibility, priority or funding.`));
+      } else {
+        box.appendChild(el("div", "small", "Advisory comparator: abstained for these inputs, so documented-care rules are used instead."));
+      }
+      box.appendChild(el("div", "small muted", `Reference: ${res.animal.id}`));
       showToast(`Created fictional profile: ${res.animal.fictional_name}`);
       await refreshBootstrap();
       document.getElementById("need-org").value = res.animal.organization_id;

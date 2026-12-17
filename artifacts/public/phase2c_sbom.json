@@ -3,7 +3,7 @@
  "specVersion": "1.5",
  "version": 1,
  "metadata": {
-  "timestamp": "2026-12-17T16:58:37.790111+00:00",
+  "timestamp": "2026-12-17T17:19:25.150395+00:00",
   "component": {
    "type": "application",
    "name": "pawdividend",
@@ -305,7 +305,7 @@
    },
    {
     "path": "src/pawdividend/app.py",
-    "sha256": "d56bcfe471b72409e2d4ef958051559bf3def84af956625c6c356b726b07a923"
+    "sha256": "37f57ba7d105d3f78401a72d1a767dee24d7e0838792bf35f995b5a0c0d18a8c"
    },
    {
     "path": "src/pawdividend/charity_admin.py",
@@ -373,7 +373,7 @@
    },
    {
     "path": "src/pawdividend/static/app.js",
-    "sha256": "eaf7184699cdb89c7b3faebb192df4164b433d2c66cbec39f384682f1f999b7d"
+    "sha256": "6bcd9d0d67e1c3bafd8c281f7406b068989fe078583823ee4b0906952df8f10f"
    },
    {
     "path": "src/pawdividend/static/analytics.js",
@@ -381,11 +381,11 @@
    },
    {
     "path": "src/pawdividend/static/index.html",
-    "sha256": "f4b9b23f82bb1f95ca181dc101a4adac768bb3df0abceb8ce4aaf83378c4b19d"
+    "sha256": "8e52aa1dae2e3bc1eb8ecb96e7aecc516aa06b347aaeae0d1c3b6abba4704832"
    },
    {
     "path": "src/pawdividend/static/styles.css",
-    "sha256": "c5d7e52e7010575d69d5f3cf1fba635479d462fa628abf23b4533e4d67ddb407"
+    "sha256": "8ab5c656aed0083d6d80d0e391d57d2e90873b1921cb889ed5016cc73ea55cc0"
    },
    {
     "path": "src/pawdividend/static/sw.js",
@@ -485,7 +485,7 @@
    },
    {
     "path": "LICENSE",
-    "sha256": "383e34d98d760a21c61c1fda813394da2bb1f2d9cd9e0cd7dbe6f8762d2f3fa1"
+    "sha256": "739b13e311a84bac4a03cd43d03ff2580b8d5e733920afa846124dd5c633ce90"
    }
   ],
   "sbom_sha256_note": "Generated from installed distribution metadata; re-run after any lock change.",

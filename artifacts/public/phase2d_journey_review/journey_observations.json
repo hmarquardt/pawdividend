@@ -1,0 +1,146 @@
+{
+  "generated_at": "2026-12-17T17:15:10.567148+00:00",
+  "app": "PawDividend local sandbox (simulation only)",
+  "steps": [
+    {
+      "persona": "judge",
+      "step": "landing-desktop",
+      "note": "above-the-fold first impression",
+      "screenshot": "artifacts/public/phase2d_journey_review/screenshots/judge-landing-desktop.png",
+      "visible_text": "Discover Overlooked Animal Needs\n\nBrowse approved needs ordered by documented care urgency. Change the Active Role (top right) to act as sponsor, shelter or charity operator.\n\nView Annual Statement\nactive (USD)\nUS Partner Preventive & Stomatitis Demo (No Auto-Reversion Consent)\n\nSponsor: Lone Star Fictional Pet Grants \u2022 Remaining 1:1 Pool: US$ 300.00 / US$ 400.00\n\nMax 1:1 match: US$ 150.00 per gift \u2022 Unspent funds roll to approved needs: No\n\nactive (MYR)\nOverlooked Senior & Regional Medical Fund (MYR Capped 1:1 + Reversion)\n\nSponsor: Kancil Pet Nutrition CSR (Fictional) \u2022 Remaining 1:1 Pool: RM 1020.00 / RM 1200.00\n\nMax 1:1 match: RM 100.00 per gift \u2022 Unspent funds roll to approved needs: Yes\n\nexpired settled (MYR)\nNov-Dec Closed Sabah/Penang Reversion Settlement Demo\n\nSponsor: Harbor Fictional Foundation \u2022 Remaining 1:1 Pool: RM 0.00 / RM 650.00\n\nMax 1:1 match: RM 100.00 per gift \u2022 Unspent funds roll to approved needs: Yes\n\nNo portrait\nUnspecified\nUrgency: CRITICAL\nKopi (Fictional) \u2014 Hind-limb fracture stabilization surgery\n\nPenang Street Paws Foster Collective (Fictional Independent Rescuer) (Penang)\n\nPriority reflects documented welfare needs.\n\nFunded: RM 200.00 of RM 850.00 (24%) \u2022 Remaining: RM 650.00\nSelect for Sandbox Gift\nNo portrait\nUnspecified\nUrgency: CRITICAL\nTeko (Fictional) \u2014 Senior mass excision & histopathology\n\nPertubuhan Kebajikan Haiwan Lembah Demo (Fictional Bhd) (Selangor)\n\nPriority reflects documented welfare needs.\n\nFunded: RM 220.00 of RM 680.00 (32%) \u2022 Remaining: RM 460.00\nSelect for Sandbox Gift\nNo portrait\nUnspecified\nUrgency: CRITICAL\nMilo (Fictional) \u2014 Hospital IV fluid therapy & isolation ward\n\nPersatuan Lindungan Haiwan Borneo Demo (Fictional) (Sabah)\n\nPriority reflects documented welfare needs.\n\nFunded: RM 550.00 of RM 740.00 (74%) \u2022 Rema"
+    },
+    {
+      "persona": "judge",
+      "step": "landing-metadata",
+      "title": "PawDividend \u2014 Simulated Sponsor-Matched Pet Care Fundraising",
+      "description": "PawDividend is a simulated, charity-operated fundraising sandbox from Elastic Banana: capped 1:1 sponsor matching, documented welfare rules and an auditable ledger. No real payments.",
+      "tabs": [
+        "Discover & Donate",
+        "Sponsor Builder",
+        "Rescuer Intake",
+        "Operator & Audit",
+        "Impact & Economics"
+      ],
+      "default_role": "usr_donor_1"
+    },
+    {
+      "persona": "donor",
+      "step": "needs-grid",
+      "note": "eligible need cards",
+      "screenshot": "artifacts/public/phase2d_journey_review/screenshots/donor-needs-grid.png",
+      "visible_text": "No portrait\nUnspecified\nUrgency: CRITICAL\nKopi (Fictional) \u2014 Hind-limb fracture stabilization surgery\n\nPenang Street Paws Foster Collective (Fictional Independent Rescuer) (Penang)\n\nPriority reflects documented welfare needs.\n\nFunded: RM 200.00 of RM 850.00 (24%) \u2022 Remaining: RM 650.00\nSelect for Sandbox Gift\nNo portrait\nUnspecified\nUrgency: CRITICAL\nTeko (Fictional) \u2014 Senior mass excision & histopathology\n\nPertubuhan Kebajikan Haiwan Lembah Demo (Fictional Bhd) (Selangor)\n\nPriority reflects documented welfare needs.\n\nFunded: RM 220.00 of RM 680.00 (32%) \u2022 Remaining: RM 460.00\nSelect for Sandbox Gift\nNo portrait\nUnspecified\nUrgency: CRITICAL\nMilo (Fictional) \u2014 Hospital IV fluid therapy & isolation ward\n\nPersatuan Lindungan Haiwan Borneo Demo (Fictional) (Sabah)\n\nPriority reflects documented welfare needs.\n\nFunded: RM 550.00 of RM 740.00 (74%) \u2022 Remaining: RM 190.00\nSelect for Sandbox Gift\nNo portrait\nUnspecified\nUrgency: HIGH\nBintang (Fictional) \u2014 Tick-fever blood panel & doxycycline protocol\n\nPertubuhan Kebajikan Haiwan Lembah Demo (Fictional Bhd) (Selangor)\n\nPriority reflects documented welfare needs.\n\nFunded: RM 160.00 of RM 320.00 (50%) \u2022 Remaining: RM 160.00\nSelect for Sandbox Gift\nNo portrait\nUnspecified\nUrgency: HIGH\nKuih (Fictional) \u2014 Full-mouth dental scaling & 4 extractions\n\nPersatuan Lindungan Haiwan Borneo Demo (Fictional) (Sabah)\n\nPriority reflects documented welfare needs.\n\nFunded: RM 0.00 of RM 440.00 (0%) \u2022 Remaining: RM 440.00\nSelect for Sandbox Gift\nNo portrait\nUnspecified\nUrgency: HIGH\nKaya (Fictional) \u2014 US Demo Cat stomatitis biopsy & care\n\nCentral Texas Fictional Rescue League Inc. (Texas)\n\nPriority reflects documented welfare needs.\n\nFunded: US$ 200.00 of US$ 380.00 (53%) \u2022 Remaining: US$ 180.00\nSelect for Sandbox Gift\nNo portrait\nUnspecified\nUrgen"
+    },
+    {
+      "persona": "donor",
+      "step": "checkout-prefilled",
+      "note": "checkout after selecting a need",
+      "screenshot": "artifacts/public/phase2d_journey_review/screenshots/donor-checkout-prefilled.png",
+      "visible_text": "Sandbox Contribution & Match Check\n\nContributions stay locked to your selected animal/need and are never silently redirected.\n\nDesignated Need\nBintang (Fictional): Tick-fever blood panel & doxycycline protocol (RM 160.00 left)\nMochi (Fictional): Kitten core vaccine booster (RM 120.00 left)\nKopi (Fictional): Hind-limb fracture stabilization surgery (RM 650.00 left)\nKuih (Fictional): Full-mouth dental scaling & 4 extractions (RM 440.00 left)\nDurian (Fictional): 6-week joint hydrotherapy & pain management (RM 520.00 left)\nSantan (Fictional): Ophthalmic antibiotic & ulcer recheck (RM 180.00 left)\nCiku (Fictional): Post-orthopedic bandage & X-ray series (RM 360.00 left)\nLaksa (Fictional): Renal-support wet diet (90-day supply) (RM 240.00 left)\nTeko (Fictional): Senior mass excision & histopathology (RM 460.00 left)\nPandan (Fictional): Annual vaccine & flea/tick spot-on (RM 140.00 left)\nMilo (Fictional): Hospital IV fluid therapy & isolation ward (RM 190.00 left)\nKaya (Fictional): US Demo Cat stomatitis biopsy & care (US$ 180.00 left)\nSerai (Fictional): Mobility harness & suture checkup (RM 280.00 left)\nHalia (Fictional): Core FVRCP immunization (RM 110.00 left)\nRoti (Fictional): Sensitive-stomach prescription kibble (RM 220.00 left)\nKelapa (Fictional): Dermatology medicated baths & culture (RM 290.00 left)\nAsam (No-Photo Fallback): Intake deworming & blood count (No-Photo Demo) (RM 190.00 left)\nShared: Shared Quarantine Wing Disinfection Supplies (RM 450.00 left)\nShared: Shared Kennels Drainage & Cooling Fan (RM 600.00 left)\nMatching Pool\nOverlooked Senior & Regional Medical Fund (MYR Capped 1:1 + Reversion) [MYR]\nGift amount\nMYR\n\nPersonal gift RM 50.00. Estimated separate sponsor match RM 50.00. Availability is checked when you submit.\n\n Contribute only if a sponsor match i"
+    },
+    {
+      "persona": "donor",
+      "step": "gift-preview",
+      "note": "live gift preview text",
+      "screenshot": "artifacts/public/phase2d_journey_review/screenshots/donor-gift-preview.png",
+      "visible_text": "Sandbox Contribution & Match Check\n\nContributions stay locked to your selected animal/need and are never silently redirected.\n\nDesignated Need\nBintang (Fictional): Tick-fever blood panel & doxycycline protocol (RM 160.00 left)\nMochi (Fictional): Kitten core vaccine booster (RM 120.00 left)\nKopi (Fictional): Hind-limb fracture stabilization surgery (RM 650.00 left)\nKuih (Fictional): Full-mouth dental scaling & 4 extractions (RM 440.00 left)\nDurian (Fictional): 6-week joint hydrotherapy & pain management (RM 520.00 left)\nSantan (Fictional): Ophthalmic antibiotic & ulcer recheck (RM 180.00 left)\nCiku (Fictional): Post-orthopedic bandage & X-ray series (RM 360.00 left)\nLaksa (Fictional): Renal-support wet diet (90-day supply) (RM 240.00 left)\nTeko (Fictional): Senior mass excision & histopathology (RM 460.00 left)\nPandan (Fictional): Annual vaccine & flea/tick spot-on (RM 140.00 left)\nMilo (Fictional): Hospital IV fluid therapy & isolation ward (RM 190.00 left)\nKaya (Fictional): US Demo Cat stomatitis biopsy & care (US$ 180.00 left)\nSerai (Fictional): Mobility harness & suture checkup (RM 280.00 left)\nHalia (Fictional): Core FVRCP immunization (RM 110.00 left)\nRoti (Fictional): Sensitive-stomach prescription kibble (RM 220.00 left)\nKelapa (Fictional): Dermatology medicated baths & culture (RM 290.00 left)\nAsam (No-Photo Fallback): Intake deworming & blood count (No-Photo Demo) (RM 190.00 left)\nShared: Shared Quarantine Wing Disinfection Supplies (RM 450.00 left)\nShared: Shared Kennels Drainage & Cooling Fan (RM 600.00 left)\nMatching Pool\nOverlooked Senior & Regional Medical Fund (MYR Capped 1:1 + Reversion) [MYR]\nGift amount\nMYR\n\nPersonal gift RM 25.00. Estimated separate sponsor match RM 25.00. Availability is checked when you submit.\n\n Contribute only if a sponsor match i"
+    },
+    {
+      "persona": "donor",
+      "step": "receipt",
+      "note": "contribution receipt",
+      "screenshot": "artifacts/public/phase2d_journey_review/screenshots/donor-receipt.png",
+      "visible_text": "SIMULATED PROTOTYPE ACKNOWLEDGMENT \u2014 NOT A REGISTERED DONATION AND INVALID FOR TAX FILING\nReceipt ID: RCPT-SIM-20261217-DDF177 (MY Template)\nPersonal Gift (Donor Receipt Total): RM 25.00\nSponsor Matched Separately (NOT included in donor gift): RM 25.00"
+    },
+    {
+      "persona": "sponsor",
+      "step": "form-default",
+      "note": "default sponsor form values",
+      "screenshot": "artifacts/public/phase2d_journey_review/screenshots/sponsor-form-default.png",
+      "visible_text": "Configure Simulated Match Pool\nSponsor Organization Name (Fictional)\nCampaign Title\nCurrency \nMYR (Sen)\nUSD (Cents)\nJurisdiction Scope \nMalaysia (MY)\nUnited States (US)\nBoth (Cross-Border Warning)\nCommitted Match Budget (Minor Units) \nMax 1:1 Match Cap per Gift \nOptional Separate Operating Allowance (Non-Charitable Bucket) \nDuration (Days) \nEligible States (Comma-separated or ALL)\nExplicit Consent: Convert unspent matching funds at campaign expiry into operator-approved Pareto direct grants for eligible needs.\nPreview Direct Grant vs Match\nActivate Simulated Campaign"
+    },
+    {
+      "persona": "sponsor",
+      "step": "preview",
+      "note": "direct grant vs match preview",
+      "screenshot": "artifacts/public/phase2d_journey_review/screenshots/sponsor-preview.png",
+      "visible_text": "Direct Grant Counterfactual: RM 500.00 reaches rescues directly.\n50% Claimed Match + Automatic Reversion: RM 750.00 (Consent: ON).\nEarlier simulated experiment EXP-008 found no statistically significant gain from targeting donors by model score compared with a fixed 1:1 rule. These totals assume the stated matching uptake and enough approved needs; real donor response has not been measured because this is a simulation."
+    },
+    {
+      "persona": "sponsor",
+      "step": "campaign-list",
+      "note": "campaigns after activation",
+      "screenshot": "artifacts/public/phase2d_journey_review/screenshots/sponsor-campaign-list.png",
+      "visible_text": "Regional Senior Pets Medical Match (active)\nCommitted: RM 500.00 \u2022 Settled: RM 500.00 \u2022 Matched: RM 0.00 \u2022 Reverted Grants: RM 0.00\nUnallocated Retained: RM 0.00 \u2022 Held: RM 0.00 \u2022 Returned: RM 0.00 \u2022 Operating Allowance: RM 25.00\nNov-Dec Closed Sabah/Penang Reversion Settlement Demo (expired_settled)\nCommitted: RM 650.00 \u2022 Settled: RM 650.00 \u2022 Matched: RM 100.00 \u2022 Reverted Grants: RM 550.00\nUnallocated Retained: RM 0.00 \u2022 Held: RM 0.00 \u2022 Returned: RM 0.00 \u2022 Operating Allowance: RM 32.50\nUS Partner Preventive & Stomatitis Demo (No Auto-Reversion Consent) (active)\nCommitted: US$ 400.00 \u2022 Settled: US$ 400.00 \u2022 Matched: US$ 100.00 \u2022 Reverted Grants: US$ 0.00\nUnallocated Retained: US$ 0.00 \u2022 Held: US$ 0.00 \u2022 Returned: US$ 0.00 \u2022 Operating Allowance: US$ 0.00\nOverlooked Senior & Regional Medical Fund (MYR Capped 1:1 + Reversion) (active)\nCommitted: RM 1200.00 \u2022 Settled: RM 1200.00 \u2022 Matched: RM 205.00 \u2022 Reverted Grants: RM 0.00\nUnallocated Retained: RM 0.00 \u2022 Held: RM 0.00 \u2022 Returned: RM 0.00 \u2022 Operating Allowance: RM 60.00"
+    },
+    {
+      "persona": "shelter",
+      "step": "intake-forms",
+      "note": "animal + need intake forms",
+      "screenshot": "artifacts/public/phase2d_journey_review/screenshots/shelter-intake-forms.png",
+      "visible_text": "Shelter & Rescuer Intake\n\nRegister a fictional animal, then an itemized funding need. New needs enter Pending Operator Review before donors can see them. Medical care and sterilization are never penalized.\n\n1. Register Fictional Animal Profile\nOrganization / Administered Collective\nPertubuhan Kebajikan Haiwan Lembah Demo (Fictional Bhd)\nPenang Street Paws Foster Collective (Fictional Independent Rescuer)\nFictional Name\nSpecies \nDog\nCat\nNot specified\nAge (months) \nState / Region \nDemo portrait (synthetic) \nSynthetic Dog Portrait A\nSynthetic Cat Portrait B\nSynthetic Senior Dog Portrait\nNo photo\nCare Summary (Fictional Only, No PII)\nCreate fictional profile\n2. Submit Itemized Funding Need\nExpense Scope\nAnimal-Specific Expense\nShared Shelter Expense\nLinked Animal (Ignored if Shared Shelter)\nBintang (Fictional)\nMochi (Fictional)\nDurian (Fictional)\nSantan (Fictional)\nTeko (Fictional)\nPandan (Fictional)\nHalia (Fictional)\nRoti (Fictional)\nAsam (No-Photo Fallback)\nReceiving Verified Charity / Administered Org\nPertubuhan Kebajikan Haiwan Lembah Demo (Fictional Bhd)\nPenang Street Paws Foster Collective (Fictional Independent Rescuer)\nExpense Category \nEmergency Surgery\nMedical Treatment\nRehabilitation\nPreventive Care\nNutrition & Diet\nShared Facility\nUrgency Tier \nCritical\nHigh\nMedium\nRoutine\nItemized Expense Title\nTarget Cost MYR \nSupporting quote reference (synthetic) \nSubmit Need for Operator Approval"
+    },
+    {
+      "persona": "shelter",
+      "step": "intel-after-create",
+      "note": "intelligence preview after animal create",
+      "screenshot": "artifacts/public/phase2d_journey_review/screenshots/shelter-intel-after-create.png",
+      "visible_text": "Profile saved: Harimau (Demo Fictional)\nNext: add the funding need in section 2. Needs stay hidden from donors until a charity operator approves them.\nDocumented-care rules signal: 83% of a fully documented need, based on the intake data supplied. Human review still required.\nAdvisory comparator (Austin, TX comparison data): Typical range (Austin comparator) \u2014 about 76% adopted within 30 days. Research comparison only: it never sets eligibility, priority or funding.\nReference: anm_7a6bd48f9d0d42c688b6bee937799479"
+    },
+    {
+      "persona": "shelter",
+      "step": "need-submitted",
+      "note": "state after need submission",
+      "screenshot": "artifacts/public/phase2d_journey_review/screenshots/shelter-need-submitted.png",
+      "visible_text": "Shelter & Rescuer Intake\n\nRegister a fictional animal, then an itemized funding need. New needs enter Pending Operator Review before donors can see them. Medical care and sterilization are never penalized.\n\n1. Register Fictional Animal Profile\nOrganization / Administered Collective\nPertubuhan Kebajikan Haiwan Lembah Demo (Fictional Bhd)\nPenang Street Paws Foster Collective (Fictional Independent Rescuer)\nFictional Name\nSpecies \nDog\nCat\nNot specified\nAge (months) \nState / Region \nDemo portrait (synthetic) \nSynthetic Dog Portrait A\nSynthetic Cat Portrait B\nSynthetic Senior Dog Portrait\nNo photo\nCare Summary (Fictional Only, No PII)\nCreate fictional profile\nProfile saved: Harimau (Demo Fictional)\nNext: add the funding need in section 2. Needs stay hidden from donors until a charity operator approves them.\nDocumented-care rules signal: 83% of a fully documented need, based on the intake data supplied. Human review still required.\nAdvisory comparator (Austin, TX comparison data): Typical range (Austin comparator) \u2014 about 76% adopted within 30 days. Research comparison only: it never sets eligibility, priority or funding.\nReference: anm_7a6bd48f9d0d42c688b6bee937799479\n2. Submit Itemized Funding Need\nExpense Scope\nAnimal-Specific Expense\nShared Shelter Expense\nLinked Animal (Ignored if Shared Shelter)\nHarimau (Demo Fictional)\nBintang (Fictional)\nMochi (Fictional)\nDurian (Fictional)\nSantan (Fictional)\nTeko (Fictional)\nPandan (Fictional)\nHalia (Fictional)\nRoti (Fictional)\nAsam (No-Photo Fallback)\nReceiving Verified Charity / Administered Org\nPertubuhan Kebajikan Haiwan Lembah Demo (Fictional Bhd)\nPenang Street Paws Foster Collective (Fictional Independent Rescuer)\nExpense Category \nEmergency Surgery\nMedical Treatment\nRehabilitation\nPreventive Care\nNutrition & Diet\nShared Facili"
+    },
+    {
+      "persona": "operator",
+      "step": "reconcile-kpis",
+      "note": "reconciliation KPI grid",
+      "screenshot": "artifacts/public/phase2d_journey_review/screenshots/operator-reconcile-kpis.png",
+      "visible_text": "Reconciliation\nPASS\nRestricted balance (MYR)\nRM 1180.00\nOperating allowance (MYR)\nRM 117.50\nRestricted balance (USD)\nUS$ 200.00\nOperating allowance (USD)\nUS$ 0.00\nActive Needs Approved\n19"
+    },
+    {
+      "persona": "operator",
+      "step": "pending-needs",
+      "note": "pending needs awaiting approval",
+      "screenshot": "artifacts/public/phase2d_journey_review/screenshots/operator-pending-needs.png",
+      "visible_text": "Unverified Org Intake Exam (Eligibility Blocked Demo)\nJohor Unverified Demo Rescue (unverified) \u2022 Welfare Score 76%\nApprove Need\nPending Review Supplemental Treats\nPertubuhan Kebajikan Haiwan Lembah Demo (Fictional Bhd) (verified) \u2022 Welfare Score 48%\nApprove Need\nClinic Wound Flush & Antibiotic Course\nPertubuhan Kebajikan Haiwan Lembah Demo (Fictional Bhd) (verified) \u2022 Welfare Score 95%\nApprove Need"
+    },
+    {
+      "persona": "operator",
+      "step": "after-approval",
+      "note": "after approving a need",
+      "screenshot": "artifacts/public/phase2d_journey_review/screenshots/operator-after-approval.png",
+      "visible_text": "Unverified Org Intake Exam (Eligibility Blocked Demo)\nJohor Unverified Demo Rescue (unverified) \u2022 Welfare Score 76%\nApprove Need\nPending Review Supplemental Treats\nPertubuhan Kebajikan Haiwan Lembah Demo (Fictional Bhd) (verified) \u2022 Welfare Score 48%\nApprove Need\nClinic Wound Flush & Antibiotic Course\nPertubuhan Kebajikan Haiwan Lembah Demo (Fictional Bhd) (verified) \u2022 Welfare Score 95%\nApprove Need"
+    },
+    {
+      "persona": "judge",
+      "step": "research-panel",
+      "note": "allocation frontier + economics",
+      "screenshot": "artifacts/public/phase2d_journey_review/screenshots/judge-research-panel.png",
+      "visible_text": "Interactive Allocation Frontier & Operating Economics\n\nExplore how five simulated allocation policies perform under stress. Labels distinguish OBSERVED local benchmarks, SIMULATED allocations and ESTIMATED costs. Simulation only.\n\nShare of needs a sponsor budget could cover: 40% \nEquity emphasis (0 = reach only, 1 = equal reach for high-risk animals): 0.50 \nStress scenario (simulated) \nScenario 1: Baseline correlated (n=240)\nScenario 2: Heavy-tailed vet emergencies\nScenario 3: Independent need and risk\nScenario 4: Inflated invoices\n[SIMULATED] 5-Policy Allocation Coverage Comparison\npopularity_based\n20.31%\nfcfs\n36.55%\ndocumented_welfare_only\n61.61%\nneed_weighted\n44.74%\ncoverage_maximizing\n34.11%\nhybrid_pareto\n85.68%\nPolicy\tOverall Cov\tHigh Adoption Risk Cov\tWelfare Need Cov\tRescuer Gini\tOverspend\npopularity_based\t40%\t20.31%\t28.68%\t0.4858\t0\nfcfs\t40%\t36.55%\t44.35%\t0.5059\t0\ndocumented_welfare_only\t40%\t61.61%\t95.86%\t0.2515\t0\nneed_weighted\t40%\t44.74%\t72.96%\t0.4692\t0\ncoverage_maximizing\t40%\t34.11%\t43.59%\t0.4609\t0\nhybrid_pareto\t40%\t85.68%\t83.71%\t0.258\t0\n[OBSERVED] Phase 1 Latency & [ESTIMATED] MAU Economics\nLocal sandbox measurements\n16 isolated sessions. Median checkout 19.74 ms on one test machine.\nconservative scenario at 1,000 monthly users\nEstimated monthly cost: US$ 255.33 standalone, US$ 142.61 integrated.\nHypothetical separate sponsor allowance: US$ 8.10.\nexpected scenario at 1,000 monthly users\nEstimated monthly cost: US$ 137.03 standalone, US$ 84.97 integrated.\nHypothetical separate sponsor allowance: US$ 18.00.\nfavorable scenario at 1,000 monthly users\nEstimated monthly cost: US$ 94.95 standalone, US$ 68.46 integrated.\nHypothetical separate sponsor allowance: US$ 37.80."
+    },
+    {
+      "persona": "judge",
+      "step": "landing-mobile",
+      "note": "mobile first impression (412x915)",
+      "screenshot": "artifacts/public/phase2d_journey_review/screenshots/judge-landing-mobile.png",
+      "visible_text": "Discover Overlooked Animal Needs\n\nBrowse approved needs ordered by documented care urgency. Change the Active Role (top right) to act as sponsor, shelter or charity operator.\n\nView Annual Statement\nactive (USD)\nUS Partner Preventive & Stomatitis Demo (No Auto-Reversion Consent)\n\nSponsor: Lone Star Fictional Pet Grants \u2022 Remaining 1:1 Pool: US$ 300.00 / US$ 400.00\n\nMax 1:1 match: US$ 150.00 per gift \u2022 Unspent funds roll to approved needs: No\n\nactive (MYR)\nOverlooked Senior & Regional Medical Fund (MYR Capped 1:1 + Reversion)\n\nSponsor: Kancil Pet Nutrition CSR (Fictional) \u2022 Remaining 1:1 Pool: RM 1020.00 / RM 1200.00\n\nMax 1:1 match: RM 100.00 per gift \u2022 Unspent funds roll to approved needs: Yes\n\nexpired settled (MYR)\nNov-Dec Closed Sabah/Penang Reversion Settlement Demo\n\nSponsor: Harbor Fictional Foundation \u2022 Remaining 1:1 Pool: RM 0.00 / RM 650.00\n\nMax 1:1 match: RM 100.00 per gift \u2022 Unspent funds roll to approved needs: Yes\n\nNo portrait\nUnspecified\nUrgency: CRITICAL\nKopi (Fictional) \u2014 Hind-limb fracture stabilization surgery\n\nPenang Street Paws Foster Collective (Fictional Independent Rescuer) (Penang)\n\nPriority reflects documented welfare needs.\n\nFunded: RM 200.00 of RM 850.00 (24%) \u2022 Remaining: RM 650.00\nSelect for Sandbox Gift\nNo portrait\nUnspecified\nUrgency: CRITICAL\nTeko (Fictional) \u2014 Senior mass excision & histopathology\n\nPertubuhan Kebajikan Haiwan Lembah Demo (Fictional Bhd) (Selangor)\n\nPriority reflects documented welfare needs.\n\nFunded: RM 220.00 of RM 680.00 (32%) \u2022 Remaining: RM 460.00\nSelect for Sandbox Gift\nNo portrait\nUnspecified\nUrgency: CRITICAL\nMilo (Fictional) \u2014 Hospital IV fluid therapy & isolation ward\n\nPersatuan Lindungan Haiwan Borneo Demo (Fictional) (Sabah)\n\nPriority reflects documented welfare needs.\n\nFunded: RM 550.00 of RM 740.00 (74%) \u2022 Rema"
+    },
+    {
+      "persona": "sponsor",
+      "step": "form-mobile",
+      "note": "sponsor form on mobile",
+      "screenshot": "artifacts/public/phase2d_journey_review/screenshots/sponsor-form-mobile.png",
+      "visible_text": "Configure Simulated Match Pool\nSponsor Organization Name (Fictional)\nCampaign Title\nCurrency \nMYR (Sen)\nUSD (Cents)\nJurisdiction Scope \nMalaysia (MY)\nUnited States (US)\nBoth (Cross-Border Warning)\nCommitted Match Budget (Minor Units) \nMax 1:1 Match Cap per Gift \nOptional Separate Operating Allowance (Non-Charitable Bucket) \nDuration (Days) \nEligible States (Comma-separated or ALL)\nExplicit Consent: Convert unspent matching funds at campaign expiry into operator-approved Pareto direct grants for eligible needs.\nPreview Direct Grant vs Match\nActivate Simulated Campaign"
+    },
+    {
+      "persona": "all",
+      "step": "console-errors",
+      "errors": [
+        "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+      ]
+    }
+  ]
+}

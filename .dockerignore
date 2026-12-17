@@ -1,0 +1,16 @@
+.git
+.venv
+data
+artifacts/private
+artifacts/public
+dist
+notebooks
+reports
+tests
+skills
+*.db
+*.onnx
+*.parquet
+*.env
+__pycache__
+.pytest_cache

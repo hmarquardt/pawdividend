@@ -1,0 +1,1340 @@
+{
+ "schema": "pawdividend.private_push_manifest.v1",
+ "generated_utc": "2026-12-17T17:17:04.878324+00:00",
+ "repository": "hmarquardt/pawdividend (private)",
+ "branch": "main",
+ "commit": "d063ac79bde4b349567480bf3d5aff1f5d571a4e",
+ "tag": "phase-2c-local-baseline",
+ "remotes_configured": [],
+ "push_authorized": false,
+ "authorization_note": "NOT AUTHORIZED. Requires doc/provenance-confirmation-checklist.md items 1-7.",
+ "file_count": 265,
+ "total_bytes": 5926733,
+ "files": [
+  {
+   "path": ".github/workflows/ci.yml",
+   "sha256": "b4529a34e73d4ac12f0f696cf44ce010b4dc7d50a32cef67d4c814d3ac5f815b",
+   "bytes": 1770
+  },
+  {
+   "path": ".gitignore",
+   "sha256": "8f0e68d7f770a625c5549ae8fd8644f939d1e136ad11c5419529028a770d4edc",
+   "bytes": 777
+  },
+  {
+   "path": ".python-version",
+   "sha256": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d",
+   "bytes": 5
+  },
+  {
+   "path": "AGENTS.md",
+   "sha256": "97af77de34610d2408efbc4dca895e583ab733e11b3c29f4b9d5cd274d376075",
+   "bytes": 2669
+  },
+  {
+   "path": "LICENSE",
+   "sha256": "739b13e311a84bac4a03cd43d03ff2580b8d5e733920afa846124dd5c633ce90",
+   "bytes": 1532
+  },
+  {
+   "path": "LICENSE-DOCS",
+   "sha256": "b150a49a9c1674bd22696c228a2233ba6597f63b3b53d7af873aa2007606770d",
+   "bytes": 1132
+  },
+  {
+   "path": "README.md",
+   "sha256": "182a297b18c02b20faf51e3e24ef5852edca19437fbf63974fd09a30940cdf33",
+   "bytes": 5829
+  },
+  {
+   "path": "THIRD_PARTY_NOTICES.md",
+   "sha256": "28632dd3c5340e0e620512de46a8236d8764c8af47c42628512b6c9a78dd6093",
+   "bytes": 4276
+  },
+  {
+   "path": "artifacts/public/adoption_experiments.json",
+   "sha256": "5d9d94ec87e58e4355db95cefd2aff78ca54644c212b07586a31e7b37f94ddc0",
+   "bytes": 35185
+  },
+  {
+   "path": "artifacts/public/allocation_sim.json",
+   "sha256": "2bb68569557589d0ff7fa62e0668a3bb5cee4e95fb2d0aacc159f1e0db166b18",
+   "bytes": 23521
+  },
+  {
+   "path": "artifacts/public/austin_validation.json",
+   "sha256": "384c893f52d4f8440aa27a458ac04404bdd7a892c00162ff21c98ca338e45625",
+   "bytes": 23127
+  },
+  {
+   "path": "artifacts/public/causal_fundraising.json",
+   "sha256": "7e6655b2f1209584145cf5927ed320667676d5d967cf272e22744e84ef139ce7",
+   "bytes": 23329
+  },
+  {
+   "path": "artifacts/public/data_inventory.json",
+   "sha256": "e6264348396a7a49d94fff44c1ef543e48505d3a23ed620702c75e813dd4a73c",
+   "bytes": 24550
+  },
+  {
+   "path": "artifacts/public/dataset_checksums.json",
+   "sha256": "433567f4c25a559f92cced89a67518e8dc2386ffb2918f764bde8184295c6d96",
+   "bytes": 6335
+  },
+  {
+   "path": "artifacts/public/eda_adoption.json",
+   "sha256": "76e9e83d76835d80ed6fc5391b8100e31b419e49b2f46f96420f6080ccd4638a",
+   "bytes": 53144
+  },
+  {
+   "path": "artifacts/public/eda_cross_dataset.json",
+   "sha256": "4802f5e5bb1eb98424e0e56de74c16ccf299b2cf70d3385930414e4b7eda9bde",
+   "bytes": 3347
+  },
+  {
+   "path": "artifacts/public/eda_pawpularity.json",
+   "sha256": "c941f8528c157fc18bdefdfd42a55b609f802053abf487974f66d2d5905cc31f",
+   "bytes": 14625
+  },
+  {
+   "path": "artifacts/public/efficiency_benchmarks.json",
+   "sha256": "dddf745473590a53a64e99a10f1a9d53fb1f9bf8c68ca26569f70326a2ceb317",
+   "bytes": 3046
+  },
+  {
+   "path": "artifacts/public/embedding_extraction_summary.json",
+   "sha256": "fe78ea79c140a73d37f6835e2ad94fc1725d2899fa9f7fa60461a14210a7ac10",
+   "bytes": 1210
+  },
+  {
+   "path": "artifacts/public/environment_lock_summary.json",
+   "sha256": "f829f2a84430258b6c3e774214f7305132269980dad4dfcfb544b17719ab5d91",
+   "bytes": 4271
+  },
+  {
+   "path": "artifacts/public/experiments/EXP-001.json",
+   "sha256": "212e40ebfa533b8cc7b698e5720e3c9c5d6c9e00948a361d51278376590e8622",
+   "bytes": 1119
+  },
+  {
+   "path": "artifacts/public/experiments/EXP-002.json",
+   "sha256": "41086ae81a3a2b3db2bf9defc14b430a842c90443775486dd5f9f9fcbed4de35",
+   "bytes": 1120
+  },
+  {
+   "path": "artifacts/public/experiments/EXP-003.json",
+   "sha256": "31691f6c1fd02a21f0c99b8fef5972bca86db838961ec876bf03fc0caf4f9863",
+   "bytes": 1124
+  },
+  {
+   "path": "artifacts/public/experiments/EXP-004.json",
+   "sha256": "b282241cf888b2f17f9f2707ae5a78b5836f418439394dbc32491b40b826e14d",
+   "bytes": 1082
+  },
+  {
+   "path": "artifacts/public/experiments/EXP-005.json",
+   "sha256": "230d54b2c9f567a91fe914ff78826fb7c60438dbbc8c42096ea12535428afc3d",
+   "bytes": 1116
+  },
+  {
+   "path": "artifacts/public/experiments/EXP-006.json",
+   "sha256": "b1df50766ef01f89b8a0fb44abc6ed2767ed072ce6ed3737126977f5bd25a5d6",
+   "bytes": 826
+  },
+  {
+   "path": "artifacts/public/experiments/EXP-007-linkage.json",
+   "sha256": "d7079591fed711081e4d33bfedbcf05a59860d5bf73fb88752d541f8ec388d83",
+   "bytes": 1106
+  },
+  {
+   "path": "artifacts/public/experiments/EXP-007.json",
+   "sha256": "cff842d70c5ff8127c808fbf84fe6dee6a61a2e604e48234d2848e18c71a4578",
+   "bytes": 888
+  },
+  {
+   "path": "artifacts/public/experiments/EXP-008.json",
+   "sha256": "3fbd52bb905cd9f178953dc8871872d269f598241f288d116d24a08d8e1926a0",
+   "bytes": 1219
+  },
+  {
+   "path": "artifacts/public/experiments/EXP-009.json",
+   "sha256": "5e7566c580e84d1730bba91394b4c0fc427a0b4a5e87efbf6d88e4797a65e368",
+   "bytes": 793
+  },
+  {
+   "path": "artifacts/public/experiments/EXP-010.json",
+   "sha256": "8afb5eee7eb57bb4ee0eb4f41481b00fda4befd27293e295650e185a5d01d2b0",
+   "bytes": 952
+  },
+  {
+   "path": "artifacts/public/experiments/EXP-011.json",
+   "sha256": "370f894b7d6a33db911951e701211a9859adb66a97acbb5eaccf97a35aacfbad",
+   "bytes": 775
+  },
+  {
+   "path": "artifacts/public/experiments/EXP-012.json",
+   "sha256": "d30aa334b3e8064f39951bc913b50c3e1332ff654b5c36511eeb63c14a95ebc3",
+   "bytes": 1043
+  },
+  {
+   "path": "artifacts/public/external_data_manifest.json",
+   "sha256": "37641492b5d2aaac24173477961646187c6570132b9e6aeca8878b1f4f9bd9a0",
+   "bytes": 3676
+  },
+  {
+   "path": "artifacts/public/external_data_summary.json",
+   "sha256": "d91c0d27ad4331db843a48bdf38daa16ce43370445cdc4c8a4f3f654dadcc971",
+   "bytes": 9500
+  },
+  {
+   "path": "artifacts/public/figures/adoption_key_features.png",
+   "sha256": "44a447f6ab0fcfc8d7908326ace1d152166a6409ba3555e0715e41b543ded96d",
+   "bytes": 126703
+  },
+  {
+   "path": "artifacts/public/figures/adoption_rescuer_concentration.png",
+   "sha256": "090e4ca19e9592db0de39ef659a3e86682525999e4a21f0d84661b2ff8e71b00",
+   "bytes": 71471
+  },
+  {
+   "path": "artifacts/public/figures/adoption_speed_distribution.png",
+   "sha256": "01eef737019878b3c63b41df478eaef8da15ed100fd6e45be88f89e0d836a9ae",
+   "bytes": 48275
+  },
+  {
+   "path": "artifacts/public/figures/cross_dataset_image_shift.png",
+   "sha256": "634a8f2961eb9b5fedf7ad177df6d1270bcd91972d30b24bbad46660970bb320",
+   "bytes": 77707
+  },
+  {
+   "path": "artifacts/public/figures/karlan_list_replication_summary.png",
+   "sha256": "011173a315967ba8004958a520277e3e3ad242029245f5a1688322b0712e5b7a",
+   "bytes": 69502
+  },
+  {
+   "path": "artifacts/public/figures/pawpularity_distribution_and_flags.png",
+   "sha256": "97d5891e664dd20e5940e2faabbdcc2e7914d4b552bee34f42d5d5523723926d",
+   "bytes": 68819
+  },
+  {
+   "path": "artifacts/public/figures/phase0b_adoption_model_comparison.png",
+   "sha256": "e6355265d1839be1c6ddd177df23598c978aab1b76681c5c779a3f20f97c1326",
+   "bytes": 67434
+  },
+  {
+   "path": "artifacts/public/figures/phase0b_allocation_pareto_frontier.png",
+   "sha256": "1145ca5bf0afbf0dc66aa7b4e2d19873b5655f5cc3f51ace284d26aaaf96b86a",
+   "bytes": 81119
+  },
+  {
+   "path": "artifacts/public/figures/phase0b_austin_competing_risks.png",
+   "sha256": "2807c15c661ad1b3b11dbec827320b29c4b7db15071316a46b84fcacaa63c8c7",
+   "bytes": 81262
+  },
+  {
+   "path": "artifacts/public/figures/phase0b_causal_policy_comparison.png",
+   "sha256": "ad0a3469d45ee93bbf11ceb91085b0a3f8d5fb4102718cd0a4fcc10a4c5b9711",
+   "bytes": 52844
+  },
+  {
+   "path": "artifacts/public/figures/phase0b_efficiency_latency_cost.png",
+   "sha256": "0249f4db6b17e88c526a41de5005d0f0c56aaf1b51d8d6111a28a1134389f671",
+   "bytes": 72083
+  },
+  {
+   "path": "artifacts/public/figures/phase0b_linkage_cohort_and_association.png",
+   "sha256": "72c4e08fb64c5477c6dbb382bbc4327b4d3b72f954e55703697a8139da4135d2",
+   "bytes": 82698
+  },
+  {
+   "path": "artifacts/public/figures/phase0b_pawpularity_model_comparison.png",
+   "sha256": "fcb0b88cff4731a64e8ff115eddb2119ac21bbae6c415cf8bf138c3ffa3c1ebd",
+   "bytes": 63671
+  },
+  {
+   "path": "artifacts/public/linkage_validation.json",
+   "sha256": "359975228bb7085958053c33feddcedb7f60cd1b24c0ae30d2f376f1404aad2c",
+   "bytes": 8023
+  },
+  {
+   "path": "artifacts/public/pawpularity_experiments.json",
+   "sha256": "83b050bbb7218b77c3b97a3cc26f9a1b4546a0f81c5b73a89785ad9fa3a81786",
+   "bytes": 12597
+  },
+  {
+   "path": "artifacts/public/phase1_allocation_stress_tests.json",
+   "sha256": "ab971cf3216bc2176075909bfb6eb2f2d7f3cb2d60f791639b8bbd982aaa94dc",
+   "bytes": 66708
+  },
+  {
+   "path": "artifacts/public/phase1_benchmarks_and_economics.json",
+   "sha256": "4fc904e37cf018b8de1852a7d55dca7333217faf7f2fdb00b4d3849d05e2d1a0",
+   "bytes": 11659
+  },
+  {
+   "path": "artifacts/public/phase1_open_fallback_model.json",
+   "sha256": "57537115544aa728c0cdf1aa6074986fb1bc417d4456e8c9c8b48c55a83ada8a",
+   "bytes": 1375
+  },
+  {
+   "path": "artifacts/public/phase1_ui_e2e_summary.json",
+   "sha256": "c03c48418cdf83dcaca898fc846a78e8b202d9708fd52d5577a3db53074ec747",
+   "bytes": 468
+  },
+  {
+   "path": "artifacts/public/phase2b_austin_cohort_freeze.json",
+   "sha256": "81a8dd48d44531e980ddbed6094c0c1aedddfdbc900cd20b704a9083e1bba414",
+   "bytes": 582
+  },
+  {
+   "path": "artifacts/public/phase2b_austin_cohort_freeze_v2.json",
+   "sha256": "cae4bd4c251cee5302ea7f8c7dc7168d0977d48934ea91dfbd485a1114a51c54",
+   "bytes": 582
+  },
+  {
+   "path": "artifacts/public/phase2b_austin_revalidation.json",
+   "sha256": "04a4954d8b84b2645dcbe6d952697bc064c5c66b3482d2dd4963a984ef660e3e",
+   "bytes": 9964
+  },
+  {
+   "path": "artifacts/public/phase2b_austin_revalidation_v2.json",
+   "sha256": "6c664a7d95d12f5d71f1669e1b1638d2ea5afbf0244059bd71856c0db475a6c1",
+   "bytes": 9986
+  },
+  {
+   "path": "artifacts/public/phase2b_before_fix_evidence.json",
+   "sha256": "19640d90f73bca0bc64993d9b28fa52eb8b34e7943cc97e19be41a4f3c2b28c0",
+   "bytes": 2810
+  },
+  {
+   "path": "artifacts/public/phase2b_resources_and_economics.json",
+   "sha256": "e6838df6d02e9c3813bd7a3abb0a55ddbc46b05365cb11722f90cdd7493b37c3",
+   "bytes": 129886
+  },
+  {
+   "path": "artifacts/public/phase2b_serving_manifest.json",
+   "sha256": "f8abc4cf1814b92373a62e2e629d7ced9e09b9db91144dfff5d10e1f80c666ee",
+   "bytes": 5721
+  },
+  {
+   "path": "artifacts/public/phase2b_ui_e2e_summary.json",
+   "sha256": "d9edf7f026b7da2dd438fa751c8e831d3b7c46a9ded6005abf0c6ecf99138029",
+   "bytes": 624
+  },
+  {
+   "path": "artifacts/public/phase2br_independent_api_evidence.json",
+   "sha256": "0dbfddf8932ea74ad64f19f202b10cd0f857e13e008273d3d4ad667a9d0c6eda",
+   "bytes": 20005
+  },
+  {
+   "path": "artifacts/public/phase2br_independent_browser_evidence.json",
+   "sha256": "93a595d1d7feea0aaa8be642eb4ffefb7c9d5443a50e59ce74559aae7fd36da3",
+   "bytes": 4947
+  },
+  {
+   "path": "artifacts/public/phase2c_advisory_model_benchmark.json",
+   "sha256": "7b5ae06e7bc0935683c44ab7a3cd5fd7ebf0935dec0f6375b81bfef37518ea68",
+   "bytes": 1731
+  },
+  {
+   "path": "artifacts/public/phase2c_first_push_manifest.json",
+   "sha256": "eb8e27c48d57e15b7617fe7c3dddc1f9211ecbfdb4960657879f5b60d19d6a45",
+   "bytes": 40888
+  },
+  {
+   "path": "artifacts/public/phase2c_fundraising_sensitivity.json",
+   "sha256": "b6ddc21ec3636b2b56dada2aab6490fefe164a92802a9e6b4bc0ceda9fe5abc9",
+   "bytes": 38836
+  },
+  {
+   "path": "artifacts/public/phase2c_git_history_audit.json",
+   "sha256": "cbd3af79e648f0c7427b3b46c148f2199dbfe909028cfdfe58dcbce13b2c1b69",
+   "bytes": 580
+  },
+  {
+   "path": "artifacts/public/phase2c_runtime_release_manifest.json",
+   "sha256": "5084b46eaa50ed204049f68d6fe5b3cf49af213f4d3ae065bc7fad3acaa4f137",
+   "bytes": 13039
+  },
+  {
+   "path": "artifacts/public/phase2c_sbom.json",
+   "sha256": "eb7c3fdafd3971e2bd73fc6883b57d28f7a736ad7fb639e2007f1e421096da8e",
+   "bytes": 11925
+  },
+  {
+   "path": "artifacts/public/phase2c_web_standard_check_build.json",
+   "sha256": "9d60eb2442047d34f404e80843f60508c2c3379168ea986549fa3cd6b0864935",
+   "bytes": 106
+  },
+  {
+   "path": "artifacts/public/screenshots/desktop_impact_dashboard.png",
+   "sha256": "79d4086e07ca493bdbc8bac1fc5aa2f2a4c14b5b256eb67d023bf7270d88c23e",
+   "bytes": 158041
+  },
+  {
+   "path": "artifacts/public/screenshots/desktop_operator_reconciliation.png",
+   "sha256": "19d46e75c91bf1f9ec5eb50e9c0379269e48d26a760da74463a16730886a4184",
+   "bytes": 188148
+  },
+  {
+   "path": "artifacts/public/screenshots/mobile_donor_browse.png",
+   "sha256": "efdfe105a2a27e653db345f837fee269898c3393743bf3162e12f268cd9cee04",
+   "bytes": 80367
+  },
+  {
+   "path": "artifacts/public/screenshots/mobile_donor_receipt.png",
+   "sha256": "5cf57b2ad05cdeb069405ec1dce26b8cfe2ec5c077afafa78be44db07968e19d",
+   "bytes": 78160
+  },
+  {
+   "path": "artifacts/public/screenshots/mobile_rescuer_intake.png",
+   "sha256": "6351a8eff561ea87fa72042c92923f4def065bc3002f46e194b63e7865f8210c",
+   "bytes": 68246
+  },
+  {
+   "path": "artifacts/public/screenshots/mobile_sponsor_builder.png",
+   "sha256": "8aca4b28aa6cf5cd88515004600315256fbc93af4060e934fb82e5f5665ce5e4",
+   "bytes": 78351
+  },
+  {
+   "path": "artifacts/public/split_manifest_summary.json",
+   "sha256": "52876c9e79657256e35d8921e82be1940e691ffefbb6ad24f1b81f26d14c6593",
+   "bytes": 2594
+  },
+  {
+   "path": "doc/AI Fur Good - Phase 0 Research Dossier.md",
+   "sha256": "5d3bb3385910074ca56271c075a4fca39b892e536d3409cdac0bda03766f8aa4",
+   "bytes": 16804
+  },
+  {
+   "path": "doc/adoption-toolkit/01-marketing-playbook.md",
+   "sha256": "00de97d2dc2c5e44450999a4b80b4d88761622b05cfb3618b2d1269209258e85",
+   "bytes": 4808
+  },
+  {
+   "path": "doc/adoption-toolkit/02-sponsor-pitch-sheet.md",
+   "sha256": "216bf9fa3249ecd8ec7f329aaeb5f80ea54ac702c95bc8404b8e298ce6e93e38",
+   "bytes": 2606
+  },
+  {
+   "path": "doc/adoption-toolkit/03-operating-economics-guide.md",
+   "sha256": "90c1857ec36976fa8fae0952a2206f6146f88fa9dfd8d194333b5df284110952",
+   "bytes": 2935
+  },
+  {
+   "path": "doc/adoption-toolkit/04-launch-readiness-checklist.md",
+   "sha256": "0d3af7f5b8ec867f9cb4666b9b7e3d8725d2d80116887bddaa72b77ff1e5a56a",
+   "bytes": 3166
+  },
+  {
+   "path": "doc/adoption-toolkit/05-campaign-starter-kit.md",
+   "sha256": "f156f46096b611a7696df915e96abdd0e3e750acecb6728d6ee8e0326366bcf0",
+   "bytes": 3378
+  },
+  {
+   "path": "doc/adoption-toolkit/README.md",
+   "sha256": "a4371ac82996d92cb7620b82b479d7c829885796c614f697b986a136dba474a2",
+   "bytes": 3417
+  },
+  {
+   "path": "doc/adoption-toolkit/adoption-toolkit.pdf",
+   "sha256": "1037079ad446a619e8b28468cb12b3e982ed6c2358e3087deab6e3c72617cf8b",
+   "bytes": 174025
+  },
+  {
+   "path": "doc/adoption-toolkit/printable/adoption-toolkit-print.html",
+   "sha256": "937a9796c0bd65db6c32db9de7b544a2cdc41bf8e215262761ab5b1602b5a3c8",
+   "bytes": 25815
+  },
+  {
+   "path": "doc/adr-0002-hosting-and-runtime-architecture.md",
+   "sha256": "bd7644d2c812e108189e7de09f78fe5988f06e987f5a63b19e2a6fc33dde4f66",
+   "bytes": 4319
+  },
+  {
+   "path": "doc/advisory-model-card.md",
+   "sha256": "cbe1f38e9aa5286fcd28d3d1eedff84ff138571648589a10753e589c8a30bf05",
+   "bytes": 3905
+  },
+  {
+   "path": "doc/architecture-decision-record.md",
+   "sha256": "29495950b8f28029dabfc5609c65d03abeef680be749255ab9cfd8af439499e9",
+   "bytes": 5032
+  },
+  {
+   "path": "doc/audit-remediation-register.md",
+   "sha256": "9d3c417796d0f858b230cdc659f6d4708ef31f0152d116bae38cede00bcf186a",
+   "bytes": 65512
+  },
+  {
+   "path": "doc/campaign-beneficiary-transitions.md",
+   "sha256": "b009c2432e7866625a573b7b6edce1cfe158319a18df21310d0b649d1197fcf4",
+   "bytes": 2867
+  },
+  {
+   "path": "doc/contributor-provenance.md",
+   "sha256": "447e04e899836315cb3d0173c26822e3ffdb6c55613a6aa6bde49e4520092731",
+   "bytes": 3845
+  },
+  {
+   "path": "doc/currency-accounting.md",
+   "sha256": "bc2bb29593fa0863aa47286102f794ffd14edad2dff7dc9fc5bafde838155f77",
+   "bytes": 1858
+  },
+  {
+   "path": "doc/deployment.md",
+   "sha256": "a643a8958dcdc34f720cca3ff33f3aedc67890174a37819413190874de4bf4fe",
+   "bytes": 4560
+  },
+  {
+   "path": "doc/financial-invariants.md",
+   "sha256": "d871a445a7e793671c219c3a320ce12994675af56bc2d6c8a691255f2c12957d",
+   "bytes": 2520
+  },
+  {
+   "path": "doc/financial-responsibility-matrix.md",
+   "sha256": "9b3238df437cf0b3190b626acfa20483ae73c57e95570312ff92288ca70ce5cb",
+   "bytes": 5748
+  },
+  {
+   "path": "doc/integration-guide.md",
+   "sha256": "d4760d0846258d762f520d984e5478fce5f048f821bd325b8ab192df0db65698",
+   "bytes": 5412
+  },
+  {
+   "path": "doc/live-operation-approval-checklist.md",
+   "sha256": "d16ead6827a73484f1ae86756d232c8df23bfdc7710846fb54f8ac6d25d34cbc",
+   "bytes": 4247
+  },
+  {
+   "path": "doc/physical-device-acceptance-checklist.md",
+   "sha256": "8307ab2a152f22275f903117d8bbd3d937b49e3edb52b58c3cf8ce334b422227",
+   "bytes": 6105
+  },
+  {
+   "path": "doc/privacy-and-data-retention.md",
+   "sha256": "cd699784586e6b4920299d17cfbb2d0ed023b292186f513da1a39063235fa4ca",
+   "bytes": 2940
+  },
+  {
+   "path": "doc/product-definition.md",
+   "sha256": "f45bed6e6e5a93c4259b955551d6f58c509726d9ce53f0a2148eacad38089292",
+   "bytes": 7110
+  },
+  {
+   "path": "doc/receipt-and-reporting-specification.md",
+   "sha256": "b82f2f4615580c66bab81bc7eba1131dbccf5aac646bb67ab1370161af6c7918",
+   "bytes": 5120
+  },
+  {
+   "path": "doc/regulatory-compliance.md",
+   "sha256": "4dacb3cf834e4e295a2d8cd3b41e4899a4484315e384e2dfd70fa3852e5521a6",
+   "bytes": 9256
+  },
+  {
+   "path": "doc/release-allowlist.md",
+   "sha256": "aca4aaaf252986293bf43b7f08c368b58ca98205983f936441c6eb6cff2b36b8",
+   "bytes": 3528
+  },
+  {
+   "path": "doc/web-project-standard-compliance.md",
+   "sha256": "8814ec89dff6d75776d30d0d1dd09234c17bdb176702246d9433c05f718603bf",
+   "bytes": 6915
+  },
+  {
+   "path": "notebooks/phase_0a_eda.ipynb",
+   "sha256": "f2f5f8449d999dce63ea47d0edd494606c5d08e56a088ebcfbcb4dab75ac8301",
+   "bytes": 633028
+  },
+  {
+   "path": "notebooks/phase_0b_analysis.ipynb",
+   "sha256": "1d87653da7ccf2168894a805ca7f4b28b106fb3a597c45e9cd771bf08282c890",
+   "bytes": 685040
+  },
+  {
+   "path": "notebooks/phase_1_kaggle_reproducible.ipynb",
+   "sha256": "b68b86994b2c8c5627a74fa26fc8601c3b8157f0032d840a6ae193b787624e27",
+   "bytes": 5519
+  },
+  {
+   "path": "notebooks/phase_2b_austin_reproducible.ipynb",
+   "sha256": "09bdac65e989a270850d6e0939d091813efbfac418a94917a96ede9273f83fd9",
+   "bytes": 20051
+  },
+  {
+   "path": "pyproject.toml",
+   "sha256": "dacd998aab980236c6c658e2d809170b8eb181655c2af04e2fc60326d3ab805d",
+   "bytes": 1151
+  },
+  {
+   "path": "reports/austin-external-validation-report.md",
+   "sha256": "0374f1a0178fe2953f3ec78645db6f017281a57295cad329950df46244194524",
+   "bytes": 5394
+  },
+  {
+   "path": "reports/causal-fundraising-report.md",
+   "sha256": "93436fea3a761929f7ecc08edc4c22c1eb625e74cc2f0ec0d42a08e93b1b2d6b",
+   "bytes": 5821
+  },
+  {
+   "path": "reports/competition-readiness-scorecard.md",
+   "sha256": "05cab6b8fa764cd5ea0b77d8188fae08b8df0c4b44990a15ed67eb678176fef5",
+   "bytes": 6813
+  },
+  {
+   "path": "reports/computational-efficiency-report.md",
+   "sha256": "a9efc449f59b8e68d72103009b6b24b12bbeaec72f2591e8b540f03daf16e92e",
+   "bytes": 3137
+  },
+  {
+   "path": "reports/cross-dataset-linkage-report.md",
+   "sha256": "5d1e54715052ee5b9fd89738d3d16d61bcc4a2e7bb6f9b50a04c61c42e54b43a",
+   "bytes": 5949
+  },
+  {
+   "path": "reports/data-quality-report.md",
+   "sha256": "be6df4dea4ed36ce3f1ca2d1b29350a14a6cf7f8db656bcde6bfe379f9c2e9c2",
+   "bytes": 7410
+  },
+  {
+   "path": "reports/demo-storyboard.md",
+   "sha256": "07514b587b1a50fc1b7c1393b7e96e6db248f662e083892530795416c22326e6",
+   "bytes": 2129
+  },
+  {
+   "path": "reports/deployable-model-review.md",
+   "sha256": "24454b072b02035dabb2c8be89ad7b3b245a6c151ce7b97d9d0578cd69da0e57",
+   "bytes": 11428
+  },
+  {
+   "path": "reports/mechanism-decision.md",
+   "sha256": "3c2dee771c1afd7592cf451ecafcb793ca8d607d1414b2f8a12a9b0f2bdae605",
+   "bytes": 17079
+  },
+  {
+   "path": "reports/phase-0a-findings.md",
+   "sha256": "8975768e61a86b27f9c8c6ef99e5784bfae8f4b91e75b1c002dcdc835d6a0124",
+   "bytes": 10916
+  },
+  {
+   "path": "reports/phase-0b-findings.md",
+   "sha256": "6b3b95d28521644c445038776c42219745d870408ef9c331da1de1bf294542fe",
+   "bytes": 18323
+  },
+  {
+   "path": "reports/phase-0b-plan.md",
+   "sha256": "e72e17f535b9f9a5dc0a7c7969baa3cd6c6ee4d92942a508fb205fc73735814f",
+   "bytes": 3736
+  },
+  {
+   "path": "reports/phase-1-findings.md",
+   "sha256": "a6d58e084edb6c89d7105e8ec6db98d1e0dd76b0c9ee4e72716410d934dff728",
+   "bytes": 12153
+  },
+  {
+   "path": "reports/phase-2a-independent-audit.md",
+   "sha256": "adee359b0f4be4e5c990a67d730e015a9f30271f356201649353bfb74c5a8dfc",
+   "bytes": 20932
+  },
+  {
+   "path": "reports/phase-2b-deployable-model-evaluation.md",
+   "sha256": "5cd2cb19556d1c9ae213990f559fec6e203fff64c50952e25089562eb525d79d",
+   "bytes": 3854
+  },
+  {
+   "path": "reports/phase-2b-remediation-findings.md",
+   "sha256": "99e9a3da1f697de74984b6309f3438cbb08a0a3876a49c7a7c448af9049ccb18",
+   "bytes": 9140
+  },
+  {
+   "path": "reports/phase-2b-remediation-plan.md",
+   "sha256": "40e9308538ecbae14c04a054623d9eaa69e6db0545de6dbadee4a48b782bc33d",
+   "bytes": 6596
+  },
+  {
+   "path": "reports/phase-2b-reverification-plan.md",
+   "sha256": "3118770077dd7065c56b54ad389186aac102c01561305d082e7d8bac14d98cb0",
+   "bytes": 3970
+  },
+  {
+   "path": "reports/phase-2br-independent-reverification.md",
+   "sha256": "ea50023a38c82408667594660b25426d6078d91548ef45e3658d8b0c56558f43",
+   "bytes": 40366
+  },
+  {
+   "path": "reports/phase-2br-readiness-scorecard.md",
+   "sha256": "b38709dc75225b55b89d760c9b60b4d2190389bb586e0c250255c460afde3ebc",
+   "bytes": 7516
+  },
+  {
+   "path": "reports/phase-2br-remaining-blockers.md",
+   "sha256": "60d7f363fe127fc83e72ddec79e2ece497ea1c6fc8ed403f53aafaf909ac3cbb",
+   "bytes": 23985
+  },
+  {
+   "path": "reports/phase-2c-findings.md",
+   "sha256": "0c1ddce36e7cbf79532ca9eafaec77af5ffc832e3ec4be1723b61bca6d88782a",
+   "bytes": 12816
+  },
+  {
+   "path": "reports/phase-2c-release-approval-packet.md",
+   "sha256": "0f77e5b90567e3af1e9e4ae36a8252fa35c207d6ca6816cdea267c267e6c9437",
+   "bytes": 9542
+  },
+  {
+   "path": "reports/phase-2c-release-recommendation.md",
+   "sha256": "c6b56b6e80fb79f66f5a33d214afa3d1dcb145674837368225ebc039946f8a1e",
+   "bytes": 10839
+  },
+  {
+   "path": "reports/public-sandbox-threat-model.md",
+   "sha256": "ecad0b686b622408ec439b6e32bcedc0cc190600503ff5feb09a926c548d265a",
+   "bytes": 13225
+  },
+  {
+   "path": "requirements-serving.txt",
+   "sha256": "5de9b0abde093c2bccfd406e2b3fdc889505127280a55d0b49e23869c4f8289c",
+   "bytes": 352
+  },
+  {
+   "path": "research/baseline-experiment-matrix.md",
+   "sha256": "d8a8a33a6487557e08a6ee23e4a397e841a19c81cfb2e469ddedabb3ec02d888",
+   "bytes": 7949
+  },
+  {
+   "path": "research/competition-compliance-checklist.md",
+   "sha256": "c574107d5218e27251f6e8776fdbf16138fa78a06aeb9242ca44035331209f42",
+   "bytes": 4997
+  },
+  {
+   "path": "research/demo-asset-license-register.md",
+   "sha256": "d1948e901b21e98608c27029945ae323fd564ccff98e4a58fd059a7f2382daa5",
+   "bytes": 3471
+  },
+  {
+   "path": "research/experiment-result-schema.json",
+   "sha256": "787d6cfe4684d802a05e161712c778e4c965536e3949940ae5daee85eb81a54b",
+   "bytes": 2232
+  },
+  {
+   "path": "research/external-data-register.md",
+   "sha256": "2cb4637ddbb002a217110da0d735d0fcd785f14cc77bcd0e0b894c31c86d14fb",
+   "bytes": 13387
+  },
+  {
+   "path": "research/hypothesis-register.md",
+   "sha256": "7f41588da7192a865059d9568f2e4b646043366bd7011832e3fc11173c2bd311",
+   "bytes": 18244
+  },
+  {
+   "path": "research/model-license-register.md",
+   "sha256": "2790a5c19eceb453e39666a7a84b51febcfc8a21049beb93ae95453da86a3483",
+   "bytes": 4868
+  },
+  {
+   "path": "research/phase-2b-austin-protocol.md",
+   "sha256": "bad1da3e9da6b33391fa802595453c7161d20088205eabf937b7a910cac717ba",
+   "bytes": 3842
+  },
+  {
+   "path": "research/phase-2b-claims-and-economics.md",
+   "sha256": "90dd6ff474132f117a4d39f195669f3df2089fe8cd68dd84562a05ab71b6880f",
+   "bytes": 4546
+  },
+  {
+   "path": "research/phase-2c-competition-verification.md",
+   "sha256": "2c1dab73798deec2b378e1340ffc3c9ef1a341705199237603e79ca3d86cb961",
+   "bytes": 4967
+  },
+  {
+   "path": "research/phase-2c-fundraising-economics.md",
+   "sha256": "02a72938fb2c179c17d214e7e03a8a6ce22c0f37aaaf97d601c2a51ac7c03101",
+   "bytes": 3706
+  },
+  {
+   "path": "research/publishing-registry-entry.proposed.json",
+   "sha256": "7fdf5451d70ec5d69bd926ad40bad75a13830db5331f40f2f300b9fb0e997aa0",
+   "bytes": 3293
+  },
+  {
+   "path": "research/reproducibility-and-governance.md",
+   "sha256": "38c57829f92f627e4bcc25e391685781bd5eb900c9d9fd4720f027bf4055f611",
+   "bytes": 5147
+  },
+  {
+   "path": "scripts/01_inventory_datasets.py",
+   "sha256": "c332b1df2bb9b92f492e1d54eaecae3565b73c5989f084b1a7b449de3855251d",
+   "bytes": 1551
+  },
+  {
+   "path": "scripts/02_eda_adoption.py",
+   "sha256": "d767f749c23f9c6b0f0c8807672169b930c98f2fcf0296863cf262bb56dc1cc7",
+   "bytes": 865
+  },
+  {
+   "path": "scripts/03_eda_pawpularity.py",
+   "sha256": "09e9eed2ac054ed8f9374175d2e0ad9aba27091ea335c76eafc2f006bf3799af",
+   "bytes": 1257
+  },
+  {
+   "path": "scripts/04_eda_cross_dataset.py",
+   "sha256": "4506221c03a48d2cae21b97592dc5a0d32a2f282866d2da9921aa5f8df3065e8",
+   "bytes": 1167
+  },
+  {
+   "path": "scripts/05_acquire_external_data.py",
+   "sha256": "53ac7c01cda5bc1cff6e45b823801891f9bbf1831f353aa8176add818a0877f4",
+   "bytes": 1130
+  },
+  {
+   "path": "scripts/06_generate_checksums.py",
+   "sha256": "f0cc3cdbfdfa4480ea2e429840bd8be032b5c1fdb4caa4a56f541dfecea7469b",
+   "bytes": 2419
+  },
+  {
+   "path": "scripts/07_build_split_manifests.py",
+   "sha256": "eb0d74ff5375d5650e1f8f7b542701164d3aa2a93d44a336c32293d1ee7dda38",
+   "bytes": 1354
+  },
+  {
+   "path": "scripts/08_extract_embeddings.py",
+   "sha256": "232829d0e4543841b2ff2ba4ad1edd312d85fce2f805113f0c056c2aed236040",
+   "bytes": 1052
+  },
+  {
+   "path": "scripts/09_investigate_linkage.py",
+   "sha256": "151eae47df2ef5fe7c3d343639cc2f37d067a3a6e3e403f67eb0493bb52f610c",
+   "bytes": 1419
+  },
+  {
+   "path": "scripts/10_run_pawpularity_experiments.py",
+   "sha256": "1e3cef97b2d8b4662ade27da67f074378a0a3509d97a26492bb3918762ab1930",
+   "bytes": 1383
+  },
+  {
+   "path": "scripts/11_run_adoption_experiments.py",
+   "sha256": "f8b07ccfefa343d5a9ee47f37c97ec4207420e28b1a60bed18ab29361857e3db",
+   "bytes": 747
+  },
+  {
+   "path": "scripts/12_run_austin_validation.py",
+   "sha256": "6a137cb3c8f7ee8c41f87dc7d87cef09971cb41faafd032b064e512eec02a3ef",
+   "bytes": 1186
+  },
+  {
+   "path": "scripts/13_run_causal_fundraising.py",
+   "sha256": "9764ef4add0c84a54c7b755ea5ae8b4b85c519c1cb7a3107d47d34c3aee6e23f",
+   "bytes": 992
+  },
+  {
+   "path": "scripts/14_run_allocation_sim.py",
+   "sha256": "f0f2a05d54884012de484ee7e93efaf910b68b15cafeb1c95f5bf3170376c593",
+   "bytes": 1164
+  },
+  {
+   "path": "scripts/15_run_efficiency_benchmarks.py",
+   "sha256": "89e41bad92e55087a9e714943235ce625c9ca1503eefdb864ca8088dfcebd287",
+   "bytes": 1531
+  },
+  {
+   "path": "scripts/16_train_open_fallback_models.py",
+   "sha256": "31d7044e39f706be665378b4d54e57c80ce8803b21d64d51cea3f3f5efc4ae1b",
+   "bytes": 322
+  },
+  {
+   "path": "scripts/17_run_allocation_stress_tests.py",
+   "sha256": "f6b76096f25ab0f6fb5fc31e9444f9bdb773cab59644e8a20f02817c09bb2121",
+   "bytes": 2612
+  },
+  {
+   "path": "scripts/18_run_phase1_economics_and_bench.py",
+   "sha256": "f29a15d56502ceac336b32929feb9dae7658ece1dc93257a1d552a21a6d9a199",
+   "bytes": 628
+  },
+  {
+   "path": "scripts/19_run_playwright_e2e_and_screenshots.py",
+   "sha256": "e998fc5251ef843b8f794fe99aecc6e4a91879df032612b4765d03c2be2e3d09",
+   "bytes": 13482
+  },
+  {
+   "path": "scripts/20_reproduce_phase2a_defects.py",
+   "sha256": "ab569bab84d112742a1648e5aff7bd43fc6696729d5e727015c33b8c64cf5aa6",
+   "bytes": 20181
+  },
+  {
+   "path": "scripts/21_revalidate_austin.py",
+   "sha256": "d960f89b71e45b8e19b693813c9e1f34fac4ee13ce17020ea299edc8ec4dd527",
+   "bytes": 9968
+  },
+  {
+   "path": "scripts/22_verify_phase2b_resources.py",
+   "sha256": "3a5cf79efa1ecf2ceae79ca6127a01b649072764550fe1207a21bd7875ca1fbe",
+   "bytes": 5481
+  },
+  {
+   "path": "scripts/23_stage_sandbox_candidate.py",
+   "sha256": "83108ac31c4c975ac10530f3ed7c95c11b5ec6a9d3286907ab030779bbee4617",
+   "bytes": 3586
+  },
+  {
+   "path": "scripts/24_phase2br_independent_review.py",
+   "sha256": "e674b571a7c92a2d3c43cc41bad28ea19b480db464680012736f20a142378d64",
+   "bytes": 64955
+  },
+  {
+   "path": "scripts/25_phase2br_independent_browser.py",
+   "sha256": "521f2d15e4786dc3475bdbf81d55e50b8a5e643e15d4053f5a2be8526eb24453",
+   "bytes": 17679
+  },
+  {
+   "path": "scripts/26_train_advisory_adoption_model.py",
+   "sha256": "5128432d45c7b6971a74db8e56c56d5f08e64fae0d466e1f3fcb8b3a471d9f00",
+   "bytes": 9181
+  },
+  {
+   "path": "scripts/27_benchmark_advisory_model.py",
+   "sha256": "e89837c060e533cf75abefd81007f1a45ce8e402f20c71c15e771e30d3cfe17b",
+   "bytes": 5197
+  },
+  {
+   "path": "scripts/28_economics_sensitivity.py",
+   "sha256": "cfba46d21189997e916d87daa34992558df03a2fc1734911bb3b0ce255e70882",
+   "bytes": 1539
+  },
+  {
+   "path": "scripts/29_generate_brand_assets.py",
+   "sha256": "a25f224bcdb2f263508766490968b41c6a710832207027ec70c9dc7434875cee",
+   "bytes": 3242
+  },
+  {
+   "path": "scripts/30_build_release_artifact.py",
+   "sha256": "119bfed74d01344e0a5876966c43c7a1b0d8722fc33f0ebf3a4f3144fc5d3715",
+   "bytes": 7407
+  },
+  {
+   "path": "scripts/31_verify_release_candidate.py",
+   "sha256": "5078ecd0d13802ea84f857f68538558b6a9699dc6546d5fcf16d890da389053b",
+   "bytes": 5570
+  },
+  {
+   "path": "scripts/32_git_history_audit.py",
+   "sha256": "3514dd6f2a46f6ce7bd800a99ac4fce1a85118e99d2f31acdf403680309a5ccf",
+   "bytes": 2712
+  },
+  {
+   "path": "scripts/33_generate_sbom.py",
+   "sha256": "3df8e6a490ff47c9d23a3a6f7067919c48cd54aea67626bb0ca545fe2ce3789d",
+   "bytes": 2732
+  },
+  {
+   "path": "scripts/34_build_adoption_toolkit_printable.py",
+   "sha256": "fc7fe9add1094096c56266c954230919c8050d39de29428609d40dc65866f36b",
+   "bytes": 5869
+  },
+  {
+   "path": "scripts/run_pawdividend_app.py",
+   "sha256": "454df8d636f64d4392ed89fa817b4d77fc270712cedd18dc724f466f590a4953",
+   "bytes": 1906
+  },
+  {
+   "path": "src/aifurgood/__init__.py",
+   "sha256": "957b0cf8c18ae64a1ed056e2eba281b46bb8bbc7f0a9cdbf589c827d196e5ca5",
+   "bytes": 68
+  },
+  {
+   "path": "src/aifurgood/allocation_sim.py",
+   "sha256": "9d7208ff5783844f4999bbb9276f373da82c7cff67a1731d18e16e3f744fa8fd",
+   "bytes": 20800
+  },
+  {
+   "path": "src/aifurgood/austin_validation.py",
+   "sha256": "1f241d034a9df3fbe4ca30e35fe6708451d51bf1b8afd80861276bed2fa50fda",
+   "bytes": 19556
+  },
+  {
+   "path": "src/aifurgood/benchmarks.py",
+   "sha256": "66b990fa727cae4bc4bc7dd43b64f15a31a60d3b7ff8a2ea25206921f7dd0999",
+   "bytes": 13447
+  },
+  {
+   "path": "src/aifurgood/causal_fundraising.py",
+   "sha256": "a1f6a71095a1b2258e8fe8cef668d238c223b96605c34660d390c650636634e8",
+   "bytes": 24297
+  },
+  {
+   "path": "src/aifurgood/config.py",
+   "sha256": "e415bbe68aaafafa92d1a7924aca392bc17e352a07ebd5521bba7f14e4f41748",
+   "bytes": 1197
+  },
+  {
+   "path": "src/aifurgood/eda_adoption.py",
+   "sha256": "45624bd686208fcfcb505d863a7b77fb623bc719bf1a70037370f9d7e9c09917",
+   "bytes": 31446
+  },
+  {
+   "path": "src/aifurgood/eda_cross_dataset.py",
+   "sha256": "8b331706a1cbf70dbf4e908746e3629234274765c2ed55deb1c7adeb4406b9b4",
+   "bytes": 10686
+  },
+  {
+   "path": "src/aifurgood/eda_pawpularity.py",
+   "sha256": "9394cb45ca86f696bfebab72a57bdff521e2d6a526ece9861ef4e613f9d825bb",
+   "bytes": 16393
+  },
+  {
+   "path": "src/aifurgood/embeddings.py",
+   "sha256": "e4db3bbe02c8a7d619d83d29ce8a4f5d8cc0afffb810a5a1f76e24580816aef5",
+   "bytes": 8847
+  },
+  {
+   "path": "src/aifurgood/external_data.py",
+   "sha256": "d3c6258618661a03bf8dce3b0a9b8afcdd460dbf71163619c09e149dd4838ac4",
+   "bytes": 17442
+  },
+  {
+   "path": "src/aifurgood/governance.py",
+   "sha256": "03a3f8a9a00642ec8ac6f0d8c8101cadf98a71c2bbd20cacb6bf504d119212ce",
+   "bytes": 8984
+  },
+  {
+   "path": "src/aifurgood/inventory.py",
+   "sha256": "9b8ade1a484d76ceec7a57c350262d6a9f2eab140251225828b6d5107180ce86",
+   "bytes": 24229
+  },
+  {
+   "path": "src/aifurgood/linkage.py",
+   "sha256": "6b4703fb0b3e1af8f04695472a7ff85c2f82afbbe30b12eb15fdec62f00216c6",
+   "bytes": 25181
+  },
+  {
+   "path": "src/aifurgood/models_adoption.py",
+   "sha256": "583fb9a3acfe42d1a0a58796e68fcd07d5a8ef1c83f645cad2243cb645c46834",
+   "bytes": 29153
+  },
+  {
+   "path": "src/aifurgood/models_vision.py",
+   "sha256": "8b283cb5b6b72978ebe2aa957014a78e46270769f8a1f45fc1d464bd8cf8d58f",
+   "bytes": 20742
+  },
+  {
+   "path": "src/aifurgood/splits.py",
+   "sha256": "3d12cc71cc3135c499f1266e3c52202f31f7c4f13dc45285ee49256d24d96620",
+   "bytes": 17903
+  },
+  {
+   "path": "src/pawdividend/__init__.py",
+   "sha256": "4383f946cf9e81e340c864bff73b5a220aee97adfbb9179fa8d0d0e505fd3bec",
+   "bytes": 94
+  },
+  {
+   "path": "src/pawdividend/advisory.py",
+   "sha256": "0b47b0ab7632b28ce43653bbb4909b755bb41363af7638d44adcb3461a78d589",
+   "bytes": 8656
+  },
+  {
+   "path": "src/pawdividend/allocation_research.py",
+   "sha256": "89a5a196ad83eb6f6cc19d8a51ec095b1f8adbbbec77ab7e50f77571178bef74",
+   "bytes": 11954
+  },
+  {
+   "path": "src/pawdividend/app.py",
+   "sha256": "37f57ba7d105d3f78401a72d1a767dee24d7e0838792bf35f995b5a0c0d18a8c",
+   "bytes": 49125
+  },
+  {
+   "path": "src/pawdividend/charity_admin.py",
+   "sha256": "708e2fe6eaaa392c2d5e2159802273fd52308c5bb6d8ef2259276fec8715a808",
+   "bytes": 11989
+  },
+  {
+   "path": "src/pawdividend/config.py",
+   "sha256": "c728818f52f3e99a6ce68daa05e0384573bd690589c5ce39ed05e97c929a0a00",
+   "bytes": 4702
+  },
+  {
+   "path": "src/pawdividend/db.py",
+   "sha256": "1cc18e0376da1edc5f21b01a0d0887d0ed6d35566940185e49d2696a8d6cd72d",
+   "bytes": 11369
+  },
+  {
+   "path": "src/pawdividend/demo_data.py",
+   "sha256": "6f13f8bc71625ac12175690194e712a1677413e1558b9ac14a607d5f790711c4",
+   "bytes": 25198
+  },
+  {
+   "path": "src/pawdividend/demo_images.py",
+   "sha256": "4c6c9de11e5fc998bdf651f90eb2ebf25da7040535e7daa73c092388c05f0293",
+   "bytes": 6516
+  },
+  {
+   "path": "src/pawdividend/economics.py",
+   "sha256": "f6fa8373fcf4f8a4b11bc585125847479f20575386dbc350e48eb9870bf15d4e",
+   "bytes": 11963
+  },
+  {
+   "path": "src/pawdividend/eligibility.py",
+   "sha256": "c90661c27617b8702b259ed43c2c3e8325986a61d996706f5524e6082f724699",
+   "bytes": 1258
+  },
+  {
+   "path": "src/pawdividend/intelligence.py",
+   "sha256": "86d2ba23ceaa165195ed025e026bece0bfe48e16b012ee3b71869abef67fe270",
+   "bytes": 4682
+  },
+  {
+   "path": "src/pawdividend/ledger.py",
+   "sha256": "fa07bd43d57201939e77f081d314f9f276841d15084b0e7b5db29c36f2b0662b",
+   "bytes": 43625
+  },
+  {
+   "path": "src/pawdividend/models/austin_advisory_adoption_30d.json",
+   "sha256": "0bb411fd9702b212d61cef71e848c21770ecf61c40bba5ae452afa1d3eb85bf9",
+   "bytes": 266934
+  },
+  {
+   "path": "src/pawdividend/models/austin_open_adoption_model.json",
+   "sha256": "b5a2224c727f79c602fec171d72de5ea8fadc46d58f1a73ca591f030286ff888",
+   "bytes": 3669
+  },
+  {
+   "path": "src/pawdividend/open_models.py",
+   "sha256": "cb78f4f0873329e14d2b38d6bcac95f24efd67906bd1f315f09d96386b748273",
+   "bytes": 5402
+  },
+  {
+   "path": "src/pawdividend/payment_adapter.py",
+   "sha256": "fb03426f48102e22cc6c0162a676e8505dc0f5493ba01d55218c567a11856243",
+   "bytes": 5218
+  },
+  {
+   "path": "src/pawdividend/privacy.py",
+   "sha256": "f061f7c4c20b227face013ba0ef742506819befc8c050cfad42ce4099cab004e",
+   "bytes": 4170
+  },
+  {
+   "path": "src/pawdividend/receipts.py",
+   "sha256": "1c1690942c657cf64b683c87f2abdbdae9d3bcad84df857f924936ede647e013",
+   "bytes": 16378
+  },
+  {
+   "path": "src/pawdividend/reconciliation.py",
+   "sha256": "ffbe9272b1af547ad96af835f52bc1574d36225f4971da6e6562fc5f634d9d15",
+   "bytes": 13106
+  },
+  {
+   "path": "src/pawdividend/sandbox.py",
+   "sha256": "494d8f714966bcb6db9339092e06d981cb9669cbb90fb8b777ec7053ba1a2457",
+   "bytes": 12551
+  },
+  {
+   "path": "src/pawdividend/static/analytics.js",
+   "sha256": "8ac8928ca034c2be9a666bf565acef6fef3efedb0683dbb5c4553a6032f9e9b8",
+   "bytes": 3329
+  },
+  {
+   "path": "src/pawdividend/static/app.js",
+   "sha256": "6bcd9d0d67e1c3bafd8c281f7406b068989fe078583823ee4b0906952df8f10f",
+   "bytes": 37841
+  },
+  {
+   "path": "src/pawdividend/static/demo_images/pet_01_bintang.png",
+   "sha256": "a645c40b5a7b0a3a501dffe4d580a23ef009d330e079aefdd1c8cb7bbb55ecaf",
+   "bytes": 4342
+  },
+  {
+   "path": "src/pawdividend/static/demo_images/pet_02_mochi.png",
+   "sha256": "42e4d128afdae34ef639041542b81d88e4f3c756c1e8c81169ba10204f95933e",
+   "bytes": 4239
+  },
+  {
+   "path": "src/pawdividend/static/demo_images/pet_03_kopi.png",
+   "sha256": "6fbf09a83f8ea26069ceacdacb076f8ae9354aa49934772d05abecff670e788e",
+   "bytes": 4309
+  },
+  {
+   "path": "src/pawdividend/static/demo_images/pet_04_kuih.png",
+   "sha256": "3e20b05561caac96cd8c64f9e92ef8dcff312f1a314e8974f1256141093c31c0",
+   "bytes": 4266
+  },
+  {
+   "path": "src/pawdividend/static/demo_images/pet_05_durian.png",
+   "sha256": "bf4a8fbca227a35e02254b8ac28dc5260bc98b770fb2e83d460f39f5e1472d47",
+   "bytes": 4376
+  },
+  {
+   "path": "src/pawdividend/static/demo_images/pet_06_santan.png",
+   "sha256": "bcad7392ff607c816efee4878208062cb5dcff4455c7befa5feb548b530be517",
+   "bytes": 4256
+  },
+  {
+   "path": "src/pawdividend/static/demo_images/pet_07_ciku.png",
+   "sha256": "b3298c6fc648df8a1d30270e4a4c50b73c608f280904888c82a4f52b7ed7df27",
+   "bytes": 4388
+  },
+  {
+   "path": "src/pawdividend/static/demo_images/pet_08_laksa.png",
+   "sha256": "f8f6d73b32aedeea07d3190f4ff2435c5cd95d1fc033d6ed999a1b6c12b3a846",
+   "bytes": 4290
+  },
+  {
+   "path": "src/pawdividend/static/demo_images/pet_09_teko.png",
+   "sha256": "89719467b8d8833fcd2338a0c31f350aa467269260eb9d96394e9ef964de72b0",
+   "bytes": 4272
+  },
+  {
+   "path": "src/pawdividend/static/demo_images/pet_10_pandan.png",
+   "sha256": "2bba02ce7793faab14eb918ac207959fb11a395a7a0ae89b008927894009fcbb",
+   "bytes": 4256
+  },
+  {
+   "path": "src/pawdividend/static/demo_images/pet_11_milo.png",
+   "sha256": "996b6a521ead9da1b89c1622bafb5ee90489adc60066dacc0f3bccb9f0116568",
+   "bytes": 4378
+  },
+  {
+   "path": "src/pawdividend/static/demo_images/pet_12_kaya.png",
+   "sha256": "1a6ba2bd634f3112b8ab92dbdd926c815f39120b83712921a42da4aa237de7cc",
+   "bytes": 4250
+  },
+  {
+   "path": "src/pawdividend/static/demo_images/pet_13_serai.png",
+   "sha256": "446e3d8c4b144ae6bdf6f4e76415a378423edbe21aa9b066b0fbb977c46bc2a1",
+   "bytes": 4351
+  },
+  {
+   "path": "src/pawdividend/static/demo_images/pet_14_halia.png",
+   "sha256": "21ffba8f14581e6bc64fb45ccf0d489ad2b0df70a93944d73132a757f4250693",
+   "bytes": 4262
+  },
+  {
+   "path": "src/pawdividend/static/demo_images/pet_15_rotiboy.png",
+   "sha256": "56d3a0c808052d87a4c6ac64df87bc4b356b49886023194afa386691d2d2b768",
+   "bytes": 4377
+  },
+  {
+   "path": "src/pawdividend/static/demo_images/pet_16_kelapa.png",
+   "sha256": "cd1c3067298a13ca12ad8cd667015f0b44393a6729b4e01b91bff0abb8a8a14d",
+   "bytes": 4264
+  },
+  {
+   "path": "src/pawdividend/static/icon-192.png",
+   "sha256": "ce3f28096df8f039679c59524408ac98973c7826b8ddd0d386e4559aee84b99e",
+   "bytes": 948
+  },
+  {
+   "path": "src/pawdividend/static/icon-512.png",
+   "sha256": "95f824b386a37950a6dca0aec46632485998e5ebf18bad4317c9300bb81ee5e7",
+   "bytes": 2912
+  },
+  {
+   "path": "src/pawdividend/static/index.html",
+   "sha256": "8e52aa1dae2e3bc1eb8ecb96e7aecc516aa06b347aaeae0d1c3b6abba4704832",
+   "bytes": 21924
+  },
+  {
+   "path": "src/pawdividend/static/manifest.json",
+   "sha256": "96972e07741b54c9a98ceb4edf3b7413ca80fbdc62c6c9c2f5f7aa9ac2762e31",
+   "bytes": 602
+  },
+  {
+   "path": "src/pawdividend/static/social-card.png",
+   "sha256": "12b2bbbbc3b59216f74fe1631ef0e079229248fbcc39c71d85745e4d73f4f46d",
+   "bytes": 51943
+  },
+  {
+   "path": "src/pawdividend/static/styles.css",
+   "sha256": "8ab5c656aed0083d6d80d0e391d57d2e90873b1921cb889ed5016cc73ea55cc0",
+   "bytes": 8436
+  },
+  {
+   "path": "src/pawdividend/static/sw.js",
+   "sha256": "1bc2d72ac02a50be4044cbdf27137174f9ddf06e095577bf4fabc6663f737433",
+   "bytes": 770
+  },
+  {
+   "path": "src/pawdividend/sustainability.py",
+   "sha256": "89f0f9ed9d2b345f6067cfb307f8d9c753b98678085a401a198520d7536e11d4",
+   "bytes": 6812
+  },
+  {
+   "path": "tests/test_data_integrity.py",
+   "sha256": "2280a2ce22ec33c344b588acce86b4a8baaa790b3bf4dc9441a3828ae1c893ed",
+   "bytes": 3020
+  },
+  {
+   "path": "tests/test_leakage_guards.py",
+   "sha256": "fc7ee45b4e18a6bd0fd99fad606e37dedb6033ffa8d661a5026d6d0bdfaf929f",
+   "bytes": 4854
+  },
+  {
+   "path": "tests/test_phase0b_integrity.py",
+   "sha256": "e664e894e6122be14094b8d2dfde7280d0403f4dd45b7774f1cadc56ac85154a",
+   "bytes": 5552
+  },
+  {
+   "path": "tests/test_phase1_sandbox.py",
+   "sha256": "f3cd339e5aa56d4c0cfd677554379154a8a4bc5f0a59e3f5209657c525e23228",
+   "bytes": 15342
+  },
+  {
+   "path": "tests/test_phase1_ui_e2e.py",
+   "sha256": "37a9f950861039ed9280d5779ee5cedcf680d132dd7567c3c8a05b0d557649a0",
+   "bytes": 817
+  },
+  {
+   "path": "tests/test_phase2b_regressions.py",
+   "sha256": "606d40c9796613bd68a049aa51075adefcd53451e787aa4dfda2c99025c1d4e3",
+   "bytes": 17482
+  },
+  {
+   "path": "tests/test_phase2b_science.py",
+   "sha256": "a10f23ae640699b307eebdada3d22359e52cf198008d250e27af72e2dd6b5237",
+   "bytes": 2399
+  },
+  {
+   "path": "tests/test_phase2c_admission.py",
+   "sha256": "24378e2ffc242b82d308c2bc7dea25a2864a390cc86a6e8340e21453cd1bdfdc",
+   "bytes": 4895
+  },
+  {
+   "path": "tests/test_phase2c_adoption_toolkit.py",
+   "sha256": "573a0f40ca5d26abf15aedc3386befe5a4d77ad768457736f2bb6cea52ac9337",
+   "bytes": 2234
+  },
+  {
+   "path": "tests/test_phase2c_advisory.py",
+   "sha256": "22b3df47b78e5ba57c88fc19d9dc24f4f88f9fd6328b5bd519769da0c0a7c40e",
+   "bytes": 5749
+  },
+  {
+   "path": "tests/test_phase2c_integration.py",
+   "sha256": "43c02282ff34b9215226a64afeeffeaf1a46c40020e46f3f29169eed9c369b0a",
+   "bytes": 4470
+  },
+  {
+   "path": "tests/test_phase2c_release_and_docs.py",
+   "sha256": "a000e0bdc75180ae5fe595a45cb1ae9793214083065a0900e7b863467a93a20d",
+   "bytes": 5403
+  },
+  {
+   "path": "tests/test_phase2c_sustainability.py",
+   "sha256": "0cc20b332d889eb354f0143d79ae3aeb16ec6e0ce318bd616c92de471a5ae324",
+   "bytes": 2662
+  },
+  {
+   "path": "tests/test_phase2c_web_standard.py",
+   "sha256": "45ff7ffe0a54a11fb0debc13235e36979b08013ee0282c4264a711bcb933f899",
+   "bytes": 6392
+  },
+  {
+   "path": "tests/test_reproducibility.py",
+   "sha256": "ad054289bfa7f7d7db7e08c8f4e0afe7db17e2cd970f85d0367c4092d1dc9592",
+   "bytes": 2425
+  },
+  {
+   "path": "uv.lock",
+   "sha256": "2a341f2ea8cdbab45b6f62ce4dcb1f1ee46a771492c1a708d9d5ba91c92384cf",
+   "bytes": 269080
+  }
+ ]
+}

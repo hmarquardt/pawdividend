@@ -1,12 +1,13 @@
 {
-  "generated_utc": "2026-12-17T16:57:09.255385+00:00",
+  "generated_utc": "2026-12-17T16:59:34.237872+00:00",
   "branch": "main",
-  "commit_count": 2,
+  "commit_count": 3,
   "commits": [
+    "d063ac7 Phase 2C: Adoption Toolkit, model card, Phase 2C findings and release-approval packet",
     "cdfd977 Record first-push manifest artifact (push still not authorized)",
     "fda336f Phase 2C: local release engineering for the PawDividend simulation-only sandbox"
   ],
-  "tracked_or_stageable_files": 253,
+  "tracked_or_stageable_files": 265,
   "ignored_paths": {
     "data/": true,
     "artifacts/private/": true,

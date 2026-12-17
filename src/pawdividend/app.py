@@ -558,8 +558,9 @@ def _workspace_app(target_db: Path, intel_service: IntelligenceService, privacy_
                 },
             },
             "evidence_disclaimer": (
-                "Phase 0B EXP-008 showed no statistically significant lift from donor-targeting ML vs fixed 1:1. "
-                "Scenario totals assume the stated matching uptake and sufficient approved needs. Actual donor response has not been measured."
+                "Earlier simulated experiment EXP-008 found no statistically significant gain from targeting donors by "
+                "model score compared with a fixed 1:1 rule. These totals assume the stated matching uptake and enough "
+                "approved needs; real donor response has not been measured because this is a simulation."
             ),
         }
 

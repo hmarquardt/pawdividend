@@ -1,5 +1,7 @@
 # Owner physical-device acceptance checklist (UX-03)
 
+**Phase 2D owner devices:** Google **Pixel 9a** (Android, Chrome; TalkBack for section C) and the **desktop browser** on the owner's machine (Chrome and/or Safari on macOS). Sections A–G below are written for those two devices; a second phone or browser is optional. Record which browser version you used on each.
+
 **Why this exists:** automated Chromium emulation and headless accessibility probes pass (44 px targets, no horizontal overflow, ARIA tabs, computed contrast), but no real device, screen reader or first-time user has used PawDividend. **No accessibility waiver is approved and no physical-device validation is claimed.** This checklist is the smallest useful manual acceptance. It targets the anticipated audience of roughly five judges/reviewers.
 
 Record: device, OS version, browser, tester initials, date, pass/fail, and a one-line note for anything surprising. A failure that blocks a core journey is a release blocker; cosmetic issues are recorded and accepted in writing by the owner.
@@ -10,7 +12,7 @@ Record: device, OS version, browser, tester initials, date, pass/fail, and a one
 2. Open the URL in a fresh browser profile so the workspace is empty.
 3. Keep one desktop browser open on the operator tab so you can approve needs during mobile tests.
 
-## A. Android Chrome (physical device, portrait)
+## A. Pixel 9a — Android Chrome (portrait)
 
 | # | Action | Expected | Pass/Fail |
 |---|---|---|---|
@@ -21,7 +23,7 @@ Record: device, OS version, browser, tester initials, date, pass/fail, and a one
 | A5 | Use the device Back gesture | Page does not lose the workspace; state is preserved or recoverable by reload | |
 | A6 | Tap **Export Ledger CSV** as operator | Text preview is readable; nothing is downloaded unexpectedly | |
 
-## B. macOS Safari (desktop)
+## B. Desktop browser (owner's machine — Chrome, and Safari if available)
 
 | # | Action | Expected | Pass/Fail |
 |---|---|---|---|
@@ -30,7 +32,7 @@ Record: device, OS version, browser, tester initials, date, pass/fail, and a one
 | B3 | Switch to operator and run reconciliation | `PASS` shows with separate MYR and USD lines | |
 | B4 | Resize window from wide to narrow | No overlap between header controls and tabs | |
 
-## C. VoiceOver (macOS Safari, then Android TalkBack if available)
+## C. Screen reader (TalkBack on the Pixel 9a; VoiceOver on desktop if available)
 
 | # | Action | Expected | Pass/Fail |
 |---|---|---|---|

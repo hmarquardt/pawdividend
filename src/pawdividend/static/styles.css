@@ -448,6 +448,11 @@ input, select, textarea {
   color: var(--primary);
 }
 
+/* The hidden attribute must win over component display rules (e.g. .btn). */
+[hidden] {
+  display: none !important;
+}
+
 .tab-panel[hidden] {
   display: none;
 }

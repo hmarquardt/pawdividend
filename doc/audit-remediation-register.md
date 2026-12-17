@@ -16,7 +16,7 @@ Independent Phase 2B-R reverification was accepted; Phase 2C performed local rem
 |---|---|---|
 | SEC-06 | **Remediated and verified** | Header middleware now wraps the workspace dispatcher: `tests/test_phase2c_web_standard.py::test_workspace_api_and_shell_carry_hardened_headers`; also adds `Permissions-Policy`, COOP/CORP, HSTS-on-HTTPS and `X-Robots-Tag` |
 | NEW-01 | **Resolved** | Same test; CSP and `X-Frame-Options: DENY` present on `/api/*` |
-| NEW-02 | **Resolved (referenced paths) / documented gap** | Stale paths corrected in this register; the restricted-data adoption isolation rerun and its artifact remain **not produced** and are recorded as an open evidence gap for SCI-01 |
+| NEW-02 | **Resolved by claim narrowing (Phase 2D)** | Stale paths corrected. The restricted-data isolated rerun was not produced and cannot be produced here (dataset absent); SCI-01 is closed by removing the strict-isolation claim from every active document and stating the limitation explicitly (see `research/phase-2d-ai-claims-for-judges.md`) |
 | NEW-03 | **Resolved** | `requirements-serving.txt` committed at the repository root and consumed by `scripts/30_build_release_artifact.py` and `scripts/33_generate_sbom.py` |
 | NEW-04 | **Resolved** | Historical notebook marked SUPERSEDED and wording corrected; `scripts/31_verify_release_candidate.py` fails on `falsif` in active documents |
 | NEW-05 | **Partially resolved** | An audited first commit and baseline tag now exist (`scripts/32_git_history_audit.py`); the pre-fix Phase 2A tree is still unrecoverable and no historical claim is fabricated |
@@ -196,6 +196,7 @@ New Phase 2C engineering deliverables (not audit findings): advisory comparator 
 - **Remaining Limitations:** Original Phase 0B JSON records remain historical snapshots and are disclosed alongside the strictly isolated rerun rather than overwritten.
 - **Publication-Blocking Status:** **Blocker** for strict-isolation submission claims.
 - **Phase 2B verification — Partially remediated.** Rare-category thresholds, encoder fitting and embedding-score fallback now derive from the relevant training arm. A synthetic test verifies invariant training features when held-out rows change. No fresh restricted competition comparison cohort or updated headline metric was produced.
+- **Phase 2D resolution — narrowed claim (no expanded research).** The restricted PetFinder.my files are not present in this repository, so the isolation rerun cannot be executed locally. The strict-isolation claim is withdrawn: no active document or submission text asserts it; Phase 0B metrics are reported only as historical snapshots with the limitation stated; the deployed comparator uses City of Austin data with its own audited split and never uses competition data. Recording: `research/phase-2d-ai-claims-for-judges.md`.
 
 
 ### `ML-01` (High) — Austin Test Overlap, Early Censoring, and Overclaimed Uncertainty

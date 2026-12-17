@@ -37,7 +37,7 @@ Runtime-only (no research stack): `pip install -r requirements-serving.txt`.
 | `doc/` | Product definition, ADR-0001/ADR-0002, regulatory compliance, financial invariants, receipts spec, privacy/retention, live-operation checklist, [deployment runbook](doc/deployment.md), [release allowlist](doc/release-allowlist.md), [integration guide](doc/integration-guide.md), [web-standard compliance](doc/web-project-standard-compliance.md), [physical-device checklist](doc/physical-device-acceptance-checklist.md), [contributor provenance](doc/contributor-provenance.md) |
 | `research/` | Hypothesis register, datasheets, licence registers, claims register, Austin protocol, competition verification, economics, proposed publishing entry |
 | `reports/` | Phase findings, independent audits and reverification, remediation register pointer, scorecards, release recommendation |
-| `scripts/` | Reproducible research (`01`–`18`), review harnesses (`19`–`25`), Phase 2C tools (`26`–`33`) |
+| `scripts/` | Reproducible research (`01`–`18`), review harnesses (`19`–`25`), Phase 2C tools (`26`–`33`), Phase 2D readiness tools (`35`–`37`) |
 | `artifacts/public/` | Aggregate JSON evidence (no restricted data) |
 | `artifacts/private/`, `data/` | Gitignored: restricted data, splits, linkage, ONNX |
 
@@ -46,14 +46,16 @@ Runtime-only (no research stack): `pip install -r requirements-serving.txt`.
 - **Phase 0A/0B research** — complete; leakage-audited splits and honest negative results on donor-targeting ML.
 - **Phase 1 sandbox, Phase 2B remediation, Phase 2B-R independent reverification** — local candidate accepted for review; every Critical/High financial and isolation finding holds under independent adversarial testing.
 - **Phase 2C** — local release engineering: licensing package, SBOM, WPS-01…WPS-28 compliance (`check-build --browser`: 0 errors), hardened headers, admission controls, advisory comparator integration, integration API, economics sensitivity, CI gate.
-- **Blocked:** public deployment, competition submission, live fundraising. See [reports/phase-2c-release-approval-packet.md](reports/phase-2c-release-approval-packet.md).
+- **Phase 2D** — product acceptance (four personas, targeted UX fixes, advisory comparator now visible in the UI), competition-requirements archive scaffolding, private-push readiness, hosting recommendation (Fly.io, ≈US$3–5/month), demo plan/storyboard, write-up draft, notebook verification procedure, Pixel 9a acceptance checklist.
+- **Blocked:** public deployment, competition submission, live fundraising. See [Phase 2C packet](reports/phase-2c-release-approval-packet.md) and [Phase 2D decision brief](reports/phase-2d-decision-brief.md).
 
 ## Key documents
 
 - [Phase 2C findings](reports/phase-2c-findings.md) · [Release approval packet](reports/phase-2c-release-approval-packet.md)
 - [Audit remediation register](doc/audit-remediation-register.md) · [Remaining blockers](reports/phase-2br-remaining-blockers.md)
 - [Competition verification](research/phase-2c-competition-verification.md) · [Compliance checklist](research/competition-compliance-checklist.md)
-- [Adoption toolkit](doc/adoption-toolkit/README.md) — practical guidance for organizations deploying PawDividend
+- [Adoption toolkit](doc/adoption-toolkit/README.md) — practical guidance for organizations deploying PawDividend, starting with the [deployment quickstart](doc/adoption-toolkit/00-deployment-quickstart.md)
+- [Phase 2D decision brief](reports/phase-2d-decision-brief.md) · [Owner checklist](reports/phase-2d-owner-checklist.md) · [Hosting recommendation](doc/hosting-recommendation.md) · [Provenance checklist](doc/provenance-confirmation-checklist.md) · [Write-up draft](reports/phase-2d-writeup-draft.md)
 
 ## Licence boundaries
 

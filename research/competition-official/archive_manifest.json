@@ -1,0 +1,41 @@
+{
+  "generated_at": "2026-12-17T17:16:23.901889+00:00",
+  "archive_dir": "research/competition-official",
+  "pages": {
+    "official-overview.html": {
+      "present": false,
+      "required_phrases": [
+        "submission",
+        "deadline"
+      ]
+    },
+    "official-submission-requirements.html": {
+      "present": false,
+      "required_phrases": [
+        "writeup",
+        "notebook",
+        "video"
+      ]
+    },
+    "official-data.html": {
+      "present": false,
+      "required_phrases": [
+        "data"
+      ]
+    },
+    "official-rules.html": {
+      "present": false,
+      "required_phrases": [
+        "eligib",
+        "team"
+      ]
+    },
+    "official-evaluation.html": {
+      "present": false,
+      "required_phrases": [
+        "criteria"
+      ]
+    }
+  },
+  "complete": false
+}
