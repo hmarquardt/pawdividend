@@ -9,6 +9,8 @@ from pawdividend.config import PROJECT_ROOT, STATIC_DIR
 
 DOCS = (
     "reports/phase-2d-product-acceptance.md",
+    "reports/phase-2d-findings.md",
+    "reports/phase-2d-decision-brief.md",
     "research/phase-2d-competition-requirements.md",
     "reports/phase-2d-demo-plan.md",
     "reports/phase-2d-demo-storyboard.md",

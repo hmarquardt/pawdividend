@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-17T16:56:24.480930+00:00",
+  "generated_utc": "2026-12-17T17:19:37.593604+00:00",
   "checks_total": 17,
   "checks_passed": 17,
   "results": [
@@ -9,8 +9,8 @@
       "evidence": {
         "overflow": false,
         "minHeight": 44,
-        "visibleControls": 33,
-        "labelledControls": 33,
+        "visibleControls": 32,
+        "labelledControls": 32,
         "tablist": 1,
         "tabs": 5,
         "tabpanels": 5,
@@ -26,7 +26,7 @@
           "Overlooked Senior & Regional Medical Fund (MYR Capped 1:1 + Reversion) [MYR]"
         ],
         "preview": "Personal gift RM 12.50. Estimated separate sponsor match RM 12.50. Availability is checked when you submit.",
-        "receipt_excerpt": "SIMULATED PROTOTYPE ACKNOWLEDGMENT \u2014 NOT A REGISTERED DONATION AND INVALID FOR TAX FILINGReceipt ID: RCPT-SIM-20261217-6DA7ED (MY Template)Personal Gift (Donor Receipt Total): RM 12.50Sponsor Matched Separately (NOT incl"
+        "receipt_excerpt": "SIMULATED PROTOTYPE ACKNOWLEDGMENT \u2014 NOT A REGISTERED DONATION AND INVALID FOR TAX FILINGReceipt ID: RCPT-SIM-20261217-3D1BE4 (MY Template)Personal Gift (Donor Receipt Total): RM 12.50Sponsor Matched Separately (NOT incl"
       }
     },
     {
@@ -52,7 +52,7 @@
           "org_penang_ind"
         ],
         "selected_animal": "Fictional Review Kucing",
-        "intel_preview": "Profile Created (anm_4b5cecc247fd459aa42c3435920040c4)Add a funding need for this profile below."
+        "intel_preview": "Profile saved: Fictional Review KucingNext: add the funding need in section 2. Needs stay hidden from donors until a charity operator approves them.Documented-care rules signal: 83% of a fully documen"
       }
     },
     {
@@ -95,7 +95,7 @@
       "check": "BROWSER-desktop.b independent browser process cannot see the mobile workspace",
       "passed": true,
       "evidence": {
-        "campaigns_excerpt": "Nov-Dec Closed Sabah/Penang Reversion Settlement Demo [expired_settled]Unused Pool: RM 0.00 \u2022 Held: RM 0.00 \u2022 Consent: YESUS Partner Preventive & Stomatitis Demo (No Auto-Reversion"
+        "campaigns_excerpt": "Nov-Dec Closed Sabah/Penang Reversion Settlement Demo \u2014 expired settledUnused Pool: RM 0.00 \u2022 Held: RM 0.00 \u2022 Consent: YESUS Partner Preventive & Stomatitis Demo (No Auto-Reversion"
       }
     },
     {
@@ -109,7 +109,7 @@
       "check": "BROWSER-desktop.d desktop reset clears only its own workspace",
       "passed": true,
       "evidence": {
-        "post_reset_campaign_list_excerpt": "Nov-Dec Closed Sabah/Penang Reversion Settlement Demo [expired_settled]Unused Pool: RM 0.00 \u2022 Held: RM 0.00 \u2022 Consent: Y"
+        "post_reset_campaign_list_excerpt": "Nov-Dec Closed Sabah/Penang Reversion Settlement Demo \u2014 expired settledUnused Pool: RM 0.00 \u2022 Held: RM 0.00 \u2022 Consent: Y"
       }
     },
     {
