@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-17T17:24:06.493640+00:00",
+  "generated_utc": "2026-12-17T18:00:40.588581+00:00",
   "checks_total": 63,
   "checks_passed": 63,
   "results": [
@@ -17,7 +17,7 @@
       "passed": true,
       "evidence": {
         "status": 400,
-        "detail": "Campaign not found: cmp_0d8522806fc141abb78d348d04e92417",
+        "detail": "Campaign not found: cmp_d6cb24f24eba4b13949c0618360961c3",
         "note": "The identifier is echoed only because the caller supplied it; no workspace data is returned."
       },
       "note": ""
@@ -36,8 +36,8 @@
       "check": "SEC-01.d separate SQLite databases",
       "passed": true,
       "evidence": {
-        "db_a": "/var/folders/c3/ldm9f34x49gbzf_2mx_4ws3r0000gn/T/tmpy7h2cyh2/pawdividend-ctrwysc0/d9d75451a982f43ad77c7d7d19c1ad59.db",
-        "db_b": "/var/folders/c3/ldm9f34x49gbzf_2mx_4ws3r0000gn/T/tmpy7h2cyh2/pawdividend-ctrwysc0/bdfecef2236a89a2df51ccecae85aa1f.db"
+        "db_a": "/var/folders/c3/ldm9f34x49gbzf_2mx_4ws3r0000gn/T/tmpcc6rq2hb/pawdividend-8bupuz7b/d35f39fb3669d08e9c1e0b1a343d8082.db",
+        "db_b": "/var/folders/c3/ldm9f34x49gbzf_2mx_4ws3r0000gn/T/tmpcc6rq2hb/pawdividend-8bupuz7b/4db2d82118060697ed3b78f5e704a142.db"
       },
       "note": ""
     },
@@ -369,7 +369,7 @@
             "n": 1
           }
         ],
-        "adjustment_id": "ADJ-SIM-20261217-EFCFEB",
+        "adjustment_id": "ADJ-SIM-20261217-E7004D",
         "donor_correction_gift_cents": -100,
         "supersedes_original": true
       },

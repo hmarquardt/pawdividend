@@ -29,10 +29,11 @@
   ],
   "publishing_mechanism": "Gated CI from hmarquardt/pawdividend main (validate job + manual workflow_dispatch deploy_production=true); no deploy target configured yet",
   "deployment_workflow": {
-    "platform": "to_be_decided",
+    "platform": "cloudflare_workers_python_spike (preferred, not deployed; standalone sqlite default; see doc/cloudflare-compatibility-spike.md)",
     "workflow_path": ".github/workflows/ci.yml",
     "gate": "PAWDIVIDEND_DEPLOY_ENABLED=false; manual dispatch with deploy_production=true on main after validate",
-    "target": "pawdividend"
+    "target": "pawdividend",
+    "fallback_platform": "cloudflare_containers (existing Dockerfile) or standalone FastAPI+SQLite"
   },
   "approval_requirements": "Owner release approval packet signed; contributor rights confirmed; authoritative competition rules read; physical-device checklist recorded",
   "analytics": {

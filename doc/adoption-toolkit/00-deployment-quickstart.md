@@ -27,6 +27,7 @@ The page opens as a **donor**. Use **Active Role** (top right) to act as sponsor
 | `PAWDIVIDEND_MAX_SESSIONS` / `..._PER_CLIENT` | `24` / `3` | You expect more than a handful of concurrent visitors |
 | `PAWDIVIDEND_SESSION_TTL_SECONDS` | `1800` | You want idle workspaces recycled sooner or later |
 | `PAWDIVIDEND_ANALYTICS_SITE_ID` | unset | You have registered an analytics site; leave unset to stay inert |
+| `PAWDIVIDEND_STORAGE_BACKEND` | `sqlite` | Almost always leave it. `cloudflare_do_emulator` is a test harness for the Durable Object adapter; see `doc/data-portability.md` |
 
 **Never** set `PAWDIVIDEND_LIVE_MODE=1`: the application refuses to start in live mode by design.
 
@@ -40,6 +41,8 @@ docker run --rm -p 8000:8000 -e PAWDIVIDEND_SECURE_COOKIES=0 pawdividend
 ```
 
 For a public pilot, follow `doc/hosting-recommendation.md`: one small host ≈ US$3–5/month, TLS at the proxy, no database service, no volume. Sandbox workspaces are temporary and disappear on restart — that is intended.
+
+**Moving data in or out.** Workspaces are disposable, but nothing is locked to one provider: export and restore a workspace (SQL bundle, or the per-object Cloudflare export) with verification of record counts, currency balances and reconciliation — procedure in `doc/data-portability.md`. The preferred hosted path is Cloudflare Python Workers (`doc/cloudflare-compatibility-spike.md`, `deploy/cloudflare/`); the container/host path in `doc/hosting-recommendation.md` remains a supported fallback.
 
 ## 4. What to check before inviting anyone
 

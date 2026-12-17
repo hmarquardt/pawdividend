@@ -1,0 +1,24 @@
+// Cloudflare Python Worker spike configuration for PawDividend - NOT deployed.
+// Cloudflare CLI 1.0 (Dec 8, 2026) migrates wrangler.jsonc to cloudflare.config.ts;
+// wrangler 4.x still reads this file. See doc/cloudflare-compatibility-spike.md.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pawdividend",
+  "main": "worker.py",
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": ["python_workers"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "../../dist",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "WORKSPACE", "class_name": "WorkspaceDurableObject" }]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["WorkspaceDurableObject"] }
+  ],
+  "observability": { "enabled": true }
+}

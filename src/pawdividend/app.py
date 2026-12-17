@@ -58,6 +58,13 @@ from pawdividend.ledger import (
 )
 from pawdividend.payment_adapter import SimulatedPaymentAdapter
 from pawdividend.privacy import AuthorizationError, PrivacyService, PrivacyViolationError
+from pawdividend.storage import (
+    DurableObjectSqlAdapter,
+    DurableObjectSqlEmulator,
+    SqliteTransactionAdapter,
+    make_lock,
+    resolve_storage_backend,
+)
 from pawdividend.receipts import ReceiptService
 from pawdividend.sandbox import SandboxWorkspaces
 from pawdividend.sustainability import sustainability_model
@@ -263,9 +270,16 @@ def create_app(
     session_ttl_seconds: int = DEFAULT_SESSION_TTL_SECONDS, max_sessions: int = 24,
     max_sessions_per_client: int = 3, creations_per_client_per_minute: int = 6,
     secure_cookie: bool = False, trust_forwarded_for: bool = False,
+    storage_backend: str | None = None,
 ) -> FastAPI:
-    """Create a local sandbox. An optional path supplies a parent for disposable databases."""
+    """Create a local sandbox. An optional path supplies a parent for disposable databases.
+
+    ``storage_backend`` defaults to ``sqlite`` (the standalone reference deployment).
+    ``cloudflare_do_emulator`` runs each workspace through the Durable Object SQL
+    adapter against an in-process emulator; see doc/cloudflare-compatibility-spike.md.
+    """
     assert_sandbox_only("sandbox")
+    backend = resolve_storage_backend(storage_backend)
     parent = Path(db_path).parent if db_path is not None else None
     if parent is not None:
         parent.mkdir(parents=True, exist_ok=True)
@@ -357,8 +371,25 @@ def create_app(
         return {"status": "ok", "mode": "sandbox_simulated_only",
                 "live_fundraising_enabled": LIVE_FUNDRAISING_ENABLED, "watermark": PROTOTYPE_WATERMARK}
 
+    seed_statements: list[str] | None = None
+    if backend == "cloudflare_do_emulator":
+        seed_reader = SqliteTransactionAdapter.open(seed)
+        try:
+            seed_statements = seed_reader.dump_statements()
+        finally:
+            seed_reader.close()
+
+    def build_workspace(db: Path) -> FastAPI:
+        if backend == "sqlite":
+            return _workspace_app(db, intelligence, privacy)
+        return _workspace_app(
+            db, intelligence, privacy,
+            storage=DurableObjectSqlAdapter(DurableObjectSqlEmulator()),
+            seed_statements=seed_statements,
+        )
+
     gate = SandboxWorkspaces(
-        app.router, seed_path=seed, build_app=lambda db: _workspace_app(db, intelligence, privacy),
+        app.router, seed_path=seed, build_app=build_workspace,
         clock=session_clock, ttl_seconds=session_ttl_seconds, max_sessions=max_sessions,
         max_sessions_per_client=max_sessions_per_client,
         creations_per_client_per_minute=creations_per_client_per_minute,
@@ -414,9 +445,23 @@ def advisory_comparator() -> AdoptionOutcomeComparator:
     return _ADVISORY_COMPARATOR
 
 
-def _workspace_app(target_db: Path, intel_service: IntelligenceService, privacy_service: PrivacyService) -> FastAPI:
-    conn = connect_db(target_db)
-    lock = threading.RLock()
+def _workspace_app(
+    target_db: Path, intel_service: IntelligenceService, privacy_service: PrivacyService,
+    *, storage: Any = None, seed_statements: list[str] | None = None,
+) -> FastAPI:
+    """Build one workspace app over the storage port.
+
+    Default: standalone SQLite file. Spike: a caller-supplied adapter (Durable Object
+    SQL) seeded from portable statements instead of a copied database file.
+    """
+    if storage is None:
+        conn: Any = SqliteTransactionAdapter.open(target_db)
+    else:
+        conn = storage
+        if seed_statements:
+            conn.executescript(seed_statements)
+            conn.commit()
+    lock = make_lock()
     admin_service = CharityAdminService(conn, lock)
     receipt_service = ReceiptService(conn, lock)
     ledger = AccountingLedger(conn, lock, SimulatedPaymentAdapter(mode="sandbox"), receipt_service)
@@ -458,7 +503,7 @@ def _workspace_app(target_db: Path, intel_service: IntelligenceService, privacy_
             return HTTPException(status_code=423, detail=str(exc))
         if isinstance(exc, (PrivacyViolationError, OrganizationComplianceError, ValueError)):
             return HTTPException(status_code=400, detail=str(exc))
-        if isinstance(exc, sqlite3.IntegrityError) and "workspace quota" in str(exc):
+        if (isinstance(exc, sqlite3.IntegrityError) or getattr(exc, "integrity", False)) and "workspace quota" in str(exc):
             return HTTPException(status_code=429, detail="This workspace has reached its record limit.")
         logger.error("Internal sandbox request error (%s)", type(exc).__name__)
         return HTTPException(status_code=500, detail="The sandbox could not complete that request.")

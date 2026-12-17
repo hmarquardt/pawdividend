@@ -38,8 +38,8 @@ FORBIDDEN_SUFFIXES = (
 )
 SERVER_MODULES = (
     "__init__", "advisory", "allocation_research", "app", "charity_admin", "config", "db",
-    "demo_data", "eligibility", "intelligence", "ledger", "payment_adapter", "privacy",
-    "receipts", "reconciliation", "sandbox", "sustainability",
+    "demo_data", "eligibility", "intelligence", "ledger", "payment_adapter", "portability",
+    "privacy", "receipts", "reconciliation", "sandbox", "storage", "sustainability",
 )
 SHARED_MODULES = ("aifurgood/__init__.py", "aifurgood/config.py", "aifurgood/governance.py")
 STATIC_FILES = (

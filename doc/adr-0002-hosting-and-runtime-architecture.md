@@ -2,6 +2,13 @@
 
 **Status:** Proposed (Phase 2C, not deployed). Companion to the Phase 1 `architecture-decision-record.md`.
 
+## Phase 2E addendum — preferred host supersession and storage port (2026-12-17)
+
+- **Cloudflare is now the preferred hosted path for `pawdividend.elasticbanana.com`, superseding Fly.io**, pending an authorised deployment phase: a Python Worker running FastAPI through the Workers ASGI adapter with one SQLite-backed Durable Object per browser workspace. Evaluation, verified facts, limitations and open blockers: `doc/cloudflare-compatibility-spike.md`. Fly.io (`fly.toml`) remains as fallback; D1 was rejected for per-workspace isolation and interactive ledger transactions; Cloudflare Containers is the contingency.
+- **Option A (standalone FastAPI + SQLite) is preserved unchanged as the reference and the default deployment.** `PAWDIVIDEND_STORAGE_BACKEND=sqlite` needs nothing from Cloudflare.
+- **Storage is isolated behind a port.** `src/pawdividend/storage.py` defines transaction adapters (`SqliteTransactionAdapter`, `DurableObjectSqlAdapter`) and `make_lock()`; business logic in `ledger.py`, `receipts.py`, `charity_admin.py`, `app.py` talks only to `execute/executemany/executescript/cursor/commit/rollback/close` and the `with lock, conn:` context. Provider-specific concerns (connection, PRAGMAs, transaction-control statements, error types, locks) stay inside the adapters.
+- **Migration and export** follow `doc/data-portability.md`: workspace export/restore with record-count, currency-balance and reconciliation verification (`src/pawdividend/portability.py`, `scripts/38_export_restore_roundtrip.py`), and the per-object Cloudflare export (`cf durable-objects export`, beta; live verification deferred to deployment).
+
 ## Context
 
 PawDividend is a FastAPI + SQLite WAL application serving one isolated, disposable *workspace* per browser session (a copied SQLite database per capability, one in-process lock per workspace, body cap, per-workspace rate limits and admission bounds). It must be available through judging, cost almost nothing, be trivially reproducible, and never expose restricted data or weights. Expected public audience: a small number of judges/reviewers — the owner direction anticipates as few as five simultaneous users.

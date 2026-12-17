@@ -1,10 +1,24 @@
-# Hosting recommendation for `pawdividend.elasticbanana.com` (Phase 2D)
+# Hosting recommendation for `pawdividend.elasticbanana.com`
+
+> **Phase 2E update — the Fly.io recommendation below is SUPERSEDED.** The preferred host is now **Cloudflare Python Workers + SQLite-backed Durable Objects**, evaluated in `doc/cloudflare-compatibility-spike.md`, using the existing Elastic Banana Cloudflare account and `elasticbanana.com` zone via `deploy/cloudflare/`. Export/restore and the Cloudflare object-export procedure: `doc/data-portability.md`.
+>
+> The **standalone FastAPI + SQLite deployment stays the reference and the default** (`requirements-serving.txt`, `Dockerfile`, `PAWDIVIDEND_STORAGE_BACKEND=sqlite`). The Fly.io section below is kept only as a fallback if the Workers blockers cannot be closed.
+
+## Phase 2E — preferred host (Cloudflare), not deployed
+
+- **Shape:** one Python Worker serving FastAPI through the Workers ASGI adapter; each browser workspace is one SQLite-backed Durable Object (session token → `WORKSPACE.getByName(token)`); static files via Workers Static Assets; storage reached only through `DurableObjectSqlAdapter` (`src/pawdividend/storage.py`). No TypeScript rewrite. 
+- **Infrastructure reused:** the Elastic Banana Cloudflare account and zone; existing `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID` convention; Worker name `pawdividend` does not collide with `elasticbanana` or `elasticbanana-preview`.
+- **Cost estimate:** Workers paid plan US$5/month plus Durable Object SQLite usage (requests, row reads/writes, storage). For ~5 concurrent judges the demo should sit at or near the plan minimum. Not a quote; nothing purchased.
+- **Open blockers before deployment:** contact-encryption (`cryptography`) import in Workers, static/index rendering without a filesystem, admission counters, and real-DO transaction/PRAGMA behaviour — details in `doc/cloudflare-compatibility-spike.md` §Concrete compatibility findings. **Cloudflare Containers** is the fallback (runs the existing `Dockerfile` unchanged); **D1** was evaluated and not chosen.
+- **Data portability:** `doc/data-portability.md` (per-object `cf durable-objects export`, freshness, beta status, restore and verification).
+
+---
+
+## Superseded Phase 2D recommendation (Fly.io fallback)
 
 **Nothing has been deployed. No expense has been incurred.** This recommendation follows `doc/adr-0002-hosting-and-runtime-architecture.md` (Option A: one `uvicorn` process, SQLite workspaces on local disk, TLS terminated by a proxy). It is sized for **about five concurrent judges over a demonstration lifetime of roughly 6–10 weeks**, not for production traffic.
 
-## Recommendation
-
-**Fly.io, one `shared-cpu-1x` machine with 512 MB RAM in Singapore (`sin`), built from the repository `Dockerfile` and configured by `fly.toml`.**
+**Fly.io (fallback only since Phase 2E), one `shared-cpu-1x` machine with 512 MB RAM in Singapore (`sin`), built from the repository `Dockerfile` and configured by `fly.toml`.**
 
 Why this one:
 

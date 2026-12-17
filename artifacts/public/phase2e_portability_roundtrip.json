@@ -1,0 +1,112 @@
+{
+ "generated_at": "2026-12-17T17:55:04.897867+00:00",
+ "schema": "pawdividend.workspace_portability.v1",
+ "source_backend": "cloudflare_durable_object",
+ "emulator_statements_executed": 236,
+ "statement_count": 169,
+ "export_fingerprint": {
+  "record_counts": {
+   "users": 6,
+   "organizations": 5,
+   "animals": 19,
+   "funding_needs": 21,
+   "campaigns": 3,
+   "contributions": 7,
+   "match_reservations": 6,
+   "ledger_entries": 37,
+   "receipts": 9,
+   "audit_log": 37
+  },
+  "ledger_bucket_net_cents": {
+   "MYR": {
+    "charitable_restricted": 220000,
+    "platform_operating": 9250,
+    "sponsor_match_pool": 0
+   },
+   "USD": {
+    "charitable_restricted": 20000,
+    "platform_operating": 0,
+    "sponsor_match_pool": 30000
+   }
+  },
+  "reconciliation": {
+   "reconciled_exact": true,
+   "invariant_zero_overspend": true,
+   "invariant_charitable_net_matches_needs": true,
+   "overspend_violations": 0,
+   "need_overfund_violations": 0,
+   "issues": 0
+  }
+ },
+ "restored_fingerprint": {
+  "record_counts": {
+   "users": 6,
+   "organizations": 5,
+   "animals": 19,
+   "funding_needs": 21,
+   "campaigns": 3,
+   "contributions": 7,
+   "match_reservations": 6,
+   "ledger_entries": 37,
+   "receipts": 9,
+   "audit_log": 37
+  },
+  "ledger_bucket_net_cents": {
+   "MYR": {
+    "charitable_restricted": 220000,
+    "platform_operating": 9250,
+    "sponsor_match_pool": 0
+   },
+   "USD": {
+    "charitable_restricted": 20000,
+    "platform_operating": 0,
+    "sponsor_match_pool": 30000
+   }
+  },
+  "reconciliation": {
+   "reconciled_exact": true,
+   "invariant_zero_overspend": true,
+   "invariant_charitable_net_matches_needs": true,
+   "overspend_violations": 0,
+   "need_overfund_violations": 0,
+   "issues": 0
+  }
+ },
+ "verification": {
+  "passed": true,
+  "mismatches": [],
+  "tables_compared": 10,
+  "currencies_compared": 2
+ },
+ "fingerprint_matches_http_restore": true,
+ "activity": [
+  {
+   "step": "contribution",
+   "status": 200,
+   "contribution_id": "cnt_f703e7a60f404464b6d8468f7465fc9a",
+   "matched_cents": 5000
+  },
+  {
+   "step": "animal_create",
+   "status": 200,
+   "advisory_available": true
+  },
+  {
+   "step": "early_close_settle",
+   "status": 200,
+   "campaign_status": "expired_settled",
+   "reversion_grants": 3
+  },
+  {
+   "step": "reconcile_before_export",
+   "reconciled_exact": true
+  },
+  {
+   "step": "reconcile_after_restore",
+   "reconciled_exact": true,
+   "invariant_zero_overspend": true,
+   "invariant_charitable_net_matches_needs": true
+  }
+ ],
+ "simulated_only": true
+}

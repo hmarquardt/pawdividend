@@ -7,6 +7,8 @@ production code or candidate artifacts; writes only a review evidence JSON.
 from __future__ import annotations
 
 import sqlite3
+
+from pawdividend.storage import StorageError as _StorageError
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
@@ -801,7 +803,12 @@ def receipts_and_regulatory_locks() -> None:
                             (value, receipt_obj["id"]),
                         )
                     constraint_errors[column] = "accepted"
-                except sqlite3.IntegrityError as exc:
+                except Exception as exc:  # Phase 2E: adapters raise StorageError(integrity=True)
+                    is_integrity = isinstance(exc, sqlite3.IntegrityError) or (
+                        isinstance(exc, _StorageError) and exc.integrity
+                    )
+                    if not is_integrity:
+                        raise
                     constraint_errors[column] = str(exc)
             record(
                 "REG-01.b database constrains tax and official receipt flags to zero",

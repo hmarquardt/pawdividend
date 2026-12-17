@@ -41,9 +41,18 @@ python ~/elasticbanana/tools/web_standard_check.py check-build \
 | G6 competition | Authoritative Kaggle rules supplied and read; eligibility confirmed | **Blocked** – documents not yet supplied |
 | G7 release decision | Owner signs the approval packet | **Blocked** |
 
+## Storage backend and data portability
+
+PawDividend runs on the standalone FastAPI + SQLite path by default and needs nothing from any cloud provider.
+
+- `PAWDIVIDEND_STORAGE_BACKEND` selects the workspace storage adapter (`src/pawdividend/storage.py`): `sqlite` (default, one SQLite file per workspace) or `cloudflare_do_emulator` (the Durable Object SQL adapter against the local emulator, used to prove the adapter against the full suite).
+- **Cloudflare is the preferred host once the deployment phase is authorised** — Python Worker + FastAPI ASGI + one SQLite-backed Durable Object per workspace; see `doc/cloudflare-compatibility-spike.md` and `deploy/cloudflare/`. It is not deployed.
+- **Export, restore and provider migration procedure:** `doc/data-portability.md`. In short: a workspace leaves through the storage port as a portable SQL bundle (verified by record counts, per-currency ledger balances and ledger reconciliation via `scripts/38_export_restore_roundtrip.py`), or from Cloudflare as a per-object `cf durable-objects export` archive (beta; live test deferred to deployment). Either form restores into the standalone SQLite deployment without code changes.
+- Before any restore or migration, record the fingerprint (`pawdividend.portability.workspace_fingerprint`) and compare after restore; reconciliation must still read `reconciled_exact: true`.
+
 ## Environment variables
 
-See `.env.example`. All are optional locally. `PAWDIVIDEND_LIVE_MODE=1` aborts startup by design; never set it.
+See `.env.example`. All are optional locally. `PAWDIVIDEND_LIVE_MODE=1` aborts startup by design; never set it. `PAWDIVIDEND_STORAGE_BACKEND` is documented above.
 
 ## Gated CI deployment plan
 

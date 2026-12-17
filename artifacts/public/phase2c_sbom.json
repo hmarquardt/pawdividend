@@ -3,7 +3,7 @@
  "specVersion": "1.5",
  "version": 1,
  "metadata": {
-  "timestamp": "2026-12-17T17:19:25.150395+00:00",
+  "timestamp": "2026-12-17T18:00:53.495602+00:00",
   "component": {
    "type": "application",
    "name": "pawdividend",
@@ -305,7 +305,7 @@
    },
    {
     "path": "src/pawdividend/app.py",
-    "sha256": "37f57ba7d105d3f78401a72d1a767dee24d7e0838792bf35f995b5a0c0d18a8c"
+    "sha256": "f0f0e56f44b47483b273016eb870fee3ccbba34db33dab964cc3d5985e78193b"
    },
    {
     "path": "src/pawdividend/charity_admin.py",
@@ -340,6 +340,10 @@
     "sha256": "fb03426f48102e22cc6c0162a676e8505dc0f5493ba01d55218c567a11856243"
    },
    {
+    "path": "src/pawdividend/portability.py",
+    "sha256": "395c7c855639bb1e7be756433f3b8994a322b4977729d838bd12e17e034d2aba"
+   },
+   {
     "path": "src/pawdividend/privacy.py",
     "sha256": "f061f7c4c20b227face013ba0ef742506819befc8c050cfad42ce4099cab004e"
    },
@@ -354,6 +358,10 @@
    {
     "path": "src/pawdividend/sandbox.py",
     "sha256": "494d8f714966bcb6db9339092e06d981cb9669cbb90fb8b777ec7053ba1a2457"
+   },
+   {
+    "path": "src/pawdividend/storage.py",
+    "sha256": "87c47ff3cffda64a47259c9119a0522eeb977c41c3bfc1f8d61ae512e74106ae"
    },
    {
     "path": "src/pawdividend/sustainability.py",

@@ -1,0 +1,46 @@
+{
+ "generated_at": "2026-12-17T18:00:53.424833+00:00",
+ "purpose": "Phase 2E storage-port spike: existing suites run through the Durable Object SQL adapter (emulated surface)",
+ "backend": "cloudflare_do_emulator",
+ "adapter": "pawdividend.storage.DurableObjectSqlAdapter",
+ "emulator": "pawdividend.storage.DurableObjectSqlEmulator",
+ "regression_suite": {
+  "command": "PAWDIVIDEND_STORAGE_BACKEND=cloudflare_do_emulator python -m pytest -q",
+  "passed": 108,
+  "failed": 0,
+  "also_default_sqlite_backend": {
+   "command": "python -m pytest -q",
+   "passed": 108,
+   "failed": 0
+  }
+ },
+ "adversarial_harness": {
+  "checks_passed": 63,
+  "checks_total": 63
+ },
+ "browser_harness": {
+  "checks_passed": 17,
+  "checks_total": 17
+ },
+ "portability_roundtrip": {
+  "verification": {
+   "passed": true,
+   "mismatches": [],
+   "tables_compared": 10,
+   "currencies_compared": 2
+  },
+  "reconciliation": {
+   "reconciled_exact": true,
+   "invariant_zero_overspend": true,
+   "invariant_charitable_net_matches_needs": true,
+   "overspend_violations": 0,
+   "need_overfund_violations": 0,
+   "issues": 0
+  }
+ },
+ "not_verified_live": [
+  "pywrangler dev on a real Python Worker runtime",
+  "ctx.storage.sql pragma/foreign-key/trigger and transactionSync behaviour",
+  "cf durable-objects export (beta) against a real Durable Object"
+ ]
+}
