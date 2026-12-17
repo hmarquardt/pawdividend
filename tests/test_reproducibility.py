@@ -50,7 +50,9 @@ def test_git_isolation_and_gitignore_protections() -> None:
         text=True,
         check=True,
     )
-    assert remote_res.stdout.strip() == ""
+    remotes = [ln for ln in remote_res.stdout.splitlines() if ln.strip()]
+    # Phase 3: the owner authorised the initial private push; only the approved repository may be configured.
+    assert all("hmarquardt/pawdividend" in ln for ln in remotes), remotes
 
     protected_paths = [
         "data/petfinder-adoption-prediction/train/train.csv",

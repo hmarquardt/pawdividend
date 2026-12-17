@@ -82,11 +82,13 @@ def test_deployment_skeletons_are_safe_and_not_deployed():
     assert "artifacts/private" in ignore and "data" in ignore
 
 
-def test_competition_archive_and_push_manifest_stay_unapproved():
+def test_competition_archive_stays_incomplete_and_push_matches_recorded_confirmation():
     archive = json.loads((PROJECT_ROOT / "research/competition-official/archive_manifest.json").read_text())
     assert archive["complete"] is False
     push = json.loads((PROJECT_ROOT / "artifacts/public/phase2d_private_push_manifest.json").read_text())
-    assert push["push_authorized"] is False
+    provenance = (PROJECT_ROOT / "doc/contributor-provenance.md").read_text()
+    # Phase 3: push authorisation is only valid alongside the recorded owner confirmation.
+    assert push["push_authorized"] is bool("## Recorded confirmation" in provenance)
 
 
 def test_journey_review_evidence_saved():

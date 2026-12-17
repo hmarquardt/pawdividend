@@ -1,8 +1,12 @@
 {
-  "generated_utc": "2026-12-17T18:23:42.142948+00:00",
+  "generated_utc": "2026-12-17T21:38:03.552000+00:00",
   "branch": "main",
-  "commit_count": 19,
+  "commit_count": 23,
   "commits": [
+    "7b7f55f Record final Phase 3 deployment identifiers and live validation (25/25 on final version)",
+    "2fb78dc Phase 3: deploy PawDividend to pawdividend.elasticbanana.com on Cloudflare Python Workers",
+    "4f7be08 Record owner provenance confirmation and authorize private push",
+    "6520ef4 Refresh git history audit (Phase 2F)",
     "6640302 Refresh private push manifest (Phase 2F)",
     "ff46ec7 Phase 2F: validate the app on the real local Workers runtime (pywrangler/workerd)",
     "13b93a2 Refresh git history audit (Phase 2E final)",
@@ -18,12 +22,9 @@
     "68fac4a Refresh git history audit after Phase 2D commits",
     "aaec6b1 Make private push manifest commit-independent",
     "d1ae8a9 Exclude push manifest from its own file list so it is reproducible",
-    "8732566 Phase 2D: product acceptance, demonstration and submission readiness",
-    "d063ac7 Phase 2C: Adoption Toolkit, model card, Phase 2C findings and release-approval packet",
-    "cdfd977 Record first-push manifest artifact (push still not authorized)",
-    "fda336f Phase 2C: local release engineering for the PawDividend simulation-only sandbox"
+    "8732566 Phase 2D: product acceptance, demonstration and submission readiness"
   ],
-  "tracked_or_stageable_files": 335,
+  "tracked_or_stageable_files": 340,
   "ignored_paths": {
     "data/": true,
     "artifacts/private/": true,
