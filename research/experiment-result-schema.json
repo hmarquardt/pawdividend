@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aifurgood.local/schemas/experiment-result-schema.json",
+  "title": "AI Fur Good Experiment Result Record",
+  "description": "Schema for reproducible Phase 0B+ baseline and candidate experiment logs.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "experiment_id",
+    "hypothesis_id",
+    "timestamp_utc",
+    "seed",
+    "dataset_id",
+    "dataset_checksum_sha256",
+    "split_strategy",
+    "model_family",
+    "evidence_type",
+    "publishability",
+    "leakage_checks_passed",
+    "metrics",
+    "resource_usage"
+  ],
+  "properties": {
+    "experiment_id": {
+      "type": "string",
+      "pattern": "^EXP-\\d{3}(?:-[A-Za-z0-9_]+)?$"
+    },
+    "hypothesis_id": {
+      "type": "string",
+      "pattern": "^H[1-9]\\d*$"
+    },
+    "timestamp_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "dataset_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dataset_checksum_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "split_strategy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model_family": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence_type": {
+      "type": "string",
+      "enum": ["observed", "derived", "estimated", "synthetic"]
+    },
+    "publishability": {
+      "type": "string",
+      "enum": ["public_aggregate", "private_local"]
+    },
+    "leakage_checks_passed": {
+      "type": "boolean"
+    },
+    "metrics": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": ["number", "string", "boolean", "null", "object", "array"]
+      }
+    },
+    "uncertainty": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "resource_usage": {
+      "type": "object",
+      "required": ["wall_seconds", "peak_rss_mb"],
+      "properties": {
+        "wall_seconds": { "type": "number", "minimum": 0 },
+        "peak_rss_mb": { "type": "number", "minimum": 0 },
+        "cpu_threads": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "datasets": [
+    {
+      "acquired_utc": "2026-12-17T13:11:33.643623+00:00",
+      "authoritative_repository": "Harvard Dataverse",
+      "dataset_id": "karlan_list_2007",
+      "files": [
+        {
+          "dataverse_file_id": 2507132,
+          "dataverse_unf": "UNF:5:C63Hp69Cn88CkFCoOA0N/w==",
+          "filename": "AER merged.dta",
+          "md5": "b593034c5509bf14601ea3d8446a4850",
+          "path": "data/external/karlan_list_2007/AER merged.dta",
+          "sha256": "7d13b9c4394c567a663c9eed27e1212204b65fe284f64edc772d7f61bdb330b5",
+          "size_bytes": 5367918,
+          "size_verified_against_dataverse": true,
+          "source_url": "https://raw.githubusercontent.com/gsbDBI/ExperimentData/master/Charitable/RawData/AER%20merged.dta"
+        }
+      ],
+      "license": "CC0 1.0",
+      "license_spdx": "CC0-1.0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0",
+      "persistent_id": "doi:10.7910/DVN/27853",
+      "provenance_note": "License (CC0-1.0) and originalFileSize (5,367,918 bytes) verified against Harvard Dataverse API doi:10.7910/DVN/27853. Direct Dataverse API download requires interactive guestbookID 80 and openICPSR doi:10.3886/E113224V1 requires login; therefore the exact size-matched unmodified CC0 Stata file AER merged.dta was acquired from Stanford GSB's public gsbDBI/ExperimentData mirror.",
+      "title": "Replication data for: Does Price Matter in Charitable Giving? Evidence from a Large-Scale Natural Field Experiment"
+    },
+    {
+      "acquired_utc": "2026-12-17T13:11:34.739713+00:00",
+      "dataset_id": "austin_animal_center_2013_2025",
+      "files": [
+        {
+          "actual_csv_row_count": 173812,
+          "expected_soda_row_count": 173812,
+          "filename": "aac_intakes_2013_2025.csv",
+          "license_id": "PUBLIC_DOMAIN",
+          "md5": "6cb54b951b7fe94ac78a029cca0598d8",
+          "metadata_url": "https://data.austintexas.gov/api/views/wter-evkm.json",
+          "path": "data/external/austin_animal_center/aac_intakes_2013_2025.csv",
+          "resource_id": "wter-evkm",
+          "sha256": "51c698410c2f8d45dc1e137d1349178c458064d05495f83fb4faa0d19f31a879",
+          "size_bytes": 32329902,
+          "socrata_name": "Austin Animal Center Intakes (10/01/2013 to 05/05/2025)",
+          "source_url": "https://data.austintexas.gov/resource/wter-evkm.csv"
+        },
+        {
+          "actual_csv_row_count": 173775,
+          "expected_soda_row_count": 173775,
+          "filename": "aac_outcomes_2013_2025.csv",
+          "license_id": "PUBLIC_DOMAIN",
+          "md5": "9098125ac5fa280306d1cf3956ae6da5",
+          "metadata_url": "https://data.austintexas.gov/api/views/9t4d-g238.json",
+          "path": "data/external/austin_animal_center/aac_outcomes_2013_2025.csv",
+          "resource_id": "9t4d-g238",
+          "sha256": "6c4d797df937e0aa51e0857589f5b64fa1fae645f31e3a662e10d2ee644a6c6e",
+          "size_bytes": 25221481,
+          "socrata_name": "Austin Animal Center Outcomes (10/01/2013 to 05/05/2025)",
+          "source_url": "https://data.austintexas.gov/resource/9t4d-g238.csv"
+        }
+      ],
+      "license": "Public Domain",
+      "license_spdx": "PUBLIC_DOMAIN",
+      "provenance_note": "Acquired via paginated Socrata SODA /resource/{id}.csv endpoint ordered by :id after /api/views/{id}/rows.csv returned HTTP 410 Gone (deprecated Dec 2026).",
+      "source_repository": "City of Austin Open Data Portal (data.austintexas.gov)",
+      "title": "Austin Animal Center Historical Intakes and Outcomes (10/01/2013 to 05/05/2025)"
+    }
+  ],
+  "evidence_type": "observed",
+  "generated_utc": "2026-12-17T13:11:34.739760+00:00"
+}

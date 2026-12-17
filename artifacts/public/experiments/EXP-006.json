@@ -1,0 +1,23 @@
+{
+  "dataset_checksum_sha256": "df25550d6fa2ddd0860c1d64d339481429919649cf0cc3f59d521359ff18bbc6",
+  "dataset_id": "petfinder-pawpularity-score-400px",
+  "evidence_type": "observed",
+  "experiment_id": "EXP-006",
+  "hypothesis_id": "H2",
+  "leakage_checks_passed": true,
+  "metrics": {
+    "aligned_400px_holdout_rmse": 18.1862,
+    "aligned_400px_holdout_spearman": 0.4309,
+    "pred_rank_corr_full_vs_400px": 0.9908,
+    "rmse_delta_vs_full_res": -0.003
+  },
+  "model_family": "ConvNeXt-Tiny + RidgeCV (400px domain-aligned)",
+  "publishability": "public_aggregate",
+  "resource_usage": {
+    "peak_rss_mb": 1727.23,
+    "wall_seconds": 3.012
+  },
+  "seed": 605011780,
+  "split_strategy": "Standard 80/20 near-duplicate grouped holdout + 5-fold StratifiedGroupKFold",
+  "timestamp_utc": "2026-12-17T13:43:23.766232+00:00"
+}

@@ -1,0 +1,380 @@
+{
+  "evidence": "derived",
+  "freeze": {
+    "cohort_sha256": {
+      "temporal": "17f39f3f77d59aad16ed0ae54740d2acef7df1db81c0d39d0f1bce47871c7e60",
+      "unseen": "4c993108aa48e23bad908c873e5865e9905ba32d44ac5fca28e351118787ed4a"
+    },
+    "protocol_sha256": "bad1da3e9da6b33391fa802595453c7161d20088205eabf937b7a910cac717ba",
+    "records": {
+      "calibration": 8288,
+      "fit": 105901,
+      "temporal": 21805,
+      "unseen": 20931
+    },
+    "source_sha256": {
+      "intakes": "51c698410c2f8d45dc1e137d1349178c458064d05495f83fb4faa0d19f31a879",
+      "outcomes": "6c4d797df937e0aa51e0857589f5b64fa1fae645f31e3a662e10d2ee644a6c6e"
+    }
+  },
+  "peak_rss_mb": 647.12,
+  "protocol_revision": 2,
+  "seed": 42,
+  "tracks": {
+    "temporal": {
+      "animals": 20290,
+      "episodes": 21805,
+      "episodes_with_prior_animal": 874,
+      "models": {
+        "fixed_age_species_score": {
+          "auroc": 0.5076743804931813,
+          "auroc_cluster_ci95": [
+            0.500322733372922,
+            0.5148588983840147
+          ],
+          "average_precision": 0.6651594509211876,
+          "brier": 0.2458064382670188,
+          "brier_cluster_ci95": [
+            0.24437095408864346,
+            0.24704325176184325
+          ],
+          "reliability": [
+            {
+              "n": 7225,
+              "observed": 0.65758,
+              "prediction": 0.44907
+            },
+            {
+              "n": 6888,
+              "observed": 0.4685,
+              "prediction": 0.55521
+            },
+            {
+              "n": 6115,
+              "observed": 0.67375,
+              "prediction": 0.64708
+            },
+            {
+              "n": 1560,
+              "observed": 0.79423,
+              "prediction": 0.73045
+            }
+          ]
+        },
+        "lightgbm_platt": {
+          "auroc": 0.7371824629660993,
+          "auroc_cluster_ci95": [
+            0.7309626133001504,
+            0.7437824379556616
+          ],
+          "average_precision": 0.8265757562589683,
+          "brier": 0.20417272911160184,
+          "brier_cluster_ci95": [
+            0.20121203065812432,
+            0.20679353013838203
+          ],
+          "reliability": [
+            {
+              "n": 131,
+              "observed": 0.14504,
+              "prediction": 0.2715
+            },
+            {
+              "n": 1242,
+              "observed": 0.28019,
+              "prediction": 0.34465
+            },
+            {
+              "n": 3603,
+              "observed": 0.38523,
+              "prediction": 0.4597
+            },
+            {
+              "n": 2287,
+              "observed": 0.52558,
+              "prediction": 0.55598
+            },
+            {
+              "n": 3966,
+              "observed": 0.56203,
+              "prediction": 0.65951
+            },
+            {
+              "n": 4232,
+              "observed": 0.6465,
+              "prediction": 0.74491
+            },
+            {
+              "n": 2774,
+              "observed": 0.74405,
+              "prediction": 0.85159
+            },
+            {
+              "n": 3553,
+              "observed": 0.94315,
+              "prediction": 0.9719
+            }
+          ]
+        },
+        "logistic_platt": {
+          "auroc": 0.645181973253415,
+          "auroc_cluster_ci95": [
+            0.6374723318602641,
+            0.65268178518181
+          ],
+          "average_precision": 0.7484589286396708,
+          "brier": 0.23045068157692844,
+          "brier_cluster_ci95": [
+            0.22729864212886394,
+            0.23316660080219373
+          ],
+          "reliability": [
+            {
+              "n": 1948,
+              "observed": 0.44199,
+              "prediction": 0.45492
+            },
+            {
+              "n": 4302,
+              "observed": 0.51209,
+              "prediction": 0.54742
+            },
+            {
+              "n": 4791,
+              "observed": 0.58005,
+              "prediction": 0.65373
+            },
+            {
+              "n": 4747,
+              "observed": 0.55719,
+              "prediction": 0.75239
+            },
+            {
+              "n": 5213,
+              "observed": 0.80414,
+              "prediction": 0.84226
+            },
+            {
+              "n": 787,
+              "observed": 0.83482,
+              "prediction": 0.93027
+            }
+          ]
+        },
+        "training_prevalence": {
+          "auroc": 0.5,
+          "auroc_cluster_ci95": [
+            0.5,
+            0.5
+          ],
+          "average_precision": 0.6121259408848908,
+          "brier": 0.24304240394799215,
+          "brier_cluster_ci95": [
+            0.24073664900152303,
+            0.24556672035986862
+          ],
+          "reliability": [
+            {
+              "n": 21788,
+              "observed": 0.61213,
+              "prediction": 0.68706
+            }
+          ]
+        }
+      },
+      "observed_outcomes": {
+        "Adoption": 8451,
+        "Euthanasia_Died": 651,
+        "No_exit_by_30d": 5138,
+        "Other_Exit": 6,
+        "Return_to_Owner": 2459,
+        "Transfer": 5083,
+        "Unknown": 17
+      },
+      "positive_fraction_bounds_including_unknown": [
+        0.6116487044255905,
+        0.6124283421233662
+      ],
+      "scored_episodes": 21788,
+      "unknown_label_episodes": 17
+    },
+    "unseen": {
+      "animals": 19548,
+      "episodes": 20931,
+      "episodes_with_prior_animal": 0,
+      "models": {
+        "fixed_age_species_score": {
+          "auroc": 0.49463931097777714,
+          "auroc_cluster_ci95": [
+            0.48855677922702473,
+            0.5014936527035094
+          ],
+          "average_precision": 0.6512729926233685,
+          "brier": 0.2481995311303196,
+          "brier_cluster_ci95": [
+            0.24667592609756703,
+            0.249611469574541
+          ],
+          "reliability": [
+            {
+              "n": 7225,
+              "observed": 0.65758,
+              "prediction": 0.44907
+            },
+            {
+              "n": 6784,
+              "observed": 0.46846,
+              "prediction": 0.55488
+            },
+            {
+              "n": 5631,
+              "observed": 0.6704,
+              "prediction": 0.64547
+            },
+            {
+              "n": 1276,
+              "observed": 0.779,
+              "prediction": 0.73121
+            }
+          ]
+        },
+        "lightgbm_platt": {
+          "auroc": 0.7372441361158546,
+          "auroc_cluster_ci95": [
+            0.7303460319433842,
+            0.7440703558578308
+          ],
+          "average_precision": 0.8251911832980046,
+          "brier": 0.2050418118823311,
+          "brier_cluster_ci95": [
+            0.20204730597680284,
+            0.2083476328027292
+          ],
+          "reliability": [
+            {
+              "n": 131,
+              "observed": 0.14504,
+              "prediction": 0.2715
+            },
+            {
+              "n": 1239,
+              "observed": 0.28087,
+              "prediction": 0.34464
+            },
+            {
+              "n": 3589,
+              "observed": 0.38534,
+              "prediction": 0.45968
+            },
+            {
+              "n": 2243,
+              "observed": 0.52519,
+              "prediction": 0.55567
+            },
+            {
+              "n": 3892,
+              "observed": 0.56218,
+              "prediction": 0.65958
+            },
+            {
+              "n": 3786,
+              "observed": 0.63629,
+              "prediction": 0.7435
+            },
+            {
+              "n": 2506,
+              "observed": 0.73543,
+              "prediction": 0.85371
+            },
+            {
+              "n": 3530,
+              "observed": 0.94334,
+              "prediction": 0.97227
+            }
+          ]
+        },
+        "logistic_platt": {
+          "auroc": 0.6433190642792994,
+          "auroc_cluster_ci95": [
+            0.6351696606876992,
+            0.6504448082516845
+          ],
+          "average_precision": 0.7440867280148912,
+          "brier": 0.23223880992122206,
+          "brier_cluster_ci95": [
+            0.22903039339522485,
+            0.23522144077134283
+          ],
+          "reliability": [
+            {
+              "n": 1908,
+              "observed": 0.4413,
+              "prediction": 0.45478
+            },
+            {
+              "n": 4226,
+              "observed": 0.50994,
+              "prediction": 0.54733
+            },
+            {
+              "n": 4634,
+              "observed": 0.5779,
+              "prediction": 0.6538
+            },
+            {
+              "n": 4504,
+              "observed": 0.54796,
+              "prediction": 0.75219
+            },
+            {
+              "n": 4940,
+              "observed": 0.80425,
+              "prediction": 0.84162
+            },
+            {
+              "n": 704,
+              "observed": 0.8267,
+              "prediction": 0.93094
+            }
+          ]
+        },
+        "training_prevalence": {
+          "auroc": 0.5,
+          "auroc_cluster_ci95": [
+            0.5,
+            0.5
+          ],
+          "average_precision": 0.607095046854083,
+          "brier": 0.24492452961825562,
+          "brier_cluster_ci95": [
+            0.24208673873406558,
+            0.24790261537245778
+          ],
+          "reliability": [
+            {
+              "n": 20916,
+              "observed": 0.6071,
+              "prediction": 0.68706
+            }
+          ]
+        }
+      },
+      "observed_outcomes": {
+        "Adoption": 8218,
+        "Euthanasia_Died": 632,
+        "No_exit_by_30d": 4884,
+        "Other_Exit": 5,
+        "Return_to_Owner": 2185,
+        "Transfer": 4992,
+        "Unknown": 15
+      },
+      "positive_fraction_bounds_including_unknown": [
+        0.6066599780230281,
+        0.6073766184128804
+      ],
+      "scored_episodes": 20916,
+      "unknown_label_episodes": 15
+    }
+  },
+  "wall_seconds": 11.152794708032161
+}

@@ -1,0 +1,704 @@
+{
+  "generated_utc": "2026-12-17T16:56:19.111439+00:00",
+  "checks_total": 63,
+  "checks_passed": 63,
+  "results": [
+    {
+      "check": "SEC-01.a campaign invisible in an independent workspace",
+      "passed": true,
+      "evidence": {
+        "present_in_A": true,
+        "present_in_B": false
+      },
+      "note": ""
+    },
+    {
+      "check": "SEC-01.b cross-workspace identifier rejected",
+      "passed": true,
+      "evidence": {
+        "status": 400,
+        "detail": "Campaign not found: cmp_0e54748c8c754dd1adb4742e963f4032",
+        "note": "The identifier is echoed only because the caller supplied it; no workspace data is returned."
+      },
+      "note": ""
+    },
+    {
+      "check": "SEC-01.c reset of B preserves A and clears B",
+      "passed": true,
+      "evidence": {
+        "reset_status": 200,
+        "A_campaign_survives": true,
+        "B_campaign_cleared": true
+      },
+      "note": ""
+    },
+    {
+      "check": "SEC-01.d separate SQLite databases",
+      "passed": true,
+      "evidence": {
+        "db_a": "/var/folders/c3/ldm9f34x49gbzf_2mx_4ws3r0000gn/T/tmpv6bg0q_6/pawdividend-_d9n2m5l/06b7eeabd83241a75acd43edefba2f38.db",
+        "db_b": "/var/folders/c3/ldm9f34x49gbzf_2mx_4ws3r0000gn/T/tmpv6bg0q_6/pawdividend-_d9n2m5l/7a8a5db3b2671cc00b50676e7fbf9c63.db"
+      },
+      "note": ""
+    },
+    {
+      "check": "SEC-01.e reset requires the operator persona and is throttled",
+      "passed": true,
+      "evidence": {
+        "donor_status": 403,
+        "immediate_repeat_status": 429
+      },
+      "note": ""
+    },
+    {
+      "check": "SEC-02.a rescuer cannot write to unassigned organizations",
+      "passed": true,
+      "evidence": {
+        "animal_status": 403,
+        "need_status": 403
+      },
+      "note": ""
+    },
+    {
+      "check": "SEC-02.b donor projection minimised",
+      "passed": true,
+      "evidence": {
+        "org_projection_keys": [
+          "currency",
+          "entity_type",
+          "id",
+          "jurisdiction",
+          "legal_name",
+          "state_region",
+          "verification_status"
+        ],
+        "donor_contribution_owners": [
+          "usr_donor_1"
+        ],
+        "pending_need_visible_to_donor": false
+      },
+      "note": ""
+    },
+    {
+      "check": "SEC-02.c operator retains the audit projection",
+      "passed": true,
+      "evidence": {
+        "operator_sees_registration_number": true,
+        "operator_sees_pending": true
+      },
+      "note": ""
+    },
+    {
+      "check": "SEC-04.a only bundled portraits accepted, no path disclosure",
+      "passed": true,
+      "evidence": {
+        "traversal_status": 400,
+        "non_image_status": 400,
+        "valid_status": 200,
+        "path_or_traceback_leaked": false
+      },
+      "note": ""
+    },
+    {
+      "check": "SEC-04.b generic internal error message",
+      "passed": true,
+      "evidence": {
+        "status": 500,
+        "detail": "The sandbox could not complete that request."
+      },
+      "note": ""
+    },
+    {
+      "check": "FIN-01.a campaign/need currency mismatch rejected before any posting",
+      "passed": true,
+      "evidence": {
+        "status": 409,
+        "detail": "Gift, campaign, and designated need must use the same currency.",
+        "ledger_rows_before": 30,
+        "ledger_rows_after": 30
+      },
+      "note": ""
+    },
+    {
+      "check": "FIN-01.b request currency must agree with campaign and need",
+      "passed": true,
+      "evidence": {
+        "usd_gift": 200,
+        "myr_into_usd": 409,
+        "unsupported_iso": 422
+      },
+      "note": ""
+    },
+    {
+      "check": "FIN-01.c campaign currency fixed to jurisdiction scope",
+      "passed": true,
+      "evidence": {
+        "status": 409,
+        "detail": "Campaign currency is incompatible with its jurisdiction scope."
+      },
+      "note": ""
+    },
+    {
+      "check": "FIN-01.d reconciliation reports currencies separately and matches needs",
+      "passed": true,
+      "evidence": {
+        "by_currency_keys": [
+          "MYR",
+          "USD"
+        ],
+        "needs_by_currency": {
+          "MYR": 113000,
+          "USD": 20200
+        },
+        "scalar_total_present": false
+      },
+      "note": ""
+    },
+    {
+      "check": "FIN-01.e currency corruption on a need fails reconciliation",
+      "passed": true,
+      "evidence": {
+        "reconciled_exact": false,
+        "issue_codes": [
+          "contribution_currency_or_designation",
+          "need_balance",
+          "posting_need_route"
+        ]
+      },
+      "note": ""
+    },
+    {
+      "check": "FIN-02.a expired pool cannot match and a required match fails",
+      "passed": true,
+      "evidence": {
+        "required_match_status": 409,
+        "optional_match_cents": 0
+      },
+      "note": ""
+    },
+    {
+      "check": "FIN-02.b close after the deadline needs no early-close reason",
+      "passed": true,
+      "evidence": {
+        "status": "expired_settled",
+        "early_closed": 0
+      },
+      "note": ""
+    },
+    {
+      "check": "FIN-02.c repeated close has no second financial effect",
+      "passed": true,
+      "evidence": {
+        "already_settled": true
+      },
+      "note": ""
+    },
+    {
+      "check": "FIN-02.d half-open window also enforces starts_at",
+      "passed": true,
+      "evidence": {
+        "status": 409,
+        "detail": "No positive match is available for this gift."
+      },
+      "note": ""
+    },
+    {
+      "check": "FIN-02.e one microsecond before expiry matches; at equality it does not",
+      "passed": true,
+      "evidence": {
+        "before_microsecond_matched": 100,
+        "at_equality_matched": 0
+      },
+      "note": ""
+    },
+    {
+      "check": "FIN-02.f early close requires a recorded reason",
+      "passed": true,
+      "evidence": {
+        "without_reason": 409,
+        "stored_reason": "Fictional review close"
+      },
+      "note": ""
+    },
+    {
+      "check": "FIN-06.a denied grant authority is a resumable pending state",
+      "passed": true,
+      "evidence": {
+        "pending_status": "expired_pending_authorization",
+        "statement_while_pending": null,
+        "resumed_status": "expired_settled"
+      },
+      "note": ""
+    },
+    {
+      "check": "FIN-06.b sponsor funds retained without consent, never reallocated",
+      "passed": true,
+      "evidence": {
+        "retained_cents": 5000,
+        "allocations": []
+      },
+      "note": ""
+    },
+    {
+      "check": "FIN-06.c unfunded commitment is closed, not settled as a funded pool",
+      "passed": true,
+      "evidence": {
+        "draft_status": "draft_committed",
+        "closed_status": "closed"
+      },
+      "note": ""
+    },
+    {
+      "check": "FIN-06.d shared shelter need uses organization region, not a synthetic ALL",
+      "passed": true,
+      "evidence": {
+        "need_18_state_region": "Selangor"
+      },
+      "note": ""
+    },
+    {
+      "check": "FIN-03.a independent rescuer requires a registered administering charity",
+      "passed": true,
+      "evidence": {
+        "without_admin": 400,
+        "admin_not_charity": 400,
+        "created_under_unverified_charity": 200,
+        "verification_attempt": 400,
+        "verification_detail": "Administering partner charity must be verified before approving an independent rescuer."
+      },
+      "note": "A child rescue may be recorded under an unverified charity but cannot be verified or routed until that charity is verified."
+    },
+    {
+      "check": "FIN-03.b suspension blocks approval, gifts and matches on dependent routes",
+      "passed": true,
+      "evidence": {
+        "approval_status": 400,
+        "approval_detail": "The need requires a verified administering charity route.",
+        "gift_status": 409,
+        "gift_detail": "The designated need has no currently eligible charity route.",
+        "pending_need_gift_status": 409
+      },
+      "note": ""
+    },
+    {
+      "check": "FIN-03.c unverified organization need cannot be approved",
+      "passed": true,
+      "evidence": {
+        "status": 400,
+        "detail": "The need requires a verified administering charity route."
+      },
+      "note": ""
+    },
+    {
+      "check": "FIN-03.d historic allocations keep their original route and still reconcile",
+      "passed": true,
+      "evidence": {
+        "historic_penang_routes": [
+          {
+            "route": "org_kl_paws",
+            "currency": "MYR",
+            "n": 1
+          }
+        ],
+        "reconciled_exact": true
+      },
+      "note": ""
+    },
+    {
+      "check": "FIN-03.e reinstatement restores eligibility",
+      "passed": true,
+      "evidence": {
+        "status": 200
+      },
+      "note": ""
+    },
+    {
+      "check": "FIN-05.a idempotency binds actor and canonical payload",
+      "passed": true,
+      "evidence": {
+        "same_payload_replay": true,
+        "changed_payload_status": 409,
+        "different_actor_status": 200
+      },
+      "note": ""
+    },
+    {
+      "check": "FIN-05.b required positive match before settlement",
+      "passed": true,
+      "evidence": {
+        "status": 409,
+        "detail": "No positive match is available for this gift.",
+        "contributions_before": 8,
+        "contributions_after": 8
+      },
+      "note": ""
+    },
+    {
+      "check": "FIN-04.a post-close refund disposes of the released sponsor match",
+      "passed": true,
+      "evidence": {
+        "close_status": 200,
+        "refund_status": 200,
+        "duplicate_status": 400,
+        "campaign_status": "closed_with_post_close_adjustment",
+        "returned_to_sponsor_cents": 100,
+        "remaining_pool_cents": 0,
+        "replay_already_settled": true
+      },
+      "note": ""
+    },
+    {
+      "check": "FIN-04.b linked sponsor adjustment and donor correction lineage",
+      "passed": true,
+      "evidence": {
+        "sponsor_statement_rows": [
+          {
+            "receipt_type": "correction_notice",
+            "n": 1
+          },
+          {
+            "receipt_type": "donor_acknowledgment",
+            "n": 2
+          },
+          {
+            "receipt_type": "sponsor_adjustment",
+            "n": 1
+          },
+          {
+            "receipt_type": "sponsor_statement",
+            "n": 1
+          }
+        ],
+        "adjustment_id": "ADJ-SIM-20261217-2750D1",
+        "donor_correction_gift_cents": -100,
+        "supersedes_original": true
+      },
+      "note": ""
+    },
+    {
+      "check": "FIN-04.c overall reconciliation still exact after the correction chain",
+      "passed": true,
+      "evidence": {
+        "reconciled_exact": true,
+        "issue_count": 0
+      },
+      "note": ""
+    },
+    {
+      "check": "SEC-05/06.a body cap, CSRF intent, origin policy and headers",
+      "passed": true,
+      "evidence": {
+        "oversized_body": 413,
+        "missing_intent": 403,
+        "cross_origin": 403,
+        "cross_site": 403,
+        "workspace_api_headers": {
+          "cache-control": "no-store",
+          "x-frame-options": "DENY",
+          "x-content-type-options": "nosniff",
+          "referrer-policy": "no-referrer",
+          "content-security-policy": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://analytics.aismallbizguru.com; manifest-src 'self'; worker-src 'self'"
+        },
+        "shell_x_frame_options": "DENY",
+        "health_live_flag": false
+      },
+      "note": ""
+    },
+    {
+      "check": "SEC-06.c CSP and X-Frame-Options present on workspace API responses",
+      "passed": true,
+      "evidence": {
+        "api_x_frame_options": "DENY",
+        "api_content_security_policy": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://analytics.aismallbizguru.com; manifest-src 'self'; worker-src 'self'"
+      },
+      "note": "OBSERVATION: the workspace dispatcher wraps the HTTP middleware, so /api/* workspace responses carry no-store, nosniff and referrer-policy but not CSP or X-Frame-Options. The register's SEC-06 wording says all responses."
+    },
+    {
+      "check": "SEC-06.b session cookie is HttpOnly, SameSite=Strict, scoped to /api",
+      "passed": true,
+      "evidence": {
+        "set_cookie_attributes": "pawdividend_session=<token>; HttpOnly; Max-Age=600; Path=/api; SameSite=strict"
+      },
+      "note": "Secure flag is off on loopback; required behind TLS for any public host."
+    },
+    {
+      "check": "SEC-05.b workspace rate limit isolated from another workspace",
+      "passed": true,
+      "evidence": {
+        "first_status": 404,
+        "rate_limited_count": 2,
+        "other_workspace_status": 200
+      },
+      "note": ""
+    },
+    {
+      "check": "SEC-05.c session capacity, expiry and cleanup",
+      "passed": true,
+      "evidence": {
+        "opened": [
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200
+        ],
+        "over_capacity": 429,
+        "after_expiry": 200
+      },
+      "note": ""
+    },
+    {
+      "check": "SEC-05.d expired workspaces removed from disk",
+      "passed": true,
+      "evidence": {
+        "db_files_after_cleanup": 4
+      },
+      "note": "TTL removed the ten earlier workspaces before the replacement opened."
+    },
+    {
+      "check": "SEC-07.a spreadsheet formula prefixes neutralised and currency column present",
+      "passed": true,
+      "evidence": {
+        "sanitised_rows": [
+          "29,'+cmd|' /C calc'!A0,sponsor_match_pool,unallocated_retained,MYR,cmp_malaysia_overlooked,need_01,,,,0,memo,\"'=HYPERLINK(\"\"http://example.invalid\"\")\",2026-12-17T00:00:00+00:00"
+        ],
+        "csv_header_has_currency": true
+      },
+      "note": ""
+    },
+    {
+      "check": "SEC-07.b accounting export is watermarked and simulation-only",
+      "passed": true,
+      "evidence": {
+        "entries": 29,
+        "watermark_present": true
+      },
+      "note": ""
+    },
+    {
+      "check": "SEC-07.c operator exports gated by role",
+      "passed": true,
+      "evidence": {
+        "statuses": [
+          403,
+          403,
+          403,
+          403
+        ]
+      },
+      "note": ""
+    },
+    {
+      "check": "REG-01.a donor acknowledgment excludes sponsor match and stays non-deductible",
+      "passed": true,
+      "evidence": {
+        "donor_gift_cents": 100,
+        "sponsor_match_info_cents": 100,
+        "tax_deductible": 0,
+        "official_tax_receipt": 0,
+        "failed_receipt": null,
+        "canceled_receipt": null
+      },
+      "note": ""
+    },
+    {
+      "check": "REG-01.b database constrains tax and official receipt flags to zero",
+      "passed": true,
+      "evidence": {
+        "tax_deductible": "CHECK constraint failed: tax_deductible = 0",
+        "official_tax_receipt": "CHECK constraint failed: official_tax_receipt = 0"
+      },
+      "note": ""
+    },
+    {
+      "check": "REG-01.c live outcome and tax receipt toggles rejected",
+      "passed": true,
+      "evidence": {
+        "tax_toggle_status": 400,
+        "live_outcome_status": 422
+      },
+      "note": ""
+    },
+    {
+      "check": "REG-01.d live-mode environment flag refuses application startup",
+      "passed": true,
+      "evidence": {
+        "returncode": 1,
+        "error_class_present": true
+      },
+      "note": ""
+    },
+    {
+      "check": "CONC-01 sixteen concurrent isolated workspaces settle independently",
+      "passed": true,
+      "evidence": {
+        "sessions": 16,
+        "all_reconciled": true,
+        "matched_ok": true,
+        "distinct_need_funded_values": [
+          274,
+          276,
+          278,
+          280
+        ]
+      },
+      "note": ""
+    },
+    {
+      "check": "CONC-02 each workspace keeps its own need balance",
+      "passed": true,
+      "evidence": {
+        "distinct_balances": 16
+      },
+      "note": "Each workspace shows only its own gift, so balances differ by workspace."
+    },
+    {
+      "check": "CONC-03 anonymous callers can occupy the remaining capacity",
+      "passed": true,
+      "evidence": {
+        "opened_extra": 8,
+        "statuses": [
+          200,
+          429
+        ]
+      },
+      "note": "16 workspaces were already open from CONC-01 with max_sessions=24; anonymous callers took the remaining 8. No admission control (SEC-05 residual)."
+    },
+    {
+      "check": "CONC-04 eight simultaneous retries of one key post exactly one gift",
+      "passed": true,
+      "evidence": {
+        "statuses": [
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200
+        ],
+        "contributions_posted": 1,
+        "need_funded_cents": 500
+      },
+      "note": ""
+    },
+    {
+      "check": "CONC-05 concurrent refund and reversal unwind once",
+      "passed": true,
+      "evidence": {
+        "statuses": [
+          200,
+          400
+        ],
+        "reconciled_exact": true
+      },
+      "note": ""
+    },
+    {
+      "check": "RECON-01 vanishing retained balance is detected on a terminal campaign",
+      "passed": true,
+      "evidence": {
+        "remaining_pool_cents": 5000,
+        "reconciled_exact": false
+      },
+      "note": ""
+    },
+    {
+      "check": "RECON-02 a forged held scalar cannot create spendable sponsor funds",
+      "passed": true,
+      "evidence": {
+        "granted_cents": 4900,
+        "settled_budget_cents": 5000,
+        "matched_cents": 100,
+        "expected_max_grant": 4900,
+        "reconciled_exact": true
+      },
+      "note": "Direct DB mutation only. The held scalar is netted against the pool, so it cannot manufacture funds; a terminal mismatch is also detected (RECON-01)."
+    },
+    {
+      "check": "SEC-08.a profile export includes authored animals and need list",
+      "passed": true,
+      "evidence": {
+        "animals_returned": 1,
+        "need_list_present": true
+      },
+      "note": ""
+    },
+    {
+      "check": "SEC-08.b any workspace holder can read another seeded persona's export",
+      "passed": true,
+      "evidence": {
+        "returned_profile_id": "usr_donor_2"
+      },
+      "note": "Documented persona-switching design; authority is the workspace capability."
+    },
+    {
+      "check": "SEC-08.c erasure anonymises the persona and blocks further actions",
+      "passed": true,
+      "evidence": {
+        "erase_status": 200,
+        "post_erase_status": 403
+      },
+      "note": ""
+    },
+    {
+      "check": "SEC-08.d encryption key material is ephemeral rather than deterministic",
+      "passed": true,
+      "evidence": {
+        "cross_instance_decrypt_failed": true
+      },
+      "note": ""
+    },
+    {
+      "check": "SCI/ML-01 runtime serves rules, not probabilities",
+      "passed": true,
+      "evidence": {
+        "identical_across_old_age_cutoff": true,
+        "missing_fields": [
+          "species",
+          "age_months",
+          "breed_classification",
+          "stray_intake",
+          "portrait_photo"
+        ]
+      },
+      "note": ""
+    },
+    {
+      "check": "SCI/ML-02 serving runtime imports no competition or heavy model stack",
+      "passed": true,
+      "evidence": {
+        "modules_importing_model_stacks": []
+      },
+      "note": ""
+    },
+    {
+      "check": "SEC-03.f reset is refused while a write is in flight, then allowed",
+      "passed": true,
+      "evidence": {
+        "reset_during_write": 409,
+        "gift_status": 200,
+        "reset_after": 200
+      },
+      "note": ""
+    },
+    {
+      "check": "SEC-05.e per-workspace table quota stops growth at the configured bound",
+      "passed": true,
+      "evidence": {
+        "created": 35,
+        "rejected": 1,
+        "organization_rows": 40
+      },
+      "note": ""
+    }
+  ]
+}

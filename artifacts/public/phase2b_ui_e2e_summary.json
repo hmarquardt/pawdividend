@@ -1,0 +1,28 @@
+{
+  "generated_utc": "2026-12-17T16:04:51.964466+00:00",
+  "mobile_viewport": "390x844",
+  "desktop_viewport": "1280x800",
+  "mobile_metrics": {
+    "overflow": false,
+    "minTap": 44
+  },
+  "console_errors": [],
+  "page_errors": [],
+  "independent_browser_processes": 2,
+  "concurrent_browser_contexts": 3,
+  "cross_session_reset_preserved_mobile_campaign": true,
+  "mobile_roles_completed": [
+    "rescuer",
+    "sponsor",
+    "operator",
+    "donor"
+  ],
+  "desktop_roles_completed": [
+    "rescuer",
+    "sponsor",
+    "operator",
+    "donor"
+  ],
+  "screenshots": [],
+  "mobile_operator_settlement_and_export": true
+}

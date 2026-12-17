@@ -1,0 +1,51 @@
+{
+  "batch_size": 64,
+  "device": "mps",
+  "evidence_type": "derived",
+  "generated_utc": "2026-12-17T13:29:47.702268+00:00",
+  "models": {
+    "convnext_tiny": {
+      "ad_train_primary_img_per_sec": 82.3,
+      "ad_train_primary_seconds": 178.07,
+      "ad_train_primary_shape": [
+        14652,
+        768
+      ],
+      "embedding_dim": 768,
+      "paw_train_400px_seconds": 160.05,
+      "paw_train_400px_shape": [
+        9912,
+        768
+      ],
+      "paw_train_img_per_sec": 64.7,
+      "paw_train_seconds": 153.17,
+      "paw_train_shape": [
+        9912,
+        768
+      ],
+      "weights": "IMAGENET1K_V1 (torchvision BSD-3-Clause)"
+    },
+    "mobilenet_v3_large": {
+      "ad_train_primary_img_per_sec": 270.6,
+      "ad_train_primary_seconds": 54.15,
+      "ad_train_primary_shape": [
+        14652,
+        960
+      ],
+      "cand_matched_seconds": 8.91,
+      "cand_matched_shape": [
+        2227,
+        960
+      ],
+      "embedding_dim": 960,
+      "paw_train_img_per_sec": 147.6,
+      "paw_train_seconds": 67.16,
+      "paw_train_shape": [
+        9912,
+        960
+      ],
+      "weights": "IMAGENET1K_V2 (torchvision BSD-3-Clause)"
+    }
+  },
+  "peak_process_rss_mb": 1110.42
+}

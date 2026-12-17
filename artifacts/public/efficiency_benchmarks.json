@@ -1,0 +1,92 @@
+{
+  "evidence_type": "observed",
+  "generated_utc": "2026-12-17T13:34:11.446494+00:00",
+  "measured_hardware_process": {
+    "cpu_utilization_pct_across_process": 88.4,
+    "current_rss_mb": 678.89,
+    "peak_process_rss_mb": 679.05,
+    "wall_seconds": 6.41
+  },
+  "projected_hosting_costs": {
+    "disclaimer": "Projected monthly cloud costs are modeled estimates from measured M2 inference runtimes and public serverless pricing assumptions; actual production hosting bills depend on provider free tiers, traffic bursts, and payment gateway fees.",
+    "evidence_type": "estimated",
+    "tiers": {
+      "mau_1000": {
+        "assumptions": {
+          "api_requests_per_month": 12000,
+          "ledger_transactions_per_month": 1500,
+          "new_image_embeddings_per_month": 150
+        },
+        "foundation_model_cached_estimated_usd_per_month": 1.76,
+        "foundation_model_uncached_estimated_usd_per_month": 7.01,
+        "lightweight_cached_estimated_usd_per_month": 1.01,
+        "lightweight_cached_usd_per_1k_mau": 1.01
+      },
+      "mau_10000": {
+        "assumptions": {
+          "api_requests_per_month": 120000,
+          "ledger_transactions_per_month": 15000,
+          "new_image_embeddings_per_month": 1500
+        },
+        "foundation_model_cached_estimated_usd_per_month": 10.07,
+        "foundation_model_uncached_estimated_usd_per_month": 62.58,
+        "lightweight_cached_estimated_usd_per_month": 2.58,
+        "lightweight_cached_usd_per_1k_mau": 0.26
+      },
+      "mau_100000": {
+        "assumptions": {
+          "api_requests_per_month": 1200000,
+          "ledger_transactions_per_month": 150000,
+          "new_image_embeddings_per_month": 15000
+        },
+        "foundation_model_cached_estimated_usd_per_month": 91.25,
+        "foundation_model_uncached_estimated_usd_per_month": 616.25,
+        "lightweight_cached_estimated_usd_per_month": 16.25,
+        "lightweight_cached_usd_per_1k_mau": 0.16
+      }
+    }
+  },
+  "tabular_and_ledger_benchmark": {
+    "concurrent_8thread_lgbm_plus_ledger_800reqs": {
+      "mean_ms": 0.647,
+      "p50_ms": 0.529,
+      "p95_ms": 1.26,
+      "p99_ms": 2.183,
+      "throughput_rps": 9508.8,
+      "wall_seconds": 0.084
+    },
+    "karlan_linear_policy_warm_batch1": {
+      "mean_ms": 0.036,
+      "p50_ms": 0.032,
+      "p95_ms": 0.048,
+      "p99_ms": 0.12
+    },
+    "lgbm_artifact_mb": 1.156,
+    "lgbm_batch256_rows_per_sec": 158651.1,
+    "lgbm_cold_load_plus_predict_ms": 7.226,
+    "lgbm_train_seconds": 1.035,
+    "lgbm_warm_batch1": {
+      "mean_ms": 0.051,
+      "p50_ms": 0.04,
+      "p95_ms": 0.098,
+      "p99_ms": 0.223
+    }
+  },
+  "vision_onnx_benchmark": {
+    "onnx_artifact_mb": 11.33,
+    "ort_cpu_batch32_img_per_sec": 194.4,
+    "ort_cpu_cold_start_ms": 44.46,
+    "ort_cpu_warm_batch1": {
+      "mean_ms": 5.753,
+      "p50_ms": 5.816,
+      "p95_ms": 6.553,
+      "p99_ms": 6.625
+    },
+    "pytorch_cpu_warm_batch1": {
+      "mean_ms": 52.975,
+      "p50_ms": 51.472,
+      "p95_ms": 66.544,
+      "p99_ms": 67.224
+    }
+  }
+}

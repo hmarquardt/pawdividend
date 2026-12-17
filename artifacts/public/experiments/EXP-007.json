@@ -1,0 +1,24 @@
+{
+  "dataset_checksum_sha256": "df25550d6fa2ddd0860c1d64d339481429919649cf0cc3f59d521359ff18bbc6",
+  "dataset_id": "petfinder-pawpularity-transfer-safe",
+  "evidence_type": "derived",
+  "experiment_id": "EXP-007",
+  "hypothesis_id": "H3",
+  "leakage_checks_passed": true,
+  "metrics": {
+    "non_overlap_adoption_n": 12961,
+    "spearman_derived_paw_vs_adoptionspeed": -0.194,
+    "spearman_p_value": 3.7647341065569904e-110,
+    "transfer_safe_holdout_rmse": 18.0305,
+    "transfer_safe_holdout_spearman": 0.4662
+  },
+  "model_family": "ConvNeXt-Tiny (400px) + RidgeCV 5-fold transfer scorer",
+  "publishability": "public_aggregate",
+  "resource_usage": {
+    "peak_rss_mb": 1727.23,
+    "wall_seconds": 75.98
+  },
+  "seed": 4287331567,
+  "split_strategy": "Transfer-safe Pawpularity excluding 2,115 cross-dataset overlap images",
+  "timestamp_utc": "2026-12-17T13:43:23.766535+00:00"
+}

@@ -1,0 +1,146 @@
+{
+  "generated_utc": "2026-12-17T16:56:24.480930+00:00",
+  "checks_total": 17,
+  "checks_passed": 17,
+  "results": [
+    {
+      "check": "BROWSER-mobile.a layout, targets, ARIA and HttpOnly cookie",
+      "passed": true,
+      "evidence": {
+        "overflow": false,
+        "minHeight": 44,
+        "visibleControls": 33,
+        "labelledControls": 33,
+        "tablist": 1,
+        "tabs": 5,
+        "tabpanels": 5,
+        "liveRegions": 4,
+        "cookieVisibleToScript": ""
+      }
+    },
+    {
+      "check": "BROWSER-mobile.b donor checkout uses currency-major units and shows the match preview",
+      "passed": true,
+      "evidence": {
+        "campaign_options": [
+          "Overlooked Senior & Regional Medical Fund (MYR Capped 1:1 + Reversion) [MYR]"
+        ],
+        "preview": "Personal gift RM 12.50. Estimated separate sponsor match RM 12.50. Availability is checked when you submit.",
+        "receipt_excerpt": "SIMULATED PROTOTYPE ACKNOWLEDGMENT \u2014 NOT A REGISTERED DONATION AND INVALID FOR TAX FILINGReceipt ID: RCPT-SIM-20261217-6DA7ED (MY Template)Personal Gift (Donor Receipt Total): RM 12.50Sponsor Matched Separately (NOT incl"
+      }
+    },
+    {
+      "check": "BROWSER-mobile.c failed simulated payment issues no gift acknowledgment",
+      "passed": true,
+      "evidence": {
+        "failed_receipt_text": "No Receipt Issued \u2014 Gateway State: failed"
+      }
+    },
+    {
+      "check": "BROWSER-mobile.d keyboard arrow navigation changes the active tab",
+      "passed": true,
+      "evidence": {
+        "sponsor_tab_aria_selected": "true"
+      }
+    },
+    {
+      "check": "BROWSER-mobile.e new intake is selectable and the need submits",
+      "passed": true,
+      "evidence": {
+        "assignable_orgs": [
+          "org_kl_paws",
+          "org_penang_ind"
+        ],
+        "selected_animal": "Fictional Review Kucing",
+        "intel_preview": "Profile Created (anm_4b5cecc247fd459aa42c3435920040c4)Add a funding need for this profile below."
+      }
+    },
+    {
+      "check": "BROWSER-mobile.f reload preserves workspace state",
+      "passed": true,
+      "evidence": {
+        "matching_animal_options_after_reload": 1
+      }
+    },
+    {
+      "check": "BROWSER-mobile.g first-time four-role journey settles and reconciles",
+      "passed": true,
+      "evidence": {
+        "reconcile_text": "ReconciliationPASSRestricted balance (MYR)RM 1163.00Operating allowance (MYR)RM 117.50Restricted balance (USD)US$ 200.00Operating allowance (USD)US$ 0.00Active Needs Approved20"
+      }
+    },
+    {
+      "check": "BROWSER-mobile.h early close with reason and currency-tagged export",
+      "passed": true,
+      "evidence": {
+        "csv_header": "{"
+      }
+    },
+    {
+      "check": "BROWSER-mobile.i no horizontal overflow after the full journey",
+      "passed": true,
+      "evidence": {
+        "overflow": false,
+        "minHeight": 44
+      }
+    },
+    {
+      "check": "BROWSER-desktop.a operator sees currency-segregated reconciliation",
+      "passed": true,
+      "evidence": {
+        "reconcile_text": "ReconciliationPASSRestricted balance (MYR)RM 1130.00Operating allowance (MYR)RM 92.50Restricted balance (USD)US$ 200.00Operating allowance (USD)US$ 0.00Active Needs Approved19"
+      }
+    },
+    {
+      "check": "BROWSER-desktop.b independent browser process cannot see the mobile workspace",
+      "passed": true,
+      "evidence": {
+        "campaigns_excerpt": "Nov-Dec Closed Sabah/Penang Reversion Settlement Demo [expired_settled]Unused Pool: RM 0.00 \u2022 Held: RM 0.00 \u2022 Consent: YESUS Partner Preventive & Stomatitis Demo (No Auto-Reversion"
+      }
+    },
+    {
+      "check": "BROWSER-desktop.c third concurrent context is also isolated",
+      "passed": true,
+      "evidence": {
+        "mobile_campaign_visible": false
+      }
+    },
+    {
+      "check": "BROWSER-desktop.d desktop reset clears only its own workspace",
+      "passed": true,
+      "evidence": {
+        "post_reset_campaign_list_excerpt": "Nov-Dec Closed Sabah/Penang Reversion Settlement Demo [expired_settled]Unused Pool: RM 0.00 \u2022 Held: RM 0.00 \u2022 Consent: Y"
+      }
+    },
+    {
+      "check": "BROWSER-desktop.e desktop four-role journey settles and reconciles",
+      "passed": true,
+      "evidence": {
+        "operator_campaign_present": true
+      }
+    },
+    {
+      "check": "BROWSER-desktop.f research view separates synthetic policy output from observed data",
+      "passed": true,
+      "evidence": {
+        "policy_table_rows": 12
+      }
+    },
+    {
+      "check": "BROWSER-desktop.g no console or page errors on desktop",
+      "passed": true,
+      "evidence": {
+        "console_errors": [],
+        "page_errors": []
+      }
+    },
+    {
+      "check": "BROWSER-console zero console and page errors across both journeys",
+      "passed": true,
+      "evidence": {
+        "console_errors": [],
+        "page_errors": []
+      }
+    }
+  ]
+}

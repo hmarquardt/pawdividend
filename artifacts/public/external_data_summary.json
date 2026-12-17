@@ -1,0 +1,381 @@
+{
+  "austin_animal_center_2013_2025": {
+    "cross_table": {
+      "intakes_only_animal_ids": 864,
+      "outcomes_only_animal_ids": 814,
+      "shared_animal_ids": 155423
+    },
+    "evidence_type": "observed",
+    "intakes": {
+      "animal_type_counts": {
+        "Bird": 878,
+        "Cat": 69324,
+        "Dog": 94608,
+        "Livestock": 34,
+        "Other": 8968
+      },
+      "animals_with_repeat_intakes": 13487,
+      "column_count": 12,
+      "columns": [
+        "animal_id",
+        "name",
+        "datetime",
+        "datetime2",
+        "found_location",
+        "intake_type",
+        "intake_condition",
+        "animal_type",
+        "sex_upon_intake",
+        "age_upon_intake",
+        "breed",
+        "color"
+      ],
+      "date_max_utc": "2025-05-04 23:44:00+00:00",
+      "date_min_utc": "2013-10-01 07:51:00+00:00",
+      "intake_type_counts": {
+        "Abandoned": 1910,
+        "Euthanasia Request": 264,
+        "Owner Surrender": 35563,
+        "Public Assist": 10432,
+        "Stray": 119160,
+        "Wildlife": 6483
+      },
+      "null_counts": {
+        "age_upon_intake": 0,
+        "animal_id": 0,
+        "animal_type": 0,
+        "breed": 0,
+        "color": 0,
+        "datetime": 0,
+        "datetime2": 0,
+        "found_location": 0,
+        "intake_condition": 0,
+        "intake_type": 0,
+        "name": 49991,
+        "sex_upon_intake": 1
+      },
+      "row_count": 173812,
+      "unique_animal_ids": 156287
+    },
+    "outcomes": {
+      "animal_type_counts": {
+        "Bird": 877,
+        "Cat": 69399,
+        "Dog": 94505,
+        "Livestock": 34,
+        "Other": 8960
+      },
+      "animals_with_repeat_outcomes": 13507,
+      "column_count": 12,
+      "columns": [
+        "animal_id",
+        "date_of_birth",
+        "name",
+        "datetime",
+        "monthyear",
+        "outcome_type",
+        "outcome_subtype",
+        "animal_type",
+        "sex_upon_outcome",
+        "age_upon_outcome",
+        "breed",
+        "color"
+      ],
+      "date_max_utc": "2025-05-05 07:22:00+00:00",
+      "date_min_utc": "2013-10-01 09:31:00+00:00",
+      "null_counts": {
+        "age_upon_outcome": 9,
+        "animal_id": 0,
+        "animal_type": 0,
+        "breed": 0,
+        "color": 0,
+        "date_of_birth": 0,
+        "datetime": 0,
+        "monthyear": 0,
+        "name": 49784,
+        "outcome_subtype": 94115,
+        "outcome_type": 46,
+        "sex_upon_outcome": 1
+      },
+      "outcome_type_counts": {
+        "<NA>": 46,
+        "Adoption": 84598,
+        "Died": 1672,
+        "Disposal": 877,
+        "Euthanasia": 10833,
+        "Lost": 2,
+        "Missing": 92,
+        "Relocate": 29,
+        "Return to Owner": 25691,
+        "Rto-Adopt": 1241,
+        "Stolen": 5,
+        "Transfer": 48689
+      },
+      "row_count": 173775,
+      "unique_animal_ids": 156237
+    }
+  },
+  "evidence_type": "observed",
+  "generated_utc": "2026-12-17T13:11:34.739763+00:00",
+  "karlan_list_2007": {
+    "arm_replication_table": [
+      {
+        "arm": "Control (No Match)",
+        "conditional_mean_donation_usd": 45.5403,
+        "donor_usd_per_1000_solicitations": 813.27,
+        "match_ratio": 0.0,
+        "mean_donation_ci95": [
+          0.6892,
+          0.9373
+        ],
+        "mean_donation_se": 0.0633,
+        "mean_donation_usd": 0.8133,
+        "n": 16687,
+        "response_rate": 0.017858,
+        "response_rate_ci95": [
+          0.015849,
+          0.019868
+        ],
+        "response_rate_pct": 1.7858,
+        "response_rate_se": 0.001025,
+        "uncapped_sponsor_match_usd_per_1000": 0.0
+      },
+      {
+        "arm": "Any Match (Pooled)",
+        "conditional_mean_donation_usd": 43.8719,
+        "donor_usd_per_1000_solicitations": 966.87,
+        "match_ratio": null,
+        "mean_donation_ci95": [
+          0.8707,
+          1.063
+        ],
+        "mean_donation_se": 0.049,
+        "mean_donation_usd": 0.9669,
+        "n": 33396,
+        "response_rate": 0.022039,
+        "response_rate_ci95": [
+          0.020464,
+          0.023613
+        ],
+        "response_rate_pct": 2.2039,
+        "response_rate_se": 0.000803,
+        "uncapped_sponsor_match_usd_per_1000": null
+      },
+      {
+        "arm": "1:1 Match",
+        "conditional_mean_donation_usd": 45.1429,
+        "donor_usd_per_1000_solicitations": 936.67,
+        "incremental_donor_usd_per_1000_vs_control": 123.4,
+        "incremental_donor_usd_per_sponsor_dollar": 0.1317,
+        "match_ratio": 1.0,
+        "mean_donation_ci95": [
+          0.7632,
+          1.1102
+        ],
+        "mean_donation_se": 0.0885,
+        "mean_donation_usd": 0.9367,
+        "n": 11133,
+        "response_rate": 0.020749,
+        "response_rate_ci95": [
+          0.018101,
+          0.023397
+        ],
+        "response_rate_pct": 2.0749,
+        "response_rate_se": 0.001351,
+        "uncapped_sponsor_match_usd_per_1000": 936.67
+      },
+      {
+        "arm": "2:1 Match",
+        "conditional_mean_donation_usd": 45.3373,
+        "donor_usd_per_1000_solicitations": 1026.14,
+        "incremental_donor_usd_per_1000_vs_control": 212.87,
+        "incremental_donor_usd_per_sponsor_dollar": 0.1037,
+        "match_ratio": 2.0,
+        "mean_donation_ci95": [
+          0.8522,
+          1.2001
+        ],
+        "mean_donation_se": 0.0887,
+        "mean_donation_usd": 1.0261,
+        "n": 11134,
+        "response_rate": 0.022633,
+        "response_rate_ci95": [
+          0.019871,
+          0.025396
+        ],
+        "response_rate_pct": 2.2633,
+        "response_rate_se": 0.00141,
+        "uncapped_sponsor_match_usd_per_1000": 2052.27
+      },
+      {
+        "arm": "3:1 Match",
+        "conditional_mean_donation_usd": 41.2518,
+        "donor_usd_per_1000_solicitations": 937.79,
+        "incremental_donor_usd_per_1000_vs_control": 124.52,
+        "incremental_donor_usd_per_sponsor_dollar": 0.0443,
+        "match_ratio": 3.0,
+        "mean_donation_ci95": [
+          0.7867,
+          1.0889
+        ],
+        "mean_donation_se": 0.0771,
+        "mean_donation_usd": 0.9378,
+        "n": 11129,
+        "response_rate": 0.022733,
+        "response_rate_ci95": [
+          0.019964,
+          0.025503
+        ],
+        "response_rate_pct": 2.2733,
+        "response_rate_se": 0.001413,
+        "uncapped_sponsor_match_usd_per_1000": 2813.38
+      }
+    ],
+    "column_count": 51,
+    "columns": [
+      "treatment",
+      "control",
+      "ratio",
+      "ratio2",
+      "ratio3",
+      "size",
+      "size25",
+      "size50",
+      "size100",
+      "sizeno",
+      "ask",
+      "askd1",
+      "askd2",
+      "askd3",
+      "ask1",
+      "ask2",
+      "ask3",
+      "amount",
+      "gave",
+      "amountchange",
+      "hpa",
+      "ltmedmra",
+      "freq",
+      "years",
+      "year5",
+      "mrm2",
+      "dormant",
+      "female",
+      "couple",
+      "state50one",
+      "nonlit",
+      "cases",
+      "statecnt",
+      "stateresponse",
+      "stateresponset",
+      "stateresponsec",
+      "stateresponsetminc",
+      "perbush",
+      "close25",
+      "red0",
+      "blue0",
+      "redcty",
+      "bluecty",
+      "pwhite",
+      "pblack",
+      "page18_39",
+      "ave_hh_sz",
+      "median_hhincome",
+      "powner",
+      "psch_atlstba",
+      "pop_propurban"
+    ],
+    "covariate_balance_treatment_vs_control": {
+      "freq": {
+        "control_mean": 8.0473,
+        "control_null_pct": 0.0,
+        "standardized_mean_diff": -0.0011,
+        "treatment_mean": 8.0354,
+        "treatment_null_pct": 0.0
+      },
+      "hpa": {
+        "control_mean": 58.9602,
+        "control_null_pct": 0.0,
+        "standardized_mean_diff": 0.0091,
+        "treatment_mean": 59.5972,
+        "treatment_null_pct": 0.0
+      },
+      "median_hhincome": {
+        "control_mean": 54921.0945,
+        "control_null_pct": 3.901,
+        "standardized_mean_diff": -0.0072,
+        "treatment_mean": 54763.169,
+        "treatment_null_pct": 3.662
+      },
+      "mrm2": {
+        "control_mean": 12.9981,
+        "control_null_pct": 0.0,
+        "standardized_mean_diff": 0.0011,
+        "treatment_mean": 13.0118,
+        "treatment_null_pct": 0.003
+      },
+      "years": {
+        "control_mean": 6.1359,
+        "control_null_pct": 0.0,
+        "standardized_mean_diff": -0.0104,
+        "treatment_mean": 6.0784,
+        "treatment_null_pct": 0.003
+      }
+    },
+    "evidence_type": "observed",
+    "null_counts": {
+      "amount": 0,
+      "amountchange": 0,
+      "ask": 0,
+      "ask1": 0,
+      "ask2": 0,
+      "ask3": 0,
+      "askd1": 0,
+      "askd2": 0,
+      "askd3": 0,
+      "ave_hh_sz": 1862,
+      "blue0": 35,
+      "bluecty": 105,
+      "cases": 452,
+      "close25": 35,
+      "control": 0,
+      "couple": 1148,
+      "dormant": 0,
+      "female": 1111,
+      "freq": 0,
+      "gave": 0,
+      "hpa": 0,
+      "ltmedmra": 0,
+      "median_hhincome": 1874,
+      "mrm2": 1,
+      "nonlit": 452,
+      "page18_39": 1866,
+      "pblack": 2036,
+      "perbush": 35,
+      "pop_propurban": 1866,
+      "powner": 1869,
+      "psch_atlstba": 1868,
+      "pwhite": 1866,
+      "ratio": 0,
+      "ratio2": 0,
+      "ratio3": 0,
+      "red0": 35,
+      "redcty": 105,
+      "size": 0,
+      "size100": 0,
+      "size25": 0,
+      "size50": 0,
+      "sizeno": 0,
+      "state50one": 0,
+      "statecnt": 0,
+      "stateresponse": 0,
+      "stateresponsec": 3,
+      "stateresponset": 0,
+      "stateresponsetminc": 3,
+      "treatment": 0,
+      "year5": 0,
+      "years": 1
+    },
+    "row_count": 50083
+  }
+}

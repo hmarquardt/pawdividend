@@ -1,0 +1,41 @@
+{
+  "dataset_checksum_sha256": "491a1a054149d3e1056daa631fbe9127d53a196f25c8a69c0a933220656fe14b",
+  "dataset_id": "karlan-list-2007",
+  "evidence_type": "observed",
+  "experiment_id": "EXP-008",
+  "hypothesis_id": "H4",
+  "leakage_checks_passed": true,
+  "metrics": {
+    "fixed_1to1_holdout_eff_ratio": 0.0438,
+    "fixed_1to1_holdout_inc_donor_1k": 37.15,
+    "learned_50pct_holdout_eff_ratio": 0.2734,
+    "learned_50pct_holdout_inc_donor_1k": 74.24,
+    "learned_50pct_vs_1to1_holm_p": 1.0,
+    "learned_uncapped_holdout_eff_ratio": 0.0441,
+    "learned_uncapped_holdout_inc_donor_1k": 61.67,
+    "learned_uncapped_vs_1to1_holm_p": 1.0
+  },
+  "model_family": "Two-Part Hurdle + Ridge AIPW Off-Policy Learner",
+  "publishability": "public_aggregate",
+  "resource_usage": {
+    "peak_rss_mb": 253.69,
+    "wall_seconds": 3.51
+  },
+  "seed": 203118303,
+  "split_strategy": "Frozen 80/20 stratified donor holdout + 5-fold cross-fitting",
+  "timestamp_utc": "2026-12-17T13:32:55.369725+00:00",
+  "uncertainty": {
+    "fixed_1to1_inc_ci95": [
+      -406.21,
+      512.64
+    ],
+    "learned_50pct_inc_ci95": [
+      -146.65,
+      368.22
+    ],
+    "learned_uncapped_inc_ci95": [
+      -372.18,
+      544.34
+    ]
+  }
+}

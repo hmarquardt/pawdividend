@@ -1,0 +1,24 @@
+{
+  "dataset_checksum_sha256": "02bb3ae3353c1e202e839c28097102720f6bd160a38b2fa69eef046e1a1722a8",
+  "dataset_id": "synthetic-integer-cent-ledger",
+  "evidence_type": "synthetic",
+  "experiment_id": "EXP-011",
+  "hypothesis_id": "H5",
+  "leakage_checks_passed": true,
+  "metrics": {
+    "committed_tx": 200,
+    "duplicate_credits": 0,
+    "invariant_conserved": true,
+    "overspend_cents": 0,
+    "total_requests": 2000
+  },
+  "model_family": "SQLite WAL Atomic Integer-Cent Ledger",
+  "publishability": "public_aggregate",
+  "resource_usage": {
+    "peak_rss_mb": 147.56,
+    "wall_seconds": 0.038
+  },
+  "seed": 2354000216,
+  "split_strategy": "16-thread 2,000-request concurrency + duplicate + adversarial suite",
+  "timestamp_utc": "2026-12-17T13:49:03.371708+00:00"
+}

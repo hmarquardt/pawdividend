@@ -1,0 +1,2062 @@
+{
+  "categorical_breakdowns": {
+    "Breed1_top15": {
+      "categories": [
+        {
+          "code": 307,
+          "count": 5927,
+          "label": "Mixed Breed",
+          "mean_adoption_speed": 2.7461,
+          "pct_of_total": 39.532,
+          "pct_speed_0_to_2": 42.433,
+          "pct_speed_4_slow_or_unadopted": 34.267,
+          "speed_counts": {
+            "0": 81,
+            "1": 859,
+            "2": 1575,
+            "3": 1381,
+            "4": 2031
+          }
+        },
+        {
+          "code": 266,
+          "count": 3634,
+          "label": "Domestic Short Hair",
+          "mean_adoption_speed": 2.4791,
+          "pct_of_total": 24.238,
+          "pct_speed_0_to_2": 52.422,
+          "pct_speed_4_slow_or_unadopted": 26.857,
+          "speed_counts": {
+            "0": 92,
+            "1": 780,
+            "2": 1033,
+            "3": 753,
+            "4": 976
+          }
+        },
+        {
+          "code": 265,
+          "count": 1258,
+          "label": "Domestic Medium Hair",
+          "mean_adoption_speed": 2.3394,
+          "pct_of_total": 8.391,
+          "pct_speed_0_to_2": 57.154,
+          "pct_speed_4_slow_or_unadopted": 24.801,
+          "speed_counts": {
+            "0": 45,
+            "1": 334,
+            "2": 340,
+            "3": 227,
+            "4": 312
+          }
+        },
+        {
+          "code": 299,
+          "count": 342,
+          "label": "Tabby",
+          "mean_adoption_speed": 2.4211,
+          "pct_of_total": 2.281,
+          "pct_speed_0_to_2": 54.678,
+          "pct_speed_4_slow_or_unadopted": 26.608,
+          "speed_counts": {
+            "0": 10,
+            "1": 82,
+            "2": 95,
+            "3": 64,
+            "4": 91
+          }
+        },
+        {
+          "code": 264,
+          "count": 296,
+          "label": "Domestic Long Hair",
+          "mean_adoption_speed": 2.0878,
+          "pct_of_total": 1.974,
+          "pct_speed_0_to_2": 63.851,
+          "pct_speed_4_slow_or_unadopted": 17.568,
+          "speed_counts": {
+            "0": 17,
+            "1": 99,
+            "2": 73,
+            "3": 55,
+            "4": 52
+          }
+        },
+        {
+          "code": 292,
+          "count": 264,
+          "label": "Siamese",
+          "mean_adoption_speed": 2.0568,
+          "pct_of_total": 1.761,
+          "pct_speed_0_to_2": 65.53,
+          "pct_speed_4_slow_or_unadopted": 17.803,
+          "speed_counts": {
+            "0": 18,
+            "1": 87,
+            "2": 68,
+            "3": 44,
+            "4": 47
+          }
+        },
+        {
+          "code": 285,
+          "count": 221,
+          "label": "Persian",
+          "mean_adoption_speed": 1.9502,
+          "pct_of_total": 1.474,
+          "pct_speed_0_to_2": 67.421,
+          "pct_speed_4_slow_or_unadopted": 15.385,
+          "speed_counts": {
+            "0": 20,
+            "1": 77,
+            "2": 52,
+            "3": 38,
+            "4": 34
+          }
+        },
+        {
+          "code": 141,
+          "count": 205,
+          "label": "Labrador Retriever",
+          "mean_adoption_speed": 2.3463,
+          "pct_of_total": 1.367,
+          "pct_speed_0_to_2": 53.659,
+          "pct_speed_4_slow_or_unadopted": 16.585,
+          "speed_counts": {
+            "0": 7,
+            "1": 44,
+            "2": 59,
+            "3": 61,
+            "4": 34
+          }
+        },
+        {
+          "code": 205,
+          "count": 190,
+          "label": "Shih Tzu",
+          "mean_adoption_speed": 2.0316,
+          "pct_of_total": 1.267,
+          "pct_speed_0_to_2": 67.368,
+          "pct_speed_4_slow_or_unadopted": 14.211,
+          "speed_counts": {
+            "0": 8,
+            "1": 67,
+            "2": 53,
+            "3": 35,
+            "4": 27
+          }
+        },
+        {
+          "code": 179,
+          "count": 167,
+          "label": "Poodle",
+          "mean_adoption_speed": 1.976,
+          "pct_of_total": 1.114,
+          "pct_speed_0_to_2": 67.665,
+          "pct_speed_4_slow_or_unadopted": 14.97,
+          "speed_counts": {
+            "0": 16,
+            "1": 51,
+            "2": 46,
+            "3": 29,
+            "4": 25
+          }
+        },
+        {
+          "code": 218,
+          "count": 162,
+          "label": "Terrier",
+          "mean_adoption_speed": 2.5247,
+          "pct_of_total": 1.081,
+          "pct_speed_0_to_2": 47.531,
+          "pct_speed_4_slow_or_unadopted": 20.37,
+          "speed_counts": {
+            "0": 2,
+            "1": 29,
+            "2": 46,
+            "3": 52,
+            "4": 33
+          }
+        },
+        {
+          "code": 109,
+          "count": 151,
+          "label": "Golden Retriever",
+          "mean_adoption_speed": 2.0728,
+          "pct_of_total": 1.007,
+          "pct_speed_0_to_2": 64.238,
+          "pct_speed_4_slow_or_unadopted": 13.907,
+          "speed_counts": {
+            "0": 10,
+            "1": 44,
+            "2": 43,
+            "3": 33,
+            "4": 21
+          }
+        },
+        {
+          "code": 254,
+          "count": 105,
+          "label": "Calico",
+          "mean_adoption_speed": 2.6381,
+          "pct_of_total": 0.7,
+          "pct_speed_0_to_2": 43.81,
+          "pct_speed_4_slow_or_unadopted": 37.143,
+          "speed_counts": {
+            "0": 3,
+            "1": 25,
+            "2": 18,
+            "3": 20,
+            "4": 39
+          }
+        },
+        {
+          "code": 103,
+          "count": 98,
+          "label": "German Shepherd Dog",
+          "mean_adoption_speed": 2.2857,
+          "pct_of_total": 0.654,
+          "pct_speed_0_to_2": 61.224,
+          "pct_speed_4_slow_or_unadopted": 16.327,
+          "speed_counts": {
+            "0": 1,
+            "1": 24,
+            "2": 35,
+            "3": 22,
+            "4": 16
+          }
+        },
+        {
+          "code": 243,
+          "count": 94,
+          "label": "American Shorthair",
+          "mean_adoption_speed": 2.6383,
+          "pct_of_total": 0.627,
+          "pct_speed_0_to_2": 45.745,
+          "pct_speed_4_slow_or_unadopted": 39.362,
+          "speed_counts": {
+            "0": 3,
+            "1": 22,
+            "2": 18,
+            "3": 14,
+            "4": 37
+          }
+        }
+      ],
+      "cramers_v_with_target": 0.1601
+    },
+    "Color1": {
+      "categories": [
+        {
+          "code": 1,
+          "count": 7427,
+          "label": "Black",
+          "mean_adoption_speed": 2.5336,
+          "pct_of_total": 49.536,
+          "pct_speed_0_to_2": 49.912,
+          "pct_speed_4_slow_or_unadopted": 28.1,
+          "speed_counts": {
+            "0": 173,
+            "1": 1498,
+            "2": 2036,
+            "3": 1633,
+            "4": 2087
+          }
+        },
+        {
+          "code": 2,
+          "count": 3750,
+          "label": "Brown",
+          "mean_adoption_speed": 2.5843,
+          "pct_of_total": 25.012,
+          "pct_speed_0_to_2": 47.04,
+          "pct_speed_4_slow_or_unadopted": 30.187,
+          "speed_counts": {
+            "0": 119,
+            "1": 689,
+            "2": 956,
+            "3": 854,
+            "4": 1132
+          }
+        },
+        {
+          "code": 3,
+          "count": 947,
+          "label": "Golden",
+          "mean_adoption_speed": 2.4129,
+          "pct_of_total": 6.316,
+          "pct_speed_0_to_2": 55.438,
+          "pct_speed_4_slow_or_unadopted": 25.132,
+          "speed_counts": {
+            "0": 29,
+            "1": 211,
+            "2": 285,
+            "3": 184,
+            "4": 238
+          }
+        },
+        {
+          "code": 5,
+          "count": 884,
+          "label": "Cream",
+          "mean_adoption_speed": 2.3518,
+          "pct_of_total": 5.896,
+          "pct_speed_0_to_2": 55.656,
+          "pct_speed_4_slow_or_unadopted": 23.416,
+          "speed_counts": {
+            "0": 34,
+            "1": 220,
+            "2": 238,
+            "3": 185,
+            "4": 207
+          }
+        },
+        {
+          "code": 6,
+          "count": 684,
+          "label": "Gray",
+          "mean_adoption_speed": 2.3816,
+          "pct_of_total": 4.562,
+          "pct_speed_0_to_2": 55.556,
+          "pct_speed_4_slow_or_unadopted": 25.0,
+          "speed_counts": {
+            "0": 29,
+            "1": 156,
+            "2": 195,
+            "3": 133,
+            "4": 171
+          }
+        },
+        {
+          "code": 7,
+          "count": 667,
+          "label": "White",
+          "mean_adoption_speed": 2.3973,
+          "pct_of_total": 4.449,
+          "pct_speed_0_to_2": 55.622,
+          "pct_speed_4_slow_or_unadopted": 25.637,
+          "speed_counts": {
+            "0": 13,
+            "1": 176,
+            "2": 182,
+            "3": 125,
+            "4": 171
+          }
+        },
+        {
+          "code": 4,
+          "count": 634,
+          "label": "Yellow",
+          "mean_adoption_speed": 2.5694,
+          "pct_of_total": 4.229,
+          "pct_speed_0_to_2": 47.003,
+          "pct_speed_4_slow_or_unadopted": 30.126,
+          "speed_counts": {
+            "0": 13,
+            "1": 140,
+            "2": 145,
+            "3": 145,
+            "4": 191
+          }
+        }
+      ],
+      "cramers_v_with_target": 0.0394
+    },
+    "Dewormed": {
+      "categories": [
+        {
+          "code": 1,
+          "count": 8397,
+          "label": "Yes",
+          "mean_adoption_speed": 2.5626,
+          "pct_of_total": 56.006,
+          "pct_speed_0_to_2": 48.232,
+          "pct_speed_4_slow_or_unadopted": 28.093,
+          "speed_counts": {
+            "0": 205,
+            "1": 1572,
+            "2": 2273,
+            "3": 1988,
+            "4": 2359
+          }
+        },
+        {
+          "code": 2,
+          "count": 4815,
+          "label": "No",
+          "mean_adoption_speed": 2.3892,
+          "pct_of_total": 32.115,
+          "pct_speed_0_to_2": 55.68,
+          "pct_speed_4_slow_or_unadopted": 25.337,
+          "speed_counts": {
+            "0": 146,
+            "1": 1188,
+            "2": 1347,
+            "3": 914,
+            "4": 1220
+          }
+        },
+        {
+          "code": 3,
+          "count": 1781,
+          "label": "Not Sure",
+          "mean_adoption_speed": 2.6429,
+          "pct_of_total": 11.879,
+          "pct_speed_0_to_2": 45.255,
+          "pct_speed_4_slow_or_unadopted": 34.7,
+          "speed_counts": {
+            "0": 59,
+            "1": 330,
+            "2": 417,
+            "3": 357,
+            "4": 618
+          }
+        }
+      ],
+      "cramers_v_with_target": 0.0702
+    },
+    "FurLength": {
+      "categories": [
+        {
+          "code": 1,
+          "count": 8808,
+          "label": "Short",
+          "mean_adoption_speed": 2.5853,
+          "pct_of_total": 58.747,
+          "pct_speed_0_to_2": 47.854,
+          "pct_speed_4_slow_or_unadopted": 29.507,
+          "speed_counts": {
+            "0": 194,
+            "1": 1649,
+            "2": 2372,
+            "3": 1994,
+            "4": 2599
+          }
+        },
+        {
+          "code": 2,
+          "count": 5361,
+          "label": "Medium",
+          "mean_adoption_speed": 2.4704,
+          "pct_of_total": 35.757,
+          "pct_speed_0_to_2": 52.061,
+          "pct_speed_4_slow_or_unadopted": 27.215,
+          "speed_counts": {
+            "0": 160,
+            "1": 1187,
+            "2": 1444,
+            "3": 1111,
+            "4": 1459
+          }
+        },
+        {
+          "code": 3,
+          "count": 824,
+          "label": "Long",
+          "mean_adoption_speed": 2.0801,
+          "pct_of_total": 5.496,
+          "pct_speed_0_to_2": 64.442,
+          "pct_speed_4_slow_or_unadopted": 16.869,
+          "speed_counts": {
+            "0": 56,
+            "1": 254,
+            "2": 221,
+            "3": 154,
+            "4": 139
+          }
+        }
+      ],
+      "cramers_v_with_target": 0.0769
+    },
+    "Gender": {
+      "categories": [
+        {
+          "code": 2,
+          "count": 7277,
+          "label": "Female",
+          "mean_adoption_speed": 2.5699,
+          "pct_of_total": 48.536,
+          "pct_speed_0_to_2": 47.836,
+          "pct_speed_4_slow_or_unadopted": 29.202,
+          "speed_counts": {
+            "0": 204,
+            "1": 1366,
+            "2": 1911,
+            "3": 1671,
+            "4": 2125
+          }
+        },
+        {
+          "code": 1,
+          "count": 5536,
+          "label": "Male",
+          "mean_adoption_speed": 2.4187,
+          "pct_of_total": 36.924,
+          "pct_speed_0_to_2": 54.57,
+          "pct_speed_4_slow_or_unadopted": 25.397,
+          "speed_counts": {
+            "0": 160,
+            "1": 1283,
+            "2": 1578,
+            "3": 1109,
+            "4": 1406
+          }
+        },
+        {
+          "code": 3,
+          "count": 2180,
+          "label": "Mixed (Group)",
+          "mean_adoption_speed": 2.5862,
+          "pct_of_total": 14.54,
+          "pct_speed_0_to_2": 47.477,
+          "pct_speed_4_slow_or_unadopted": 30.55,
+          "speed_counts": {
+            "0": 46,
+            "1": 441,
+            "2": 548,
+            "3": 479,
+            "4": 666
+          }
+        }
+      ],
+      "cramers_v_with_target": 0.0507
+    },
+    "Health": {
+      "categories": [
+        {
+          "code": 1,
+          "count": 14478,
+          "label": "Healthy",
+          "mean_adoption_speed": 2.5105,
+          "pct_of_total": 96.565,
+          "pct_speed_0_to_2": 50.532,
+          "pct_speed_4_slow_or_unadopted": 27.711,
+          "speed_counts": {
+            "0": 392,
+            "1": 2999,
+            "2": 3925,
+            "3": 3150,
+            "4": 4012
+          }
+        },
+        {
+          "code": 2,
+          "count": 481,
+          "label": "Minor Injury",
+          "mean_adoption_speed": 2.659,
+          "pct_of_total": 3.208,
+          "pct_speed_0_to_2": 44.075,
+          "pct_speed_4_slow_or_unadopted": 35.551,
+          "speed_counts": {
+            "0": 17,
+            "1": 89,
+            "2": 106,
+            "3": 98,
+            "4": 171
+          }
+        },
+        {
+          "code": 3,
+          "count": 34,
+          "label": "Serious Injury",
+          "mean_adoption_speed": 3.0294,
+          "pct_of_total": 0.227,
+          "pct_speed_0_to_2": 26.471,
+          "pct_speed_4_slow_or_unadopted": 41.176,
+          "speed_counts": {
+            "0": 1,
+            "1": 2,
+            "2": 6,
+            "3": 11,
+            "4": 14
+          }
+        }
+      ],
+      "cramers_v_with_target": 0.0294
+    },
+    "MaturitySize": {
+      "categories": [
+        {
+          "code": 2,
+          "count": 10305,
+          "label": "Medium",
+          "mean_adoption_speed": 2.5769,
+          "pct_of_total": 68.732,
+          "pct_speed_0_to_2": 48.248,
+          "pct_speed_4_slow_or_unadopted": 28.85,
+          "speed_counts": {
+            "0": 226,
+            "1": 1909,
+            "2": 2837,
+            "3": 2360,
+            "4": 2973
+          }
+        },
+        {
+          "code": 1,
+          "count": 3395,
+          "label": "Small",
+          "mean_adoption_speed": 2.3579,
+          "pct_of_total": 22.644,
+          "pct_speed_0_to_2": 55.758,
+          "pct_speed_4_slow_or_unadopted": 25.361,
+          "speed_counts": {
+            "0": 139,
+            "1": 870,
+            "2": 884,
+            "3": 641,
+            "4": 861
+          }
+        },
+        {
+          "code": 3,
+          "count": 1260,
+          "label": "Large",
+          "mean_adoption_speed": 2.4587,
+          "pct_of_total": 8.404,
+          "pct_speed_0_to_2": 51.746,
+          "pct_speed_4_slow_or_unadopted": 28.571,
+          "speed_counts": {
+            "0": 43,
+            "1": 304,
+            "2": 305,
+            "3": 248,
+            "4": 360
+          }
+        },
+        {
+          "code": 4,
+          "count": 33,
+          "label": "Extra Large",
+          "mean_adoption_speed": 2.1515,
+          "pct_of_total": 0.22,
+          "pct_speed_0_to_2": 60.606,
+          "pct_speed_4_slow_or_unadopted": 9.091,
+          "speed_counts": {
+            "0": 2,
+            "1": 7,
+            "2": 11,
+            "3": 10,
+            "4": 3
+          }
+        }
+      ],
+      "cramers_v_with_target": 0.0583
+    },
+    "State_top15": {
+      "categories": [
+        {
+          "code": 41326,
+          "count": 8714,
+          "label": "Selangor",
+          "mean_adoption_speed": 2.452,
+          "pct_of_total": 58.12,
+          "pct_speed_0_to_2": 52.307,
+          "pct_speed_4_slow_or_unadopted": 24.696,
+          "speed_counts": {
+            "0": 246,
+            "1": 1877,
+            "2": 2435,
+            "3": 2004,
+            "4": 2152
+          }
+        },
+        {
+          "code": 41401,
+          "count": 3845,
+          "label": "Kuala Lumpur",
+          "mean_adoption_speed": 2.5402,
+          "pct_of_total": 25.645,
+          "pct_speed_0_to_2": 49.987,
+          "pct_speed_4_slow_or_unadopted": 31.001,
+          "speed_counts": {
+            "0": 112,
+            "1": 814,
+            "2": 996,
+            "3": 731,
+            "4": 1192
+          }
+        },
+        {
+          "code": 41327,
+          "count": 843,
+          "label": "Pulau Pinang",
+          "mean_adoption_speed": 2.7817,
+          "pct_of_total": 5.623,
+          "pct_speed_0_to_2": 41.044,
+          "pct_speed_4_slow_or_unadopted": 35.587,
+          "speed_counts": {
+            "0": 8,
+            "1": 122,
+            "2": 216,
+            "3": 197,
+            "4": 300
+          }
+        },
+        {
+          "code": 41336,
+          "count": 507,
+          "label": "Johor",
+          "mean_adoption_speed": 2.4103,
+          "pct_of_total": 3.382,
+          "pct_speed_0_to_2": 53.649,
+          "pct_speed_4_slow_or_unadopted": 26.036,
+          "speed_counts": {
+            "0": 23,
+            "1": 113,
+            "2": 136,
+            "3": 103,
+            "4": 132
+          }
+        },
+        {
+          "code": 41330,
+          "count": 420,
+          "label": "Perak",
+          "mean_adoption_speed": 2.8214,
+          "pct_of_total": 2.801,
+          "pct_speed_0_to_2": 38.571,
+          "pct_speed_4_slow_or_unadopted": 33.571,
+          "speed_counts": {
+            "0": 3,
+            "1": 48,
+            "2": 111,
+            "3": 117,
+            "4": 141
+          }
+        },
+        {
+          "code": 41332,
+          "count": 253,
+          "label": "Negeri Sembilan",
+          "mean_adoption_speed": 2.8458,
+          "pct_of_total": 1.687,
+          "pct_speed_0_to_2": 40.711,
+          "pct_speed_4_slow_or_unadopted": 42.688,
+          "speed_counts": {
+            "0": 4,
+            "1": 36,
+            "2": 63,
+            "3": 42,
+            "4": 108
+          }
+        },
+        {
+          "code": 41324,
+          "count": 137,
+          "label": "Melaka",
+          "mean_adoption_speed": 3.0657,
+          "pct_of_total": 0.914,
+          "pct_speed_0_to_2": 32.847,
+          "pct_speed_4_slow_or_unadopted": 58.394,
+          "speed_counts": {
+            "0": 4,
+            "1": 18,
+            "2": 23,
+            "3": 12,
+            "4": 80
+          }
+        },
+        {
+          "code": 41325,
+          "count": 110,
+          "label": "Kedah",
+          "mean_adoption_speed": 2.6818,
+          "pct_of_total": 0.734,
+          "pct_speed_0_to_2": 46.364,
+          "pct_speed_4_slow_or_unadopted": 32.727,
+          "speed_counts": {
+            "0": 3,
+            "1": 14,
+            "2": 34,
+            "3": 23,
+            "4": 36
+          }
+        },
+        {
+          "code": 41335,
+          "count": 85,
+          "label": "Pahang",
+          "mean_adoption_speed": 2.3176,
+          "pct_of_total": 0.567,
+          "pct_speed_0_to_2": 54.118,
+          "pct_speed_4_slow_or_unadopted": 27.059,
+          "speed_counts": {
+            "0": 3,
+            "1": 29,
+            "2": 14,
+            "3": 16,
+            "4": 23
+          }
+        },
+        {
+          "code": 41361,
+          "count": 26,
+          "label": "Terengganu",
+          "mean_adoption_speed": 2.5769,
+          "pct_of_total": 0.173,
+          "pct_speed_0_to_2": 42.308,
+          "pct_speed_4_slow_or_unadopted": 34.615,
+          "speed_counts": {
+            "0": 0,
+            "1": 9,
+            "2": 2,
+            "3": 6,
+            "4": 9
+          }
+        },
+        {
+          "code": 41345,
+          "count": 22,
+          "label": "Sabah",
+          "mean_adoption_speed": 2.5455,
+          "pct_of_total": 0.147,
+          "pct_speed_0_to_2": 45.455,
+          "pct_speed_4_slow_or_unadopted": 36.364,
+          "speed_counts": {
+            "0": 1,
+            "1": 6,
+            "2": 3,
+            "3": 4,
+            "4": 8
+          }
+        },
+        {
+          "code": 41367,
+          "count": 15,
+          "label": "Kelantan",
+          "mean_adoption_speed": 2.4,
+          "pct_of_total": 0.1,
+          "pct_speed_0_to_2": 53.333,
+          "pct_speed_4_slow_or_unadopted": 40.0,
+          "speed_counts": {
+            "0": 2,
+            "1": 3,
+            "2": 3,
+            "3": 1,
+            "4": 6
+          }
+        },
+        {
+          "code": 41342,
+          "count": 13,
+          "label": "Sarawak",
+          "mean_adoption_speed": 3.3077,
+          "pct_of_total": 0.087,
+          "pct_speed_0_to_2": 15.385,
+          "pct_speed_4_slow_or_unadopted": 69.231,
+          "speed_counts": {
+            "0": 1,
+            "1": 1,
+            "2": 0,
+            "3": 2,
+            "4": 9
+          }
+        },
+        {
+          "code": 41415,
+          "count": 3,
+          "label": "Labuan",
+          "mean_adoption_speed": 3.0,
+          "pct_of_total": 0.02,
+          "pct_speed_0_to_2": 33.333,
+          "pct_speed_4_slow_or_unadopted": 33.333,
+          "speed_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 1
+          }
+        }
+      ],
+      "cramers_v_with_target": 0.0716
+    },
+    "Sterilized": {
+      "categories": [
+        {
+          "code": 2,
+          "count": 10077,
+          "label": "No",
+          "mean_adoption_speed": 2.3617,
+          "pct_of_total": 67.211,
+          "pct_speed_0_to_2": 56.267,
+          "pct_speed_4_slow_or_unadopted": 21.395,
+          "speed_counts": {
+            "0": 270,
+            "1": 2378,
+            "2": 3022,
+            "3": 2251,
+            "4": 2156
+          }
+        },
+        {
+          "code": 1,
+          "count": 3101,
+          "label": "Yes",
+          "mean_adoption_speed": 2.9023,
+          "pct_of_total": 20.683,
+          "pct_speed_0_to_2": 35.15,
+          "pct_speed_4_slow_or_unadopted": 41.632,
+          "speed_counts": {
+            "0": 70,
+            "1": 364,
+            "2": 656,
+            "3": 720,
+            "4": 1291
+          }
+        },
+        {
+          "code": 3,
+          "count": 1815,
+          "label": "Not Sure",
+          "mean_adoption_speed": 2.7163,
+          "pct_of_total": 12.106,
+          "pct_speed_0_to_2": 42.81,
+          "pct_speed_4_slow_or_unadopted": 41.322,
+          "speed_counts": {
+            "0": 70,
+            "1": 348,
+            "2": 359,
+            "3": 288,
+            "4": 750
+          }
+        }
+      ],
+      "cramers_v_with_target": 0.1628
+    },
+    "Type": {
+      "categories": [
+        {
+          "code": 1,
+          "count": 8132,
+          "label": "Dog",
+          "mean_adoption_speed": 2.6151,
+          "pct_of_total": 54.239,
+          "pct_speed_0_to_2": 46.348,
+          "pct_speed_4_slow_or_unadopted": 29.685,
+          "speed_counts": {
+            "0": 170,
+            "1": 1435,
+            "2": 2164,
+            "3": 1949,
+            "4": 2414
+          }
+        },
+        {
+          "code": 2,
+          "count": 6861,
+          "label": "Cat",
+          "mean_adoption_speed": 2.3995,
+          "pct_of_total": 45.761,
+          "pct_speed_0_to_2": 54.919,
+          "pct_speed_4_slow_or_unadopted": 25.987,
+          "speed_counts": {
+            "0": 240,
+            "1": 1655,
+            "2": 1873,
+            "3": 1310,
+            "4": 1783
+          }
+        }
+      ],
+      "cramers_v_with_target": 0.104
+    },
+    "Vaccinated": {
+      "categories": [
+        {
+          "code": 2,
+          "count": 7227,
+          "label": "No",
+          "mean_adoption_speed": 2.362,
+          "pct_of_total": 48.202,
+          "pct_speed_0_to_2": 56.663,
+          "pct_speed_4_slow_or_unadopted": 23.149,
+          "speed_counts": {
+            "0": 206,
+            "1": 1777,
+            "2": 2112,
+            "3": 1459,
+            "4": 1673
+          }
+        },
+        {
+          "code": 1,
+          "count": 5898,
+          "label": "Yes",
+          "mean_adoption_speed": 2.6701,
+          "pct_of_total": 39.338,
+          "pct_speed_0_to_2": 43.811,
+          "pct_speed_4_slow_or_unadopted": 32.13,
+          "speed_counts": {
+            "0": 146,
+            "1": 965,
+            "2": 1473,
+            "3": 1419,
+            "4": 1895
+          }
+        },
+        {
+          "code": 3,
+          "count": 1868,
+          "label": "Not Sure",
+          "mean_adoption_speed": 2.629,
+          "pct_of_total": 12.459,
+          "pct_speed_0_to_2": 45.931,
+          "pct_speed_4_slow_or_unadopted": 33.672,
+          "speed_counts": {
+            "0": 58,
+            "1": 348,
+            "2": 452,
+            "3": 381,
+            "4": 629
+          }
+        }
+      ],
+      "cramers_v_with_target": 0.0972
+    },
+    "age_bucket": {
+      "categories": [
+        {
+          "code": "1-3m",
+          "count": 7773,
+          "label": "1-3m",
+          "mean_adoption_speed": 2.2926,
+          "pct_of_total": 51.844,
+          "pct_speed_0_to_2": 59.038,
+          "pct_speed_4_slow_or_unadopted": 18.423,
+          "speed_counts": {
+            "0": 213,
+            "1": 1916,
+            "2": 2460,
+            "3": 1752,
+            "4": 1432
+          }
+        },
+        {
+          "code": "4-12m",
+          "count": 4259,
+          "label": "4-12m",
+          "mean_adoption_speed": 2.7727,
+          "pct_of_total": 28.407,
+          "pct_speed_0_to_2": 40.549,
+          "pct_speed_4_slow_or_unadopted": 38.084,
+          "speed_counts": {
+            "0": 107,
+            "1": 649,
+            "2": 971,
+            "3": 910,
+            "4": 1622
+          }
+        },
+        {
+          "code": "13-36m",
+          "count": 1824,
+          "label": "13-36m",
+          "mean_adoption_speed": 2.8169,
+          "pct_of_total": 12.166,
+          "pct_speed_0_to_2": 37.939,
+          "pct_speed_4_slow_or_unadopted": 42.818,
+          "speed_counts": {
+            "0": 56,
+            "1": 311,
+            "2": 325,
+            "3": 351,
+            "4": 781
+          }
+        },
+        {
+          "code": "37-84m",
+          "count": 817,
+          "label": "37-84m",
+          "mean_adoption_speed": 2.661,
+          "pct_of_total": 5.449,
+          "pct_speed_0_to_2": 45.043,
+          "pct_speed_4_slow_or_unadopted": 33.293,
+          "speed_counts": {
+            "0": 19,
+            "1": 143,
+            "2": 206,
+            "3": 177,
+            "4": 272
+          }
+        },
+        {
+          "code": "0m",
+          "count": 179,
+          "label": "0m",
+          "mean_adoption_speed": 2.2291,
+          "pct_of_total": 1.194,
+          "pct_speed_0_to_2": 58.101,
+          "pct_speed_4_slow_or_unadopted": 20.112,
+          "speed_counts": {
+            "0": 10,
+            "1": 50,
+            "2": 44,
+            "3": 39,
+            "4": 36
+          }
+        },
+        {
+          "code": ">84m",
+          "count": 141,
+          "label": ">84m",
+          "mean_adoption_speed": 2.7589,
+          "pct_of_total": 0.94,
+          "pct_speed_0_to_2": 40.426,
+          "pct_speed_4_slow_or_unadopted": 38.298,
+          "speed_counts": {
+            "0": 5,
+            "1": 21,
+            "2": 31,
+            "3": 30,
+            "4": 54
+          }
+        }
+      ],
+      "cramers_v_with_target": 0.121
+    },
+    "fee_bucket": {
+      "categories": [
+        {
+          "code": "Free (0)",
+          "count": 12663,
+          "label": "Free (0)",
+          "mean_adoption_speed": 2.5067,
+          "pct_of_total": 84.459,
+          "pct_speed_0_to_2": 50.525,
+          "pct_speed_4_slow_or_unadopted": 27.45,
+          "speed_counts": {
+            "0": 357,
+            "1": 2611,
+            "2": 3430,
+            "3": 2789,
+            "4": 3476
+          }
+        },
+        {
+          "code": "1-50 MYR",
+          "count": 954,
+          "label": "1-50 MYR",
+          "mean_adoption_speed": 2.5231,
+          "pct_of_total": 6.363,
+          "pct_speed_0_to_2": 51.048,
+          "pct_speed_4_slow_or_unadopted": 28.931,
+          "speed_counts": {
+            "0": 18,
+            "1": 208,
+            "2": 261,
+            "3": 191,
+            "4": 276
+          }
+        },
+        {
+          "code": "51-150 MYR",
+          "count": 707,
+          "label": "51-150 MYR",
+          "mean_adoption_speed": 2.6902,
+          "pct_of_total": 4.716,
+          "pct_speed_0_to_2": 43.847,
+          "pct_speed_4_slow_or_unadopted": 36.634,
+          "speed_counts": {
+            "0": 17,
+            "1": 134,
+            "2": 159,
+            "3": 138,
+            "4": 259
+          }
+        },
+        {
+          "code": "151-300 MYR",
+          "count": 469,
+          "label": "151-300 MYR",
+          "mean_adoption_speed": 2.6098,
+          "pct_of_total": 3.128,
+          "pct_speed_0_to_2": 47.548,
+          "pct_speed_4_slow_or_unadopted": 31.343,
+          "speed_counts": {
+            "0": 9,
+            "1": 89,
+            "2": 125,
+            "3": 99,
+            "4": 147
+          }
+        },
+        {
+          "code": ">300 MYR",
+          "count": 200,
+          "label": ">300 MYR",
+          "mean_adoption_speed": 2.27,
+          "pct_of_total": 1.334,
+          "pct_speed_0_to_2": 59.5,
+          "pct_speed_4_slow_or_unadopted": 19.5,
+          "speed_counts": {
+            "0": 9,
+            "1": 48,
+            "2": 62,
+            "3": 42,
+            "4": 39
+          }
+        }
+      ],
+      "cramers_v_with_target": 0.0281
+    },
+    "has_description": {
+      "categories": [
+        {
+          "code": "Has Description",
+          "count": 14980,
+          "label": "Has Description",
+          "mean_adoption_speed": 2.5163,
+          "pct_of_total": 99.913,
+          "pct_speed_0_to_2": 50.267,
+          "pct_speed_4_slow_or_unadopted": 27.984,
+          "speed_counts": {
+            "0": 410,
+            "1": 3088,
+            "2": 4032,
+            "3": 3258,
+            "4": 4192
+          }
+        },
+        {
+          "code": "Missing/Empty",
+          "count": 13,
+          "label": "Missing/Empty",
+          "mean_adoption_speed": 2.6923,
+          "pct_of_total": 0.087,
+          "pct_speed_0_to_2": 53.846,
+          "pct_speed_4_slow_or_unadopted": 38.462,
+          "speed_counts": {
+            "0": 0,
+            "1": 2,
+            "2": 5,
+            "3": 1,
+            "4": 5
+          }
+        }
+      ],
+      "cramers_v_with_target": 0.0138
+    },
+    "is_mixed_breed": {
+      "categories": [
+        {
+          "code": "Mixed/Multi-Breed",
+          "count": 8766,
+          "label": "Mixed/Multi-Breed",
+          "mean_adoption_speed": 2.6175,
+          "pct_of_total": 58.467,
+          "pct_speed_0_to_2": 46.304,
+          "pct_speed_4_slow_or_unadopted": 30.185,
+          "speed_counts": {
+            "0": 211,
+            "1": 1518,
+            "2": 2330,
+            "3": 2061,
+            "4": 2646
+          }
+        },
+        {
+          "code": "Single Named Breed",
+          "count": 6227,
+          "label": "Single Named Breed",
+          "mean_adoption_speed": 2.3742,
+          "pct_of_total": 41.533,
+          "pct_speed_0_to_2": 55.854,
+          "pct_speed_4_slow_or_unadopted": 24.908,
+          "speed_counts": {
+            "0": 199,
+            "1": 1572,
+            "2": 1707,
+            "3": 1198,
+            "4": 1551
+          }
+        }
+      ],
+      "cramers_v_with_target": 0.1117
+    },
+    "photo_bucket": {
+      "categories": [
+        {
+          "code": "2-3 photos",
+          "count": 5029,
+          "label": "2-3 photos",
+          "mean_adoption_speed": 2.5029,
+          "pct_of_total": 33.542,
+          "pct_speed_0_to_2": 51.163,
+          "pct_speed_4_slow_or_unadopted": 29.29,
+          "speed_counts": {
+            "0": 158,
+            "1": 1084,
+            "2": 1331,
+            "3": 983,
+            "4": 1473
+          }
+        },
+        {
+          "code": "4-6 photos",
+          "count": 4649,
+          "label": "4-6 photos",
+          "mean_adoption_speed": 2.4433,
+          "pct_of_total": 31.008,
+          "pct_speed_0_to_2": 53.087,
+          "pct_speed_4_slow_or_unadopted": 25.167,
+          "speed_counts": {
+            "0": 125,
+            "1": 1040,
+            "2": 1303,
+            "3": 1011,
+            "4": 1170
+          }
+        },
+        {
+          "code": "1 photo",
+          "count": 3075,
+          "label": "1 photo",
+          "mean_adoption_speed": 2.6007,
+          "pct_of_total": 20.51,
+          "pct_speed_0_to_2": 47.902,
+          "pct_speed_4_slow_or_unadopted": 32.846,
+          "speed_counts": {
+            "0": 75,
+            "1": 615,
+            "2": 783,
+            "3": 592,
+            "4": 1010
+          }
+        },
+        {
+          "code": "7+ photos",
+          "count": 1899,
+          "label": "7+ photos",
+          "mean_adoption_speed": 2.4887,
+          "pct_of_total": 12.666,
+          "pct_speed_0_to_2": 48.92,
+          "pct_speed_4_slow_or_unadopted": 17.43,
+          "speed_counts": {
+            "0": 28,
+            "1": 317,
+            "2": 584,
+            "3": 639,
+            "4": 331
+          }
+        },
+        {
+          "code": "0 photos",
+          "count": 341,
+          "label": "0 photos",
+          "mean_adoption_speed": 3.1085,
+          "pct_of_total": 2.274,
+          "pct_speed_0_to_2": 27.566,
+          "pct_speed_4_slow_or_unadopted": 62.463,
+          "speed_counts": {
+            "0": 24,
+            "1": 34,
+            "2": 36,
+            "3": 34,
+            "4": 213
+          }
+        }
+      ],
+      "cramers_v_with_target": 0.0965
+    },
+    "quantity_bucket": {
+      "categories": [
+        {
+          "code": "Single (1)",
+          "count": 11565,
+          "label": "Single (1)",
+          "mean_adoption_speed": 2.4852,
+          "pct_of_total": 77.136,
+          "pct_speed_0_to_2": 51.301,
+          "pct_speed_4_slow_or_unadopted": 26.632,
+          "speed_counts": {
+            "0": 331,
+            "1": 2439,
+            "2": 3163,
+            "3": 2552,
+            "4": 3080
+          }
+        },
+        {
+          "code": "Group (>1)",
+          "count": 3428,
+          "label": "Group (>1)",
+          "mean_adoption_speed": 2.6219,
+          "pct_of_total": 22.864,
+          "pct_speed_0_to_2": 46.791,
+          "pct_speed_4_slow_or_unadopted": 32.585,
+          "speed_counts": {
+            "0": 79,
+            "1": 651,
+            "2": 874,
+            "3": 707,
+            "4": 1117
+          }
+        }
+      ],
+      "cramers_v_with_target": 0.0566
+    }
+  },
+  "evidence_type": "observed",
+  "generated_utc": "2026-12-17T13:07:47.555977+00:00",
+  "image_characteristics_train": {
+    "all_images_count": 58311,
+    "primary_aspect_ratio_quantiles": {
+      "count": 14652,
+      "max": 4.3956,
+      "mean": 1.0383,
+      "median": 1.0,
+      "min": 0.3025,
+      "p05": 0.5625,
+      "p25": 0.75,
+      "p75": 1.3333,
+      "p95": 1.7763,
+      "p99": 1.7778,
+      "std": 0.3673
+    },
+    "primary_file_size_bytes_quantiles": {
+      "count": 14652,
+      "max": 181209.0,
+      "mean": 28164.8658,
+      "median": 23597.5,
+      "min": 1672.0,
+      "p05": 11597.5,
+      "p25": 17514.5,
+      "p75": 33673.75,
+      "p95": 61275.35,
+      "p99": 89319.64,
+      "std": 16300.7365
+    },
+    "primary_height_quantiles": {
+      "count": 14652,
+      "max": 640.0,
+      "mean": 397.5468,
+      "median": 400.0,
+      "min": 67.0,
+      "p05": 266.0,
+      "p25": 300.0,
+      "p75": 480.0,
+      "p95": 480.0,
+      "p99": 640.0,
+      "std": 95.4909
+    },
+    "primary_images_count": 14652,
+    "primary_width_quantiles": {
+      "count": 14652,
+      "max": 640.0,
+      "mean": 394.3834,
+      "median": 399.0,
+      "min": 60.0,
+      "p05": 225.0,
+      "p25": 300.0,
+      "p75": 400.0,
+      "p95": 640.0,
+      "p99": 640.0,
+      "std": 125.5474
+    }
+  },
+  "missingness": {
+    "test": {
+      "explicit_null_pct": {
+        "Age": 0.0,
+        "Breed1": 0.0,
+        "Breed2": 0.0,
+        "Color1": 0.0,
+        "Color2": 0.0,
+        "Color3": 0.0,
+        "Description": 0.025,
+        "Dewormed": 0.0,
+        "Fee": 0.0,
+        "FurLength": 0.0,
+        "Gender": 0.0,
+        "Health": 0.0,
+        "MaturitySize": 0.0,
+        "Name": 10.423,
+        "PetID": 0.0,
+        "PhotoAmt": 0.0,
+        "Quantity": 0.0,
+        "RescuerID": 0.0,
+        "State": 0.0,
+        "Sterilized": 0.0,
+        "Type": 0.0,
+        "Vaccinated": 0.0,
+        "VideoAmt": 0.0
+      },
+      "implicit_missing_or_unspecified_pct": {
+        "Age_eq_0": 0.957,
+        "Breed1_eq_0": 0.0,
+        "Breed2_eq_0": 74.698,
+        "Color2_eq_0": 29.053,
+        "Color3_eq_0": 70.065,
+        "Description_blank_or_null": 0.025,
+        "Dewormed_not_sure_3": 10.977,
+        "FurLength_eq_0": 0.0,
+        "Health_eq_0": 0.0,
+        "MaturitySize_eq_0": 0.0,
+        "Name_blank_or_null": 10.423,
+        "PhotoAmt_eq_0": 2.87,
+        "Sterilized_not_sure_3": 13.192,
+        "Vaccinated_not_sure_3": 12.261
+      },
+      "row_count": 3972
+    },
+    "train": {
+      "explicit_null_pct": {
+        "AdoptionSpeed": 0.0,
+        "Age": 0.0,
+        "Breed1": 0.0,
+        "Breed2": 0.0,
+        "Color1": 0.0,
+        "Color2": 0.0,
+        "Color3": 0.0,
+        "Description": 0.087,
+        "Dewormed": 0.0,
+        "Fee": 0.0,
+        "FurLength": 0.0,
+        "Gender": 0.0,
+        "Health": 0.0,
+        "MaturitySize": 0.0,
+        "Name": 8.437,
+        "PetID": 0.0,
+        "PhotoAmt": 0.0,
+        "Quantity": 0.0,
+        "RescuerID": 0.0,
+        "State": 0.0,
+        "Sterilized": 0.0,
+        "Type": 0.0,
+        "Vaccinated": 0.0,
+        "VideoAmt": 0.0
+      },
+      "implicit_missing_or_unspecified_pct": {
+        "Age_eq_0": 1.194,
+        "Breed1_eq_0": 0.033,
+        "Breed2_eq_0": 71.78,
+        "Color2_eq_0": 29.821,
+        "Color3_eq_0": 70.726,
+        "Description_blank_or_null": 0.087,
+        "Dewormed_not_sure_3": 11.879,
+        "FurLength_eq_0": 0.0,
+        "Health_eq_0": 0.0,
+        "MaturitySize_eq_0": 0.0,
+        "Name_blank_or_null": 8.437,
+        "PhotoAmt_eq_0": 2.274,
+        "Sterilized_not_sure_3": 12.106,
+        "Vaccinated_not_sure_3": 12.459
+      },
+      "row_count": 14993
+    }
+  },
+  "numeric_and_text_correlations": {
+    "Age": {
+      "p_value": 2.2177351493943917e-148,
+      "quantiles": {
+        "count": 14993,
+        "max": 255.0,
+        "mean": 10.4521,
+        "median": 3.0,
+        "min": 0.0,
+        "p05": 1.0,
+        "p25": 2.0,
+        "p75": 12.0,
+        "p95": 48.0,
+        "p99": 84.0,
+        "std": 18.1558
+      },
+      "spearman_rho": 0.2095
+    },
+    "Fee": {
+      "p_value": 0.023655084338629236,
+      "quantiles": {
+        "count": 14993,
+        "max": 3000.0,
+        "mean": 21.26,
+        "median": 0.0,
+        "min": 0.0,
+        "p05": 0.0,
+        "p25": 0.0,
+        "p75": 0.0,
+        "p95": 150.0,
+        "p99": 350.0,
+        "std": 78.4145
+      },
+      "spearman_rho": 0.0185
+    },
+    "PhotoAmt": {
+      "p_value": 3.239553646375254e-14,
+      "quantiles": {
+        "count": 14993,
+        "max": 30.0,
+        "mean": 3.8892,
+        "median": 3.0,
+        "min": 0.0,
+        "p05": 1.0,
+        "p25": 2.0,
+        "p75": 5.0,
+        "p95": 10.0,
+        "p99": 19.0,
+        "std": 3.4878
+      },
+      "spearman_rho": -0.0619
+    },
+    "Quantity": {
+      "p_value": 5.6150983695146644e-11,
+      "quantiles": {
+        "count": 14993,
+        "max": 20.0,
+        "mean": 1.5761,
+        "median": 1.0,
+        "min": 1.0,
+        "p05": 1.0,
+        "p25": 1.0,
+        "p75": 1.0,
+        "p95": 4.0,
+        "p99": 7.0,
+        "std": 1.4725
+      },
+      "spearman_rho": 0.0535
+    },
+    "VideoAmt": {
+      "p_value": 0.1613000672361887,
+      "quantiles": {
+        "count": 14993,
+        "max": 8.0,
+        "mean": 0.0568,
+        "median": 0.0,
+        "min": 0.0,
+        "p05": 0.0,
+        "p25": 0.0,
+        "p75": 0.0,
+        "p95": 0.0,
+        "p99": 2.0,
+        "std": 0.3462
+      },
+      "spearman_rho": -0.0114
+    },
+    "desc_char_len": {
+      "p_value": 0.0003886064488543466,
+      "quantiles": {
+        "count": 14993,
+        "max": 6664.0,
+        "mean": 339.3131,
+        "median": 238.0,
+        "min": 0.0,
+        "p05": 24.0,
+        "p25": 117.0,
+        "p75": 431.0,
+        "p95": 971.0,
+        "p99": 1810.08,
+        "std": 373.3654
+      },
+      "spearman_rho": -0.029
+    },
+    "desc_word_len": {
+      "p_value": 0.0008457169164302108,
+      "quantiles": {
+        "count": 14993,
+        "max": 1257.0,
+        "mean": 62.9536,
+        "median": 44.0,
+        "min": 0.0,
+        "p05": 4.0,
+        "p25": 21.0,
+        "p75": 81.0,
+        "p95": 182.0,
+        "p99": 330.0,
+        "std": 69.2986
+      },
+      "spearman_rho": -0.0273
+    }
+  },
+  "pre_outcome_feature_audit": {
+    "AdoptionSpeed": {
+      "available_before_outcome": "no_target",
+      "category": "outcome_or_id",
+      "notes": "Target: ordinal/interval-censored adoption speed window (0..4)."
+    },
+    "Age": {
+      "available_before_outcome": "yes_with_caution",
+      "category": "listing_snapshot_mutable",
+      "notes": "Age in months at listing snapshot; 0 months and extreme values require cleaning."
+    },
+    "Breed1": {
+      "available_before_outcome": "yes",
+      "category": "pre_outcome_static",
+      "notes": "Primary breed taxonomy ID; visual rescuer estimate for mixed animals."
+    },
+    "Breed2": {
+      "available_before_outcome": "yes",
+      "category": "pre_outcome_static",
+      "notes": "Secondary breed ID (0 indicates none/not specified)."
+    },
+    "Color1": {
+      "available_before_outcome": "yes",
+      "category": "pre_outcome_static",
+      "notes": "Primary coat color ID."
+    },
+    "Color2": {
+      "available_before_outcome": "yes",
+      "category": "pre_outcome_static",
+      "notes": "Secondary coat color ID (0=none)."
+    },
+    "Color3": {
+      "available_before_outcome": "yes",
+      "category": "pre_outcome_static",
+      "notes": "Tertiary coat color ID (0=none)."
+    },
+    "Description": {
+      "available_before_outcome": "yes_with_caution",
+      "category": "listing_snapshot_mutable",
+      "notes": "Listing text; may occasionally contain post-listing edits (e.g., adopted updates)."
+    },
+    "Dewormed": {
+      "available_before_outcome": "yes_with_caution",
+      "category": "listing_snapshot_mutable",
+      "notes": "1=Yes, 2=No, 3=Not Sure; medical status may update while listed."
+    },
+    "Fee": {
+      "available_before_outcome": "yes_with_caution",
+      "category": "listing_snapshot_mutable",
+      "notes": "Adoption fee in MYR (0=Free); rescuers may waive or discount fees over time."
+    },
+    "FurLength": {
+      "available_before_outcome": "yes",
+      "category": "pre_outcome_static",
+      "notes": "1=Short, 2=Medium, 3=Long, 0=Not Specified."
+    },
+    "Gender": {
+      "available_before_outcome": "yes",
+      "category": "pre_outcome_static",
+      "notes": "1=Male, 2=Female, 3=Mixed (multi-pet listings)."
+    },
+    "Health": {
+      "available_before_outcome": "yes_with_caution",
+      "category": "listing_snapshot_mutable",
+      "notes": "1=Healthy, 2=Minor Injury, 3=Serious Injury, 0=Not Specified."
+    },
+    "MaturitySize": {
+      "available_before_outcome": "yes",
+      "category": "pre_outcome_static",
+      "notes": "Expected adult size (1=Small, 2=Medium, 3=Large, 4=Extra Large, 0=Not Specified)."
+    },
+    "Name": {
+      "available_before_outcome": "yes_with_caution",
+      "category": "listing_snapshot_mutable",
+      "notes": "Listing name; may be blank or annotated during listing lifecycle."
+    },
+    "PetID": {
+      "available_before_outcome": "no_identifier",
+      "category": "outcome_or_id",
+      "notes": "Unique listing identifier; exclude from features."
+    },
+    "PhotoAmt": {
+      "available_before_outcome": "yes_with_caution",
+      "category": "listing_snapshot_mutable",
+      "notes": "Declared photo count at snapshot; could reflect edits while listed."
+    },
+    "Quantity": {
+      "available_before_outcome": "yes",
+      "category": "pre_outcome_static",
+      "notes": "Number of pets in listing (>1 indicates litter/group)."
+    },
+    "RescuerID": {
+      "available_before_outcome": "grouping_only",
+      "category": "outcome_or_id",
+      "notes": "Identifier for rescuer/shelter; high target clustering—MUST be used for GroupCV, NOT as a raw model ID feature."
+    },
+    "State": {
+      "available_before_outcome": "yes",
+      "category": "pre_outcome_static",
+      "notes": "Malaysian state/territory location ID."
+    },
+    "Sterilized": {
+      "available_before_outcome": "yes_with_caution",
+      "category": "listing_snapshot_mutable",
+      "notes": "1=Yes, 2=No, 3=Not Sure; may reflect longer-stay sterilization during shelter stay."
+    },
+    "Type": {
+      "available_before_outcome": "yes",
+      "category": "pre_outcome_static",
+      "notes": "Species (1=Dog, 2=Cat); fixed at intake/listing."
+    },
+    "Vaccinated": {
+      "available_before_outcome": "yes_with_caution",
+      "category": "listing_snapshot_mutable",
+      "notes": "1=Yes, 2=No, 3=Not Sure; medical status may update while listed."
+    },
+    "VideoAmt": {
+      "available_before_outcome": "yes_with_caution",
+      "category": "listing_snapshot_mutable",
+      "notes": "Count of videos at listing snapshot; could increase with listing age."
+    }
+  },
+  "recommended_cv_strategy": {
+    "folds": [
+      {
+        "class_proportions": {
+          "0": 0.0276,
+          "1": 0.206,
+          "2": 0.2692,
+          "3": 0.2173,
+          "4": 0.2799
+        },
+        "fold": 0,
+        "row_count": 3005,
+        "unique_rescuers": 1125
+      },
+      {
+        "class_proportions": {
+          "0": 0.0271,
+          "1": 0.2061,
+          "2": 0.2692,
+          "3": 0.2174,
+          "4": 0.2802
+        },
+        "fold": 1,
+        "row_count": 2994,
+        "unique_rescuers": 1121
+      },
+      {
+        "class_proportions": {
+          "0": 0.0271,
+          "1": 0.2061,
+          "2": 0.2692,
+          "3": 0.2174,
+          "4": 0.2802
+        },
+        "fold": 2,
+        "row_count": 2994,
+        "unique_rescuers": 1120
+      },
+      {
+        "class_proportions": {
+          "0": 0.0276,
+          "1": 0.2061,
+          "2": 0.2693,
+          "3": 0.2174,
+          "4": 0.2796
+        },
+        "fold": 3,
+        "row_count": 3004,
+        "unique_rescuers": 1116
+      },
+      {
+        "class_proportions": {
+          "0": 0.0274,
+          "1": 0.2063,
+          "2": 0.2694,
+          "3": 0.2173,
+          "4": 0.2797
+        },
+        "fold": 4,
+        "row_count": 2996,
+        "unique_rescuers": 1113
+      }
+    ],
+    "max_rescuer_overlap_across_folds": 0,
+    "method": "StratifiedGroupKFold(n_splits=5, group='RescuerID', stratify='AdoptionSpeed')",
+    "seed": 42
+  },
+  "rescuer_clustering_and_leakage": {
+    "distinct_descriptions_shared_across_multiple_train_rescuers": 31,
+    "distinct_descriptions_shared_train_vs_test": 24,
+    "exact_image_sha256_shared_across_pets_in_train": 801,
+    "exact_image_sha256_shared_across_rescuers_in_train": 111,
+    "target_homogeneity_min2": {
+      "anova_r2": 0.4359,
+      "eligible_listings": 11210,
+      "eligible_rescuers": 1812,
+      "icc1": 0.3284,
+      "mean_group_size": 6.19
+    },
+    "target_homogeneity_min5": {
+      "anova_r2": 0.3272,
+      "eligible_listings": 7924,
+      "eligible_rescuers": 507,
+      "icc1": 0.2833,
+      "mean_group_size": 15.63
+    },
+    "test_listings_per_rescuer_quantiles": {
+      "count": 1518,
+      "max": 162.0,
+      "mean": 2.6166,
+      "median": 1.0,
+      "min": 1.0,
+      "p05": 1.0,
+      "p25": 1.0,
+      "p75": 2.0,
+      "p95": 7.0,
+      "p99": 26.0,
+      "std": 8.4545
+    },
+    "test_unique_rescuers": 1518,
+    "train_gini_concentration": 0.5593,
+    "train_listings_per_rescuer_quantiles": {
+      "count": 5595,
+      "max": 459.0,
+      "mean": 2.6797,
+      "median": 1.0,
+      "min": 1.0,
+      "p05": 1.0,
+      "p25": 1.0,
+      "p75": 2.0,
+      "p95": 7.0,
+      "p99": 25.06,
+      "std": 10.3848
+    },
+    "train_max_listings_single_rescuer": 459,
+    "train_pct_single_listing_rescuers": 67.614,
+    "train_single_listing_rescuers": 3783,
+    "train_test_rescuer_overlap": 0,
+    "train_top_10pct_rescuers_listing_share_pct": 54.265,
+    "train_top_1pct_rescuers_listing_share_pct": 25.539,
+    "train_top_5pct_rescuers_listing_share_pct": 44.247,
+    "train_unique_rescuers": 5595
+  },
+  "sentiment_json_summary": {
+    "languages": {
+      "de": 2,
+      "en": 14309,
+      "zh": 95,
+      "zh-Hant": 36
+    },
+    "magnitude_quantiles": {
+      "count": 14442,
+      "max": 32.0,
+      "mean": 2.1276,
+      "median": 1.6,
+      "min": 0.0,
+      "p05": 0.1,
+      "p25": 0.8,
+      "p75": 2.8,
+      "p95": 5.7,
+      "p99": 9.759,
+      "std": 2.0369
+    },
+    "score_quantiles": {
+      "count": 14442,
+      "max": 0.9,
+      "mean": 0.281,
+      "median": 0.3,
+      "min": -0.9,
+      "p05": 0.0,
+      "p25": 0.1,
+      "p75": 0.4,
+      "p95": 0.8,
+      "p99": 0.9,
+      "std": 0.2768
+    },
+    "spearman_magnitude_pvalue": 0.0915205902597838,
+    "spearman_magnitude_vs_target": -0.014,
+    "spearman_score_pvalue": 6.919651318371757e-08,
+    "spearman_score_vs_target": 0.0449,
+    "train_files_parsed": 14442
+  },
+  "target_distribution": [
+    {
+      "class": 0,
+      "count": 410,
+      "cumulative_pct": 2.735,
+      "pct": 2.735,
+      "window_definition": "Same day (0 days)"
+    },
+    {
+      "class": 1,
+      "count": 3090,
+      "cumulative_pct": 23.344,
+      "pct": 20.61,
+      "window_definition": "1-7 days"
+    },
+    {
+      "class": 2,
+      "count": 4037,
+      "cumulative_pct": 50.27,
+      "pct": 26.926,
+      "window_definition": "8-30 days"
+    },
+    {
+      "class": 3,
+      "count": 3259,
+      "cumulative_pct": 72.007,
+      "pct": 21.737,
+      "window_definition": "31-90 days"
+    },
+    {
+      "class": 4,
+      "count": 4197,
+      "cumulative_pct": 100.0,
+      "pct": 27.993,
+      "window_definition": "No adoption after 100 days (right-censored)"
+    }
+  ],
+  "target_semantics_assessment": {
+    "censoring_notes": "AdoptionSpeed defines discrete, unequal calendar intervals (0d, 1-7d, 8-30d, 31-90d) plus a right-censored category 4 (>100 days without observed adoption). Treating class labels or arbitrary bin midpoints as exact continuous days introduces bias; use ordinal classification or discrete-time / interval-censored survival models.",
+    "recommended_ordinal_metrics": [
+      "Quadratic Weighted Kappa (QWK)",
+      "Ordinal Log-Loss / Cumulative Link Cross-Entropy",
+      "Expected Calibration Error across cumulative thresholds P(Y<=k)"
+    ],
+    "supports_exact_duration_regression": false,
+    "supports_interval_right_censored_survival_interpretation": true,
+    "supports_ordinal_classification": true
+  },
+  "train_test_shift_summary": {
+    "age_median_months": {
+      "test": 4.0,
+      "train": 3.0
+    },
+    "fee_zero_pct": {
+      "test": 85.524,
+      "train": 84.459
+    },
+    "photoamt_median": {
+      "test": 3.0,
+      "train": 3.0
+    },
+    "species_dog_pct": {
+      "test": 52.87,
+      "train": 54.239
+    },
+    "sterilized_yes_pct": {
+      "test": 23.691,
+      "train": 20.683
+    },
+    "vaccinated_yes_pct": {
+      "test": 42.548,
+      "train": 39.338
+    }
+  },
+  "vision_metadata_summary": {
+    "all_train_files_parsed": 58311,
+    "primary_has_crop_hint_pct": 100.0,
+    "primary_has_face_annotation_pct": 1.358,
+    "primary_has_text_annotation_pct": 7.337,
+    "primary_image_metadata_count": 14652,
+    "primary_label_count_quantiles": {
+      "count": 14652,
+      "max": 10.0,
+      "mean": 9.4313,
+      "median": 10.0,
+      "min": 0.0,
+      "p05": 7.0,
+      "p25": 9.0,
+      "p75": 10.0,
+      "p95": 10.0,
+      "p99": 10.0,
+      "std": 1.1611
+    },
+    "primary_top_label_score_quantiles": {
+      "count": 14650,
+      "max": 0.9953,
+      "mean": 0.9718,
+      "median": 0.9789,
+      "min": 0.5172,
+      "p05": 0.9347,
+      "p25": 0.9586,
+      "p75": 0.9924,
+      "p95": 0.9944,
+      "p99": 0.9948,
+      "std": 0.0277
+    }
+  }
+}

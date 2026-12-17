@@ -1,0 +1,494 @@
+{
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.5",
+ "version": 1,
+ "metadata": {
+  "timestamp": "2026-12-17T16:55:21.676449+00:00",
+  "component": {
+   "type": "application",
+   "name": "pawdividend",
+   "version": "phase-2c-local-candidate",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ],
+   "supplier": {
+    "name": "Elastic Banana"
+   }
+  },
+  "properties": [
+   {
+    "name": "parent_brand",
+    "value": "Elastic Banana"
+   }
+  ]
+ },
+ "components": [
+  {
+   "type": "library",
+   "name": "annotated-doc",
+   "version": "0.0.7",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ],
+   "purl": "pkg:pypi/annotated-doc@0.0.7"
+  },
+  {
+   "type": "library",
+   "name": "annotated-types",
+   "version": "0.8.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ],
+   "purl": "pkg:pypi/annotated-types@0.8.0"
+  },
+  {
+   "type": "library",
+   "name": "anyio",
+   "version": "4.16.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ],
+   "purl": "pkg:pypi/anyio@4.16.0"
+  },
+  {
+   "type": "library",
+   "name": "cffi",
+   "version": "2.1.1",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT-0"
+     }
+    }
+   ],
+   "purl": "pkg:pypi/cffi@2.1.1"
+  },
+  {
+   "type": "library",
+   "name": "click",
+   "version": "8.5.1",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD-3-Clause"
+     }
+    }
+   ],
+   "purl": "pkg:pypi/click@8.5.1"
+  },
+  {
+   "type": "library",
+   "name": "cryptography",
+   "version": "51.0.1",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache-2.0 OR BSD-3-Clause"
+     }
+    }
+   ],
+   "purl": "pkg:pypi/cryptography@51.0.1"
+  },
+  {
+   "type": "library",
+   "name": "fastapi",
+   "version": "0.168.1",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ],
+   "purl": "pkg:pypi/fastapi@0.168.1"
+  },
+  {
+   "type": "library",
+   "name": "h11",
+   "version": "0.16.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ],
+   "purl": "pkg:pypi/h11@0.16.0"
+  },
+  {
+   "type": "library",
+   "name": "idna",
+   "version": "3.22",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD-3-Clause"
+     }
+    }
+   ],
+   "purl": "pkg:pypi/idna@3.22"
+  },
+  {
+   "type": "library",
+   "name": "numpy",
+   "version": "2.5.5",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0"
+     }
+    }
+   ],
+   "purl": "pkg:pypi/numpy@2.5.5"
+  },
+  {
+   "type": "library",
+   "name": "opentelemetry-api",
+   "version": "1.46.2",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache-2.0"
+     }
+    }
+   ],
+   "purl": "pkg:pypi/opentelemetry-api@1.46.2"
+  },
+  {
+   "type": "library",
+   "name": "pillow",
+   "version": "13.0.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT-CMU"
+     }
+    }
+   ],
+   "purl": "pkg:pypi/pillow@13.0.0"
+  },
+  {
+   "type": "library",
+   "name": "psutil",
+   "version": "7.2.2",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD-3-Clause"
+     }
+    }
+   ],
+   "purl": "pkg:pypi/psutil@7.2.2"
+  },
+  {
+   "type": "library",
+   "name": "pycparser",
+   "version": "3.12",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD-3-Clause"
+     }
+    }
+   ],
+   "purl": "pkg:pypi/pycparser@3.12"
+  },
+  {
+   "type": "library",
+   "name": "pydantic",
+   "version": "2.14.4",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ],
+   "purl": "pkg:pypi/pydantic@2.14.4"
+  },
+  {
+   "type": "library",
+   "name": "pydantic-core",
+   "version": "2.50.5",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ],
+   "purl": "pkg:pypi/pydantic-core@2.50.5"
+  },
+  {
+   "type": "library",
+   "name": "starlette",
+   "version": "1.10.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD-3-Clause"
+     }
+    }
+   ],
+   "purl": "pkg:pypi/starlette@1.10.0"
+  },
+  {
+   "type": "library",
+   "name": "typing-extensions",
+   "version": "4.16.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "PSF-2.0"
+     }
+    }
+   ],
+   "purl": "pkg:pypi/typing-extensions@4.16.0"
+  },
+  {
+   "type": "library",
+   "name": "typing-inspection",
+   "version": "0.4.5",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ],
+   "purl": "pkg:pypi/typing-inspection@0.4.5"
+  },
+  {
+   "type": "library",
+   "name": "uvicorn",
+   "version": "0.58.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD-3-Clause"
+     }
+    }
+   ],
+   "purl": "pkg:pypi/uvicorn@0.58.0"
+  }
+ ],
+ "dependencies": [],
+ "metadata_extra": {
+  "runtime_files": [
+   {
+    "path": "src/pawdividend/__init__.py",
+    "sha256": "4383f946cf9e81e340c864bff73b5a220aee97adfbb9179fa8d0d0e505fd3bec"
+   },
+   {
+    "path": "src/pawdividend/advisory.py",
+    "sha256": "0b47b0ab7632b28ce43653bbb4909b755bb41363af7638d44adcb3461a78d589"
+   },
+   {
+    "path": "src/pawdividend/allocation_research.py",
+    "sha256": "89a5a196ad83eb6f6cc19d8a51ec095b1f8adbbbec77ab7e50f77571178bef74"
+   },
+   {
+    "path": "src/pawdividend/app.py",
+    "sha256": "d56bcfe471b72409e2d4ef958051559bf3def84af956625c6c356b726b07a923"
+   },
+   {
+    "path": "src/pawdividend/charity_admin.py",
+    "sha256": "708e2fe6eaaa392c2d5e2159802273fd52308c5bb6d8ef2259276fec8715a808"
+   },
+   {
+    "path": "src/pawdividend/config.py",
+    "sha256": "c728818f52f3e99a6ce68daa05e0384573bd690589c5ce39ed05e97c929a0a00"
+   },
+   {
+    "path": "src/pawdividend/db.py",
+    "sha256": "1cc18e0376da1edc5f21b01a0d0887d0ed6d35566940185e49d2696a8d6cd72d"
+   },
+   {
+    "path": "src/pawdividend/demo_data.py",
+    "sha256": "6f13f8bc71625ac12175690194e712a1677413e1558b9ac14a607d5f790711c4"
+   },
+   {
+    "path": "src/pawdividend/eligibility.py",
+    "sha256": "c90661c27617b8702b259ed43c2c3e8325986a61d996706f5524e6082f724699"
+   },
+   {
+    "path": "src/pawdividend/intelligence.py",
+    "sha256": "86d2ba23ceaa165195ed025e026bece0bfe48e16b012ee3b71869abef67fe270"
+   },
+   {
+    "path": "src/pawdividend/ledger.py",
+    "sha256": "fa07bd43d57201939e77f081d314f9f276841d15084b0e7b5db29c36f2b0662b"
+   },
+   {
+    "path": "src/pawdividend/payment_adapter.py",
+    "sha256": "fb03426f48102e22cc6c0162a676e8505dc0f5493ba01d55218c567a11856243"
+   },
+   {
+    "path": "src/pawdividend/privacy.py",
+    "sha256": "f061f7c4c20b227face013ba0ef742506819befc8c050cfad42ce4099cab004e"
+   },
+   {
+    "path": "src/pawdividend/receipts.py",
+    "sha256": "1c1690942c657cf64b683c87f2abdbdae9d3bcad84df857f924936ede647e013"
+   },
+   {
+    "path": "src/pawdividend/reconciliation.py",
+    "sha256": "ffbe9272b1af547ad96af835f52bc1574d36225f4971da6e6562fc5f634d9d15"
+   },
+   {
+    "path": "src/pawdividend/sandbox.py",
+    "sha256": "494d8f714966bcb6db9339092e06d981cb9669cbb90fb8b777ec7053ba1a2457"
+   },
+   {
+    "path": "src/pawdividend/sustainability.py",
+    "sha256": "89f0f9ed9d2b345f6067cfb307f8d9c753b98678085a401a198520d7536e11d4"
+   },
+   {
+    "path": "src/aifurgood/__init__.py",
+    "sha256": "957b0cf8c18ae64a1ed056e2eba281b46bb8bbc7f0a9cdbf589c827d196e5ca5"
+   },
+   {
+    "path": "src/aifurgood/config.py",
+    "sha256": "e415bbe68aaafafa92d1a7924aca392bc17e352a07ebd5521bba7f14e4f41748"
+   },
+   {
+    "path": "src/aifurgood/governance.py",
+    "sha256": "03a3f8a9a00642ec8ac6f0d8c8101cadf98a71c2bbd20cacb6bf504d119212ce"
+   },
+   {
+    "path": "src/pawdividend/static/app.js",
+    "sha256": "eaf7184699cdb89c7b3faebb192df4164b433d2c66cbec39f384682f1f999b7d"
+   },
+   {
+    "path": "src/pawdividend/static/analytics.js",
+    "sha256": "8ac8928ca034c2be9a666bf565acef6fef3efedb0683dbb5c4553a6032f9e9b8"
+   },
+   {
+    "path": "src/pawdividend/static/index.html",
+    "sha256": "f4b9b23f82bb1f95ca181dc101a4adac768bb3df0abceb8ce4aaf83378c4b19d"
+   },
+   {
+    "path": "src/pawdividend/static/styles.css",
+    "sha256": "c5d7e52e7010575d69d5f3cf1fba635479d462fa628abf23b4533e4d67ddb407"
+   },
+   {
+    "path": "src/pawdividend/static/sw.js",
+    "sha256": "1bc2d72ac02a50be4044cbdf27137174f9ddf06e095577bf4fabc6663f737433"
+   },
+   {
+    "path": "src/pawdividend/static/manifest.json",
+    "sha256": "96972e07741b54c9a98ceb4edf3b7413ca80fbdc62c6c9c2f5f7aa9ac2762e31"
+   },
+   {
+    "path": "src/pawdividend/static/social-card.png",
+    "sha256": "12b2bbbbc3b59216f74fe1631ef0e079229248fbcc39c71d85745e4d73f4f46d"
+   },
+   {
+    "path": "src/pawdividend/static/icon-192.png",
+    "sha256": "ce3f28096df8f039679c59524408ac98973c7826b8ddd0d386e4559aee84b99e"
+   },
+   {
+    "path": "src/pawdividend/static/icon-512.png",
+    "sha256": "95f824b386a37950a6dca0aec46632485998e5ebf18bad4317c9300bb81ee5e7"
+   },
+   {
+    "path": "src/pawdividend/static/demo_images/pet_01_bintang.png",
+    "sha256": "a645c40b5a7b0a3a501dffe4d580a23ef009d330e079aefdd1c8cb7bbb55ecaf"
+   },
+   {
+    "path": "src/pawdividend/static/demo_images/pet_02_mochi.png",
+    "sha256": "42e4d128afdae34ef639041542b81d88e4f3c756c1e8c81169ba10204f95933e"
+   },
+   {
+    "path": "src/pawdividend/static/demo_images/pet_03_kopi.png",
+    "sha256": "6fbf09a83f8ea26069ceacdacb076f8ae9354aa49934772d05abecff670e788e"
+   },
+   {
+    "path": "src/pawdividend/static/demo_images/pet_04_kuih.png",
+    "sha256": "3e20b05561caac96cd8c64f9e92ef8dcff312f1a314e8974f1256141093c31c0"
+   },
+   {
+    "path": "src/pawdividend/static/demo_images/pet_05_durian.png",
+    "sha256": "bf4a8fbca227a35e02254b8ac28dc5260bc98b770fb2e83d460f39f5e1472d47"
+   },
+   {
+    "path": "src/pawdividend/static/demo_images/pet_06_santan.png",
+    "sha256": "bcad7392ff607c816efee4878208062cb5dcff4455c7befa5feb548b530be517"
+   },
+   {
+    "path": "src/pawdividend/static/demo_images/pet_07_ciku.png",
+    "sha256": "b3298c6fc648df8a1d30270e4a4c50b73c608f280904888c82a4f52b7ed7df27"
+   },
+   {
+    "path": "src/pawdividend/static/demo_images/pet_08_laksa.png",
+    "sha256": "f8f6d73b32aedeea07d3190f4ff2435c5cd95d1fc033d6ed999a1b6c12b3a846"
+   },
+   {
+    "path": "src/pawdividend/static/demo_images/pet_09_teko.png",
+    "sha256": "89719467b8d8833fcd2338a0c31f350aa467269260eb9d96394e9ef964de72b0"
+   },
+   {
+    "path": "src/pawdividend/static/demo_images/pet_10_pandan.png",
+    "sha256": "2bba02ce7793faab14eb918ac207959fb11a395a7a0ae89b008927894009fcbb"
+   },
+   {
+    "path": "src/pawdividend/static/demo_images/pet_11_milo.png",
+    "sha256": "996b6a521ead9da1b89c1622bafb5ee90489adc60066dacc0f3bccb9f0116568"
+   },
+   {
+    "path": "src/pawdividend/static/demo_images/pet_12_kaya.png",
+    "sha256": "1a6ba2bd634f3112b8ab92dbdd926c815f39120b83712921a42da4aa237de7cc"
+   },
+   {
+    "path": "src/pawdividend/static/demo_images/pet_13_serai.png",
+    "sha256": "446e3d8c4b144ae6bdf6f4e76415a378423edbe21aa9b066b0fbb977c46bc2a1"
+   },
+   {
+    "path": "src/pawdividend/static/demo_images/pet_14_halia.png",
+    "sha256": "21ffba8f14581e6bc64fb45ccf0d489ad2b0df70a93944d73132a757f4250693"
+   },
+   {
+    "path": "src/pawdividend/static/demo_images/pet_15_rotiboy.png",
+    "sha256": "56d3a0c808052d87a4c6ac64df87bc4b356b49886023194afa386691d2d2b768"
+   },
+   {
+    "path": "src/pawdividend/static/demo_images/pet_16_kelapa.png",
+    "sha256": "cd1c3067298a13ca12ad8cd667015f0b44393a6729b4e01b91bff0abb8a8a14d"
+   },
+   {
+    "path": "src/pawdividend/models/austin_advisory_adoption_30d.json",
+    "sha256": "0bb411fd9702b212d61cef71e848c21770ecf61c40bba5ae452afa1d3eb85bf9"
+   },
+   {
+    "path": "scripts/run_pawdividend_app.py",
+    "sha256": "454df8d636f64d4392ed89fa817b4d77fc270712cedd18dc724f466f590a4953"
+   },
+   {
+    "path": "requirements-serving.txt",
+    "sha256": "5de9b0abde093c2bccfd406e2b3fdc889505127280a55d0b49e23869c4f8289c"
+   },
+   {
+    "path": "LICENSE",
+    "sha256": "383e34d98d760a21c61c1fda813394da2bb1f2d9cd9e0cd7dbe6f8762d2f3fa1"
+   }
+  ],
+  "sbom_sha256_note": "Generated from installed distribution metadata; re-run after any lock change.",
+  "os_package_scan": "NOT RUN \u2014 requires the chosen hosting image (gate G5)"
+ }
+}

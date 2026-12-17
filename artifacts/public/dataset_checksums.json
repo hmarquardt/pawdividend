@@ -1,0 +1,168 @@
+{
+  "competition_and_doc_files": [
+    {
+      "path": "data/petfinder-adoption-prediction/BreedLabels.csv",
+      "sha256": "88d869b56a8325c2d5e3a9ebcd2c8faa2129b448c600f630b23fd1700a6e0d2a",
+      "size_bytes": 6984
+    },
+    {
+      "path": "data/petfinder-adoption-prediction/ColorLabels.csv",
+      "sha256": "63fe1ef79e344ed85c8b3595438ecbec434e793c5c74a65c6d6cb7f04d1c3f5e",
+      "size_bytes": 88
+    },
+    {
+      "path": "data/petfinder-adoption-prediction/PetFinder-BreedLabels.csv",
+      "sha256": "88d869b56a8325c2d5e3a9ebcd2c8faa2129b448c600f630b23fd1700a6e0d2a",
+      "size_bytes": 6984
+    },
+    {
+      "path": "data/petfinder-adoption-prediction/PetFinder-ColorLabels.csv",
+      "sha256": "63fe1ef79e344ed85c8b3595438ecbec434e793c5c74a65c6d6cb7f04d1c3f5e",
+      "size_bytes": 88
+    },
+    {
+      "path": "data/petfinder-adoption-prediction/PetFinder-StateLabels.csv",
+      "sha256": "088a4b4d1464fa8e7209f43ab91fa0734a52a5970767a3c8b264ffa22579199a",
+      "size_bytes": 285
+    },
+    {
+      "path": "data/petfinder-adoption-prediction/StateLabels.csv",
+      "sha256": "088a4b4d1464fa8e7209f43ab91fa0734a52a5970767a3c8b264ffa22579199a",
+      "size_bytes": 285
+    },
+    {
+      "path": "data/petfinder-adoption-prediction/breed_labels.csv",
+      "sha256": "88d869b56a8325c2d5e3a9ebcd2c8faa2129b448c600f630b23fd1700a6e0d2a",
+      "size_bytes": 6984
+    },
+    {
+      "path": "data/petfinder-adoption-prediction/color_labels.csv",
+      "sha256": "63fe1ef79e344ed85c8b3595438ecbec434e793c5c74a65c6d6cb7f04d1c3f5e",
+      "size_bytes": 88
+    },
+    {
+      "path": "data/petfinder-adoption-prediction/state_labels.csv",
+      "sha256": "088a4b4d1464fa8e7209f43ab91fa0734a52a5970767a3c8b264ffa22579199a",
+      "size_bytes": 285
+    },
+    {
+      "path": "data/petfinder-adoption-prediction/test/sample_submission.csv",
+      "sha256": "4ff8d979a832d674728208cc121290d05b074d23b1ff240c8dfbb38f76483415",
+      "size_bytes": 47684
+    },
+    {
+      "path": "data/petfinder-adoption-prediction/test/test.csv",
+      "sha256": "49839d898e4b5db68bddf8d8876d29233eb0b10c5cc23963296d964f0ca17ac9",
+      "size_bytes": 1647264
+    },
+    {
+      "path": "data/petfinder-adoption-prediction/train/train.csv",
+      "sha256": "589f0edc5cac690b64e123528025f7a5a571ffa096f620260187917b1c7c6e2b",
+      "size_bytes": 6690166
+    },
+    {
+      "path": "data/petfinder-pawpularity-score/sample_submission.csv",
+      "sha256": "85050402b53aaaf34aa6ef01c7d1208d04a020e3969a4b3482194e24db94efa0",
+      "size_bytes": 326
+    },
+    {
+      "path": "data/petfinder-pawpularity-score/test.csv",
+      "sha256": "073bea86bf0862c86a3822b6957425d441f5a9657ce7200c2b278a019e353e38",
+      "size_bytes": 545
+    },
+    {
+      "path": "data/petfinder-pawpularity-score/train.csv",
+      "sha256": "e4abd43ce55f42388d3bcb9cfcb97168c6a3387aa8dd694da1d3bf1bfac65d0c",
+      "size_bytes": 594740
+    },
+    {
+      "path": "doc/AI Fur Good - Phase 0 Research Dossier.md",
+      "sha256": "5d3bb3385910074ca56271c075a4fca39b892e536d3409cdac0bda03766f8aa4",
+      "size_bytes": 16804
+    }
+  ],
+  "evidence_type": "observed",
+  "external_data_files": [
+    {
+      "path": "data/external/austin_animal_center/aac_intakes_2013_2025.csv",
+      "sha256": "51c698410c2f8d45dc1e137d1349178c458064d05495f83fb4faa0d19f31a879",
+      "size_bytes": 32329902
+    },
+    {
+      "path": "data/external/austin_animal_center/aac_intakes_2013_2025_metadata.json",
+      "sha256": "202c041bb23a4bd1bf69aa8ae2b02008e51c538bfb17791549d4c89a84ddf8a8",
+      "size_bytes": 25135
+    },
+    {
+      "path": "data/external/austin_animal_center/aac_outcomes_2013_2025.csv",
+      "sha256": "6c4d797df937e0aa51e0857589f5b64fa1fae645f31e3a662e10d2ee644a6c6e",
+      "size_bytes": 25221481
+    },
+    {
+      "path": "data/external/austin_animal_center/aac_outcomes_2013_2025_metadata.json",
+      "sha256": "583786d1b5c4e4fe665d1d295e472e8d2e0677cc3c5aedc09a01062b57521113",
+      "size_bytes": 24969
+    },
+    {
+      "path": "data/external/karlan_list_2007/AER merged.dta",
+      "sha256": "7d13b9c4394c567a663c9eed27e1212204b65fe284f64edc772d7f61bdb330b5",
+      "size_bytes": 5367918
+    },
+    {
+      "path": "data/external/karlan_list_2007/dataverse_metadata.json",
+      "sha256": "309ef5421396e5f6d8e73962a15e76ac558eb6cecc9c7dd0df35e25412058de8",
+      "size_bytes": 13480
+    }
+  ],
+  "generated_utc": "2026-12-17T13:27:18.941013+00:00",
+  "media_directory_digests": [
+    {
+      "directory": "data/petfinder-adoption-prediction/train_images",
+      "file_count": 58311,
+      "structural_sha256": "0d309f98dbf0667b58203d949947139fb51261d287eff23777584ab9db4155c2",
+      "total_bytes": 1606122052
+    },
+    {
+      "directory": "data/petfinder-adoption-prediction/test_images",
+      "file_count": 14465,
+      "structural_sha256": "3e8c3c722f9cb1e79ab2fab23011413a5a73235871be634e624f58b02a17dff5",
+      "total_bytes": 391972706
+    },
+    {
+      "directory": "data/petfinder-adoption-prediction/train_metadata",
+      "file_count": 58311,
+      "structural_sha256": "a9c578d0fdf8b613ec2e3a0afe98807544b485595014410d0791b0c873efb892",
+      "total_bytes": 312766464
+    },
+    {
+      "directory": "data/petfinder-adoption-prediction/test_metadata",
+      "file_count": 14465,
+      "structural_sha256": "91d34bd58bda223989d38248c4a812fb397c4573b6cceaa30b0e63d2c098de7b",
+      "total_bytes": 77217658
+    },
+    {
+      "directory": "data/petfinder-adoption-prediction/train_sentiment",
+      "file_count": 14442,
+      "structural_sha256": "e10edf8830b097f739e35eb62204e0b228f61e9fa2a5ddf6d3fddaa8281211c4",
+      "total_bytes": 67574427
+    },
+    {
+      "directory": "data/petfinder-adoption-prediction/test_sentiment",
+      "file_count": 3865,
+      "structural_sha256": "e4fdb8be3f11b0afbb2ed4e36b54c4a3cbce8470bed9711557dabbfa91226b87",
+      "total_bytes": 16509699
+    },
+    {
+      "directory": "data/petfinder-pawpularity-score/train",
+      "file_count": 9912,
+      "structural_sha256": "d99031240a9649b2eeeaed4a3b1066fb1904ff3cf945f529c3ebca352d5ca390",
+      "total_bytes": 1039930050
+    },
+    {
+      "directory": "data/petfinder-pawpularity-score/test",
+      "file_count": 8,
+      "structural_sha256": "ad5c1329df5466907f6dc6c9603d8943772774b00a8d07f2522ddf2faf956710",
+      "total_bytes": 83775
+    }
+  ]
+}

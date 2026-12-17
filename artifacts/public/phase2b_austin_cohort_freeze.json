@@ -1,0 +1,17 @@
+{
+  "cohort_sha256": {
+    "temporal": "80a0d1dbbf4b8edaf31f8687e2dc43205bd2332d5a02a1446844222262ff9d17",
+    "unseen": "01386eb684cecb6453d25a4149c07a8fbf871b8d98ce3b5da20fcd6c7f2f2540"
+  },
+  "protocol_sha256": "65716fceb594ce65c7386a9e71708624afde26bdeb32e2a67161283047f88888",
+  "records": {
+    "calibration": 8288,
+    "fit": 105875,
+    "temporal": 21805,
+    "unseen": 20931
+  },
+  "source_sha256": {
+    "intakes": "51c698410c2f8d45dc1e137d1349178c458064d05495f83fb4faa0d19f31a879",
+    "outcomes": "6c4d797df937e0aa51e0857589f5b64fa1fae645f31e3a662e10d2ee644a6c6e"
+  }
+}

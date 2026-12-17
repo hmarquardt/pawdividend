@@ -1,0 +1,63 @@
+{
+  "artifact_bytes": 266934,
+  "artifact_id": "austin-advisory-30d-2026-12-17",
+  "artifact_path": "src/pawdividend/models/austin_advisory_adoption_30d.json",
+  "artifact_sha256": "0bb411fd9702b212d61cef71e848c21770ecf61c40bba5ae452afa1d3eb85bf9",
+  "comparison_with_research_run": {
+    "temporal": {
+      "research_lightgbm_auroc": 0.7371824629660993,
+      "research_lightgbm_brier": 0.20417272911160184,
+      "shipped_artifact_auroc": 0.7372,
+      "shipped_artifact_brier": 0.2042
+    },
+    "unseen": {
+      "research_lightgbm_auroc": 0.7372441361158546,
+      "research_lightgbm_brier": 0.2050418118823311,
+      "shipped_artifact_auroc": 0.7372,
+      "shipped_artifact_brier": 0.205
+    }
+  },
+  "evidence_type": "derived",
+  "generated_utc": "2026-12-17T16:42:34.535922+00:00",
+  "runtime": "pure-Python tree scorer (no LightGBM, no ONNX Runtime)",
+  "scorer_parity": {
+    "max_abs_difference_vs_lightgbm_raw_score": 1.3322676295501878e-15,
+    "rows_checked": 2500
+  },
+  "tracks": {
+    "temporal": {
+      "auroc": 0.7372,
+      "auroc_cluster_ci95": [
+        0.731,
+        0.7438
+      ],
+      "average_precision": 0.8266,
+      "brier": 0.2042,
+      "brier_cluster_ci95": [
+        0.2012,
+        0.2068
+      ],
+      "episodes": 21805,
+      "latency_ms_p50": 0.037,
+      "latency_ms_p95": 0.0442,
+      "scored_episodes": 21788
+    },
+    "unseen": {
+      "auroc": 0.7372,
+      "auroc_cluster_ci95": [
+        0.7303,
+        0.7441
+      ],
+      "average_precision": 0.8252,
+      "brier": 0.205,
+      "brier_cluster_ci95": [
+        0.202,
+        0.2083
+      ],
+      "episodes": 20931,
+      "latency_ms_p50": 0.0378,
+      "latency_ms_p95": 0.0472,
+      "scored_episodes": 20916
+    }
+  }
+}

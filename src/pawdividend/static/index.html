@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#0e4d45">
+  <title>PawDividend — Simulated Sponsor-Matched Pet Care Fundraising</title>
+  <meta name="description" content="PawDividend is a simulated, charity-operated fundraising sandbox from Elastic Banana: capped 1:1 sponsor matching, documented welfare rules and an auditable ledger. No real payments.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://pawdividend.elasticbanana.com/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%230e4d45%27%2F%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2720%27%20r%3D%276%27%20fill%3D%27%23f6f4ee%27%2F%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2713%27%20r%3D%276%27%20fill%3D%27%23f6f4ee%27%2F%3E%3Ccircle%20cx%3D%2748%27%20cy%3D%2720%27%20r%3D%276%27%20fill%3D%27%23f6f4ee%27%2F%3E%3Cellipse%20cx%3D%2732%27%20cy%3D%2743%27%20rx%3D%2715%27%20ry%3D%2714%27%20fill%3D%27%23f6f4ee%27%2F%3E%3C%2Fsvg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PawDividend">
+  <meta property="og:title" content="PawDividend — Simulated Sponsor-Matched Pet Care Fundraising">
+  <meta property="og:description" content="A charity-operated fundraising sandbox: capped 1:1 sponsor matching, documented welfare rules, an auditable ledger and an advisory research comparator. Simulation only.">
+  <meta property="og:url" content="https://pawdividend.elasticbanana.com/">
+  <meta property="og:image" content="https://pawdividend.elasticbanana.com/static/social-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PawDividend card: capped sponsor matching for documented pet care needs, with a simulated-only notice.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PawDividend — Simulated Sponsor-Matched Pet Care Fundraising">
+  <meta name="twitter:description" content="A charity-operated fundraising sandbox from Elastic Banana: capped 1:1 sponsor matching, documented welfare rules and an auditable ledger. Simulation only.">
+  <meta name="twitter:image" content="https://pawdividend.elasticbanana.com/static/social-card.png">
+  <meta name="twitter:image:alt" content="PawDividend card: capped sponsor matching for documented pet care needs, with a simulated-only notice.">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/static/styles.css">
+  <!-- CFLAB_ANALYTICS -->
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="sandbox-banner" role="region" aria-label="Regulatory simulation disclosure">
+    <strong>SIMULATED SANDBOX PROTOTYPE ONLY</strong> — Live fundraising, real payments, and official tax receipts are <strong>LOCKED &amp; DISABLED</strong>. Use fictional profiles and details. The charity operator role represents a synthetic organization.
+  </div>
+
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <span class="brand-mark" aria-hidden="true">PD</span>
+        <div>
+          <h1>PawDividend</h1>
+          <p class="subtitle">Capped sponsor matching for documented care needs · an Elastic Banana project</p>
+        </div>
+      </div>
+
+      <div class="role-controls">
+        <label for="role-select">Active Role / Persona</label>
+        <button type="button" id="btn-reopen-session" class="btn btn-secondary" hidden>Open a sandbox session</button>
+        <select id="role-select" aria-label="Select simulated user role">
+          <option value="usr_donor_1">Donor: Amira H. (MYR)</option>
+          <option value="usr_donor_us">Donor: Sam R. (USD)</option>
+          <option value="usr_sponsor_1">Sponsor: Kancil Pet Co. CSR</option>
+          <option value="usr_rescuer_1">Rescuer: Dr. Siti Care Ops</option>
+          <option value="usr_operator_1">Charity Operator: Nora (Admin)</option>
+        </select>
+      </div>
+    </div>
+
+    <nav class="tab-nav" role="tablist" aria-label="PawDividend workspace sections">
+      <button id="tab-btn-donor" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-donor" data-tab="donor">Discover &amp; Donate</button>
+      <button id="tab-btn-sponsor" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-sponsor" data-tab="sponsor">Sponsor Builder</button>
+      <button id="tab-btn-rescuer" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-rescuer" data-tab="rescuer">Rescuer Intake</button>
+      <button id="tab-btn-operator" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-operator" data-tab="operator">Operator &amp; Audit</button>
+      <button id="tab-btn-research" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-research" data-tab="research">Impact &amp; Economics</button>
+    </nav>
+  </header>
+
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
+
+  <main id="main" class="container">
+    <!-- TAB 1: COMMUNITY DONOR -->
+    <section id="panel-donor" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-donor">
+      <div class="panel-header-row">
+        <div>
+          <h2>Discover Overlooked Animal Needs</h2>
+          <p class="muted">Browse approved needs ordered by documented care urgency.</p>
+        </div>
+        <div class="sort-controls">
+          <button id="btn-annual-stmt" class="btn btn-secondary" type="button">View Annual Statement</button>
+        </div>
+      </div>
+
+      <div id="active-campaigns-strip" class="campaign-strip" aria-label="Active simulated match pools"></div>
+
+      <div class="split-layout">
+        <div id="needs-grid" class="cards-grid" aria-label="Eligible animal funding needs"></div>
+
+        <aside id="donor-checkout-aside" class="card sticky-panel" aria-label="Sandbox donation & simulated receipt panel">
+          <h3>Sandbox Contribution &amp; Match Check</h3>
+          <p class="muted small">Contributions stay locked to your selected animal/need and are never silently redirected.</p>
+          <form id="donate-form" class="form-stack">
+            <label for="donate-need-id">Designated Need</label>
+            <select id="donate-need-id" required></select>
+
+            <label for="donate-campaign-id">Matching Pool</label>
+            <select id="donate-campaign-id" required></select>
+
+            <label for="donate-amount">Gift amount</label>
+            <input id="donate-amount" type="number" min="0.01" max="100000" step="0.01" value="10.00" required>
+            <span id="donor-currency"></span>
+            <p id="gift-preview" class="muted small" aria-live="polite"></p>
+            <label><input id="donate-require-match" type="checkbox" checked> Contribute only if a sponsor match is available</label>
+
+            <label for="donate-outcome">Simulated Gateway Outcome</label>
+            <select id="donate-outcome">
+              <option value="settled">Settle simulated payment</option>
+              <option value="failed">Simulate Declined / Failed Payment</option>
+              <option value="canceled">Simulate Canceled Checkout</option>
+            </select>
+
+            <button id="btn-submit-donation" class="btn btn-primary" type="submit">Submit Sandbox Contribution</button>
+          </form>
+
+          <div id="receipt-output" class="receipt-box hidden" aria-live="polite"></div>
+          <div id="annual-stmt-output" class="receipt-box hidden" aria-live="polite"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: SPONSOR CAMPAIGN BUILDER -->
+    <section id="panel-sponsor" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-sponsor" hidden>
+      <div class="panel-header-row">
+        <div>
+          <h2>Sponsor Campaign Builder (Capped 1:1 Default)</h2>
+          <p class="muted">The same capped 1:1 rule applies to every donor. Unused sponsor funds can go to approved needs only with sponsor consent and operator authorization.</p>
+        </div>
+      </div>
+
+      <div class="split-layout">
+        <form id="sponsor-form" class="card form-stack">
+          <h3>Configure Simulated Match Pool</h3>
+          <label for="sp-org">Sponsor Organization Name (Fictional)</label>
+          <input id="sp-org" type="text" value="Merdeka Fictional Pet CSR" required>
+
+          <label for="sp-title">Campaign Title</label>
+          <input id="sp-title" type="text" value="Regional Senior Pets Medical Match" required>
+
+          <div class="row-2">
+            <div>
+              <label for="sp-currency">Currency</label>
+              <select id="sp-currency">
+                <option value="MYR">MYR (Sen)</option>
+                <option value="USD">USD (Cents)</option>
+              </select>
+            </div>
+            <div>
+              <label for="sp-jurisdiction">Jurisdiction Scope</label>
+              <select id="sp-jurisdiction">
+                <option value="MY">Malaysia (MY)</option>
+                <option value="US">United States (US)</option>
+                <option value="BOTH">Both (Cross-Border Warning)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div>
+              <label for="sp-budget">Committed Match Budget (Minor Units)</label>
+              <input id="sp-budget" type="number" min="1000" step="500" value="50000" required>
+            </div>
+            <div>
+              <label for="sp-cap">Max 1:1 Match Cap per Gift</label>
+              <input id="sp-cap" type="number" min="500" step="500" value="10000" required>
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div>
+              <label for="sp-admin">Optional Separate Operating Allowance (Non-Charitable Bucket)</label>
+              <input id="sp-admin" type="number" min="0" step="500" value="2500">
+            </div>
+            <div>
+              <label for="sp-duration">Duration (Days)</label>
+              <input id="sp-duration" type="number" min="1" max="365" value="21" required>
+            </div>
+          </div>
+
+          <label for="sp-states">Eligible States (Comma-separated or ALL)</label>
+          <input id="sp-states" type="text" value="Selangor,Penang,Sabah,Kuala Lumpur">
+
+          <label class="checkbox-row">
+            <input id="sp-consent" type="checkbox" checked>
+            <span><strong>Explicit Consent:</strong> Convert unspent matching funds at campaign expiry into operator-approved Pareto direct grants for eligible needs.</span>
+          </label>
+
+          <div class="btn-row">
+            <button id="btn-preview-campaign" class="btn btn-secondary" type="button">Preview Direct Grant vs Match</button>
+            <button id="btn-create-campaign" class="btn btn-primary" type="submit">Activate Simulated Campaign</button>
+          </div>
+        </form>
+
+        <div class="card">
+          <h3>Pre-Activation Economic &amp; Reversion Preview</h3>
+          <div id="sponsor-preview-box" class="info-box">Click <strong>Preview Direct Grant vs Match</strong> to inspect transparent counterfactual outcomes before committing funds.</div>
+          <h3>Active &amp; Settled Campaigns</h3>
+          <div id="sponsor-campaigns-list" class="stack-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: RESCUER INTAKE -->
+    <section id="panel-rescuer" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-rescuer" hidden>
+      <div class="panel-header-row">
+        <div>
+          <h2>Rescuer Animal &amp; Itemized Expense Intake</h2>
+          <p class="muted">Short solo-rescuer workflow. New needs enter <strong>Pending Operator Review</strong>. Medical care/sterilization is never penalized.</p>
+        </div>
+      </div>
+
+      <div class="split-layout">
+        <form id="animal-form" class="card form-stack">
+          <h3>1. Register Fictional Animal Profile</h3>
+          <label for="anm-org">Organization / Administered Collective</label>
+          <select id="anm-org" required></select>
+
+          <label for="anm-name">Fictional Name</label>
+          <input id="anm-name" type="text" value="Harimau (Demo Fictional)" required>
+
+          <div class="row-2">
+            <div>
+              <label for="anm-species">Species (Optional for Fallback Test)</label>
+              <select id="anm-species">
+                <option value="Dog">Dog</option>
+                <option value="Cat">Cat</option>
+                <option value="">Omit (Trigger Fallback)</option>
+              </select>
+            </div>
+            <div>
+              <label for="anm-age">Age Months (Blank = Fallback)</label>
+              <input id="anm-age" type="number" min="0" max="300" value="30">
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div>
+              <label for="anm-state">State / Region</label>
+              <input id="anm-state" type="text" value="Penang" required>
+            </div>
+            <div>
+              <label for="anm-img">Synthetic Portrait Asset</label>
+              <select id="anm-img">
+                <option value="pet_01_bintang.png">Synthetic Dog Portrait A</option>
+                <option value="pet_04_kuih.png">Synthetic Cat Portrait B</option>
+                <option value="pet_09_teko.png">Synthetic Senior Dog Portrait</option>
+                <option value="">No Photo (Rules Fallback)</option>
+              </select>
+            </div>
+          </div>
+
+          <label for="anm-bio">Care Summary (Fictional Only, No PII)</label>
+          <textarea id="anm-bio" rows="2" required>Fictional community rescue dog recovering after clinic care.</textarea>
+
+          <button id="btn-create-animal" class="btn btn-secondary" type="submit">Create fictional profile</button>
+          <div id="rescuer-intel-preview" class="info-box hidden"></div>
+        </form>
+
+        <form id="need-form" class="card form-stack">
+          <h3>2. Submit Itemized Funding Need</h3>
+          <label for="need-scope">Expense Scope</label>
+          <select id="need-scope">
+            <option value="animal_specific">Animal-Specific Expense</option>
+            <option value="shared_shelter">Shared Shelter Expense</option>
+          </select>
+
+          <label for="need-animal">Linked Animal (Ignored if Shared Shelter)</label>
+          <select id="need-animal"></select>
+
+          <label for="need-org">Receiving Verified Charity / Administered Org</label>
+          <select id="need-org" required></select>
+
+          <div class="row-2">
+            <div>
+              <label for="need-cat">Expense Category</label>
+              <select id="need-cat">
+                <option value="emergency_surgery">Emergency Surgery</option>
+                <option value="medical_treatment">Medical Treatment</option>
+                <option value="rehabilitation">Rehabilitation</option>
+                <option value="vaccination_preventive">Preventive Care</option>
+                <option value="nutrition_shelter">Nutrition &amp; Diet</option>
+                <option value="shared_facility">Shared Facility</option>
+              </select>
+            </div>
+            <div>
+              <label for="need-urg">Urgency Tier</label>
+              <select id="need-urg">
+                <option value="critical">Critical</option>
+                <option value="high">High</option>
+                <option value="medium" selected>Medium</option>
+                <option value="routine">Routine</option>
+              </select>
+            </div>
+          </div>
+
+          <label for="need-title">Itemized Expense Title</label>
+          <input id="need-title" type="text" value="Clinic Wound Flush & Antibiotic Course" required>
+
+          <div class="row-2">
+            <div>
+              <label for="need-target">Target Cost (Minor Units)</label>
+              <span id="need-currency"></span>
+              <input id="need-target" type="number" min="1000" step="500" value="35000" required>
+            </div>
+            <div>
+              <label for="need-doc">Synthetic Supporting Doc Ref</label>
+              <input id="need-doc" type="text" value="SIM-VET-QUOTE-101.pdf">
+            </div>
+          </div>
+
+          <button id="btn-submit-need" class="btn btn-primary" type="submit">Submit Need for Operator Approval</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 4: OPERATOR & COMPLIANCE -->
+    <section id="panel-operator" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-operator" hidden>
+      <div class="panel-header-row">
+        <div>
+          <h2>Charity Operator Controls, Reconciliation &amp; Privacy</h2>
+          <p class="muted">Enforces verification, human approval of reversion grants, zero-overspend audits, and PII protections.</p>
+        </div>
+        <div class="btn-row">
+          <button id="btn-export-csv" class="btn btn-secondary" type="button">Export Ledger CSV</button>
+          <button id="btn-reset-demo" class="btn btn-danger" type="button">Reset this workspace</button>
+        </div>
+      </div>
+
+      <div id="reconcile-summary" class="kpi-grid" aria-label="Reconciliation invariants"></div>
+
+      <div class="split-layout">
+        <div class="card">
+          <h3>Organization Verification &amp; Official Receipt Gate</h3>
+          <p class="muted small">Default status: Unverified. Independent rescuers must route via verified partner charity. Official tax receipts remain locked.</p>
+          <div id="operator-orgs-list" class="stack-list"></div>
+
+          <h3>Pending Funding Need Reviews</h3>
+          <div id="operator-pending-needs" class="stack-list"></div>
+        </div>
+
+        <div class="card">
+          <h3>Campaign Expiration &amp; Reversion Settlement</h3>
+          <div id="operator-campaigns-list" class="stack-list"></div>
+
+          <h3>Privacy Portability &amp; Erasure (Active Role)</h3>
+          <div class="btn-row">
+            <button id="btn-privacy-export" class="btn btn-secondary" type="button">Export My JSON Data</button>
+            <button id="btn-privacy-erase" class="btn btn-secondary" type="button">Erase fictional profile contact</button>
+          </div>
+          <pre id="operator-output-pre" class="code-preview">Select an operator export or privacy action to inspect JSON output.</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: IMPACT & RESEARCH DASHBOARD -->
+    <section id="panel-research" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-research" hidden>
+      <div class="panel-header-row">
+        <div>
+          <h2>Interactive Allocation Frontier &amp; Operating Economics</h2>
+          <p class="muted">Explore simulated multi-regime robustness without touching Phase 0B holdouts. Labels distinguish <strong>OBSERVED</strong> local benchmarks vs. <strong>SIMULATED</strong> allocations vs. <strong>ESTIMATED</strong> costs.</p>
+        </div>
+      </div>
+
+      <div class="card controls-bar">
+        <div>
+          <label for="res-budget">Sponsor Budget Coverage Ratio: <strong id="res-budget-val">40%</strong></label>
+          <input id="res-budget" type="range" min="15" max="80" step="5" value="40">
+        </div>
+        <div>
+          <label for="res-lambda">Pareto Equity Weight (&lambda;): <strong id="res-lambda-val">0.50</strong></label>
+          <input id="res-lambda" type="range" min="0" max="1" step="0.1" value="0.50">
+        </div>
+        <div>
+          <label for="res-regime">Cohort Stress Regime (SIMULATED)</label>
+          <select id="res-regime">
+            <option value="baseline_correlated">Regime 1: Baseline Correlated (n=240)</option>
+            <option value="heavy_tailed_vet_costs">Regime 2: Heavy-Tailed Vet Emergencies</option>
+            <option value="uncorrelated_need_vs_risk">Regime 3: Orthogonal Need vs Risk</option>
+            <option value="adversarial_cost_inflation">Regime 5: Adversarial Invoice Inflation</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="split-layout">
+        <div class="card">
+          <h3>[SIMULATED] 5-Policy Allocation Coverage Comparison</h3>
+          <div id="research-svg-container" class="svg-chart-box" aria-label="Allocation policy bar comparison chart"></div>
+          <div class="table-scroll">
+            <table id="research-policy-table" class="data-table">
+              <thead>
+                <tr>
+                  <th>Policy</th>
+                  <th>Overall Cov</th>
+                  <th>High Adoption Risk Cov</th>
+                  <th>Welfare Need Cov</th>
+                  <th>Rescuer Gini</th>
+                  <th>Overspend</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>[OBSERVED] Phase 1 Latency &amp; [ESTIMATED] MAU Economics</h3>
+          <div id="economics-summary-box" class="stack-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="small muted">PawDividend is a project of <strong>Elastic Banana</strong> · <a href="https://pawdividend.elasticbanana.com/">pawdividend.elasticbanana.com</a> · Simulated sandbox only — no real payments, no official tax receipts.</p>
+  </footer>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

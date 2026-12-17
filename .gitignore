@@ -1,0 +1,63 @@
+# Raw & external datasets (competition data is restricted/non-redistributable)
+data/
+!data/.gitkeep
+
+# Private record-level diagnostics and sensitive derived outputs
+artifacts/private/
+
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Secrets & credentials
+.env
+.env.*
+*.pem
+*.key
+*.credentials
+*secret*
+
+# Archives, serialized binaries, model weights, large tabular artifacts
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.gz
+*.7z
+*.dta
+*.parquet
+*.feather
+*.pkl
+*.joblib
+*.pt
+*.pth
+*.onnx
+*.h5
+*.ckpt
+*.bin
+*.sqlite
+*.db
+*.duckdb
+
+# Logs
+logs/
+*.log
+
+# Phase 2C: local build output and disposable databases
+dist/
+*.db-wal
+*.db-shm

@@ -1,0 +1,41 @@
+{
+  "dataset_checksum_sha256": "02bb3ae3353c1e202e839c28097102720f6bd160a38b2fa69eef046e1a1722a8",
+  "dataset_id": "petfinder-adoption-prediction",
+  "evidence_type": "observed",
+  "experiment_id": "EXP-002",
+  "hypothesis_id": "H1",
+  "leakage_checks_passed": true,
+  "metrics": {
+    "dev_oof_class4_auroc": 0.7368,
+    "dev_oof_qwk": 0.3719,
+    "holdout_class4_auroc": 0.7646,
+    "holdout_class4_brier": 0.1641,
+    "holdout_class4_ece": 0.0178,
+    "holdout_macro_f1": 0.2831,
+    "holdout_ordinal_mae": 0.9275,
+    "holdout_qwk": 0.3544
+  },
+  "model_family": "A4_plus_text_lgbm_ordinal",
+  "publishability": "public_aggregate",
+  "resource_usage": {
+    "peak_rss_mb": 673.31,
+    "wall_seconds": 228.93
+  },
+  "seed": 122526657,
+  "split_strategy": "80/20 Rescuer+ExactImage connected-component holdout + 5-fold StratifiedGroupKFold",
+  "timestamp_utc": "2026-12-17T13:47:14.674953+00:00",
+  "uncertainty": {
+    "holdout_class4_auroc_ci95": [
+      0.7235,
+      0.7918
+    ],
+    "holdout_class4_brier_ci95": [
+      0.1293,
+      0.204
+    ],
+    "holdout_qwk_ci95": [
+      0.2872,
+      0.4147
+    ]
+  }
+}

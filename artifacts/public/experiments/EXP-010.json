@@ -1,0 +1,26 @@
+{
+  "dataset_checksum_sha256": "02bb3ae3353c1e202e839c28097102720f6bd160a38b2fa69eef046e1a1722a8",
+  "dataset_id": "synthetic-petfinder-allocation-cohort",
+  "evidence_type": "synthetic",
+  "experiment_id": "EXP-010",
+  "hypothesis_id": "H5",
+  "leakage_checks_passed": true,
+  "metrics": {
+    "hybrid50_40pct_high_welfare_cov": 41.9,
+    "hybrid50_40pct_needs_covered_pct": 41.61,
+    "hybrid50_40pct_rescuer_gini": 0.7439,
+    "max_overspend_cents": 0,
+    "need_40pct_high_welfare_cov": 60.58,
+    "pop_40pct_high_welfare_cov": 41.67,
+    "pop_40pct_rescuer_gini": 0.7982
+  },
+  "model_family": "Integer-Cent Constrained Knapsack Efficiency-Equity Simulator",
+  "publishability": "public_aggregate",
+  "resource_usage": {
+    "peak_rss_mb": 147.56,
+    "wall_seconds": 12.67
+  },
+  "seed": 3546343528,
+  "split_strategy": "Deterministic 10-seed multi-budget Pareto frontier (20%, 40%, 60%)",
+  "timestamp_utc": "2026-12-17T13:49:02.852297+00:00"
+}

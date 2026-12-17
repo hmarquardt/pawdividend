@@ -1,0 +1,29 @@
+{
+  "dataset_checksum_sha256": "d391caf3bee4e0d1b2b97c9aa49dc92a241b0d09c5d9beba43bc32e50db0a42b",
+  "dataset_id": "petfinder-adoption-x-pawpularity",
+  "evidence_type": "observed",
+  "experiment_id": "EXP-007-linkage",
+  "hypothesis_id": "H3",
+  "leakage_checks_passed": true,
+  "metrics": {
+    "cohort_a_adj_class4_or": 0.7609,
+    "cohort_a_adj_class4_p": 8.311830114308148e-06,
+    "cohort_a_n": 1547,
+    "cohort_a_spearman_rho": -0.0957,
+    "cohort_b_adj_class4_or": 0.7645,
+    "cohort_b_adj_class4_p": 1.069628450907027e-05,
+    "cohort_b_adj_hazard_p": 0.00033226140151118507,
+    "cohort_b_adj_ordinal_p": 0.00013100543461035826,
+    "cohort_b_n": 1569,
+    "cohort_b_spearman_rho": -0.0933
+  },
+  "model_family": "OrderedModel + Rescuer-Clustered Logit + Discrete-Time Interval Hazard",
+  "publishability": "public_aggregate",
+  "resource_usage": {
+    "peak_rss_mb": 481.47,
+    "wall_seconds": 69.18
+  },
+  "seed": 2339143901,
+  "split_strategy": "Clean 1-to-1 validated cross-dataset diagnostic cohorts (A: Tiers 1-2, B: Tiers 1-3)",
+  "timestamp_utc": "2026-12-17T13:41:27.959895+00:00"
+}

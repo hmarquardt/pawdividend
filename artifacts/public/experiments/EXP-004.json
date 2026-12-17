@@ -1,0 +1,36 @@
+{
+  "dataset_checksum_sha256": "51c698410c2f8d45dc1e137d1349178c458064d05495f83fb4faa0d19f31a879",
+  "dataset_id": "austin-animal-center-2013-2025",
+  "evidence_type": "observed",
+  "experiment_id": "EXP-004",
+  "hypothesis_id": "H1",
+  "leakage_checks_passed": true,
+  "metrics": {
+    "adopted_30d_lgbm_auroc": 0.8149,
+    "adopted_30d_lgbm_brier": 0.1673,
+    "adopted_90d_lgbm_auroc": 0.8077,
+    "adopted_90d_lgbm_brier": 0.1838,
+    "cif_30d_adoption_pct": 33.452,
+    "cif_30d_transfer_pct": 26.546,
+    "dog_cat_clean_episodes": 163853
+  },
+  "model_family": "Aalen-Johansen Competing-Risks CIF + LightGBM 30d/90d Hazard",
+  "publishability": "public_aggregate",
+  "resource_usage": {
+    "peak_rss_mb": 740.48,
+    "wall_seconds": 39.24
+  },
+  "seed": 1918911064,
+  "split_strategy": "Chronological temporal holdout (2013-2022 dev vs 2023-2025 unseen animals)",
+  "timestamp_utc": "2026-12-17T13:32:50.016010+00:00",
+  "uncertainty": {
+    "adopted_30d_auroc_ci95": [
+      0.8093,
+      0.8203
+    ],
+    "adopted_90d_auroc_ci95": [
+      0.8017,
+      0.8136
+    ]
+  }
+}

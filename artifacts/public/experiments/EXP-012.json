@@ -1,0 +1,30 @@
+{
+  "dataset_checksum_sha256": "4072c736b5a656aaa920e2eb7acd80e5171106dc03161a0ce9e555e210a52ee9",
+  "dataset_id": "local-m2-compute-and-onnx-benchmark",
+  "evidence_type": "observed",
+  "experiment_id": "EXP-012",
+  "hypothesis_id": "H6",
+  "leakage_checks_passed": true,
+  "metrics": {
+    "concurrent_8thread_rps": 9508.8,
+    "estimated_usd_per_100k_mau": 16.25,
+    "estimated_usd_per_10k_mau": 2.58,
+    "estimated_usd_per_1k_mau": 1.01,
+    "karlan_policy_warm_p50_ms": 0.032,
+    "lgbm_artifact_mb": 1.156,
+    "lgbm_warm_p50_ms": 0.04,
+    "onnx_mobilenetv3_mb": 11.33,
+    "ort_cpu_batch32_ips": 194.4,
+    "ort_cpu_warm_p50_ms": 5.816,
+    "ort_cpu_warm_p95_ms": 6.553
+  },
+  "model_family": "MobileNetV3-Large ONNX + LightGBM + Ridge Policy + SQLite WAL Ledger",
+  "publishability": "public_aggregate",
+  "resource_usage": {
+    "peak_rss_mb": 679.05,
+    "wall_seconds": 6.41
+  },
+  "seed": 3440609,
+  "split_strategy": "Warm/cold/batch/8-thread concurrent microbenchmark",
+  "timestamp_utc": "2026-12-17T13:34:11.447027+00:00"
+}

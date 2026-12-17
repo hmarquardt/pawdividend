@@ -1,0 +1,872 @@
+{
+  "adoption_prediction": {
+    "associations": {
+      "test": {
+        "duplicate_normalized_description_groups": 92,
+        "image_stems_missing_metadata": 0,
+        "malformed_image_filename_count": 0,
+        "metadata_stems_missing_image": 0,
+        "non_empty_description_count": 3971,
+        "orphaned_image_file_count": 0,
+        "orphaned_metadata_file_count": 0,
+        "orphaned_sentiment_file_count": 0,
+        "photoamt_vs_disk_files": {
+          "exact_match": 3972,
+          "photoamt_gt_disk_files": 0,
+          "photoamt_lt_disk_files": 0
+        },
+        "record_count": 3972,
+        "records_sharing_normalized_description": 351,
+        "records_with_0_image_files": 114,
+        "records_with_at_least_1_image_file": 3858,
+        "records_with_metadata_json": 3858,
+        "records_with_photoamt_eq_0": 114,
+        "records_with_sentiment_json": 3865,
+        "records_without_metadata_json": 114,
+        "records_without_sentiment_json": 107
+      },
+      "train": {
+        "duplicate_normalized_description_groups": 327,
+        "image_stems_missing_metadata": 0,
+        "malformed_image_filename_count": 0,
+        "metadata_stems_missing_image": 0,
+        "non_empty_description_count": 14980,
+        "orphaned_image_file_count": 0,
+        "orphaned_metadata_file_count": 0,
+        "orphaned_sentiment_file_count": 0,
+        "photoamt_vs_disk_files": {
+          "exact_match": 14993,
+          "photoamt_gt_disk_files": 0,
+          "photoamt_lt_disk_files": 0
+        },
+        "record_count": 14993,
+        "records_sharing_normalized_description": 1298,
+        "records_with_0_image_files": 341,
+        "records_with_at_least_1_image_file": 14652,
+        "records_with_metadata_json": 14652,
+        "records_with_photoamt_eq_0": 341,
+        "records_with_sentiment_json": 14442,
+        "records_without_metadata_json": 341,
+        "records_without_sentiment_json": 551
+      }
+    },
+    "lookup_tables": {
+      "breed_labels": {
+        "all_byte_identical": true,
+        "files": [
+          {
+            "exists": true,
+            "filename": "breed_labels.csv",
+            "row_count": 307,
+            "sha256": "88d869b56a8325c2d5e3a9ebcd2c8faa2129b448c600f630b23fd1700a6e0d2a",
+            "size_bytes": 6984
+          },
+          {
+            "exists": true,
+            "filename": "BreedLabels.csv",
+            "row_count": 307,
+            "sha256": "88d869b56a8325c2d5e3a9ebcd2c8faa2129b448c600f630b23fd1700a6e0d2a",
+            "size_bytes": 6984
+          },
+          {
+            "exists": true,
+            "filename": "PetFinder-BreedLabels.csv",
+            "row_count": 307,
+            "sha256": "88d869b56a8325c2d5e3a9ebcd2c8faa2129b448c600f630b23fd1700a6e0d2a",
+            "size_bytes": 6984
+          }
+        ]
+      },
+      "color_labels": {
+        "all_byte_identical": true,
+        "files": [
+          {
+            "exists": true,
+            "filename": "color_labels.csv",
+            "row_count": 7,
+            "sha256": "63fe1ef79e344ed85c8b3595438ecbec434e793c5c74a65c6d6cb7f04d1c3f5e",
+            "size_bytes": 88
+          },
+          {
+            "exists": true,
+            "filename": "ColorLabels.csv",
+            "row_count": 7,
+            "sha256": "63fe1ef79e344ed85c8b3595438ecbec434e793c5c74a65c6d6cb7f04d1c3f5e",
+            "size_bytes": 88
+          },
+          {
+            "exists": true,
+            "filename": "PetFinder-ColorLabels.csv",
+            "row_count": 7,
+            "sha256": "63fe1ef79e344ed85c8b3595438ecbec434e793c5c74a65c6d6cb7f04d1c3f5e",
+            "size_bytes": 88
+          }
+        ]
+      },
+      "state_labels": {
+        "all_byte_identical": true,
+        "files": [
+          {
+            "exists": true,
+            "filename": "state_labels.csv",
+            "row_count": 15,
+            "sha256": "088a4b4d1464fa8e7209f43ab91fa0734a52a5970767a3c8b264ffa22579199a",
+            "size_bytes": 285
+          },
+          {
+            "exists": true,
+            "filename": "StateLabels.csv",
+            "row_count": 15,
+            "sha256": "088a4b4d1464fa8e7209f43ab91fa0734a52a5970767a3c8b264ffa22579199a",
+            "size_bytes": 285
+          },
+          {
+            "exists": true,
+            "filename": "PetFinder-StateLabels.csv",
+            "row_count": 15,
+            "sha256": "088a4b4d1464fa8e7209f43ab91fa0734a52a5970767a3c8b264ffa22579199a",
+            "size_bytes": 285
+          }
+        ]
+      }
+    },
+    "media_and_json": {
+      "test_images": {
+        "corrupt_count": 0,
+        "duplicate_sha256_groups": 187,
+        "excess_duplicate_files": 211,
+        "file_count": 14465,
+        "file_size_bytes": {
+          "max": 787790,
+          "median": 22436.0,
+          "min": 1425,
+          "total": 391972706
+        },
+        "formats": {
+          "JPEG": 14465
+        },
+        "height_quantiles": {
+          "max": 2448,
+          "median": 400.0,
+          "min": 47,
+          "p25": 300.0,
+          "p75": 480.0
+        },
+        "modes": {
+          "L": 9,
+          "RGB": 14456
+        },
+        "unique_sha256_count": 14254,
+        "valid_count": 14465,
+        "width_quantiles": {
+          "max": 3264,
+          "median": 400.0,
+          "min": 51,
+          "p25": 300.0,
+          "p75": 400.0
+        },
+        "zero_byte_count": 0
+      },
+      "test_metadata": {
+        "corrupt_count": 0,
+        "file_count": 14465,
+        "top_level_key_frequencies": {
+          "cropHintsAnnotation": 14465,
+          "faceAnnotations": 129,
+          "imagePropertiesAnnotation": 14465,
+          "labelAnnotations": 14462,
+          "textAnnotations": 946
+        },
+        "valid_count": 14465,
+        "zero_byte_count": 0
+      },
+      "test_sentiment": {
+        "corrupt_count": 0,
+        "file_count": 3865,
+        "top_level_key_frequencies": {
+          "categories": 3865,
+          "documentSentiment": 3865,
+          "entities": 3865,
+          "language": 3865,
+          "sentences": 3865,
+          "tokens": 3865
+        },
+        "valid_count": 3865,
+        "zero_byte_count": 0
+      },
+      "train_images": {
+        "corrupt_count": 0,
+        "duplicate_sha256_groups": 1468,
+        "excess_duplicate_files": 1662,
+        "file_count": 58311,
+        "file_size_bytes": {
+          "max": 1191053,
+          "median": 22986.0,
+          "min": 940,
+          "total": 1606122052
+        },
+        "formats": {
+          "JPEG": 58311
+        },
+        "height_quantiles": {
+          "max": 3184,
+          "median": 400.0,
+          "min": 35,
+          "p25": 300.0,
+          "p75": 480.0
+        },
+        "modes": {
+          "L": 28,
+          "RGB": 58283
+        },
+        "unique_sha256_count": 56649,
+        "valid_count": 58311,
+        "width_quantiles": {
+          "max": 1792,
+          "median": 400.0,
+          "min": 50,
+          "p25": 300.0,
+          "p75": 400.0
+        },
+        "zero_byte_count": 0
+      },
+      "train_metadata": {
+        "corrupt_count": 0,
+        "file_count": 58311,
+        "top_level_key_frequencies": {
+          "cropHintsAnnotation": 58311,
+          "faceAnnotations": 656,
+          "imagePropertiesAnnotation": 58311,
+          "labelAnnotations": 58299,
+          "textAnnotations": 3356
+        },
+        "valid_count": 58311,
+        "zero_byte_count": 0
+      },
+      "train_sentiment": {
+        "corrupt_count": 0,
+        "file_count": 14442,
+        "top_level_key_frequencies": {
+          "categories": 14442,
+          "documentSentiment": 14442,
+          "entities": 14442,
+          "language": 14442,
+          "sentences": 14442,
+          "tokens": 14442
+        },
+        "valid_count": 14442,
+        "zero_byte_count": 0
+      },
+      "train_test_exact_sha256_image_overlap": 37
+    },
+    "pii_scan": {
+      "test": {
+        "Description": {
+          "at_handle_match_count": 0,
+          "email_match_count": 0,
+          "non_empty_count": 3971,
+          "non_empty_pct": 99.975,
+          "phone_match_count": 0,
+          "url_match_count": 13
+        },
+        "Name": {
+          "at_handle_match_count": 3,
+          "email_match_count": 0,
+          "non_empty_count": 3558,
+          "non_empty_pct": 89.577,
+          "phone_match_count": 0,
+          "url_match_count": 0
+        },
+        "RescuerID": {
+          "appears_hashed_hex32": true,
+          "unique_count": 1518
+        },
+        "potential_identifying_fields": [
+          "RescuerID (32-char hex identifier linking listings to individual rescuers/shelters)",
+          "Name (free-text pet name; occasionally contains shelter/contact annotations)",
+          "Description (free-text listing narrative; contains phone numbers, URLs, emails, and @handles)",
+          "Images & Vision OCR/Metadata (photos or textAnnotation may show watermarks, shelter banners, or phone numbers)"
+        ],
+        "record_count": 3972
+      },
+      "train": {
+        "Description": {
+          "at_handle_match_count": 0,
+          "email_match_count": 0,
+          "non_empty_count": 14980,
+          "non_empty_pct": 99.913,
+          "phone_match_count": 0,
+          "url_match_count": 46
+        },
+        "Name": {
+          "at_handle_match_count": 3,
+          "email_match_count": 0,
+          "non_empty_count": 13728,
+          "non_empty_pct": 91.563,
+          "phone_match_count": 0,
+          "url_match_count": 0
+        },
+        "RescuerID": {
+          "appears_hashed_hex32": true,
+          "unique_count": 5595
+        },
+        "potential_identifying_fields": [
+          "RescuerID (32-char hex identifier linking listings to individual rescuers/shelters)",
+          "Name (free-text pet name; occasionally contains shelter/contact annotations)",
+          "Description (free-text listing narrative; contains phone numbers, URLs, emails, and @handles)",
+          "Images & Vision OCR/Metadata (photos or textAnnotation may show watermarks, shelter banners, or phone numbers)"
+        ],
+        "record_count": 14993
+      }
+    },
+    "provenance": {
+      "license_and_restrictions": "Kaggle competition rules: noncommercial research/competition use only; no redistribution to unregistered third parties.",
+      "source": "Kaggle competition petfinder-adoption-prediction (local archive)"
+    },
+    "tabular": {
+      "sample_submission": {
+        "column_count": 2,
+        "columns": [
+          "PetID",
+          "AdoptionSpeed"
+        ],
+        "dtypes": {
+          "AdoptionSpeed": "int64",
+          "PetID": "str"
+        },
+        "duplicate_feature_vector_count": 0,
+        "duplicate_id_count": 0,
+        "exact_duplicate_row_count": 0,
+        "file": "data/petfinder-adoption-prediction/test/sample_submission.csv",
+        "id_column": "PetID",
+        "null_counts": {
+          "AdoptionSpeed": 0,
+          "PetID": 0
+        },
+        "row_count": 3972,
+        "sha256": "4ff8d979a832d674728208cc121290d05b074d23b1ff240c8dfbb38f76483415",
+        "size_bytes": 47684,
+        "target_column": "AdoptionSpeed",
+        "unique_id_count": 3972
+      },
+      "test": {
+        "column_count": 23,
+        "columns": [
+          "Type",
+          "Name",
+          "Age",
+          "Breed1",
+          "Breed2",
+          "Gender",
+          "Color1",
+          "Color2",
+          "Color3",
+          "MaturitySize",
+          "FurLength",
+          "Vaccinated",
+          "Dewormed",
+          "Sterilized",
+          "Health",
+          "Quantity",
+          "Fee",
+          "State",
+          "RescuerID",
+          "VideoAmt",
+          "Description",
+          "PetID",
+          "PhotoAmt"
+        ],
+        "dtypes": {
+          "Age": "int64",
+          "Breed1": "int64",
+          "Breed2": "int64",
+          "Color1": "int64",
+          "Color2": "int64",
+          "Color3": "int64",
+          "Description": "str",
+          "Dewormed": "int64",
+          "Fee": "int64",
+          "FurLength": "int64",
+          "Gender": "int64",
+          "Health": "int64",
+          "MaturitySize": "int64",
+          "Name": "str",
+          "PetID": "str",
+          "PhotoAmt": "float64",
+          "Quantity": "int64",
+          "RescuerID": "str",
+          "State": "int64",
+          "Sterilized": "int64",
+          "Type": "int64",
+          "Vaccinated": "int64",
+          "VideoAmt": "int64"
+        },
+        "duplicate_feature_vector_count": 1,
+        "duplicate_id_count": 0,
+        "exact_duplicate_row_count": 0,
+        "file": "data/petfinder-adoption-prediction/test/test.csv",
+        "id_column": "PetID",
+        "null_counts": {
+          "Age": 0,
+          "Breed1": 0,
+          "Breed2": 0,
+          "Color1": 0,
+          "Color2": 0,
+          "Color3": 0,
+          "Description": 1,
+          "Dewormed": 0,
+          "Fee": 0,
+          "FurLength": 0,
+          "Gender": 0,
+          "Health": 0,
+          "MaturitySize": 0,
+          "Name": 414,
+          "PetID": 0,
+          "PhotoAmt": 0,
+          "Quantity": 0,
+          "RescuerID": 0,
+          "State": 0,
+          "Sterilized": 0,
+          "Type": 0,
+          "Vaccinated": 0,
+          "VideoAmt": 0
+        },
+        "row_count": 3972,
+        "sha256": "49839d898e4b5db68bddf8d8876d29233eb0b10c5cc23963296d964f0ca17ac9",
+        "size_bytes": 1647264,
+        "target_column": null,
+        "unique_id_count": 3972
+      },
+      "train": {
+        "column_count": 24,
+        "columns": [
+          "Type",
+          "Name",
+          "Age",
+          "Breed1",
+          "Breed2",
+          "Gender",
+          "Color1",
+          "Color2",
+          "Color3",
+          "MaturitySize",
+          "FurLength",
+          "Vaccinated",
+          "Dewormed",
+          "Sterilized",
+          "Health",
+          "Quantity",
+          "Fee",
+          "State",
+          "RescuerID",
+          "VideoAmt",
+          "Description",
+          "PetID",
+          "PhotoAmt",
+          "AdoptionSpeed"
+        ],
+        "dtypes": {
+          "AdoptionSpeed": "int64",
+          "Age": "int64",
+          "Breed1": "int64",
+          "Breed2": "int64",
+          "Color1": "int64",
+          "Color2": "int64",
+          "Color3": "int64",
+          "Description": "str",
+          "Dewormed": "int64",
+          "Fee": "int64",
+          "FurLength": "int64",
+          "Gender": "int64",
+          "Health": "int64",
+          "MaturitySize": "int64",
+          "Name": "str",
+          "PetID": "str",
+          "PhotoAmt": "float64",
+          "Quantity": "int64",
+          "RescuerID": "str",
+          "State": "int64",
+          "Sterilized": "int64",
+          "Type": "int64",
+          "Vaccinated": "int64",
+          "VideoAmt": "int64"
+        },
+        "duplicate_feature_vector_count": 9,
+        "duplicate_id_count": 0,
+        "exact_duplicate_row_count": 0,
+        "file": "data/petfinder-adoption-prediction/train/train.csv",
+        "id_column": "PetID",
+        "null_counts": {
+          "AdoptionSpeed": 0,
+          "Age": 0,
+          "Breed1": 0,
+          "Breed2": 0,
+          "Color1": 0,
+          "Color2": 0,
+          "Color3": 0,
+          "Description": 13,
+          "Dewormed": 0,
+          "Fee": 0,
+          "FurLength": 0,
+          "Gender": 0,
+          "Health": 0,
+          "MaturitySize": 0,
+          "Name": 1265,
+          "PetID": 0,
+          "PhotoAmt": 0,
+          "Quantity": 0,
+          "RescuerID": 0,
+          "State": 0,
+          "Sterilized": 0,
+          "Type": 0,
+          "Vaccinated": 0,
+          "VideoAmt": 0
+        },
+        "row_count": 14993,
+        "sha256": "589f0edc5cac690b64e123528025f7a5a571ffa096f620260187917b1c7c6e2b",
+        "size_bytes": 6690166,
+        "target_column": "AdoptionSpeed",
+        "unique_id_count": 14993
+      },
+      "train_test_petid_overlap": 0
+    }
+  },
+  "directory_summary": {
+    "adoption_prediction": {
+      "archives_found": [],
+      "by_extension": {
+        ".csv": {
+          "file_count": 12,
+          "total_bytes": 8407185
+        },
+        ".jpg": {
+          "file_count": 72776,
+          "total_bytes": 1998094758
+        },
+        ".json": {
+          "file_count": 91083,
+          "total_bytes": 474068248
+        }
+      },
+      "by_subdirectory": {
+        ".": {
+          "file_count": 9,
+          "total_bytes": 22071
+        },
+        "test": {
+          "file_count": 2,
+          "total_bytes": 1694948
+        },
+        "test_images": {
+          "file_count": 14465,
+          "total_bytes": 391972706
+        },
+        "test_metadata": {
+          "file_count": 14465,
+          "total_bytes": 77217658
+        },
+        "test_sentiment": {
+          "file_count": 3865,
+          "total_bytes": 16509699
+        },
+        "train": {
+          "file_count": 1,
+          "total_bytes": 6690166
+        },
+        "train_images": {
+          "file_count": 58311,
+          "total_bytes": 1606122052
+        },
+        "train_metadata": {
+          "file_count": 58311,
+          "total_bytes": 312766464
+        },
+        "train_sentiment": {
+          "file_count": 14442,
+          "total_bytes": 67574427
+        }
+      },
+      "root": "data/petfinder-adoption-prediction",
+      "total_bytes": 2480570191,
+      "total_files": 163871,
+      "total_gb": 2.3102
+    },
+    "adoption_prediction_is_empty": false,
+    "combined_competition_bytes": 3521179627,
+    "combined_competition_files": 173794,
+    "combined_competition_gb": 3.2794,
+    "pawpularity_score": {
+      "archives_found": [],
+      "by_extension": {
+        ".csv": {
+          "file_count": 3,
+          "total_bytes": 595611
+        },
+        ".jpg": {
+          "file_count": 9920,
+          "total_bytes": 1040013825
+        }
+      },
+      "by_subdirectory": {
+        ".": {
+          "file_count": 3,
+          "total_bytes": 595611
+        },
+        "test": {
+          "file_count": 8,
+          "total_bytes": 83775
+        },
+        "train": {
+          "file_count": 9912,
+          "total_bytes": 1039930050
+        }
+      },
+      "root": "data/petfinder-pawpularity-score",
+      "total_bytes": 1040609436,
+      "total_files": 9923,
+      "total_gb": 0.9691
+    }
+  },
+  "environment": {
+    "cpu_count_logical": 8,
+    "disk_free_gb": 103.72,
+    "disk_total_gb": 460.43,
+    "ram_total_gb": 16.0
+  },
+  "evidence_type": "observed",
+  "generated_utc": "2026-12-17T13:06:42.799007+00:00",
+  "pawpularity_score": {
+    "associations": {
+      "test_orphaned_images": 0,
+      "test_records_missing_image": 0,
+      "test_records_with_image": 8,
+      "train_orphaned_images": 0,
+      "train_records_missing_image": 0,
+      "train_records_with_image": 9912
+    },
+    "images": {
+      "test": {
+        "corrupt_count": 0,
+        "duplicate_sha256_groups": 0,
+        "excess_duplicate_files": 0,
+        "file_count": 8,
+        "file_size_bytes": {
+          "max": 10506,
+          "median": 10473.5,
+          "min": 10424,
+          "total": 83775
+        },
+        "formats": {
+          "JPEG": 8
+        },
+        "height_quantiles": {
+          "max": 128,
+          "median": 128.0,
+          "min": 128,
+          "p25": 128.0,
+          "p75": 128.0
+        },
+        "modes": {
+          "RGB": 8
+        },
+        "unique_sha256_count": 8,
+        "valid_count": 8,
+        "width_quantiles": {
+          "max": 128,
+          "median": 128.0,
+          "min": 128,
+          "p25": 128.0,
+          "p75": 128.0
+        },
+        "zero_byte_count": 0
+      },
+      "train": {
+        "corrupt_count": 0,
+        "duplicate_sha256_groups": 0,
+        "excess_duplicate_files": 0,
+        "file_count": 9912,
+        "file_size_bytes": {
+          "max": 560886,
+          "median": 91772.5,
+          "min": 3868,
+          "total": 1039930050
+        },
+        "formats": {
+          "JPEG": 9912
+        },
+        "height_quantiles": {
+          "max": 1280,
+          "median": 960.0,
+          "min": 113,
+          "p25": 908.75,
+          "p75": 960.0
+        },
+        "modes": {
+          "RGB": 9912
+        },
+        "unique_sha256_count": 9912,
+        "valid_count": 9912,
+        "width_quantiles": {
+          "max": 1280,
+          "median": 720.0,
+          "min": 90,
+          "p25": 675.0,
+          "p75": 960.0
+        },
+        "zero_byte_count": 0
+      },
+      "train_test_exact_sha256_image_overlap": 0
+    },
+    "provenance": {
+      "license_and_restrictions": "Kaggle competition rules: noncommercial research/competition use only; no redistribution to unregistered third parties.",
+      "source": "Kaggle competition petfinder-pawpularity-score (local archive)"
+    },
+    "tabular": {
+      "sample_submission": {
+        "column_count": 2,
+        "columns": [
+          "Id",
+          "Pawpularity"
+        ],
+        "dtypes": {
+          "Id": "str",
+          "Pawpularity": "float64"
+        },
+        "duplicate_feature_vector_count": 0,
+        "duplicate_id_count": 0,
+        "exact_duplicate_row_count": 0,
+        "file": "data/petfinder-pawpularity-score/sample_submission.csv",
+        "id_column": "Id",
+        "null_counts": {
+          "Id": 0,
+          "Pawpularity": 0
+        },
+        "row_count": 8,
+        "sha256": "85050402b53aaaf34aa6ef01c7d1208d04a020e3969a4b3482194e24db94efa0",
+        "size_bytes": 326,
+        "target_column": "Pawpularity",
+        "unique_id_count": 8
+      },
+      "test": {
+        "column_count": 13,
+        "columns": [
+          "Id",
+          "Subject Focus",
+          "Eyes",
+          "Face",
+          "Near",
+          "Action",
+          "Accessory",
+          "Group",
+          "Collage",
+          "Human",
+          "Occlusion",
+          "Info",
+          "Blur"
+        ],
+        "dtypes": {
+          "Accessory": "int64",
+          "Action": "int64",
+          "Blur": "int64",
+          "Collage": "int64",
+          "Eyes": "int64",
+          "Face": "int64",
+          "Group": "int64",
+          "Human": "int64",
+          "Id": "str",
+          "Info": "int64",
+          "Near": "int64",
+          "Occlusion": "int64",
+          "Subject Focus": "int64"
+        },
+        "duplicate_feature_vector_count": 0,
+        "duplicate_id_count": 0,
+        "exact_duplicate_row_count": 0,
+        "file": "data/petfinder-pawpularity-score/test.csv",
+        "id_column": "Id",
+        "null_counts": {
+          "Accessory": 0,
+          "Action": 0,
+          "Blur": 0,
+          "Collage": 0,
+          "Eyes": 0,
+          "Face": 0,
+          "Group": 0,
+          "Human": 0,
+          "Id": 0,
+          "Info": 0,
+          "Near": 0,
+          "Occlusion": 0,
+          "Subject Focus": 0
+        },
+        "row_count": 8,
+        "sha256": "073bea86bf0862c86a3822b6957425d441f5a9657ce7200c2b278a019e353e38",
+        "size_bytes": 545,
+        "target_column": null,
+        "unique_id_count": 8
+      },
+      "train": {
+        "column_count": 14,
+        "columns": [
+          "Id",
+          "Subject Focus",
+          "Eyes",
+          "Face",
+          "Near",
+          "Action",
+          "Accessory",
+          "Group",
+          "Collage",
+          "Human",
+          "Occlusion",
+          "Info",
+          "Blur",
+          "Pawpularity"
+        ],
+        "dtypes": {
+          "Accessory": "int64",
+          "Action": "int64",
+          "Blur": "int64",
+          "Collage": "int64",
+          "Eyes": "int64",
+          "Face": "int64",
+          "Group": "int64",
+          "Human": "int64",
+          "Id": "str",
+          "Info": "int64",
+          "Near": "int64",
+          "Occlusion": "int64",
+          "Pawpularity": "int64",
+          "Subject Focus": "int64"
+        },
+        "duplicate_feature_vector_count": 9640,
+        "duplicate_id_count": 0,
+        "exact_duplicate_row_count": 0,
+        "file": "data/petfinder-pawpularity-score/train.csv",
+        "id_column": "Id",
+        "null_counts": {
+          "Accessory": 0,
+          "Action": 0,
+          "Blur": 0,
+          "Collage": 0,
+          "Eyes": 0,
+          "Face": 0,
+          "Group": 0,
+          "Human": 0,
+          "Id": 0,
+          "Info": 0,
+          "Near": 0,
+          "Occlusion": 0,
+          "Pawpularity": 0,
+          "Subject Focus": 0
+        },
+        "row_count": 9912,
+        "sha256": "e4abd43ce55f42388d3bcb9cfcb97168c6a3387aa8dd694da1d3bf1bfac65d0c",
+        "size_bytes": 594740,
+        "target_column": "Pawpularity",
+        "unique_id_count": 9912
+      },
+      "train_test_id_overlap": 0
+    }
+  }
+}

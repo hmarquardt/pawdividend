@@ -1,0 +1,23 @@
+{
+  "dataset_checksum_sha256": "491a1a054149d3e1056daa631fbe9127d53a196f25c8a69c0a933220656fe14b",
+  "dataset_id": "karlan-list-2007",
+  "evidence_type": "estimated",
+  "experiment_id": "EXP-009",
+  "hypothesis_id": "H4",
+  "leakage_checks_passed": true,
+  "metrics": {
+    "b0_budget_per_1k": 847.19,
+    "direct_grant_total_charity_1k": 1657.24,
+    "fixed_1to1_total_charity_1k": 1694.38,
+    "learned_50pct_reverted_total_charity_1k": 1731.47
+  },
+  "model_family": "Direct-Grant vs Match Budget Counterfactual",
+  "publishability": "public_aggregate",
+  "resource_usage": {
+    "peak_rss_mb": 253.69,
+    "wall_seconds": 3.51
+  },
+  "seed": 791372961,
+  "split_strategy": "Untouched 20% holdout (n=10,017) economic counterfactual",
+  "timestamp_utc": "2026-12-17T13:32:55.964618+00:00"
+}

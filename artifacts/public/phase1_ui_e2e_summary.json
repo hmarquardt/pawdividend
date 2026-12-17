@@ -1,0 +1,19 @@
+{
+  "console_errors": [],
+  "desktop_viewport": "1280x800",
+  "generated_utc": "2026-12-17T14:31:30.588393+00:00",
+  "mobile_metrics": {
+    "minTap": 44,
+    "overflow": false
+  },
+  "mobile_viewport": "390x844",
+  "page_errors": [],
+  "screenshots": [
+    "desktop_impact_dashboard.png",
+    "desktop_operator_reconciliation.png",
+    "mobile_donor_browse.png",
+    "mobile_donor_receipt.png",
+    "mobile_rescuer_intake.png",
+    "mobile_sponsor_builder.png"
+  ]
+}

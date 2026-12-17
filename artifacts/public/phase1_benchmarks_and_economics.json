@@ -1,0 +1,315 @@
+{
+  "generated_utc": "2026-12-17T14:28:43.270818+00:00",
+  "local_runtime_benchmarks": {
+    "concurrent_8thread_200_tx_seconds": 0.043,
+    "concurrent_tx_per_second": 4617.9,
+    "evidence_type": "observed",
+    "intelligence_cold_ms": 45.37,
+    "intelligence_warm_p50_ms": 9.5,
+    "intelligence_warm_p95_ms": 9.79,
+    "peak_process_rss_mb": 103.84,
+    "reconcile_zero_overspend": true,
+    "tx_warm_p50_ms": 0.22,
+    "tx_warm_p95_ms": 9.32
+  },
+  "operating_economics": {
+    "evidence_type": "estimated",
+    "scenarios": {
+      "conservative": [
+        {
+          "cost_recovery_options": {
+            "donor_gifts_skimmed_usd": 0.0,
+            "net_operating_subsidy_needed_at_5pct_usd": 240.49,
+            "sponsor_5pct_separate_allowance_usd": 8.1,
+            "sponsor_8pct_separate_allowance_usd": 12.96
+          },
+          "mau": 1000,
+          "organizational_costs_usd": {
+            "maintenance_engineering": 17.44,
+            "rescuer_verification": 108.0,
+            "sponsor_acquisition": 18.0,
+            "subtotal_non_technical": 233.44,
+            "support_and_moderation": 90.0
+          },
+          "payment_processing_usd": 13.89,
+          "technical_costs_usd": {
+            "compute_hosting": 0.85,
+            "image_processing": 0.01,
+            "storage_and_backups": 0.4,
+            "subtotal_technical": 1.26
+          },
+          "total_organizational_cost_usd": 248.59,
+          "workload": {
+            "hypothetical_gross_donor_usd": 270.0,
+            "hypothetical_sponsor_match_usd": 162.0,
+            "inference_calls_scored": 5400,
+            "interaction_sessions": 1800,
+            "new_images_processed": 60,
+            "simulated_transactions": 15
+          }
+        },
+        {
+          "cost_recovery_options": {
+            "donor_gifts_skimmed_usd": 0.0,
+            "net_operating_subsidy_needed_at_5pct_usd": 1267.74,
+            "sponsor_5pct_separate_allowance_usd": 81.0,
+            "sponsor_8pct_separate_allowance_usd": 129.6
+          },
+          "mau": 10000,
+          "organizational_costs_usd": {
+            "maintenance_engineering": 23.44,
+            "rescuer_verification": 566.79,
+            "sponsor_acquisition": 108.46,
+            "subtotal_non_technical": 1204.8,
+            "support_and_moderation": 506.11
+          },
+          "payment_processing_usd": 138.9,
+          "technical_costs_usd": {
+            "compute_hosting": 3.23,
+            "image_processing": 0.06,
+            "storage_and_backups": 1.75,
+            "subtotal_technical": 5.04
+          },
+          "total_organizational_cost_usd": 1348.74,
+          "workload": {
+            "hypothetical_gross_donor_usd": 2700.0,
+            "hypothetical_sponsor_match_usd": 1620.0,
+            "inference_calls_scored": 54000,
+            "interaction_sessions": 18000,
+            "new_images_processed": 600,
+            "simulated_transactions": 150
+          }
+        },
+        {
+          "cost_recovery_options": {
+            "donor_gifts_skimmed_usd": 0.0,
+            "net_operating_subsidy_needed_at_5pct_usd": 7112.54,
+            "sponsor_5pct_separate_allowance_usd": 810.0,
+            "sponsor_8pct_separate_allowance_usd": 1296.0
+          },
+          "mau": 100000,
+          "organizational_costs_usd": {
+            "maintenance_engineering": 31.24,
+            "rescuer_verification": 2974.57,
+            "sponsor_acquisition": 653.54,
+            "subtotal_non_technical": 6505.4,
+            "support_and_moderation": 2846.05
+          },
+          "payment_processing_usd": 1389.0,
+          "technical_costs_usd": {
+            "compute_hosting": 12.29,
+            "image_processing": 0.6,
+            "storage_and_backups": 15.25,
+            "subtotal_technical": 28.14
+          },
+          "total_organizational_cost_usd": 7922.54,
+          "workload": {
+            "hypothetical_gross_donor_usd": 27000.0,
+            "hypothetical_sponsor_match_usd": 16200.0,
+            "inference_calls_scored": 540000,
+            "interaction_sessions": 180000,
+            "new_images_processed": 6000,
+            "simulated_transactions": 1500
+          }
+        }
+      ],
+      "expected": [
+        {
+          "cost_recovery_options": {
+            "donor_gifts_skimmed_usd": 0.0,
+            "net_operating_subsidy_needed_at_5pct_usd": 112.29,
+            "sponsor_5pct_separate_allowance_usd": 18.0,
+            "sponsor_8pct_separate_allowance_usd": 28.8
+          },
+          "mau": 1000,
+          "organizational_costs_usd": {
+            "maintenance_engineering": 11.63,
+            "rescuer_verification": 45.0,
+            "sponsor_acquisition": 10.0,
+            "subtotal_non_technical": 104.13,
+            "support_and_moderation": 37.5
+          },
+          "payment_processing_usd": 24.9,
+          "technical_costs_usd": {
+            "compute_hosting": 0.85,
+            "image_processing": 0.01,
+            "storage_and_backups": 0.4,
+            "subtotal_technical": 1.26
+          },
+          "total_organizational_cost_usd": 130.29,
+          "workload": {
+            "hypothetical_gross_donor_usd": 600.0,
+            "hypothetical_sponsor_match_usd": 360.0,
+            "inference_calls_scored": 7200,
+            "interaction_sessions": 2400,
+            "new_images_processed": 50,
+            "simulated_transactions": 25
+          }
+        },
+        {
+          "cost_recovery_options": {
+            "donor_gifts_skimmed_usd": 0.0,
+            "net_operating_subsidy_needed_at_5pct_usd": 596.95,
+            "sponsor_5pct_separate_allowance_usd": 180.0,
+            "sponsor_8pct_separate_allowance_usd": 288.0
+          },
+          "mau": 10000,
+          "organizational_costs_usd": {
+            "maintenance_engineering": 15.62,
+            "rescuer_verification": 236.16,
+            "sponsor_acquisition": 60.26,
+            "subtotal_non_technical": 522.92,
+            "support_and_moderation": 210.88
+          },
+          "payment_processing_usd": 249.0,
+          "technical_costs_usd": {
+            "compute_hosting": 3.23,
+            "image_processing": 0.05,
+            "storage_and_backups": 1.75,
+            "subtotal_technical": 5.03
+          },
+          "total_organizational_cost_usd": 776.95,
+          "workload": {
+            "hypothetical_gross_donor_usd": 6000.0,
+            "hypothetical_sponsor_match_usd": 3600.0,
+            "inference_calls_scored": 72000,
+            "interaction_sessions": 24000,
+            "new_images_processed": 500,
+            "simulated_transactions": 250
+          }
+        },
+        {
+          "cost_recovery_options": {
+            "donor_gifts_skimmed_usd": 0.0,
+            "net_operating_subsidy_needed_at_5pct_usd": 3527.19,
+            "sponsor_5pct_separate_allowance_usd": 1800.0,
+            "sponsor_8pct_separate_allowance_usd": 2880.0
+          },
+          "mau": 100000,
+          "organizational_costs_usd": {
+            "maintenance_engineering": 20.82,
+            "rescuer_verification": 1239.4,
+            "sponsor_acquisition": 363.08,
+            "subtotal_non_technical": 2809.15,
+            "support_and_moderation": 1185.85
+          },
+          "payment_processing_usd": 2490.0,
+          "technical_costs_usd": {
+            "compute_hosting": 12.29,
+            "image_processing": 0.5,
+            "storage_and_backups": 15.25,
+            "subtotal_technical": 28.04
+          },
+          "total_organizational_cost_usd": 5327.19,
+          "workload": {
+            "hypothetical_gross_donor_usd": 60000.0,
+            "hypothetical_sponsor_match_usd": 36000.0,
+            "inference_calls_scored": 720000,
+            "interaction_sessions": 240000,
+            "new_images_processed": 5000,
+            "simulated_transactions": 2500
+          }
+        }
+      ],
+      "favorable": [
+        {
+          "cost_recovery_options": {
+            "donor_gifts_skimmed_usd": 0.0,
+            "net_operating_subsidy_needed_at_5pct_usd": 50.4,
+            "sponsor_5pct_separate_allowance_usd": 37.8,
+            "sponsor_8pct_separate_allowance_usd": 60.48
+          },
+          "mau": 1000,
+          "organizational_costs_usd": {
+            "maintenance_engineering": 6.98,
+            "rescuer_verification": 18.0,
+            "sponsor_acquisition": 5.0,
+            "subtotal_non_technical": 47.98,
+            "support_and_moderation": 18.0
+          },
+          "payment_processing_usd": 38.97,
+          "technical_costs_usd": {
+            "compute_hosting": 0.85,
+            "image_processing": 0.0,
+            "storage_and_backups": 0.4,
+            "subtotal_technical": 1.25
+          },
+          "total_organizational_cost_usd": 88.2,
+          "workload": {
+            "hypothetical_gross_donor_usd": 1260.0,
+            "hypothetical_sponsor_match_usd": 756.0,
+            "inference_calls_scored": 9600,
+            "interaction_sessions": 3200,
+            "new_images_processed": 40,
+            "simulated_transactions": 45
+          }
+        },
+        {
+          "cost_recovery_options": {
+            "donor_gifts_skimmed_usd": 0.0,
+            "net_operating_subsidy_needed_at_5pct_usd": 251.91,
+            "sponsor_5pct_separate_allowance_usd": 378.0,
+            "sponsor_8pct_separate_allowance_usd": 604.8
+          },
+          "mau": 10000,
+          "organizational_costs_usd": {
+            "maintenance_engineering": 9.37,
+            "rescuer_verification": 94.47,
+            "sponsor_acquisition": 30.13,
+            "subtotal_non_technical": 235.19,
+            "support_and_moderation": 101.22
+          },
+          "payment_processing_usd": 389.7,
+          "technical_costs_usd": {
+            "compute_hosting": 3.23,
+            "image_processing": 0.04,
+            "storage_and_backups": 1.75,
+            "subtotal_technical": 5.02
+          },
+          "total_organizational_cost_usd": 629.91,
+          "workload": {
+            "hypothetical_gross_donor_usd": 12600.0,
+            "hypothetical_sponsor_match_usd": 7560.0,
+            "inference_calls_scored": 96000,
+            "interaction_sessions": 32000,
+            "new_images_processed": 400,
+            "simulated_transactions": 450
+          }
+        },
+        {
+          "cost_recovery_options": {
+            "donor_gifts_skimmed_usd": 0.0,
+            "net_operating_subsidy_needed_at_5pct_usd": 1403.94,
+            "sponsor_5pct_separate_allowance_usd": 3780.0,
+            "sponsor_8pct_separate_allowance_usd": 6048.0
+          },
+          "mau": 100000,
+          "organizational_costs_usd": {
+            "maintenance_engineering": 12.49,
+            "rescuer_verification": 495.76,
+            "sponsor_acquisition": 181.54,
+            "subtotal_non_technical": 1259.0,
+            "support_and_moderation": 569.21
+          },
+          "payment_processing_usd": 3897.0,
+          "technical_costs_usd": {
+            "compute_hosting": 12.29,
+            "image_processing": 0.4,
+            "storage_and_backups": 15.25,
+            "subtotal_technical": 27.94
+          },
+          "total_organizational_cost_usd": 5183.94,
+          "workload": {
+            "hypothetical_gross_donor_usd": 126000.0,
+            "hypothetical_sponsor_match_usd": 75600.0,
+            "inference_calls_scored": 960000,
+            "interaction_sessions": 320000,
+            "new_images_processed": 4000,
+            "simulated_transactions": 4500
+          }
+        }
+      ]
+    },
+    "unvalidated_assumptions_notice": "Sponsor acquisition rate, donor conversion (1.5%-4.5%), average gift size, and repeat engagement are NOT empirically validated in PetFinder Malaysia."
+  }
+}

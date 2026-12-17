@@ -1,0 +1,36 @@
+# PawDividend release allowlist and artifact policy
+
+**Phase 2C.** This document defines exactly what may enter the runtime deployment tree and what may never enter it. The machine-readable form is `artifacts/public/phase2c_runtime_release_manifest.json`, produced by `scripts/30_build_release_artifact.py` and verified by `scripts/31_verify_release_candidate.py`.
+
+## Runtime allowlist (server + static surface)
+
+- `src/pawdividend/*.py` — server modules reachable from the launcher (`app`, `sandbox`, `ledger`, `reconciliation`, `receipts`, `charity_admin`, `eligibility`, `privacy`, `intelligence`, `advisory`, `sustainability`, `payment_adapter`, `allocation_research`, `db`, `config`, `demo_data`, `__init__`).
+- `src/aifurgood/{__init__,config,governance}.py` — shared helpers imported by the server.
+- `src/pawdividend/static/{index.html,app.js,analytics.js,styles.css,sw.js,manifest.json,social-card.png,icon-192.png,icon-512.png}` and the 16 procedurally generated `demo_images/pet_*.png` fixtures.
+- `src/pawdividend/models/austin_advisory_adoption_30d.json` — the exported public-domain advisory comparator.
+- `scripts/run_pawdividend_app.py`, `requirements-serving.txt`, `LICENSE`.
+- An optional static preview surface (`dist/`) for the web-standard validator.
+
+## Never in the deployment tree
+
+| Excluded | Reason |
+|---|---|
+| `data/` (competition archives, Karlan–List replication data) | Restricted competition terms and raw research records; `.gitignore`d |
+| `artifacts/private/` (splits, linkage manifest, ONNX, LightGBM dumps) | Private record-level outputs and restricted-weight artifacts; `.gitignore`d |
+| `notebooks/`, `reports/`, `research/`, `doc/`, `tests/`, `.github/` | Public documentation is published only after approval; not part of the running service |
+| Any `.db`, `.sqlite`, `.parquet`, `.npy`, `.onnx`, `.pt`, `.pkl`, archive, `.env*` | Workspace state, training artifacts, credentials |
+| `skills/`, `AGENTS.md`, `publishing-registry.json`, `release-checklist.json` | Elastic Banana internal material (WPS-19) |
+
+## Rules enforced by tooling
+
+1. `scripts/30_build_release_artifact.py` refuses to allowlist a path whose segments include `data`, `.git`, `.venv`, `notebooks`, `reports`, `skills`, `tests`, or a forbidden suffix (`.db`, `.onnx`, `.md`, `.pkl`, `.npy`, `.env`, archives), or anything under `artifacts/private`.
+2. `scripts/31_verify_release_candidate.py` re-hashes every allowlisted file, re-checks the exclusions, checks `dist/` hygiene (no Markdown, notebooks, reports, data, databases), runs a restricted-identifier leak scan when the local archives are present, and fails on any secret pattern.
+3. `tests/test_phase2c_release_and_docs.py` pins both behaviours in CI.
+
+## Serving dependency lock
+
+`requirements-serving.txt` is committed at the repository root (20 pinned packages: FastAPI stack, Uvicorn, Pillow, NumPy, cryptography, psutil and transitive requirements). `scripts/23_stage_sandbox_candidate.py` resolves the same lineage from installed metadata; the committed file makes the runtime reproducible without re-resolving. The research environment remains `pyproject.toml` + `uv.lock` and is **not** deployed.
+
+## Advisory model artifact
+
+`austin_advisory_adoption_30d.json` derives only from City of Austin public-domain records. It contains no PetFinder.my data, no competition identifiers and no restricted weights, and is covered by the repository MIT license with provenance recorded inside the artifact and in `research/model-license-register.md`.

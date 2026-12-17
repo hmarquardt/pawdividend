@@ -1,0 +1,274 @@
+{
+  "candidate_pair_count_dhash_le6_or_sha": 2247,
+  "diagnostic_cohort_a_high_conf": {
+    "adjusted_binary_logit_class4": {
+      "cluster_boot_or_ci95": [
+        0.669,
+        0.8456
+      ],
+      "cluster_robust_se": 0.0613,
+      "coef_per_1sd_pawpularity": -0.2733,
+      "odds_ratio_per_1sd": 0.7609,
+      "p_value": 8.311830114308148e-06
+    },
+    "adjusted_discrete_time_hazard": {
+      "cluster_robust_se": 0.0492,
+      "coef_per_1sd_pawpularity": 0.1817,
+      "hazard_odds_ratio_faster_per_1sd": 1.1993,
+      "p_value": 0.00021822432515550223
+    },
+    "adjusted_ordinal_logit": {
+      "coef_per_1sd_pawpularity": -0.1864,
+      "odds_ratio_slower_per_1sd": 0.83,
+      "p_value": 0.00010064169390815822,
+      "se": 0.0479
+    },
+    "n_listings": 1547,
+    "n_unique_rescuers": 828,
+    "pawpularity_mean": 39.17,
+    "pawpularity_std": 20.953,
+    "pct_class_4_slow": 44.021,
+    "unadjusted": {
+      "kruskal_wallis_p_value": 2.4950299515149536e-05,
+      "kruskal_wallis_stat": 26.5116,
+      "mean_pawpularity_by_speed": {
+        "0": 37.167,
+        "1": 40.249,
+        "2": 41.773,
+        "3": 42.383,
+        "4": 36.163
+      },
+      "spearman_cluster_boot_ci95": [
+        -0.1597,
+        -0.0354
+      ],
+      "spearman_p_value": 0.00016285090882807047,
+      "spearman_rho": -0.0957
+    }
+  },
+  "diagnostic_cohort_b_broad_validated": {
+    "adjusted_binary_logit_class4": {
+      "cluster_boot_or_ci95": [
+        0.6846,
+        0.8546
+      ],
+      "cluster_robust_se": 0.061,
+      "coef_per_1sd_pawpularity": -0.2685,
+      "odds_ratio_per_1sd": 0.7645,
+      "p_value": 1.069628450907027e-05
+    },
+    "adjusted_discrete_time_hazard": {
+      "cluster_robust_se": 0.0494,
+      "coef_per_1sd_pawpularity": 0.1772,
+      "hazard_odds_ratio_faster_per_1sd": 1.1939,
+      "p_value": 0.00033226140151118507
+    },
+    "adjusted_ordinal_logit": {
+      "coef_per_1sd_pawpularity": -0.182,
+      "odds_ratio_slower_per_1sd": 0.8336,
+      "p_value": 0.00013100543461035826,
+      "se": 0.0476
+    },
+    "n_listings": 1569,
+    "n_unique_rescuers": 836,
+    "pawpularity_mean": 39.091,
+    "pawpularity_std": 20.859,
+    "pct_class_4_slow": 43.85,
+    "unadjusted": {
+      "kruskal_wallis_p_value": 2.4830201986451193e-05,
+      "kruskal_wallis_stat": 26.522,
+      "mean_pawpularity_by_speed": {
+        "0": 37.167,
+        "1": 40.08,
+        "2": 41.624,
+        "3": 42.28,
+        "4": 36.131
+      },
+      "spearman_cluster_boot_ci95": [
+        -0.1614,
+        -0.0333
+      ],
+      "spearman_p_value": 0.00021619839192598385,
+      "spearman_rho": -0.0933
+    }
+  },
+  "evidence_type": "observed",
+  "generated_utc": "2026-12-17T13:41:27.959405+00:00",
+  "interpretation_caveats": [
+    "Pawpularity is a normalized photo-level engagement score, NOT raw page-view counts or donor intent.",
+    "Linked images are disproportionately from Adoption train+test primary photos with non-random species/state/photo-count selection.",
+    "Temporal ordering between Adoption listing snapshot and Pawpularity score collection is unknown; causal claims are invalid."
+  ],
+  "metadata_compatibility": {
+    "aspect_ratio_diff_le_0_05_pct": 100.0,
+    "group_flag_agreement_pct": 83.37,
+    "mnv3_cosine_median": 0.9866,
+    "mnv3_cosine_p05": 0.9527,
+    "train_vs_test_split_counts": {
+      "adoption_test_pairs": 446,
+      "adoption_train_pairs": 1761,
+      "primary_photo_pct": 95.92
+    },
+    "validated_pair_count": 2207
+  },
+  "multiplicity_and_conflicts": {
+    "conflicting_adoption_speed": 18,
+    "conflicting_breed1": 19,
+    "conflicting_rescuer": 29,
+    "many_to_one_adoption_pets": 51,
+    "one_to_many_paw_images": 72,
+    "total_one_to_many_paw_images": 72
+  },
+  "selection_bias_cohort_b_vs_adoption_train": {
+    "AdoptionSpeed": {
+      "full_mean": 2.5164,
+      "linked_mean": 2.9152,
+      "mann_whitney_p": 8.359782088440672e-38,
+      "standardized_mean_diff": 0.3455
+    },
+    "Age": {
+      "full_mean": 10.4521,
+      "linked_mean": 11.6883,
+      "mann_whitney_p": 0.00015994524789356276,
+      "standardized_mean_diff": 0.0653
+    },
+    "PhotoAmt": {
+      "full_mean": 3.8892,
+      "linked_mean": 3.6648,
+      "mann_whitney_p": 0.25943733319846707,
+      "standardized_mean_diff": -0.0682
+    },
+    "Quantity": {
+      "full_mean": 1.5761,
+      "linked_mean": 1.6144,
+      "mann_whitney_p": 0.8572996788488928,
+      "standardized_mean_diff": 0.0246
+    },
+    "has_fee": {
+      "full_mean": 0.1554,
+      "linked_mean": 0.1765,
+      "mann_whitney_p": 0.028700987753396547,
+      "standardized_mean_diff": 0.0568
+    },
+    "is_cat": {
+      "full_mean": 0.4576,
+      "linked_mean": 0.4563,
+      "mann_whitney_p": 0.9233500541177889,
+      "standardized_mean_diff": -0.0026
+    },
+    "is_mixed": {
+      "full_mean": 0.5847,
+      "linked_mean": 0.6036,
+      "mann_whitney_p": 0.1481619206802673,
+      "standardized_mean_diff": 0.0385
+    },
+    "is_selangor": {
+      "full_mean": 0.5812,
+      "linked_mean": 0.5475,
+      "mann_whitney_p": 0.010074941245031997,
+      "standardized_mean_diff": -0.068
+    }
+  },
+  "selection_bias_cohort_b_vs_pawpularity_train": {
+    "Blur": {
+      "full_mean": 0.0704,
+      "linked_mean": 0.0637,
+      "mann_whitney_p": 0.333349529897053,
+      "standardized_mean_diff": -0.0267
+    },
+    "Face": {
+      "full_mean": 0.904,
+      "linked_mean": 0.9273,
+      "mann_whitney_p": 0.0030193218157630137,
+      "standardized_mean_diff": 0.0842
+    },
+    "Group": {
+      "full_mean": 0.1293,
+      "linked_mean": 0.1517,
+      "mann_whitney_p": 0.015221487739254923,
+      "standardized_mean_diff": 0.0643
+    },
+    "Human": {
+      "full_mean": 0.1663,
+      "linked_mean": 0.1785,
+      "mann_whitney_p": 0.2299031181460397,
+      "standardized_mean_diff": 0.0323
+    },
+    "Near": {
+      "full_mean": 0.8616,
+      "linked_mean": 0.8706,
+      "mann_whitney_p": 0.33372763863956223,
+      "standardized_mean_diff": 0.0265
+    },
+    "Pawpularity": {
+      "full_mean": 38.039,
+      "linked_mean": 39.0911,
+      "mann_whitney_p": 0.00028399530022641664,
+      "standardized_mean_diff": 0.0508
+    }
+  },
+  "threshold_sensitivity": {
+    "dhash_eq_0": {
+      "cosine_ge_0_90_pct": 99.88,
+      "pair_count": 1676,
+      "unique_adoption_pets": 1632,
+      "unique_adoption_test_pets": 324,
+      "unique_adoption_train_pets": 1308,
+      "unique_paw_images": 1608
+    },
+    "dhash_le_2": {
+      "cosine_ge_0_90_pct": 99.82,
+      "pair_count": 2178,
+      "unique_adoption_pets": 2101,
+      "unique_adoption_test_pets": 429,
+      "unique_adoption_train_pets": 1672,
+      "unique_paw_images": 2076
+    },
+    "dhash_le_4": {
+      "cosine_ge_0_90_pct": 99.64,
+      "pair_count": 2208,
+      "unique_adoption_pets": 2126,
+      "unique_adoption_test_pets": 435,
+      "unique_adoption_train_pets": 1691,
+      "unique_paw_images": 2101
+    },
+    "dhash_le_6": {
+      "cosine_ge_0_90_pct": 98.22,
+      "pair_count": 2247,
+      "unique_adoption_pets": 2152,
+      "unique_adoption_test_pets": 440,
+      "unique_adoption_train_pets": 1712,
+      "unique_paw_images": 2115
+    },
+    "exact_sha256": {
+      "cosine_ge_0_90_pct": 100.0,
+      "pair_count": 97,
+      "unique_adoption_pets": 97,
+      "unique_adoption_test_pets": 16,
+      "unique_adoption_train_pets": 81,
+      "unique_paw_images": 96
+    },
+    "tier1_plus_tier2": {
+      "cosine_ge_0_90_pct": 100.0,
+      "pair_count": 2173,
+      "unique_adoption_pets": 2097,
+      "unique_adoption_test_pets": 428,
+      "unique_adoption_train_pets": 1669,
+      "unique_paw_images": 2072
+    },
+    "tier1_to_tier3_validated": {
+      "cosine_ge_0_90_pct": 99.68,
+      "pair_count": 2207,
+      "unique_adoption_pets": 2126,
+      "unique_adoption_test_pets": 435,
+      "unique_adoption_train_pets": 1691,
+      "unique_paw_images": 2101
+    }
+  },
+  "tier_distribution": {
+    "tier1_exact_sha256": 97,
+    "tier2_high_confidence": 2076,
+    "tier3_broad_validated": 34,
+    "tier4_borderline_rejected": 40
+  }
+}

@@ -1,0 +1,9 @@
+# Currency accounting
+
+The demonstration supports ISO 4217 MYR and USD. It stores signed balance effects as integer minor units with an explicit currency. Each code uses two decimal places. Creation requests for organizations, needs, campaigns and donor gifts require a code. The checkout shows ordinary currency amounts and converts the decimal string to minor units before submission. Unsupported codes and fractional minor units are rejected. SQLite strict tables also enforce integer storage.
+
+Each organization fixture uses the currency configured for its jurisdiction. Each need uses its organization's currency. A campaign has one currency for commitment, simulated sponsor payment, cap, reservations, matches, reversion grants, returns and allowance. A campaign with multi-jurisdiction scope still has one currency. All gifts require a three-way match among request, campaign and need. The administering charity must use the same currency and jurisdiction as the independent rescue. The sandbox has no foreign-exchange path.
+
+Ledger entries and receipts carry the currency plus available links to the campaign, contribution, designated need, organization and administering charity. Donor totals contain personal gifts and corrections. Sponsor balances and information remain separate. Annual statements group by currency. Operator summaries publish currency-specific buckets, and CSV includes the code in every row. Detailed reconciliations identify separate funding needs, campaign pools and operating allowances.
+
+The app starts a fresh disposable seed on startup. Historic Phase 1 databases are preserved at their existing paths. Their mixed balances cannot be imported safely without reconstructing postings and reviewing disputed obligations from the original audit trail. Workspace IDs are capability-bound and never participate in arithmetic.

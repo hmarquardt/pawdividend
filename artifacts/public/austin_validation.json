@@ -1,0 +1,827 @@
+{
+  "cif_by_age_bucket": {
+    "0-3m": {
+      "horizons_pct": {
+        "day_100": {
+          "Adoption": 56.817,
+          "Euthanasia_Died": 3.591,
+          "Other_Exit": 0.075,
+          "Return_to_Owner": 1.789,
+          "Transfer": 34.54,
+          "still_in_care_or_censored_pct": 3.188
+        },
+        "day_30": {
+          "Adoption": 34.046,
+          "Euthanasia_Died": 3.376,
+          "Other_Exit": 0.03,
+          "Return_to_Owner": 1.758,
+          "Transfer": 33.543,
+          "still_in_care_or_censored_pct": 27.246
+        },
+        "day_7": {
+          "Adoption": 19.354,
+          "Euthanasia_Died": 2.638,
+          "Other_Exit": 0.014,
+          "Return_to_Owner": 1.451,
+          "Transfer": 28.921,
+          "still_in_care_or_censored_pct": 47.621
+        },
+        "day_90": {
+          "Adoption": 55.942,
+          "Euthanasia_Died": 3.584,
+          "Other_Exit": 0.074,
+          "Return_to_Owner": 1.781,
+          "Transfer": 34.522,
+          "still_in_care_or_censored_pct": 4.097
+        }
+      },
+      "n": 56213
+    },
+    "13-36m": {
+      "horizons_pct": {
+        "day_100": {
+          "Adoption": 39.539,
+          "Euthanasia_Died": 4.066,
+          "Other_Exit": 0.082,
+          "Return_to_Owner": 24.892,
+          "Transfer": 25.581,
+          "still_in_care_or_censored_pct": 5.839
+        },
+        "day_30": {
+          "Adoption": 29.132,
+          "Euthanasia_Died": 3.751,
+          "Other_Exit": 0.059,
+          "Return_to_Owner": 24.604,
+          "Transfer": 23.0,
+          "still_in_care_or_censored_pct": 19.455
+        },
+        "day_7": {
+          "Adoption": 14.33,
+          "Euthanasia_Died": 2.991,
+          "Other_Exit": 0.032,
+          "Return_to_Owner": 20.395,
+          "Transfer": 15.695,
+          "still_in_care_or_censored_pct": 46.557
+        },
+        "day_90": {
+          "Adoption": 38.798,
+          "Euthanasia_Died": 4.057,
+          "Other_Exit": 0.082,
+          "Return_to_Owner": 24.883,
+          "Transfer": 25.46,
+          "still_in_care_or_censored_pct": 6.72
+        }
+      },
+      "n": 34215
+    },
+    "37-84m": {
+      "horizons_pct": {
+        "day_100": {
+          "Adoption": 32.889,
+          "Euthanasia_Died": 4.535,
+          "Other_Exit": 0.064,
+          "Return_to_Owner": 34.619,
+          "Transfer": 21.025,
+          "still_in_care_or_censored_pct": 6.868
+        },
+        "day_30": {
+          "Adoption": 24.076,
+          "Euthanasia_Died": 4.217,
+          "Other_Exit": 0.041,
+          "Return_to_Owner": 34.326,
+          "Transfer": 18.767,
+          "still_in_care_or_censored_pct": 18.574
+        },
+        "day_7": {
+          "Adoption": 11.686,
+          "Euthanasia_Died": 3.282,
+          "Other_Exit": 0.035,
+          "Return_to_Owner": 28.217,
+          "Transfer": 11.992,
+          "still_in_care_or_censored_pct": 44.788
+        },
+        "day_90": {
+          "Adoption": 32.269,
+          "Euthanasia_Died": 4.511,
+          "Other_Exit": 0.064,
+          "Return_to_Owner": 34.619,
+          "Transfer": 20.87,
+          "still_in_care_or_censored_pct": 7.666
+        }
+      },
+      "n": 17251
+    },
+    "4-12m": {
+      "horizons_pct": {
+        "day_100": {
+          "Adoption": 52.123,
+          "Euthanasia_Died": 2.226,
+          "Other_Exit": 0.073,
+          "Return_to_Owner": 15.218,
+          "Transfer": 27.059,
+          "still_in_care_or_censored_pct": 3.301
+        },
+        "day_30": {
+          "Adoption": 43.428,
+          "Euthanasia_Died": 2.127,
+          "Other_Exit": 0.053,
+          "Return_to_Owner": 15.086,
+          "Transfer": 25.441,
+          "still_in_care_or_censored_pct": 13.865
+        },
+        "day_7": {
+          "Adoption": 25.528,
+          "Euthanasia_Died": 1.79,
+          "Other_Exit": 0.024,
+          "Return_to_Owner": 12.995,
+          "Transfer": 19.175,
+          "still_in_care_or_censored_pct": 40.487
+        },
+        "day_90": {
+          "Adoption": 51.613,
+          "Euthanasia_Died": 2.219,
+          "Other_Exit": 0.071,
+          "Return_to_Owner": 15.211,
+          "Transfer": 26.999,
+          "still_in_care_or_censored_pct": 3.886
+        }
+      },
+      "n": 45253
+    },
+    ">84m": {
+      "horizons_pct": {
+        "day_100": {
+          "Adoption": 25.544,
+          "Euthanasia_Died": 9.133,
+          "Other_Exit": 0.037,
+          "Return_to_Owner": 38.93,
+          "Transfer": 19.738,
+          "still_in_care_or_censored_pct": 6.618
+        },
+        "day_30": {
+          "Adoption": 17.401,
+          "Euthanasia_Died": 8.617,
+          "Other_Exit": 0.037,
+          "Return_to_Owner": 38.727,
+          "Transfer": 18.485,
+          "still_in_care_or_censored_pct": 16.733
+        },
+        "day_7": {
+          "Adoption": 7.444,
+          "Euthanasia_Died": 7.745,
+          "Other_Exit": 0.027,
+          "Return_to_Owner": 34.729,
+          "Transfer": 13.228,
+          "still_in_care_or_censored_pct": 36.827
+        },
+        "day_90": {
+          "Adoption": 25.008,
+          "Euthanasia_Died": 9.096,
+          "Other_Exit": 0.037,
+          "Return_to_Owner": 38.93,
+          "Transfer": 19.683,
+          "still_in_care_or_censored_pct": 7.246
+        }
+      },
+      "n": 10912
+    }
+  },
+  "cif_by_intake_condition": {
+    "Aged": {
+      "horizons_pct": {
+        "day_100": {
+          "Adoption": 18.199,
+          "Euthanasia_Died": 16.092,
+          "Other_Exit": 0.0,
+          "Return_to_Owner": 38.889,
+          "Transfer": 21.264,
+          "still_in_care_or_censored_pct": 5.556
+        },
+        "day_30": {
+          "Adoption": 13.41,
+          "Euthanasia_Died": 15.326,
+          "Other_Exit": 0.0,
+          "Return_to_Owner": 38.889,
+          "Transfer": 20.881,
+          "still_in_care_or_censored_pct": 11.494
+        },
+        "day_7": {
+          "Adoption": 6.322,
+          "Euthanasia_Died": 13.985,
+          "Other_Exit": 0.0,
+          "Return_to_Owner": 36.782,
+          "Transfer": 18.774,
+          "still_in_care_or_censored_pct": 24.138
+        },
+        "day_90": {
+          "Adoption": 18.008,
+          "Euthanasia_Died": 15.9,
+          "Other_Exit": 0.0,
+          "Return_to_Owner": 38.889,
+          "Transfer": 21.264,
+          "still_in_care_or_censored_pct": 5.939
+        }
+      },
+      "n": 522
+    },
+    "Injured": {
+      "horizons_pct": {
+        "day_100": {
+          "Adoption": 29.627,
+          "Euthanasia_Died": 20.973,
+          "Other_Exit": 0.054,
+          "Return_to_Owner": 13.198,
+          "Transfer": 28.734,
+          "still_in_care_or_censored_pct": 7.415
+        },
+        "day_30": {
+          "Adoption": 14.766,
+          "Euthanasia_Died": 20.589,
+          "Other_Exit": 0.054,
+          "Return_to_Owner": 12.914,
+          "Transfer": 26.7,
+          "still_in_care_or_censored_pct": 24.977
+        },
+        "day_7": {
+          "Adoption": 4.155,
+          "Euthanasia_Died": 19.47,
+          "Other_Exit": 0.032,
+          "Return_to_Owner": 11.343,
+          "Transfer": 19.09,
+          "still_in_care_or_censored_pct": 45.911
+        },
+        "day_90": {
+          "Adoption": 28.689,
+          "Euthanasia_Died": 20.95,
+          "Other_Exit": 0.054,
+          "Return_to_Owner": 13.187,
+          "Transfer": 28.622,
+          "still_in_care_or_censored_pct": 8.499
+        }
+      },
+      "n": 9333
+    },
+    "Medical": {
+      "horizons_pct": {
+        "day_100": {
+          "Adoption": 41.366,
+          "Euthanasia_Died": 9.072,
+          "Other_Exit": 0.0,
+          "Return_to_Owner": 9.903,
+          "Transfer": 32.469,
+          "still_in_care_or_censored_pct": 7.19
+        },
+        "day_30": {
+          "Adoption": 22.726,
+          "Euthanasia_Died": 8.718,
+          "Other_Exit": 0.0,
+          "Return_to_Owner": 9.372,
+          "Transfer": 30.152,
+          "still_in_care_or_censored_pct": 29.033
+        },
+        "day_7": {
+          "Adoption": 6.911,
+          "Euthanasia_Died": 8.381,
+          "Other_Exit": 0.0,
+          "Return_to_Owner": 8.19,
+          "Transfer": 25.237,
+          "still_in_care_or_censored_pct": 51.281
+        },
+        "day_90": {
+          "Adoption": 40.783,
+          "Euthanasia_Died": 9.072,
+          "Other_Exit": 0.0,
+          "Return_to_Owner": 9.903,
+          "Transfer": 32.469,
+          "still_in_care_or_censored_pct": 7.773
+        }
+      },
+      "n": 604
+    },
+    "Neonatal": {
+      "horizons_pct": {
+        "day_100": {
+          "Adoption": 25.36,
+          "Euthanasia_Died": 3.813,
+          "Other_Exit": 0.0,
+          "Return_to_Owner": 0.937,
+          "Transfer": 66.418,
+          "still_in_care_or_censored_pct": 3.472
+        },
+        "day_30": {
+          "Adoption": 2.434,
+          "Euthanasia_Died": 3.592,
+          "Other_Exit": 0.0,
+          "Return_to_Owner": 0.88,
+          "Transfer": 65.427,
+          "still_in_care_or_censored_pct": 27.667
+        },
+        "day_7": {
+          "Adoption": 0.932,
+          "Euthanasia_Died": 2.791,
+          "Other_Exit": 0.0,
+          "Return_to_Owner": 0.826,
+          "Transfer": 60.224,
+          "still_in_care_or_censored_pct": 35.227
+        },
+        "day_90": {
+          "Adoption": 23.464,
+          "Euthanasia_Died": 3.813,
+          "Other_Exit": 0.0,
+          "Return_to_Owner": 0.937,
+          "Transfer": 66.418,
+          "still_in_care_or_censored_pct": 5.368
+        }
+      },
+      "n": 1943
+    },
+    "Normal": {
+      "horizons_pct": {
+        "day_100": {
+          "Adoption": 50.42,
+          "Euthanasia_Died": 1.899,
+          "Other_Exit": 0.075,
+          "Return_to_Owner": 17.421,
+          "Transfer": 26.075,
+          "still_in_care_or_censored_pct": 4.111
+        },
+        "day_30": {
+          "Adoption": 36.941,
+          "Euthanasia_Died": 1.691,
+          "Other_Exit": 0.045,
+          "Return_to_Owner": 17.278,
+          "Transfer": 24.455,
+          "still_in_care_or_censored_pct": 19.591
+        },
+        "day_7": {
+          "Adoption": 20.82,
+          "Euthanasia_Died": 1.096,
+          "Other_Exit": 0.025,
+          "Return_to_Owner": 14.616,
+          "Transfer": 18.629,
+          "still_in_care_or_censored_pct": 44.814
+        },
+        "day_90": {
+          "Adoption": 49.755,
+          "Euthanasia_Died": 1.888,
+          "Other_Exit": 0.074,
+          "Return_to_Owner": 17.414,
+          "Transfer": 26.01,
+          "still_in_care_or_censored_pct": 4.858
+        }
+      },
+      "n": 140737
+    },
+    "Nursing": {
+      "horizons_pct": {
+        "day_100": {
+          "Adoption": 26.584,
+          "Euthanasia_Died": 4.135,
+          "Other_Exit": 0.106,
+          "Return_to_Owner": 2.756,
+          "Transfer": 61.437,
+          "still_in_care_or_censored_pct": 4.983
+        },
+        "day_30": {
+          "Adoption": 2.703,
+          "Euthanasia_Died": 3.605,
+          "Other_Exit": 0.053,
+          "Return_to_Owner": 2.756,
+          "Transfer": 58.972,
+          "still_in_care_or_censored_pct": 31.911
+        },
+        "day_7": {
+          "Adoption": 0.504,
+          "Euthanasia_Died": 2.836,
+          "Other_Exit": 0.0,
+          "Return_to_Owner": 1.537,
+          "Transfer": 52.425,
+          "still_in_care_or_censored_pct": 42.698
+        },
+        "day_90": {
+          "Adoption": 25.417,
+          "Euthanasia_Died": 4.135,
+          "Other_Exit": 0.106,
+          "Return_to_Owner": 2.756,
+          "Transfer": 61.357,
+          "still_in_care_or_censored_pct": 6.228
+        }
+      },
+      "n": 3773
+    },
+    "Sick": {
+      "horizons_pct": {
+        "day_100": {
+          "Adoption": 27.344,
+          "Euthanasia_Died": 18.754,
+          "Other_Exit": 0.05,
+          "Return_to_Owner": 6.796,
+          "Transfer": 41.747,
+          "still_in_care_or_censored_pct": 5.308
+        },
+        "day_30": {
+          "Adoption": 15.128,
+          "Euthanasia_Died": 18.402,
+          "Other_Exit": 0.033,
+          "Return_to_Owner": 6.562,
+          "Transfer": 40.324,
+          "still_in_care_or_censored_pct": 19.55
+        },
+        "day_7": {
+          "Adoption": 4.872,
+          "Euthanasia_Died": 17.157,
+          "Other_Exit": 0.017,
+          "Return_to_Owner": 5.366,
+          "Transfer": 35.424,
+          "still_in_care_or_censored_pct": 37.165
+        },
+        "day_90": {
+          "Adoption": 26.938,
+          "Euthanasia_Died": 18.737,
+          "Other_Exit": 0.05,
+          "Return_to_Owner": 6.796,
+          "Transfer": 41.663,
+          "still_in_care_or_censored_pct": 5.816
+        }
+      },
+      "n": 6039
+    }
+  },
+  "cif_by_intake_type": {
+    "Abandoned": {
+      "horizons_pct": {
+        "day_100": {
+          "Adoption": 59.478,
+          "Euthanasia_Died": 1.241,
+          "Other_Exit": 0.054,
+          "Return_to_Owner": 9.79,
+          "Transfer": 22.842,
+          "still_in_care_or_censored_pct": 6.595
+        },
+        "day_30": {
+          "Adoption": 39.808,
+          "Euthanasia_Died": 1.131,
+          "Other_Exit": 0.054,
+          "Return_to_Owner": 9.57,
+          "Transfer": 21.515,
+          "still_in_care_or_censored_pct": 27.922
+        },
+        "day_7": {
+          "Adoption": 14.866,
+          "Euthanasia_Died": 0.86,
+          "Other_Exit": 0.054,
+          "Return_to_Owner": 8.327,
+          "Transfer": 17.673,
+          "still_in_care_or_censored_pct": 58.221
+        },
+        "day_90": {
+          "Adoption": 58.558,
+          "Euthanasia_Died": 1.241,
+          "Other_Exit": 0.054,
+          "Return_to_Owner": 9.79,
+          "Transfer": 22.727,
+          "still_in_care_or_censored_pct": 7.629
+        }
+      },
+      "n": 1863
+    },
+    "Owner Surrender": {
+      "horizons_pct": {
+        "day_100": {
+          "Adoption": 61.833,
+          "Euthanasia_Died": 3.044,
+          "Other_Exit": 0.053,
+          "Return_to_Owner": 4.686,
+          "Transfer": 24.043,
+          "still_in_care_or_censored_pct": 6.341
+        },
+        "day_30": {
+          "Adoption": 48.152,
+          "Euthanasia_Died": 2.803,
+          "Other_Exit": 0.026,
+          "Return_to_Owner": 4.442,
+          "Transfer": 21.606,
+          "still_in_care_or_censored_pct": 22.971
+        },
+        "day_7": {
+          "Adoption": 28.822,
+          "Euthanasia_Died": 2.134,
+          "Other_Exit": 0.009,
+          "Return_to_Owner": 3.168,
+          "Transfer": 15.133,
+          "still_in_care_or_censored_pct": 50.735
+        },
+        "day_90": {
+          "Adoption": 61.024,
+          "Euthanasia_Died": 3.027,
+          "Other_Exit": 0.053,
+          "Return_to_Owner": 4.68,
+          "Transfer": 23.934,
+          "still_in_care_or_censored_pct": 7.283
+        }
+      },
+      "n": 34455
+    },
+    "Public Assist": {
+      "horizons_pct": {
+        "day_100": {
+          "Adoption": 15.837,
+          "Euthanasia_Died": 3.653,
+          "Other_Exit": 0.123,
+          "Return_to_Owner": 65.424,
+          "Transfer": 11.472,
+          "still_in_care_or_censored_pct": 3.491
+        },
+        "day_30": {
+          "Adoption": 10.081,
+          "Euthanasia_Died": 2.991,
+          "Other_Exit": 0.081,
+          "Return_to_Owner": 64.845,
+          "Transfer": 9.293,
+          "still_in_care_or_censored_pct": 12.708
+        },
+        "day_7": {
+          "Adoption": 2.408,
+          "Euthanasia_Died": 1.249,
+          "Other_Exit": 0.051,
+          "Return_to_Owner": 38.794,
+          "Transfer": 2.975,
+          "still_in_care_or_censored_pct": 54.524
+        },
+        "day_90": {
+          "Adoption": 15.637,
+          "Euthanasia_Died": 3.643,
+          "Other_Exit": 0.123,
+          "Return_to_Owner": 65.371,
+          "Transfer": 11.388,
+          "still_in_care_or_censored_pct": 3.839
+        }
+      },
+      "n": 9857
+    },
+    "Stray": {
+      "horizons_pct": {
+        "day_100": {
+          "Adoption": 45.587,
+          "Euthanasia_Died": 3.895,
+          "Other_Exit": 0.075,
+          "Return_to_Owner": 15.657,
+          "Transfer": 30.93,
+          "still_in_care_or_censored_pct": 3.856
+        },
+        "day_30": {
+          "Adoption": 31.064,
+          "Euthanasia_Died": 3.697,
+          "Other_Exit": 0.046,
+          "Return_to_Owner": 15.569,
+          "Transfer": 29.551,
+          "still_in_care_or_censored_pct": 20.073
+        },
+        "day_7": {
+          "Adoption": 16.791,
+          "Euthanasia_Died": 3.121,
+          "Other_Exit": 0.026,
+          "Return_to_Owner": 14.699,
+          "Transfer": 23.807,
+          "still_in_care_or_censored_pct": 41.556
+        },
+        "day_90": {
+          "Adoption": 44.883,
+          "Euthanasia_Died": 3.886,
+          "Other_Exit": 0.073,
+          "Return_to_Owner": 15.655,
+          "Transfer": 30.877,
+          "still_in_care_or_censored_pct": 4.627
+        }
+      },
+      "n": 117434
+    }
+  },
+  "cif_by_species": {
+    "Cat": {
+      "horizons_pct": {
+        "day_100": {
+          "Adoption": 48.314,
+          "Euthanasia_Died": 5.208,
+          "Other_Exit": 0.082,
+          "Return_to_Owner": 4.465,
+          "Transfer": 37.879,
+          "still_in_care_or_censored_pct": 4.053
+        },
+        "day_30": {
+          "Adoption": 28.483,
+          "Euthanasia_Died": 4.971,
+          "Other_Exit": 0.035,
+          "Return_to_Owner": 4.384,
+          "Transfer": 36.218,
+          "still_in_care_or_censored_pct": 25.909
+        },
+        "day_7": {
+          "Adoption": 13.222,
+          "Euthanasia_Died": 4.241,
+          "Other_Exit": 0.017,
+          "Return_to_Owner": 3.577,
+          "Transfer": 29.931,
+          "still_in_care_or_censored_pct": 49.012
+        },
+        "day_90": {
+          "Adoption": 47.388,
+          "Euthanasia_Died": 5.199,
+          "Other_Exit": 0.08,
+          "Return_to_Owner": 4.465,
+          "Transfer": 37.827,
+          "still_in_care_or_censored_pct": 5.04
+        }
+      },
+      "n": 69292
+    },
+    "Dog": {
+      "horizons_pct": {
+        "day_100": {
+          "Adoption": 46.572,
+          "Euthanasia_Died": 2.737,
+          "Other_Exit": 0.066,
+          "Return_to_Owner": 24.894,
+          "Transfer": 21.098,
+          "still_in_care_or_censored_pct": 4.633
+        },
+        "day_30": {
+          "Adoption": 37.091,
+          "Euthanasia_Died": 2.503,
+          "Other_Exit": 0.051,
+          "Return_to_Owner": 24.692,
+          "Transfer": 19.46,
+          "still_in_care_or_censored_pct": 16.204
+        },
+        "day_7": {
+          "Adoption": 22.209,
+          "Euthanasia_Died": 1.892,
+          "Other_Exit": 0.029,
+          "Return_to_Owner": 20.999,
+          "Transfer": 13.833,
+          "still_in_care_or_censored_pct": 41.039
+        },
+        "day_90": {
+          "Adoption": 46.043,
+          "Euthanasia_Died": 2.724,
+          "Other_Exit": 0.065,
+          "Return_to_Owner": 24.883,
+          "Transfer": 21.019,
+          "still_in_care_or_censored_pct": 5.267
+        }
+      },
+      "n": 94561
+    }
+  },
+  "cif_overall_dog_cat": {
+    "horizons_pct": {
+      "day_100": {
+        "Adoption": 47.311,
+        "Euthanasia_Died": 3.782,
+        "Other_Exit": 0.073,
+        "Return_to_Owner": 16.257,
+        "Transfer": 28.194,
+        "still_in_care_or_censored_pct": 4.384
+      },
+      "day_30": {
+        "Adoption": 33.452,
+        "Euthanasia_Died": 3.547,
+        "Other_Exit": 0.044,
+        "Return_to_Owner": 16.105,
+        "Transfer": 26.546,
+        "still_in_care_or_censored_pct": 20.305
+      },
+      "day_7": {
+        "Adoption": 18.41,
+        "Euthanasia_Died": 2.885,
+        "Other_Exit": 0.024,
+        "Return_to_Owner": 13.632,
+        "Transfer": 20.64,
+        "still_in_care_or_censored_pct": 44.409
+      },
+      "day_90": {
+        "Adoption": 46.614,
+        "Euthanasia_Died": 3.77,
+        "Other_Exit": 0.071,
+        "Return_to_Owner": 16.251,
+        "Transfer": 28.126,
+        "still_in_care_or_censored_pct": 5.168
+      }
+    },
+    "n": 163853
+  },
+  "cross_population_limitations": [
+    "Austin Animal Center is a municipal US open-admission shelter with high stray/return-to-owner volume and transfer partners, whereas PetFinder Malaysia represents online shelter & independent rescuer listings.",
+    "Austin 'neutered_at_intake' reflects pre-intake status, avoiding PetFinder's mutable listing-snapshot sterilization confounding.",
+    "Competing risks (Transfer 28%, Return to Owner 15%, Euthanasia/Died 7%) strongly shape Austin shelter stays and are unobserved in PetFinder AdoptionSpeed."
+  ],
+  "directional_risk_comparison": {
+    "dog_vs_cat_adoption_30d_pct": {
+      "Cat": 28.483,
+      "Dog": 37.091
+    },
+    "mixed_vs_single_breed_adoption_30d_pct": {
+      "Mixed": 33.723,
+      "Single_Listed_Breed": 32.791
+    },
+    "young_vs_adult_adoption_30d_pct": {
+      "age_0_3m": 34.046,
+      "age_13_36m": 29.132,
+      "age_gt_84m": 17.401
+    }
+  },
+  "episode_construction_audit": {
+    "age_missing_or_unparsed_in_dog_cat": 9,
+    "ambiguous_multi_outcome_intervals": 104,
+    "closed_paired_episodes": 172143,
+    "competing_outcome_counts_dog_cat": {
+      "Adoption": 82596,
+      "Euthanasia_Died": 6318,
+      "Other_Exit": 134,
+      "Return_to_Owner": 26672,
+      "Right_Censored": 1490,
+      "Transfer": 46643
+    },
+    "dog_cat_clean_episodes": 163853,
+    "left_truncated_outcomes_before_first_intake": 714,
+    "outcomes_without_any_intake_id": 815,
+    "right_censored_at_cutoff": 1585,
+    "total_episodes_constructed": 173812,
+    "unclosed_before_reintake": 84,
+    "unmatched_trailing_outcomes": 103
+  },
+  "evidence_type": "observed",
+  "generated_utc": "2026-12-17T13:32:49.988969+00:00",
+  "temporal_validation_2013_2022_vs_2023_2025": {
+    "adopted_30d": {
+      "lgbm_holdout_all": {
+        "auroc": 0.813,
+        "auroc_ci95": [
+          0.8077,
+          0.8185
+        ],
+        "base_rate": 0.3532,
+        "brier": 0.1676,
+        "n": 22533,
+        "pr_auc": 0.6754
+      },
+      "lgbm_holdout_unseen_animals_only": {
+        "auroc": 0.8149,
+        "auroc_ci95": [
+          0.8093,
+          0.8203
+        ],
+        "base_rate": 0.3555,
+        "brier": 0.1673,
+        "n": 21785,
+        "pr_auc": 0.6788
+      },
+      "logistic_holdout_all": {
+        "auroc": 0.6866,
+        "auroc_ci95": [
+          0.6795,
+          0.6934
+        ],
+        "base_rate": 0.3532,
+        "brier": 0.2062,
+        "n": 22533,
+        "pr_auc": 0.508
+      }
+    },
+    "adopted_90d": {
+      "lgbm_holdout_all": {
+        "auroc": 0.8067,
+        "auroc_ci95": [
+          0.8015,
+          0.812
+        ],
+        "base_rate": 0.5673,
+        "brier": 0.1844,
+        "n": 22533,
+        "pr_auc": 0.8339
+      },
+      "lgbm_holdout_unseen_animals_only": {
+        "auroc": 0.8077,
+        "auroc_ci95": [
+          0.8017,
+          0.8136
+        ],
+        "base_rate": 0.5727,
+        "brier": 0.1838,
+        "n": 21785,
+        "pr_auc": 0.8372
+      },
+      "logistic_holdout_all": {
+        "auroc": 0.759,
+        "auroc_ci95": [
+          0.7525,
+          0.7654
+        ],
+        "base_rate": 0.5673,
+        "brier": 0.2053,
+        "n": 22533,
+        "pr_auc": 0.7697
+      }
+    }
+  }
+}

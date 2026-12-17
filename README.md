@@ -1,0 +1,60 @@
+# PawDividend
+
+**Open-source, simulation-only sponsor-matched fundraising software for animal welfare organizations**, developed as an Elastic Banana competition entry for PetFinder.my *AI Fur Good*. An organization can deploy, administer and adapt it; Elastic Banana does not operate a fundraising service, acquire donors or process donations.
+
+> **Mandatory safety notice.** `LIVE_FUNDRAISING_ENABLED = False`. Live fundraising, real payments, custody accounts and official tax receipts are disabled by design and by SQLite constraints. `PAWDIVIDEND_LIVE_MODE=1` aborts startup. Complete [doc/live-operation-approval-checklist.md](doc/live-operation-approval-checklist.md) and obtain jurisdiction-specific advice before any real deployment.
+
+- Canonical origin (not yet deployed): https://pawdividend.elasticbanana.com/
+- Repository: `hmarquardt/pawdividend` (local tree at `~/aifurgood`)
+- Licence: code MIT ([LICENSE](LICENSE)), documentation CC BY 4.0 ([LICENSE-DOCS](LICENSE-DOCS)); excluded items in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
+
+## What it does
+
+- **Designated-need gifts.** A donor picks an approved need, a currency and an amount; the gift is restricted to that need and beneficiary route.
+- **Capped 1:1 sponsor matching.** A sponsor commits a pool with a per-contribution cap; each gift unlocks a match from the pool, within a UTC window.
+- **Consented reversion.** With explicit sponsor consent and operator authorisation, unused pool funds become grants to eligible needs chosen by documented welfare rules plus an organization-rotation penalty.
+- **Auditable restricted-fund ledger.** Integer minor units, one currency per organization/need/campaign, beneficiary route snapshots, corrections with original-reference lineage, and reconciliation that re-derives every balance from postings.
+- **Simulation-only receipts.** Watermarked acknowledgments that keep the donor's personal gift separate from the sponsor match; official tax receipt flags constrained to zero.
+- **Advisory Austin comparator.** A public-domain 30-day adoption-outcome research signal (AUROC 0.7372, Brier 0.2050 on unseen Austin animals) served in pure Python as a clearly labelled comparator. It is not a Malaysian adoption probability and never affects eligibility, funding or ranking.
+- **Isolated workspaces.** Each browser session gets a server-issued capability, its own disposable SQLite database, admission limits, rate limits and quotas.
+
+## Quickstart (local)
+
+```bash
+uv sync --python 3.12
+uv run python scripts/run_pawdividend_app.py      # http://127.0.0.1:8000
+uv run pytest -q                                   # test suite
+```
+
+Runtime-only (no research stack): `pip install -r requirements-serving.txt`.
+
+## Where things are
+
+| Path | Contents |
+|---|---|
+| `src/pawdividend/` | Application: `app.py`, `sandbox.py`, `ledger.py`, `reconciliation.py`, `receipts.py`, `charity_admin.py`, `eligibility.py`, `advisory.py`, `intelligence.py`, `privacy.py`, `sustainability.py`, `payment_adapter.py`, `static/` |
+| `src/aifurgood/` | Phase 0 research modules (inventory, splits, models, benchmarks) |
+| `doc/` | Product definition, ADR-0001/ADR-0002, regulatory compliance, financial invariants, receipts spec, privacy/retention, live-operation checklist, [deployment runbook](doc/deployment.md), [release allowlist](doc/release-allowlist.md), [integration guide](doc/integration-guide.md), [web-standard compliance](doc/web-project-standard-compliance.md), [physical-device checklist](doc/physical-device-acceptance-checklist.md), [contributor provenance](doc/contributor-provenance.md) |
+| `research/` | Hypothesis register, datasheets, licence registers, claims register, Austin protocol, competition verification, economics, proposed publishing entry |
+| `reports/` | Phase findings, independent audits and reverification, remediation register pointer, scorecards, release recommendation |
+| `scripts/` | Reproducible research (`01`–`18`), review harnesses (`19`–`25`), Phase 2C tools (`26`–`33`) |
+| `artifacts/public/` | Aggregate JSON evidence (no restricted data) |
+| `artifacts/private/`, `data/` | Gitignored: restricted data, splits, linkage, ONNX |
+
+## Phase status
+
+- **Phase 0A/0B research** — complete; leakage-audited splits and honest negative results on donor-targeting ML.
+- **Phase 1 sandbox, Phase 2B remediation, Phase 2B-R independent reverification** — local candidate accepted for review; every Critical/High financial and isolation finding holds under independent adversarial testing.
+- **Phase 2C** — local release engineering: licensing package, SBOM, WPS-01…WPS-28 compliance (`check-build --browser`: 0 errors), hardened headers, admission controls, advisory comparator integration, integration API, economics sensitivity, CI gate.
+- **Blocked:** public deployment, competition submission, live fundraising. See [reports/phase-2c-release-approval-packet.md](reports/phase-2c-release-approval-packet.md).
+
+## Key documents
+
+- [Phase 2C findings](reports/phase-2c-findings.md) · [Release approval packet](reports/phase-2c-release-approval-packet.md)
+- [Audit remediation register](doc/audit-remediation-register.md) · [Remaining blockers](reports/phase-2br-remaining-blockers.md)
+- [Competition verification](research/phase-2c-competition-verification.md) · [Compliance checklist](research/competition-compliance-checklist.md)
+- [Adoption toolkit](doc/adoption-toolkit/README.md) — practical guidance for organizations deploying PawDividend
+
+## Licence boundaries
+
+No PetFinder.my competition data, identifiers, images, text, embeddings or trained weights are present in `src/`, `artifacts/public/`, notebooks or the deployment tree. The optional ImageNet ONNX backbone is excluded. The Austin advisory artifact derives only from public-domain City of Austin data.

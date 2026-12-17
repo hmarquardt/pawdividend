@@ -1,0 +1,95 @@
+{
+  "findings": {
+    "COMP-01": {
+      "notebook_code_cell_count": 2,
+      "reproduced": true
+    },
+    "FIN-01": {
+      "myr_matched": 100,
+      "reconcile_invariant_charitable_net_matches_needs": true,
+      "reconcile_invariant_zero_overspend": true,
+      "reproduced": true,
+      "single_funded_cents_delta_mixing_usd_and_myr": 400,
+      "usd_matched": 100
+    },
+    "FIN-02": {
+      "expired_campaign_matched_cents": 100,
+      "reproduced": true
+    },
+    "FIN-03": {
+      "reproduced": true,
+      "reversion_grants_awarded_to_penang_ind": 2,
+      "suspended_adm_charity_matched_cents": 100
+    },
+    "FIN-04": {
+      "closed_campaign_stranded_pool_cents": 100,
+      "reconciled_exact_reported": true,
+      "replay_close_already_settled": true,
+      "reproduced": true
+    },
+    "FIN-05": {
+      "mismatched_replay_returned_original_100": 100,
+      "reproduced": true,
+      "require_match_settled_with_zero_match": 0
+    },
+    "FIN-06": {
+      "reproduced": true,
+      "retention_reason": "operator_grant_authorization_pending",
+      "status_when_grant_not_authorized": "expired_settled"
+    },
+    "ML-01": {
+      "early_censored_under_30d_in_test": 451,
+      "repeat_animal_episodes_in_test": 814,
+      "repeat_unique_animals_in_test": 710,
+      "reproduced": true,
+      "test_episodes_total": 25444
+    },
+    "ML-02": {
+      "jump_at_boundary": 0.065,
+      "reproduced": true,
+      "score_36_01m": 0.7801,
+      "score_36_0m": 0.7151
+    },
+    "PUB-01": {
+      "reproduced": true,
+      "root_license_exists": false,
+      "third_party_notices_exists": false
+    },
+    "SCI-01": {
+      "pre_split_ohe_fit_found": true,
+      "reproduced": true
+    },
+    "SEC-01": {
+      "campaign_created_by_client_a": "cmp_15499142",
+      "reproduced": true,
+      "visible_to_independent_client_b": true
+    },
+    "SEC-02": {
+      "bootstrap_exposes_other_users_contributions": 6,
+      "reproduced": true,
+      "rescuer_created_animal_in_foreign_org_status": 200
+    },
+    "SEC-03": {
+      "client_a_campaign_wiped_by_client_b_reset": true,
+      "reproduced": true,
+      "reset_status": 200
+    },
+    "SEC-04": {
+      "non_image_raw_error_detail": "cannot identify image file '/Users/hmarquardt/aifurgood/src/pawdividend/static/demo_images/../../../../pyproject.toml'",
+      "non_image_traversal_status": 500,
+      "reproduced": true,
+      "stored_image_filename": "../../../../artifacts/public/figures/adoption_key_features.png",
+      "traversal_image_status": 200
+    },
+    "SEC-05": {
+      "has_body_size_guard": false,
+      "has_rate_limit": false,
+      "reproduced": true
+    },
+    "UX-01": {
+      "populates_need_animal_only_from_existing_needs": true,
+      "reproduced": true
+    }
+  },
+  "generated_utc": "2026-12-17T15:09:18.144466+00:00"
+}

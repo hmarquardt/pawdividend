@@ -1,0 +1,34 @@
+# PawDividend competition readiness scorecard
+
+**December 17, 2026 · Independent Phase 2A assessment**
+
+**Indicative score 40/100.** The rubric comes from the organizer's official public announcement. The score is an audit judgment of the local candidate. The sponsor describes video screening for a Top 100 shortlist, then a 0–4 assessment for each weighted category. The Kaggle Overview and Rules were inaccessible in the web reader, so verify legal terms, eligibility, dates and final artifact requirements in Kaggle before submission. The sponsor page calls for a public runnable notebook, a working demo available through judging, a repository if app code lives outside the notebook, a write-up, and a short demonstration video. This audit gate did not authorize any of those publications. [PetFinder.my AI Fur Good announcement and rubric](https://www.petfinder.my/AIFurGood), [Kaggle competition](https://www.kaggle.com/competitions/petfinder-ai-fur-good)
+
+## Rubric assessment
+
+| Category | Weight | Audit score | Weighted points | Evidence and gap |
+|---|---:|---:|---:|---|
+| Data Science & Modeling | 30 | 2/4 | 15.0 | The research compares grouped holdouts, baselines, feature ablations and multiple gift policies. The reruns replicated the historical headline results. The public model is weak, partially overlapping by animal, susceptible to incomplete follow-up and poorly calibrated for some groups. Define the intended decision and map it to defensible evidence from the exact implementation. |
+| Impact & Viability | 30 | 1/4 | 7.5 | Need-restricted giving, simple sponsor commitment and consented reversion are understandable mechanisms. Sponsor demand, donor conversion, partner staffing, effects on neglected animals and safeguards against abuse remain unvalidated. Identify the organization accountable for the funds and for reviewing eligibility at the moment of allocation. |
+| Functionality & User Experience | 20 | 2/4 | 10.0 | The synthetic contributor, sponsor and operator actions ran on desktop and mobile emulation. Independent sessions share state, the newly created profile is unavailable in the funding-need form, and the initial checkout crosses currencies. Show the complete journey from new intake through approval and receipt, then exercise failure and closure. |
+| Operating Cost & Margin | 10 | 2/4 | 5.0 | Observed local CPU-path timings and scenario cost components are available. Expected US$130.29/month at 1k MAU against US$18 of hypothetical separate sponsor support gives a US$112.29 gap. Provide the real unit of service, operational assumptions and a charitable-host integration scenario. |
+| Writeup & Video | 10 | 1/4 | 2.5 | A storyboard and integration notebook exist. No final timed video, approved public link, clean executed competition notebook or release license was available. The narrative calls automated expiration and donor-targeting falsification more strongly than the evidence supports. |
+| **Total** | **100** | | **40.0** | Public demo and submission gate remain open for remediation and separate review. |
+
+## Strongest defensible narrative
+
+PawDividend is a synthetic, charity-operated workflow for designated animal-care needs. A sponsor sets a capped 1:1 commitment and chooses the treatment of unused funds. A donor sees the designated need, expected match and simulated acknowledgment. A verified operator reviews care evidence and can trace the gift, separate sponsor match and allocation of eligible leftover reserves in one ledger. A direct grant is a valid baseline. With full authorized reversion and the same sponsor commitment, any financial advantage of matching depends on incremental giving after operating costs.
+
+The research decision is part of the product. Historical data gave no reliable evidence that learned donor targeting outperformed a simple match. Simulations show how the priority rule shifts dollars among needs at a fixed budget, with measurable trade-offs in fully funded cases. The Austin-derived score can illustrate ranking uncertainty, and documented welfare and operator review are the defensible basis for the demonstration. Actual sponsor demand, donor behavior, care outcomes and local model effectiveness remain open empirical questions.
+
+## Reproduction and submission gaps
+
+| Severity | Evidence or review steps | Consequence and remedy | Gate |
+|---|---|---|---|
+| **High · COMP-01** | Inspect `notebooks/phase_1_kaggle_reproducible.ipynb`. Its two code cells import local modules, read precomputed JSON, initialize a seed database and print stored stress-test outputs. The notebook executed locally through both code cells with an existing source tree and copied artifacts. It supplies no portable setup, held-out fitting or error analysis. | Judges cannot independently score modeling work from the current notebook. Build a self-contained public-data plus synthetic walkthrough with fixed seeds, rerunnable baseline and model evaluation and explicit error analysis. Validate a restart-and-run-all in a clean Kaggle-compatible environment with network and credentials excluded at execution where feasible. | Submission |
+| **High · COMP-02** | Walk the sponsor-to-operator storyboard against `app.py` and the browser evidence. Manual close is demonstrated, no clock-based reversion occurred, and repeated browser sessions were not isolated. No final hosted project was part of this audit. | An interactive demo cannot be made judge-ready by editing the narrative alone. Close the independent sandbox, financial and usability findings and obtain separate publication approval. Confirm final requirements through Kaggle. | Public demo and submission |
+| **Medium · COMP-03** | Compare the storyboard's fund-flow and cost claims with the reversion stress results and expected cost scenario. The allocation demo assumes synthetic inputs. The dollar-value and cost assumptions are unvalidated. | Reviewers may reasonably ask who pays, what happens when eligible capacity is exhausted, and why the matching mechanism is preferable to giving the same fixed amount directly. A short video should make these trade-offs visible and use the approved finance wording. | Submission quality and live feasibility |
+
+A three-minute video should establish the donor's problem in the first 20 seconds, show an approved need, normal gift and sponsor match, show a manual simulated close and conservation check until a timed close is implemented, and end with the observed local model and the budget comparison. The budget-deployment category is plausible after measuring the minimal isolated build. The community-activity and paid-feature awards need evidence of actual qualifying features and activity.
+
+See the [main audit](phase-2a-independent-audit.md) and [remediation plan](phase-2b-remediation-plan.md).

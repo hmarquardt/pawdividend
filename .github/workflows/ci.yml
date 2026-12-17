@@ -1,0 +1,58 @@
+name: pawdividend-ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      deploy_production:
+        description: "Explicitly deploy to production (owner approval required)"
+        required: false
+        default: "false"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install research environment
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-serving.txt
+          pip install pytest httpx lightgbm scikit-learn pandas numpy
+      - name: Run test suite
+        run: python -m pytest -q
+      - name: Build release artifact
+        run: python scripts/30_build_release_artifact.py
+      - name: Verify release artifact (hashes, exclusions, leaks, secrets)
+        run: python scripts/31_verify_release_candidate.py
+      - name: Confirm live fundraising stays locked
+        run: |
+          python - <<'PY'
+          from pawdividend.config import LIVE_FUNDRAISING_ENABLED
+          assert LIVE_FUNDRAISING_ENABLED is False
+          print("live fundraising disabled")
+          PY
+
+  deploy:
+    needs: validate
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.event.inputs.deploy_production == 'true' &&
+      github.ref == 'refs/heads/main' &&
+      vars.PAWDIVIDEND_DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Preflight (redacted)
+        run: |
+          echo "Deployment target is not configured in Phase 2C."
+          echo "This job documents the release gate; it intentionally fails closed."
+          exit 1

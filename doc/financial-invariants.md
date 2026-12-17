@@ -1,0 +1,12 @@
+# PawDividend financial invariants
+
+All balances describe fictional sandbox records. Each workspace is a single isolated tenant with its own database. One SQLite transaction serializes match calculation, reservation recording, settlement, need funding, postings, audit event and acknowledgment. On an error the complete transaction rolls back. The SQLite check constraints keep tax-deductible and official receipt flags at zero.
+
+1. A donor gift retains its selected need and beneficiary. Existing approved designations survive audit corrections. Funding stays between zero and the target. Optional gifts may settle without a match. A required match must be positive and fit the gift, cap, available settled sponsor balance and remaining need.
+2. A settled personal gift contributes one restricted credit. A sponsor match or reversion grant has equal, opposite postings from the sponsor pool to the same restricted need. An allowance credits the separate operating account. Failed and canceled attempts contribute zero and never produce gift receipts.
+3. A correction unwinds the gift and its matched amount once, linking the donor correction to the original acknowledgment and its reporting year. Before terminal closure, the match returns to the pool. After closure, the same transaction records a simulated sponsor return and a statement adjustment linked to the original sponsor statement.
+4. For each campaign, settled budget equals matched balance, disbursed reversion grants, retained balance, reserved match, simulated sponsor returns, unresolved held balance, and any available balance. A terminal campaign must have zero available balance. An unapproved grant request or a blocked beneficiary route is surfaced as a pending lifecycle state.
+5. Reconciliation checks each currency and restricted fund within the workspace and each need, campaign, posting pair and contribution lineage. An overall success requires consistency across the record checks. Equal-and-opposite errors in different needs cannot cancel. Operator export records the currency and beneficiary route of each posting.
+6. Checkout idempotency binds a key to the fictional actor and canonical request. A repeat of the same request returns the stored contribution and acknowledgment. Changed intent under the same actor and key is rejected. Corrections are retained alongside original records.
+
+See the [currency accounting specification](currency-accounting.md) and [campaign and beneficiary transitions](campaign-beneficiary-transitions.md).

@@ -1,0 +1,1209 @@
+{
+  "assumptions": {
+    "admin_allowance_pct_grid": [
+      0.05,
+      0.1,
+      0.15
+    ],
+    "avg_gift_usd_context": 24.0,
+    "charity_software_fee_usd_per_month": 40.0,
+    "donor_conversion_grid": [
+      0.005,
+      0.01,
+      0.02,
+      0.03,
+      0.045
+    ],
+    "expected_scenario_floor_support_usd": 18.0,
+    "expected_scenario_max_grid_support_usd": 434.0,
+    "mau": 1000,
+    "measured_donations": 0,
+    "measured_sponsors": 0,
+    "participating_charity_count_grid": [
+      0,
+      1,
+      2
+    ],
+    "platform_sponsor_count_grid": [
+      0,
+      1,
+      3,
+      6
+    ],
+    "sponsor_platform_fee_usd_per_month": 50.0,
+    "validated_willingness_to_pay": false
+  },
+  "boundary": "Restricted charitable gifts, sponsor match pools and any reversion grants are excluded from platform operating revenue. An illustrative sponsor administration allowance is the only modelled link between a campaign and software operations.",
+  "break_even": [
+    {
+      "admin_allowance_pct_needed_beyond_5pct_floor": 152.6,
+      "covered_by_max_grid": true,
+      "mode": "standalone",
+      "monthly_cost_usd": 255.33,
+      "participating_charities_at_40_usd_needed_beyond_5pct_allowance": 7,
+      "platform_sponsors_at_50_usd_needed_beyond_5pct_allowance": 5,
+      "scenario": "conservative"
+    },
+    {
+      "admin_allowance_pct_needed_beyond_5pct_floor": 83.0,
+      "covered_by_max_grid": true,
+      "mode": "integrated",
+      "monthly_cost_usd": 142.61,
+      "participating_charities_at_40_usd_needed_beyond_5pct_allowance": 4,
+      "platform_sponsors_at_50_usd_needed_beyond_5pct_allowance": 3,
+      "scenario": "conservative"
+    },
+    {
+      "admin_allowance_pct_needed_beyond_5pct_floor": 33.1,
+      "covered_by_max_grid": true,
+      "mode": "standalone",
+      "monthly_cost_usd": 137.03,
+      "participating_charities_at_40_usd_needed_beyond_5pct_allowance": 3,
+      "platform_sponsors_at_50_usd_needed_beyond_5pct_allowance": 3,
+      "scenario": "expected"
+    },
+    {
+      "admin_allowance_pct_needed_beyond_5pct_floor": 18.6,
+      "covered_by_max_grid": true,
+      "mode": "integrated",
+      "monthly_cost_usd": 84.97,
+      "participating_charities_at_40_usd_needed_beyond_5pct_allowance": 2,
+      "platform_sponsors_at_50_usd_needed_beyond_5pct_allowance": 2,
+      "scenario": "expected"
+    },
+    {
+      "admin_allowance_pct_needed_beyond_5pct_floor": 7.6,
+      "covered_by_max_grid": true,
+      "mode": "standalone",
+      "monthly_cost_usd": 94.95,
+      "participating_charities_at_40_usd_needed_beyond_5pct_allowance": 2,
+      "platform_sponsors_at_50_usd_needed_beyond_5pct_allowance": 2,
+      "scenario": "favorable"
+    },
+    {
+      "admin_allowance_pct_needed_beyond_5pct_floor": 4.1,
+      "covered_by_max_grid": true,
+      "mode": "integrated",
+      "monthly_cost_usd": 68.46,
+      "participating_charities_at_40_usd_needed_beyond_5pct_allowance": 1,
+      "platform_sponsors_at_50_usd_needed_beyond_5pct_allowance": 1,
+      "scenario": "favorable"
+    }
+  ],
+  "cost_scenarios": {
+    "conservative": {
+      "hypothetical_gross_gifts_usd": 270.0,
+      "hypothetical_sponsor_match_usd": 162.0,
+      "integrated_cost_usd": 142.61,
+      "labor_and_operations_usd": 233.44,
+      "payment_processing_usd": 13.89,
+      "standalone_cost_usd": 255.33
+    },
+    "expected": {
+      "hypothetical_gross_gifts_usd": 600.0,
+      "hypothetical_sponsor_match_usd": 360.0,
+      "integrated_cost_usd": 84.97,
+      "labor_and_operations_usd": 104.13,
+      "payment_processing_usd": 24.9,
+      "standalone_cost_usd": 137.03
+    },
+    "favorable": {
+      "hypothetical_gross_gifts_usd": 1260.0,
+      "hypothetical_sponsor_match_usd": 756.0,
+      "integrated_cost_usd": 68.46,
+      "labor_and_operations_usd": 47.98,
+      "payment_processing_usd": 38.97,
+      "standalone_cost_usd": 94.95
+    }
+  },
+  "donor_conversion_context": [
+    {
+      "donor_conversion_pct_of_1000_mau": 0.005,
+      "hypothetical_gross_gifts_usd": 120.0,
+      "hypothetical_monthly_gifts": 5,
+      "note": "Context only: charitable gifts do not pay for platform operations.",
+      "scenario": "conservative"
+    },
+    {
+      "donor_conversion_pct_of_1000_mau": 0.01,
+      "hypothetical_gross_gifts_usd": 240.0,
+      "hypothetical_monthly_gifts": 10,
+      "note": "Context only: charitable gifts do not pay for platform operations.",
+      "scenario": "conservative"
+    },
+    {
+      "donor_conversion_pct_of_1000_mau": 0.02,
+      "hypothetical_gross_gifts_usd": 480.0,
+      "hypothetical_monthly_gifts": 20,
+      "note": "Context only: charitable gifts do not pay for platform operations.",
+      "scenario": "conservative"
+    },
+    {
+      "donor_conversion_pct_of_1000_mau": 0.03,
+      "hypothetical_gross_gifts_usd": 720.0,
+      "hypothetical_monthly_gifts": 30,
+      "note": "Context only: charitable gifts do not pay for platform operations.",
+      "scenario": "conservative"
+    },
+    {
+      "donor_conversion_pct_of_1000_mau": 0.045,
+      "hypothetical_gross_gifts_usd": 1080.0,
+      "hypothetical_monthly_gifts": 45,
+      "note": "Context only: charitable gifts do not pay for platform operations.",
+      "scenario": "conservative"
+    },
+    {
+      "donor_conversion_pct_of_1000_mau": 0.005,
+      "hypothetical_gross_gifts_usd": 120.0,
+      "hypothetical_monthly_gifts": 5,
+      "note": "Context only: charitable gifts do not pay for platform operations.",
+      "scenario": "expected"
+    },
+    {
+      "donor_conversion_pct_of_1000_mau": 0.01,
+      "hypothetical_gross_gifts_usd": 240.0,
+      "hypothetical_monthly_gifts": 10,
+      "note": "Context only: charitable gifts do not pay for platform operations.",
+      "scenario": "expected"
+    },
+    {
+      "donor_conversion_pct_of_1000_mau": 0.02,
+      "hypothetical_gross_gifts_usd": 480.0,
+      "hypothetical_monthly_gifts": 20,
+      "note": "Context only: charitable gifts do not pay for platform operations.",
+      "scenario": "expected"
+    },
+    {
+      "donor_conversion_pct_of_1000_mau": 0.03,
+      "hypothetical_gross_gifts_usd": 720.0,
+      "hypothetical_monthly_gifts": 30,
+      "note": "Context only: charitable gifts do not pay for platform operations.",
+      "scenario": "expected"
+    },
+    {
+      "donor_conversion_pct_of_1000_mau": 0.045,
+      "hypothetical_gross_gifts_usd": 1080.0,
+      "hypothetical_monthly_gifts": 45,
+      "note": "Context only: charitable gifts do not pay for platform operations.",
+      "scenario": "expected"
+    },
+    {
+      "donor_conversion_pct_of_1000_mau": 0.005,
+      "hypothetical_gross_gifts_usd": 120.0,
+      "hypothetical_monthly_gifts": 5,
+      "note": "Context only: charitable gifts do not pay for platform operations.",
+      "scenario": "favorable"
+    },
+    {
+      "donor_conversion_pct_of_1000_mau": 0.01,
+      "hypothetical_gross_gifts_usd": 240.0,
+      "hypothetical_monthly_gifts": 10,
+      "note": "Context only: charitable gifts do not pay for platform operations.",
+      "scenario": "favorable"
+    },
+    {
+      "donor_conversion_pct_of_1000_mau": 0.02,
+      "hypothetical_gross_gifts_usd": 480.0,
+      "hypothetical_monthly_gifts": 20,
+      "note": "Context only: charitable gifts do not pay for platform operations.",
+      "scenario": "favorable"
+    },
+    {
+      "donor_conversion_pct_of_1000_mau": 0.03,
+      "hypothetical_gross_gifts_usd": 720.0,
+      "hypothetical_monthly_gifts": 30,
+      "note": "Context only: charitable gifts do not pay for platform operations.",
+      "scenario": "favorable"
+    },
+    {
+      "donor_conversion_pct_of_1000_mau": 0.045,
+      "hypothetical_gross_gifts_usd": 1080.0,
+      "hypothetical_monthly_gifts": 45,
+      "note": "Context only: charitable gifts do not pay for platform operations.",
+      "scenario": "favorable"
+    }
+  ],
+  "evidence_type": "hypothetical",
+  "generated_utc": "2026-12-17T16:42:45.643663+00:00",
+  "simulated_only": true,
+  "support_grid": [
+    {
+      "admin_allowance_pct": 0.05,
+      "integrated_gap_usd": 134.51,
+      "monthly_operating_support_usd": 8.1,
+      "participating_charities_at_40_usd": 0,
+      "platform_sponsors_at_50_usd": 0,
+      "scenario": "conservative",
+      "standalone_gap_usd": 247.23
+    },
+    {
+      "admin_allowance_pct": 0.05,
+      "integrated_gap_usd": 94.51,
+      "monthly_operating_support_usd": 48.1,
+      "participating_charities_at_40_usd": 1,
+      "platform_sponsors_at_50_usd": 0,
+      "scenario": "conservative",
+      "standalone_gap_usd": 207.23
+    },
+    {
+      "admin_allowance_pct": 0.05,
+      "integrated_gap_usd": 54.51,
+      "monthly_operating_support_usd": 88.1,
+      "participating_charities_at_40_usd": 2,
+      "platform_sponsors_at_50_usd": 0,
+      "scenario": "conservative",
+      "standalone_gap_usd": 167.23
+    },
+    {
+      "admin_allowance_pct": 0.05,
+      "integrated_gap_usd": 84.51,
+      "monthly_operating_support_usd": 58.1,
+      "participating_charities_at_40_usd": 0,
+      "platform_sponsors_at_50_usd": 1,
+      "scenario": "conservative",
+      "standalone_gap_usd": 197.23
+    },
+    {
+      "admin_allowance_pct": 0.05,
+      "integrated_gap_usd": 44.51,
+      "monthly_operating_support_usd": 98.1,
+      "participating_charities_at_40_usd": 1,
+      "platform_sponsors_at_50_usd": 1,
+      "scenario": "conservative",
+      "standalone_gap_usd": 157.23
+    },
+    {
+      "admin_allowance_pct": 0.05,
+      "integrated_gap_usd": 4.51,
+      "monthly_operating_support_usd": 138.1,
+      "participating_charities_at_40_usd": 2,
+      "platform_sponsors_at_50_usd": 1,
+      "scenario": "conservative",
+      "standalone_gap_usd": 117.23
+    },
+    {
+      "admin_allowance_pct": 0.05,
+      "integrated_gap_usd": -15.49,
+      "monthly_operating_support_usd": 158.1,
+      "participating_charities_at_40_usd": 0,
+      "platform_sponsors_at_50_usd": 3,
+      "scenario": "conservative",
+      "standalone_gap_usd": 97.23
+    },
+    {
+      "admin_allowance_pct": 0.05,
+      "integrated_gap_usd": -55.49,
+      "monthly_operating_support_usd": 198.1,
+      "participating_charities_at_40_usd": 1,
+      "platform_sponsors_at_50_usd": 3,
+      "scenario": "conservative",
+      "standalone_gap_usd": 57.23
+    },
+    {
+      "admin_allowance_pct": 0.05,
+      "integrated_gap_usd": -95.49,
+      "monthly_operating_support_usd": 238.1,
+      "participating_charities_at_40_usd": 2,
+      "platform_sponsors_at_50_usd": 3,
+      "scenario": "conservative",
+      "standalone_gap_usd": 17.23
+    },
+    {
+      "admin_allowance_pct": 0.05,
+      "integrated_gap_usd": -165.49,
+      "monthly_operating_support_usd": 308.1,
+      "participating_charities_at_40_usd": 0,
+      "platform_sponsors_at_50_usd": 6,
+      "scenario": "conservative",
+      "standalone_gap_usd": -52.77
+    },
+    {
+      "admin_allowance_pct": 0.05,
+      "integrated_gap_usd": -205.49,
+      "monthly_operating_support_usd": 348.1,
+      "participating_charities_at_40_usd": 1,
+      "platform_sponsors_at_50_usd": 6,
+      "scenario": "conservative",
+      "standalone_gap_usd": -92.77
+    },
+    {
+      "admin_allowance_pct": 0.05,
+      "integrated_gap_usd": -245.49,
+      "monthly_operating_support_usd": 388.1,
+      "participating_charities_at_40_usd": 2,
+      "platform_sponsors_at_50_usd": 6,
+      "scenario": "conservative",
+      "standalone_gap_usd": -132.77
+    },
+    {
+      "admin_allowance_pct": 0.1,
+      "integrated_gap_usd": 126.41,
+      "monthly_operating_support_usd": 16.2,
+      "participating_charities_at_40_usd": 0,
+      "platform_sponsors_at_50_usd": 0,
+      "scenario": "conservative",
+      "standalone_gap_usd": 239.13
+    },
+    {
+      "admin_allowance_pct": 0.1,
+      "integrated_gap_usd": 86.41,
+      "monthly_operating_support_usd": 56.2,
+      "participating_charities_at_40_usd": 1,
+      "platform_sponsors_at_50_usd": 0,
+      "scenario": "conservative",
+      "standalone_gap_usd": 199.13
+    },
+    {
+      "admin_allowance_pct": 0.1,
+      "integrated_gap_usd": 46.41,
+      "monthly_operating_support_usd": 96.2,
+      "participating_charities_at_40_usd": 2,
+      "platform_sponsors_at_50_usd": 0,
+      "scenario": "conservative",
+      "standalone_gap_usd": 159.13
+    },
+    {
+      "admin_allowance_pct": 0.1,
+      "integrated_gap_usd": 76.41,
+      "monthly_operating_support_usd": 66.2,
+      "participating_charities_at_40_usd": 0,
+      "platform_sponsors_at_50_usd": 1,
+      "scenario": "conservative",
+      "standalone_gap_usd": 189.13
+    },
+    {
+      "admin_allowance_pct": 0.1,
+      "integrated_gap_usd": 36.41,
+      "monthly_operating_support_usd": 106.2,
+      "participating_charities_at_40_usd": 1,
+      "platform_sponsors_at_50_usd": 1,
+      "scenario": "conservative",
+      "standalone_gap_usd": 149.13
+    },
+    {
+      "admin_allowance_pct": 0.1,
+      "integrated_gap_usd": -3.59,
+      "monthly_operating_support_usd": 146.2,
+      "participating_charities_at_40_usd": 2,
+      "platform_sponsors_at_50_usd": 1,
+      "scenario": "conservative",
+      "standalone_gap_usd": 109.13
+    },
+    {
+      "admin_allowance_pct": 0.1,
+      "integrated_gap_usd": -23.59,
+      "monthly_operating_support_usd": 166.2,
+      "participating_charities_at_40_usd": 0,
+      "platform_sponsors_at_50_usd": 3,
+      "scenario": "conservative",
+      "standalone_gap_usd": 89.13
+    },
+    {
+      "admin_allowance_pct": 0.1,
+      "integrated_gap_usd": -63.59,
+      "monthly_operating_support_usd": 206.2,
+      "participating_charities_at_40_usd": 1,
+      "platform_sponsors_at_50_usd": 3,
+      "scenario": "conservative",
+      "standalone_gap_usd": 49.13
+    },
+    {
+      "admin_allowance_pct": 0.1,
+      "integrated_gap_usd": -103.59,
+      "monthly_operating_support_usd": 246.2,
+      "participating_charities_at_40_usd": 2,
+      "platform_sponsors_at_50_usd": 3,
+      "scenario": "conservative",
+      "standalone_gap_usd": 9.13
+    },
+    {
+      "admin_allowance_pct": 0.1,
+      "integrated_gap_usd": -173.59,
+      "monthly_operating_support_usd": 316.2,
+      "participating_charities_at_40_usd": 0,
+      "platform_sponsors_at_50_usd": 6,
+      "scenario": "conservative",
+      "standalone_gap_usd": -60.87
+    },
+    {
+      "admin_allowance_pct": 0.1,
+      "integrated_gap_usd": -213.59,
+      "monthly_operating_support_usd": 356.2,
+      "participating_charities_at_40_usd": 1,
+      "platform_sponsors_at_50_usd": 6,
+      "scenario": "conservative",
+      "standalone_gap_usd": -100.87
+    },
+    {
+      "admin_allowance_pct": 0.1,
+      "integrated_gap_usd": -253.59,
+      "monthly_operating_support_usd": 396.2,
+      "participating_charities_at_40_usd": 2,
+      "platform_sponsors_at_50_usd": 6,
+      "scenario": "conservative",
+      "standalone_gap_usd": -140.87
+    },
+    {
+      "admin_allowance_pct": 0.15,
+      "integrated_gap_usd": 118.31,
+      "monthly_operating_support_usd": 24.3,
+      "participating_charities_at_40_usd": 0,
+      "platform_sponsors_at_50_usd": 0,
+      "scenario": "conservative",
+      "standalone_gap_usd": 231.03
+    },
+    {
+      "admin_allowance_pct": 0.15,
+      "integrated_gap_usd": 78.31,
+      "monthly_operating_support_usd": 64.3,
+      "participating_charities_at_40_usd": 1,
+      "platform_sponsors_at_50_usd": 0,
+      "scenario": "conservative",
+      "standalone_gap_usd": 191.03
+    },
+    {
+      "admin_allowance_pct": 0.15,
+      "integrated_gap_usd": 38.31,
+      "monthly_operating_support_usd": 104.3,
+      "participating_charities_at_40_usd": 2,
+      "platform_sponsors_at_50_usd": 0,
+      "scenario": "conservative",
+      "standalone_gap_usd": 151.03
+    },
+    {
+      "admin_allowance_pct": 0.15,
+      "integrated_gap_usd": 68.31,
+      "monthly_operating_support_usd": 74.3,
+      "participating_charities_at_40_usd": 0,
+      "platform_sponsors_at_50_usd": 1,
+      "scenario": "conservative",
+      "standalone_gap_usd": 181.03
+    },
+    {
+      "admin_allowance_pct": 0.15,
+      "integrated_gap_usd": 28.31,
+      "monthly_operating_support_usd": 114.3,
+      "participating_charities_at_40_usd": 1,
+      "platform_sponsors_at_50_usd": 1,
+      "scenario": "conservative",
+      "standalone_gap_usd": 141.03
+    },
+    {
+      "admin_allowance_pct": 0.15,
+      "integrated_gap_usd": -11.69,
+      "monthly_operating_support_usd": 154.3,
+      "participating_charities_at_40_usd": 2,
+      "platform_sponsors_at_50_usd": 1,
+      "scenario": "conservative",
+      "standalone_gap_usd": 101.03
+    },
+    {
+      "admin_allowance_pct": 0.15,
+      "integrated_gap_usd": -31.69,
+      "monthly_operating_support_usd": 174.3,
+      "participating_charities_at_40_usd": 0,
+      "platform_sponsors_at_50_usd": 3,
+      "scenario": "conservative",
+      "standalone_gap_usd": 81.03
+    },
+    {
+      "admin_allowance_pct": 0.15,
+      "integrated_gap_usd": -71.69,
+      "monthly_operating_support_usd": 214.3,
+      "participating_charities_at_40_usd": 1,
+      "platform_sponsors_at_50_usd": 3,
+      "scenario": "conservative",
+      "standalone_gap_usd": 41.03
+    },
+    {
+      "admin_allowance_pct": 0.15,
+      "integrated_gap_usd": -111.69,
+      "monthly_operating_support_usd": 254.3,
+      "participating_charities_at_40_usd": 2,
+      "platform_sponsors_at_50_usd": 3,
+      "scenario": "conservative",
+      "standalone_gap_usd": 1.03
+    },
+    {
+      "admin_allowance_pct": 0.15,
+      "integrated_gap_usd": -181.69,
+      "monthly_operating_support_usd": 324.3,
+      "participating_charities_at_40_usd": 0,
+      "platform_sponsors_at_50_usd": 6,
+      "scenario": "conservative",
+      "standalone_gap_usd": -68.97
+    },
+    {
+      "admin_allowance_pct": 0.15,
+      "integrated_gap_usd": -221.69,
+      "monthly_operating_support_usd": 364.3,
+      "participating_charities_at_40_usd": 1,
+      "platform_sponsors_at_50_usd": 6,
+      "scenario": "conservative",
+      "standalone_gap_usd": -108.97
+    },
+    {
+      "admin_allowance_pct": 0.15,
+      "integrated_gap_usd": -261.69,
+      "monthly_operating_support_usd": 404.3,
+      "participating_charities_at_40_usd": 2,
+      "platform_sponsors_at_50_usd": 6,
+      "scenario": "conservative",
+      "standalone_gap_usd": -148.97
+    },
+    {
+      "admin_allowance_pct": 0.05,
+      "integrated_gap_usd": 66.97,
+      "monthly_operating_support_usd": 18.0,
+      "participating_charities_at_40_usd": 0,
+      "platform_sponsors_at_50_usd": 0,
+      "scenario": "expected",
+      "standalone_gap_usd": 119.03
+    },
+    {
+      "admin_allowance_pct": 0.05,
+      "integrated_gap_usd": 26.97,
+      "monthly_operating_support_usd": 58.0,
+      "participating_charities_at_40_usd": 1,
+      "platform_sponsors_at_50_usd": 0,
+      "scenario": "expected",
+      "standalone_gap_usd": 79.03
+    },
+    {
+      "admin_allowance_pct": 0.05,
+      "integrated_gap_usd": -13.03,
+      "monthly_operating_support_usd": 98.0,
+      "participating_charities_at_40_usd": 2,
+      "platform_sponsors_at_50_usd": 0,
+      "scenario": "expected",
+      "standalone_gap_usd": 39.03
+    },
+    {
+      "admin_allowance_pct": 0.05,
+      "integrated_gap_usd": 16.97,
+      "monthly_operating_support_usd": 68.0,
+      "participating_charities_at_40_usd": 0,
+      "platform_sponsors_at_50_usd": 1,
+      "scenario": "expected",
+      "standalone_gap_usd": 69.03
+    },
+    {
+      "admin_allowance_pct": 0.05,
+      "integrated_gap_usd": -23.03,
+      "monthly_operating_support_usd": 108.0,
+      "participating_charities_at_40_usd": 1,
+      "platform_sponsors_at_50_usd": 1,
+      "scenario": "expected",
+      "standalone_gap_usd": 29.03
+    },
+    {
+      "admin_allowance_pct": 0.05,
+      "integrated_gap_usd": -63.03,
+      "monthly_operating_support_usd": 148.0,
+      "participating_charities_at_40_usd": 2,
+      "platform_sponsors_at_50_usd": 1,
+      "scenario": "expected",
+      "standalone_gap_usd": -10.97
+    },
+    {
+      "admin_allowance_pct": 0.05,
+      "integrated_gap_usd": -83.03,
+      "monthly_operating_support_usd": 168.0,
+      "participating_charities_at_40_usd": 0,
+      "platform_sponsors_at_50_usd": 3,
+      "scenario": "expected",
+      "standalone_gap_usd": -30.97
+    },
+    {
+      "admin_allowance_pct": 0.05,
+      "integrated_gap_usd": -123.03,
+      "monthly_operating_support_usd": 208.0,
+      "participating_charities_at_40_usd": 1,
+      "platform_sponsors_at_50_usd": 3,
+      "scenario": "expected",
+      "standalone_gap_usd": -70.97
+    },
+    {
+      "admin_allowance_pct": 0.05,
+      "integrated_gap_usd": -163.03,
+      "monthly_operating_support_usd": 248.0,
+      "participating_charities_at_40_usd": 2,
+      "platform_sponsors_at_50_usd": 3,
+      "scenario": "expected",
+      "standalone_gap_usd": -110.97
+    },
+    {
+      "admin_allowance_pct": 0.05,
+      "integrated_gap_usd": -233.03,
+      "monthly_operating_support_usd": 318.0,
+      "participating_charities_at_40_usd": 0,
+      "platform_sponsors_at_50_usd": 6,
+      "scenario": "expected",
+      "standalone_gap_usd": -180.97
+    },
+    {
+      "admin_allowance_pct": 0.05,
+      "integrated_gap_usd": -273.03,
+      "monthly_operating_support_usd": 358.0,
+      "participating_charities_at_40_usd": 1,
+      "platform_sponsors_at_50_usd": 6,
+      "scenario": "expected",
+      "standalone_gap_usd": -220.97
+    },
+    {
+      "admin_allowance_pct": 0.05,
+      "integrated_gap_usd": -313.03,
+      "monthly_operating_support_usd": 398.0,
+      "participating_charities_at_40_usd": 2,
+      "platform_sponsors_at_50_usd": 6,
+      "scenario": "expected",
+      "standalone_gap_usd": -260.97
+    },
+    {
+      "admin_allowance_pct": 0.1,
+      "integrated_gap_usd": 48.97,
+      "monthly_operating_support_usd": 36.0,
+      "participating_charities_at_40_usd": 0,
+      "platform_sponsors_at_50_usd": 0,
+      "scenario": "expected",
+      "standalone_gap_usd": 101.03
+    },
+    {
+      "admin_allowance_pct": 0.1,
+      "integrated_gap_usd": 8.97,
+      "monthly_operating_support_usd": 76.0,
+      "participating_charities_at_40_usd": 1,
+      "platform_sponsors_at_50_usd": 0,
+      "scenario": "expected",
+      "standalone_gap_usd": 61.03
+    },
+    {
+      "admin_allowance_pct": 0.1,
+      "integrated_gap_usd": -31.03,
+      "monthly_operating_support_usd": 116.0,
+      "participating_charities_at_40_usd": 2,
+      "platform_sponsors_at_50_usd": 0,
+      "scenario": "expected",
+      "standalone_gap_usd": 21.03
+    },
+    {
+      "admin_allowance_pct": 0.1,
+      "integrated_gap_usd": -1.03,
+      "monthly_operating_support_usd": 86.0,
+      "participating_charities_at_40_usd": 0,
+      "platform_sponsors_at_50_usd": 1,
+      "scenario": "expected",
+      "standalone_gap_usd": 51.03
+    },
+    {
+      "admin_allowance_pct": 0.1,
+      "integrated_gap_usd": -41.03,
+      "monthly_operating_support_usd": 126.0,
+      "participating_charities_at_40_usd": 1,
+      "platform_sponsors_at_50_usd": 1,
+      "scenario": "expected",
+      "standalone_gap_usd": 11.03
+    },
+    {
+      "admin_allowance_pct": 0.1,
+      "integrated_gap_usd": -81.03,
+      "monthly_operating_support_usd": 166.0,
+      "participating_charities_at_40_usd": 2,
+      "platform_sponsors_at_50_usd": 1,
+      "scenario": "expected",
+      "standalone_gap_usd": -28.97
+    },
+    {
+      "admin_allowance_pct": 0.1,
+      "integrated_gap_usd": -101.03,
+      "monthly_operating_support_usd": 186.0,
+      "participating_charities_at_40_usd": 0,
+      "platform_sponsors_at_50_usd": 3,
+      "scenario": "expected",
+      "standalone_gap_usd": -48.97
+    },
+    {
+      "admin_allowance_pct": 0.1,
+      "integrated_gap_usd": -141.03,
+      "monthly_operating_support_usd": 226.0,
+      "participating_charities_at_40_usd": 1,
+      "platform_sponsors_at_50_usd": 3,
+      "scenario": "expected",
+      "standalone_gap_usd": -88.97
+    },
+    {
+      "admin_allowance_pct": 0.1,
+      "integrated_gap_usd": -181.03,
+      "monthly_operating_support_usd": 266.0,
+      "participating_charities_at_40_usd": 2,
+      "platform_sponsors_at_50_usd": 3,
+      "scenario": "expected",
+      "standalone_gap_usd": -128.97
+    },
+    {
+      "admin_allowance_pct": 0.1,
+      "integrated_gap_usd": -251.03,
+      "monthly_operating_support_usd": 336.0,
+      "participating_charities_at_40_usd": 0,
+      "platform_sponsors_at_50_usd": 6,
+      "scenario": "expected",
+      "standalone_gap_usd": -198.97
+    },
+    {
+      "admin_allowance_pct": 0.1,
+      "integrated_gap_usd": -291.03,
+      "monthly_operating_support_usd": 376.0,
+      "participating_charities_at_40_usd": 1,
+      "platform_sponsors_at_50_usd": 6,
+      "scenario": "expected",
+      "standalone_gap_usd": -238.97
+    },
+    {
+      "admin_allowance_pct": 0.1,
+      "integrated_gap_usd": -331.03,
+      "monthly_operating_support_usd": 416.0,
+      "participating_charities_at_40_usd": 2,
+      "platform_sponsors_at_50_usd": 6,
+      "scenario": "expected",
+      "standalone_gap_usd": -278.97
+    },
+    {
+      "admin_allowance_pct": 0.15,
+      "integrated_gap_usd": 30.97,
+      "monthly_operating_support_usd": 54.0,
+      "participating_charities_at_40_usd": 0,
+      "platform_sponsors_at_50_usd": 0,
+      "scenario": "expected",
+      "standalone_gap_usd": 83.03
+    },
+    {
+      "admin_allowance_pct": 0.15,
+      "integrated_gap_usd": -9.03,
+      "monthly_operating_support_usd": 94.0,
+      "participating_charities_at_40_usd": 1,
+      "platform_sponsors_at_50_usd": 0,
+      "scenario": "expected",
+      "standalone_gap_usd": 43.03
+    },
+    {
+      "admin_allowance_pct": 0.15,
+      "integrated_gap_usd": -49.03,
+      "monthly_operating_support_usd": 134.0,
+      "participating_charities_at_40_usd": 2,
+      "platform_sponsors_at_50_usd": 0,
+      "scenario": "expected",
+      "standalone_gap_usd": 3.03
+    },
+    {
+      "admin_allowance_pct": 0.15,
+      "integrated_gap_usd": -19.03,
+      "monthly_operating_support_usd": 104.0,
+      "participating_charities_at_40_usd": 0,
+      "platform_sponsors_at_50_usd": 1,
+      "scenario": "expected",
+      "standalone_gap_usd": 33.03
+    },
+    {
+      "admin_allowance_pct": 0.15,
+      "integrated_gap_usd": -59.03,
+      "monthly_operating_support_usd": 144.0,
+      "participating_charities_at_40_usd": 1,
+      "platform_sponsors_at_50_usd": 1,
+      "scenario": "expected",
+      "standalone_gap_usd": -6.97
+    },
+    {
+      "admin_allowance_pct": 0.15,
+      "integrated_gap_usd": -99.03,
+      "monthly_operating_support_usd": 184.0,
+      "participating_charities_at_40_usd": 2,
+      "platform_sponsors_at_50_usd": 1,
+      "scenario": "expected",
+      "standalone_gap_usd": -46.97
+    },
+    {
+      "admin_allowance_pct": 0.15,
+      "integrated_gap_usd": -119.03,
+      "monthly_operating_support_usd": 204.0,
+      "participating_charities_at_40_usd": 0,
+      "platform_sponsors_at_50_usd": 3,
+      "scenario": "expected",
+      "standalone_gap_usd": -66.97
+    },
+    {
+      "admin_allowance_pct": 0.15,
+      "integrated_gap_usd": -159.03,
+      "monthly_operating_support_usd": 244.0,
+      "participating_charities_at_40_usd": 1,
+      "platform_sponsors_at_50_usd": 3,
+      "scenario": "expected",
+      "standalone_gap_usd": -106.97
+    },
+    {
+      "admin_allowance_pct": 0.15,
+      "integrated_gap_usd": -199.03,
+      "monthly_operating_support_usd": 284.0,
+      "participating_charities_at_40_usd": 2,
+      "platform_sponsors_at_50_usd": 3,
+      "scenario": "expected",
+      "standalone_gap_usd": -146.97
+    },
+    {
+      "admin_allowance_pct": 0.15,
+      "integrated_gap_usd": -269.03,
+      "monthly_operating_support_usd": 354.0,
+      "participating_charities_at_40_usd": 0,
+      "platform_sponsors_at_50_usd": 6,
+      "scenario": "expected",
+      "standalone_gap_usd": -216.97
+    },
+    {
+      "admin_allowance_pct": 0.15,
+      "integrated_gap_usd": -309.03,
+      "monthly_operating_support_usd": 394.0,
+      "participating_charities_at_40_usd": 1,
+      "platform_sponsors_at_50_usd": 6,
+      "scenario": "expected",
+      "standalone_gap_usd": -256.97
+    },
+    {
+      "admin_allowance_pct": 0.15,
+      "integrated_gap_usd": -349.03,
+      "monthly_operating_support_usd": 434.0,
+      "participating_charities_at_40_usd": 2,
+      "platform_sponsors_at_50_usd": 6,
+      "scenario": "expected",
+      "standalone_gap_usd": -296.97
+    },
+    {
+      "admin_allowance_pct": 0.05,
+      "integrated_gap_usd": 30.66,
+      "monthly_operating_support_usd": 37.8,
+      "participating_charities_at_40_usd": 0,
+      "platform_sponsors_at_50_usd": 0,
+      "scenario": "favorable",
+      "standalone_gap_usd": 57.15
+    },
+    {
+      "admin_allowance_pct": 0.05,
+      "integrated_gap_usd": -9.34,
+      "monthly_operating_support_usd": 77.8,
+      "participating_charities_at_40_usd": 1,
+      "platform_sponsors_at_50_usd": 0,
+      "scenario": "favorable",
+      "standalone_gap_usd": 17.15
+    },
+    {
+      "admin_allowance_pct": 0.05,
+      "integrated_gap_usd": -49.34,
+      "monthly_operating_support_usd": 117.8,
+      "participating_charities_at_40_usd": 2,
+      "platform_sponsors_at_50_usd": 0,
+      "scenario": "favorable",
+      "standalone_gap_usd": -22.85
+    },
+    {
+      "admin_allowance_pct": 0.05,
+      "integrated_gap_usd": -19.34,
+      "monthly_operating_support_usd": 87.8,
+      "participating_charities_at_40_usd": 0,
+      "platform_sponsors_at_50_usd": 1,
+      "scenario": "favorable",
+      "standalone_gap_usd": 7.15
+    },
+    {
+      "admin_allowance_pct": 0.05,
+      "integrated_gap_usd": -59.34,
+      "monthly_operating_support_usd": 127.8,
+      "participating_charities_at_40_usd": 1,
+      "platform_sponsors_at_50_usd": 1,
+      "scenario": "favorable",
+      "standalone_gap_usd": -32.85
+    },
+    {
+      "admin_allowance_pct": 0.05,
+      "integrated_gap_usd": -99.34,
+      "monthly_operating_support_usd": 167.8,
+      "participating_charities_at_40_usd": 2,
+      "platform_sponsors_at_50_usd": 1,
+      "scenario": "favorable",
+      "standalone_gap_usd": -72.85
+    },
+    {
+      "admin_allowance_pct": 0.05,
+      "integrated_gap_usd": -119.34,
+      "monthly_operating_support_usd": 187.8,
+      "participating_charities_at_40_usd": 0,
+      "platform_sponsors_at_50_usd": 3,
+      "scenario": "favorable",
+      "standalone_gap_usd": -92.85
+    },
+    {
+      "admin_allowance_pct": 0.05,
+      "integrated_gap_usd": -159.34,
+      "monthly_operating_support_usd": 227.8,
+      "participating_charities_at_40_usd": 1,
+      "platform_sponsors_at_50_usd": 3,
+      "scenario": "favorable",
+      "standalone_gap_usd": -132.85
+    },
+    {
+      "admin_allowance_pct": 0.05,
+      "integrated_gap_usd": -199.34,
+      "monthly_operating_support_usd": 267.8,
+      "participating_charities_at_40_usd": 2,
+      "platform_sponsors_at_50_usd": 3,
+      "scenario": "favorable",
+      "standalone_gap_usd": -172.85
+    },
+    {
+      "admin_allowance_pct": 0.05,
+      "integrated_gap_usd": -269.34,
+      "monthly_operating_support_usd": 337.8,
+      "participating_charities_at_40_usd": 0,
+      "platform_sponsors_at_50_usd": 6,
+      "scenario": "favorable",
+      "standalone_gap_usd": -242.85
+    },
+    {
+      "admin_allowance_pct": 0.05,
+      "integrated_gap_usd": -309.34,
+      "monthly_operating_support_usd": 377.8,
+      "participating_charities_at_40_usd": 1,
+      "platform_sponsors_at_50_usd": 6,
+      "scenario": "favorable",
+      "standalone_gap_usd": -282.85
+    },
+    {
+      "admin_allowance_pct": 0.05,
+      "integrated_gap_usd": -349.34,
+      "monthly_operating_support_usd": 417.8,
+      "participating_charities_at_40_usd": 2,
+      "platform_sponsors_at_50_usd": 6,
+      "scenario": "favorable",
+      "standalone_gap_usd": -322.85
+    },
+    {
+      "admin_allowance_pct": 0.1,
+      "integrated_gap_usd": -7.14,
+      "monthly_operating_support_usd": 75.6,
+      "participating_charities_at_40_usd": 0,
+      "platform_sponsors_at_50_usd": 0,
+      "scenario": "favorable",
+      "standalone_gap_usd": 19.35
+    },
+    {
+      "admin_allowance_pct": 0.1,
+      "integrated_gap_usd": -47.14,
+      "monthly_operating_support_usd": 115.6,
+      "participating_charities_at_40_usd": 1,
+      "platform_sponsors_at_50_usd": 0,
+      "scenario": "favorable",
+      "standalone_gap_usd": -20.65
+    },
+    {
+      "admin_allowance_pct": 0.1,
+      "integrated_gap_usd": -87.14,
+      "monthly_operating_support_usd": 155.6,
+      "participating_charities_at_40_usd": 2,
+      "platform_sponsors_at_50_usd": 0,
+      "scenario": "favorable",
+      "standalone_gap_usd": -60.65
+    },
+    {
+      "admin_allowance_pct": 0.1,
+      "integrated_gap_usd": -57.14,
+      "monthly_operating_support_usd": 125.6,
+      "participating_charities_at_40_usd": 0,
+      "platform_sponsors_at_50_usd": 1,
+      "scenario": "favorable",
+      "standalone_gap_usd": -30.65
+    },
+    {
+      "admin_allowance_pct": 0.1,
+      "integrated_gap_usd": -97.14,
+      "monthly_operating_support_usd": 165.6,
+      "participating_charities_at_40_usd": 1,
+      "platform_sponsors_at_50_usd": 1,
+      "scenario": "favorable",
+      "standalone_gap_usd": -70.65
+    },
+    {
+      "admin_allowance_pct": 0.1,
+      "integrated_gap_usd": -137.14,
+      "monthly_operating_support_usd": 205.6,
+      "participating_charities_at_40_usd": 2,
+      "platform_sponsors_at_50_usd": 1,
+      "scenario": "favorable",
+      "standalone_gap_usd": -110.65
+    },
+    {
+      "admin_allowance_pct": 0.1,
+      "integrated_gap_usd": -157.14,
+      "monthly_operating_support_usd": 225.6,
+      "participating_charities_at_40_usd": 0,
+      "platform_sponsors_at_50_usd": 3,
+      "scenario": "favorable",
+      "standalone_gap_usd": -130.65
+    },
+    {
+      "admin_allowance_pct": 0.1,
+      "integrated_gap_usd": -197.14,
+      "monthly_operating_support_usd": 265.6,
+      "participating_charities_at_40_usd": 1,
+      "platform_sponsors_at_50_usd": 3,
+      "scenario": "favorable",
+      "standalone_gap_usd": -170.65
+    },
+    {
+      "admin_allowance_pct": 0.1,
+      "integrated_gap_usd": -237.14,
+      "monthly_operating_support_usd": 305.6,
+      "participating_charities_at_40_usd": 2,
+      "platform_sponsors_at_50_usd": 3,
+      "scenario": "favorable",
+      "standalone_gap_usd": -210.65
+    },
+    {
+      "admin_allowance_pct": 0.1,
+      "integrated_gap_usd": -307.14,
+      "monthly_operating_support_usd": 375.6,
+      "participating_charities_at_40_usd": 0,
+      "platform_sponsors_at_50_usd": 6,
+      "scenario": "favorable",
+      "standalone_gap_usd": -280.65
+    },
+    {
+      "admin_allowance_pct": 0.1,
+      "integrated_gap_usd": -347.14,
+      "monthly_operating_support_usd": 415.6,
+      "participating_charities_at_40_usd": 1,
+      "platform_sponsors_at_50_usd": 6,
+      "scenario": "favorable",
+      "standalone_gap_usd": -320.65
+    },
+    {
+      "admin_allowance_pct": 0.1,
+      "integrated_gap_usd": -387.14,
+      "monthly_operating_support_usd": 455.6,
+      "participating_charities_at_40_usd": 2,
+      "platform_sponsors_at_50_usd": 6,
+      "scenario": "favorable",
+      "standalone_gap_usd": -360.65
+    },
+    {
+      "admin_allowance_pct": 0.15,
+      "integrated_gap_usd": -44.94,
+      "monthly_operating_support_usd": 113.4,
+      "participating_charities_at_40_usd": 0,
+      "platform_sponsors_at_50_usd": 0,
+      "scenario": "favorable",
+      "standalone_gap_usd": -18.45
+    },
+    {
+      "admin_allowance_pct": 0.15,
+      "integrated_gap_usd": -84.94,
+      "monthly_operating_support_usd": 153.4,
+      "participating_charities_at_40_usd": 1,
+      "platform_sponsors_at_50_usd": 0,
+      "scenario": "favorable",
+      "standalone_gap_usd": -58.45
+    },
+    {
+      "admin_allowance_pct": 0.15,
+      "integrated_gap_usd": -124.94,
+      "monthly_operating_support_usd": 193.4,
+      "participating_charities_at_40_usd": 2,
+      "platform_sponsors_at_50_usd": 0,
+      "scenario": "favorable",
+      "standalone_gap_usd": -98.45
+    },
+    {
+      "admin_allowance_pct": 0.15,
+      "integrated_gap_usd": -94.94,
+      "monthly_operating_support_usd": 163.4,
+      "participating_charities_at_40_usd": 0,
+      "platform_sponsors_at_50_usd": 1,
+      "scenario": "favorable",
+      "standalone_gap_usd": -68.45
+    },
+    {
+      "admin_allowance_pct": 0.15,
+      "integrated_gap_usd": -134.94,
+      "monthly_operating_support_usd": 203.4,
+      "participating_charities_at_40_usd": 1,
+      "platform_sponsors_at_50_usd": 1,
+      "scenario": "favorable",
+      "standalone_gap_usd": -108.45
+    },
+    {
+      "admin_allowance_pct": 0.15,
+      "integrated_gap_usd": -174.94,
+      "monthly_operating_support_usd": 243.4,
+      "participating_charities_at_40_usd": 2,
+      "platform_sponsors_at_50_usd": 1,
+      "scenario": "favorable",
+      "standalone_gap_usd": -148.45
+    },
+    {
+      "admin_allowance_pct": 0.15,
+      "integrated_gap_usd": -194.94,
+      "monthly_operating_support_usd": 263.4,
+      "participating_charities_at_40_usd": 0,
+      "platform_sponsors_at_50_usd": 3,
+      "scenario": "favorable",
+      "standalone_gap_usd": -168.45
+    },
+    {
+      "admin_allowance_pct": 0.15,
+      "integrated_gap_usd": -234.94,
+      "monthly_operating_support_usd": 303.4,
+      "participating_charities_at_40_usd": 1,
+      "platform_sponsors_at_50_usd": 3,
+      "scenario": "favorable",
+      "standalone_gap_usd": -208.45
+    },
+    {
+      "admin_allowance_pct": 0.15,
+      "integrated_gap_usd": -274.94,
+      "monthly_operating_support_usd": 343.4,
+      "participating_charities_at_40_usd": 2,
+      "platform_sponsors_at_50_usd": 3,
+      "scenario": "favorable",
+      "standalone_gap_usd": -248.45
+    },
+    {
+      "admin_allowance_pct": 0.15,
+      "integrated_gap_usd": -344.94,
+      "monthly_operating_support_usd": 413.4,
+      "participating_charities_at_40_usd": 0,
+      "platform_sponsors_at_50_usd": 6,
+      "scenario": "favorable",
+      "standalone_gap_usd": -318.45
+    },
+    {
+      "admin_allowance_pct": 0.15,
+      "integrated_gap_usd": -384.94,
+      "monthly_operating_support_usd": 453.4,
+      "participating_charities_at_40_usd": 1,
+      "platform_sponsors_at_50_usd": 6,
+      "scenario": "favorable",
+      "standalone_gap_usd": -358.45
+    },
+    {
+      "admin_allowance_pct": 0.15,
+      "integrated_gap_usd": -424.94,
+      "monthly_operating_support_usd": 493.4,
+      "participating_charities_at_40_usd": 2,
+      "platform_sponsors_at_50_usd": 6,
+      "scenario": "favorable",
+      "standalone_gap_usd": -398.45
+    }
+  ],
+  "unresolved": [
+    "No sponsor, charity or donor has agreed to any fee or allowance.",
+    "Charity software fees must come from the charity's own unrestricted funds, never restricted donations.",
+    "Platform staffing hours remain the largest cost and are unnegotiated.",
+    "Regulatory sign-off for any allowance or software fee is not established."
+  ]
+}

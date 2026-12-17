@@ -1,0 +1,90 @@
+{
+  "adoption": {
+    "dev_class_pct": {
+      "0": 2.728,
+      "1": 20.612,
+      "2": 26.927,
+      "3": 21.738,
+      "4": 27.995
+    },
+    "dev_fold_row_counts": {
+      "0": 2396,
+      "1": 2406,
+      "2": 2395,
+      "3": 2396,
+      "4": 2395
+    },
+    "dev_rows": 11988,
+    "holdout_class_pct": {
+      "0": 2.762,
+      "1": 20.599,
+      "2": 26.922,
+      "3": 21.73,
+      "4": 27.987
+    },
+    "holdout_rows": 3005,
+    "manifest_path": "artifacts/private/splits/adoption_splits.parquet",
+    "manifest_sha256": "02bb3ae3353c1e202e839c28097102720f6bd160a38b2fa69eef046e1a1722a8",
+    "max_component_size": 730,
+    "max_distinct_rescuers_on_single_image": 3,
+    "shared_image_hashes_across_multiple_rescuers": 111,
+    "skipped_generic_hashes_gt20_rescuers": 0,
+    "total_rows": 14993,
+    "unique_connected_components": 5558,
+    "unique_rescuers_total": 5595,
+    "zero_exact_image_overlap_verified": true,
+    "zero_rescuer_overlap_verified": true
+  },
+  "evidence_type": "observed",
+  "generated_utc": "2026-12-17T13:27:48.799179+00:00",
+  "karlan_list_2007": {
+    "dev_fold_row_counts": {
+      "0": 8014,
+      "1": 8013,
+      "2": 8013,
+      "3": 8013,
+      "4": 8013
+    },
+    "dev_response_rate_pct": 2.0641,
+    "dev_rows": 40066,
+    "dev_treatment_pct": 66.682,
+    "holdout_response_rate_pct": 2.0665,
+    "holdout_rows": 10017,
+    "holdout_treatment_pct": 66.677,
+    "manifest_path": "artifacts/private/splits/karlan_splits.parquet",
+    "manifest_sha256": "491a1a054149d3e1056daa631fbe9127d53a196f25c8a69c0a933220656fe14b",
+    "total_rows": 50083
+  },
+  "pawpularity": {
+    "manifest_path": "artifacts/private/splits/pawpularity_splits.parquet",
+    "manifest_sha256": "df25550d6fa2ddd0860c1d64d339481429919649cf0cc3f59d521359ff18bbc6",
+    "max_cluster_size": 2,
+    "multi_image_clusters": 29,
+    "standard_split": {
+      "dev_fold_row_counts": {
+        "0": 1586,
+        "1": 1586,
+        "2": 1585,
+        "3": 1586,
+        "4": 1586
+      },
+      "dev_mean_target": 38.0344,
+      "dev_rows": 7929,
+      "holdout_mean_target": 38.0575,
+      "holdout_rows": 1983
+    },
+    "total_rows": 9912,
+    "transfer_safe_split": {
+      "direct_cross_dataset_matches_dhash_le6_or_sha": 2115,
+      "excluded_pct": 21.338,
+      "excluded_rows_with_cluster_expansion": 2115,
+      "retained_dev_mean_target": 37.6873,
+      "retained_dev_rows": 6237,
+      "retained_holdout_mean_target": 38.0244,
+      "retained_holdout_rows": 1560,
+      "retained_rows": 7797
+    },
+    "unique_near_dup_clusters_dhash_phash_le6": 9883
+  },
+  "seed": 42
+}

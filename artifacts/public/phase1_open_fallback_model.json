@@ -1,0 +1,46 @@
+{
+  "artifact_bytes": 3669,
+  "artifact_path": "src/pawdividend/models/austin_open_adoption_model.json",
+  "coefficients": [
+    -0.6526325852811437,
+    -0.35035333231328264,
+    -0.456182428130404,
+    0.21908144113062386,
+    0.5652539593679795,
+    0.9404274406233923,
+    -0.010655958874409966,
+    0.4427534814216029
+  ],
+  "created_utc": "2026-12-17T14:26:04.750744+00:00",
+  "excluded_confounded_features": [
+    "neutered_at_intake",
+    "sterilized",
+    "vaccinated",
+    "dewormed",
+    "medical_care_spending",
+    "fee"
+  ],
+  "feature_names": [
+    "is_dog",
+    "age_0_3m",
+    "age_4_12m",
+    "age_13_36m",
+    "age_37_84m",
+    "age_gt_84m",
+    "is_mixed_breed",
+    "is_stray_intake"
+  ],
+  "intercept": 0.9214953101414263,
+  "license": "MIT code; trained exclusively on Public Domain City of Austin Open Data (0 competition records)",
+  "model_id": "pawdividend_austin_open_lr_v1",
+  "peak_rss_mb": 787.52,
+  "source_intakes_sha256": "51c698410c2f8d45dc1e137d1349178c458064d05495f83fb4faa0d19f31a879",
+  "source_outcomes_sha256": "6c4d797df937e0aa51e0857589f5b64fa1fae645f31e3a662e10d2ee644a6c6e",
+  "target_definition": "1 - P(adopted within 30 days) on non-medical intake attributes",
+  "test_2023_2025_auroc": 0.5936,
+  "test_2023_2025_brier": 0.2253,
+  "test_base_rate": 0.6488,
+  "test_n": 25444,
+  "train_base_rate": 0.6742,
+  "train_n": 138409
+}

@@ -1,0 +1,815 @@
+{
+  "direct_grant_counterfactuals": {
+    "direct_grant_no_match": {
+      "donor_usd_per_1k": 810.05,
+      "sponsor_direct_grant_usd_per_1k": 847.19,
+      "total_to_charity_usd_per_1k": 1657.24
+    },
+    "evidence_type": "estimated",
+    "fixed_1to1_match": {
+      "donor_usd_per_1k": 847.19,
+      "net_gain_over_direct_grant_usd_per_1k": 37.14,
+      "sponsor_match_usd_per_1k": 847.19,
+      "total_to_charity_usd_per_1k": 1694.38
+    },
+    "initial_sponsor_budget_b0_per_1k": 847.19,
+    "learned_50pct_cap_unused_kept_by_sponsor": {
+      "donor_usd_per_1k": 884.28,
+      "sponsor_spent_usd_per_1k": 271.54,
+      "total_to_charity_usd_per_1k": 1155.82
+    },
+    "learned_50pct_cap_unused_reverted_to_grant": {
+      "donor_usd_per_1k": 884.28,
+      "net_gain_over_direct_grant_usd_per_1k": 74.23,
+      "sponsor_match_spent_usd_per_1k": 271.54,
+      "total_to_charity_usd_per_1k": 1731.47,
+      "unused_reverted_grant_usd_per_1k": 575.65
+    },
+    "overhead_breakeven_note": "Match leverage exceeds direct grant only if incremental donor USD exceeds verification + payment overhead AND sponsor funds would not otherwise be diverted away if unused."
+  },
+  "evidence_type": "observed",
+  "feature_guard": {
+    "excluded_post_treatment_columns": [
+      "amount",
+      "gave",
+      "amountchange",
+      "stateresponse",
+      "stateresponset",
+      "stateresponsec",
+      "stateresponsetminc"
+    ],
+    "excluded_sensitive_columns": [
+      "red0",
+      "blue0",
+      "redcty",
+      "bluecty",
+      "perbush",
+      "close25",
+      "pwhite",
+      "pblack",
+      "page18_39",
+      "ave_hh_sz",
+      "median_hhincome",
+      "powner",
+      "psch_atlstba",
+      "pop_propurban",
+      "female",
+      "couple",
+      "nonlit",
+      "cases"
+    ],
+    "used_pre_treatment_features": [
+      "freq_isna",
+      "freq",
+      "years_isna",
+      "years",
+      "year5_isna",
+      "year5",
+      "hpa_isna",
+      "hpa",
+      "ltmedmra_isna",
+      "ltmedmra",
+      "mrm2_isna",
+      "mrm2",
+      "dormant_isna",
+      "dormant",
+      "log_freq",
+      "log_hpa",
+      "log_mrm2"
+    ]
+  },
+  "generated_utc": "2026-12-17T13:32:55.368510+00:00",
+  "multiple_comparison_vs_fixed_1to1_holdout": {
+    "fixed_2to1": {
+      "diff_inc_donor_usd_per_1k_vs_1to1": -70.59,
+      "holm_bonferroni_p": 1.0,
+      "raw_p": 0.7675402223863123,
+      "se": 238.81
+    },
+    "fixed_3to1": {
+      "diff_inc_donor_usd_per_1k_vs_1to1": 185.49,
+      "holm_bonferroni_p": 1.0,
+      "raw_p": 0.4634026309545405,
+      "se": 252.95
+    },
+    "interpretable_rfm_dormant_eq_1": {
+      "diff_inc_donor_usd_per_1k_vs_1to1": 3.03,
+      "holm_bonferroni_p": 1.0,
+      "raw_p": 0.9841566790413453,
+      "se": 152.34
+    },
+    "learned_uplift_cap_50pct_b0": {
+      "diff_inc_donor_usd_per_1k_vs_1to1": 37.09,
+      "holm_bonferroni_p": 1.0,
+      "raw_p": 0.8441823101976403,
+      "se": 188.71
+    },
+    "learned_uplift_cap_75pct_b0": {
+      "diff_inc_donor_usd_per_1k_vs_1to1": 66.63,
+      "holm_bonferroni_p": 1.0,
+      "raw_p": 0.7043354408325609,
+      "se": 175.58
+    },
+    "learned_uplift_uncapped_abstention": {
+      "diff_inc_donor_usd_per_1k_vs_1to1": 24.52,
+      "holm_bonferroni_p": 1.0,
+      "raw_p": 0.8791656406364563,
+      "se": 161.28
+    },
+    "no_match": {
+      "diff_inc_donor_usd_per_1k_vs_1to1": -37.15,
+      "holm_bonferroni_p": 1.0,
+      "raw_p": 0.8697619976599421,
+      "se": 226.55
+    },
+    "random_1to1_matched_rate": {
+      "diff_inc_donor_usd_per_1k_vs_1to1": -82.52,
+      "holm_bonferroni_p": 1.0,
+      "raw_p": 0.5784172407901219,
+      "se": 148.48
+    },
+    "random_uniform_4arm": {
+      "diff_inc_donor_usd_per_1k_vs_1to1": 181.29,
+      "holm_bonferroni_p": 1.0,
+      "raw_p": 0.3389263322254462,
+      "se": 189.57
+    }
+  },
+  "policy_comparisons": {
+    "fixed_1to1": {
+      "dev_oof": {
+        "action_distribution_pct": {
+          "0": 0.0,
+          "1": 100.0,
+          "2": 0.0,
+          "3": 0.0
+        },
+        "budget_utilization_pct": 100.0,
+        "downside_prob_inc_lt_zero": 0.131,
+        "dr_donor_usd_per_1k": 952.89,
+        "dr_inc_donor_per_sponsor_dollar": 0.1471,
+        "dr_inc_per_sponsor_ci95": [
+          -0.1153,
+          0.3482
+        ],
+        "dr_incremental_donor_ci95": [
+          -99.69,
+          380.37
+        ],
+        "dr_incremental_donor_usd_per_1k": 140.18,
+        "dr_sponsor_usd_ci95": [
+          772.69,
+          1163.04
+        ],
+        "dr_sponsor_usd_per_1k": 952.89,
+        "dr_total_beneficiary_usd_per_1k": 1905.78,
+        "expected_unused_sponsor_budget_per_1k": 0.0,
+        "ipw_donor_usd_per_1k": 966.69,
+        "ipw_incremental_donor_usd_per_1k": 153.53,
+        "ipw_sponsor_usd_per_1k": 966.69,
+        "n": 40066
+      },
+      "holdout": {
+        "action_distribution_pct": {
+          "0": 0.0,
+          "1": 100.0,
+          "2": 0.0,
+          "3": 0.0
+        },
+        "budget_utilization_pct": 100.0,
+        "downside_prob_inc_lt_zero": 0.458,
+        "dr_donor_usd_per_1k": 847.19,
+        "dr_inc_donor_per_sponsor_dollar": 0.0438,
+        "dr_inc_per_sponsor_ci95": [
+          -0.6602,
+          0.456
+        ],
+        "dr_incremental_donor_ci95": [
+          -406.21,
+          512.64
+        ],
+        "dr_incremental_donor_usd_per_1k": 37.15,
+        "dr_sponsor_usd_ci95": [
+          545.43,
+          1240.3
+        ],
+        "dr_sponsor_usd_per_1k": 847.19,
+        "dr_total_beneficiary_usd_per_1k": 1694.39,
+        "expected_unused_sponsor_budget_per_1k": 0.0,
+        "ipw_donor_usd_per_1k": 818.06,
+        "ipw_incremental_donor_usd_per_1k": 6.14,
+        "ipw_sponsor_usd_per_1k": 818.06,
+        "n": 10017
+      }
+    },
+    "fixed_2to1": {
+      "dev_oof": {
+        "action_distribution_pct": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 100.0,
+          "3": 0.0
+        },
+        "budget_utilization_pct": 227.18,
+        "downside_prob_inc_lt_zero": 0.017,
+        "dr_donor_usd_per_1k": 1082.41,
+        "dr_inc_donor_per_sponsor_dollar": 0.1246,
+        "dr_inc_per_sponsor_ci95": [
+          0.0135,
+          0.2124
+        ],
+        "dr_incremental_donor_ci95": [
+          24.57,
+          548.11
+        ],
+        "dr_incremental_donor_usd_per_1k": 269.69,
+        "dr_sponsor_usd_ci95": [
+          1800.81,
+          2640.81
+        ],
+        "dr_sponsor_usd_per_1k": 2164.81,
+        "dr_total_beneficiary_usd_per_1k": 3247.22,
+        "expected_unused_sponsor_budget_per_1k": 0.0,
+        "ipw_donor_usd_per_1k": 1076.54,
+        "ipw_incremental_donor_usd_per_1k": 263.38,
+        "ipw_sponsor_usd_per_1k": 2153.07,
+        "n": 40066
+      },
+      "holdout": {
+        "action_distribution_pct": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 100.0,
+          "3": 0.0
+        },
+        "budget_utilization_pct": 183.34,
+        "downside_prob_inc_lt_zero": 0.568,
+        "dr_donor_usd_per_1k": 776.6,
+        "dr_inc_donor_per_sponsor_dollar": -0.0215,
+        "dr_inc_per_sponsor_ci95": [
+          -0.4337,
+          0.1863
+        ],
+        "dr_incremental_donor_ci95": [
+          -459.26,
+          363.38
+        ],
+        "dr_incremental_donor_usd_per_1k": -33.45,
+        "dr_sponsor_usd_ci95": [
+          968.98,
+          2155.67
+        ],
+        "dr_sponsor_usd_per_1k": 1553.2,
+        "dr_total_beneficiary_usd_per_1k": 2329.8,
+        "expected_unused_sponsor_budget_per_1k": 0.0,
+        "ipw_donor_usd_per_1k": 826.59,
+        "ipw_incremental_donor_usd_per_1k": 14.68,
+        "ipw_sponsor_usd_per_1k": 1653.19,
+        "n": 10017
+      }
+    },
+    "fixed_3to1": {
+      "dev_oof": {
+        "action_distribution_pct": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.0,
+          "3": 100.0
+        },
+        "budget_utilization_pct": 285.09,
+        "downside_prob_inc_lt_zero": 0.203,
+        "dr_donor_usd_per_1k": 905.52,
+        "dr_inc_donor_per_sponsor_dollar": 0.0342,
+        "dr_inc_per_sponsor_ci95": [
+          -0.0556,
+          0.1008
+        ],
+        "dr_incremental_donor_ci95": [
+          -131.04,
+          316.59
+        ],
+        "dr_incremental_donor_usd_per_1k": 92.81,
+        "dr_sponsor_usd_ci95": [
+          2230.7,
+          3239.24
+        ],
+        "dr_sponsor_usd_per_1k": 2716.57,
+        "dr_total_beneficiary_usd_per_1k": 3622.1,
+        "expected_unused_sponsor_budget_per_1k": 0.0,
+        "ipw_donor_usd_per_1k": 912.97,
+        "ipw_incremental_donor_usd_per_1k": 99.81,
+        "ipw_sponsor_usd_per_1k": 2738.92,
+        "n": 40066
+      },
+      "holdout": {
+        "action_distribution_pct": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.0,
+          "3": 100.0
+        },
+        "budget_utilization_pct": 365.68,
+        "downside_prob_inc_lt_zero": 0.163,
+        "dr_donor_usd_per_1k": 1032.68,
+        "dr_inc_donor_per_sponsor_dollar": 0.0719,
+        "dr_inc_per_sponsor_ci95": [
+          -0.0881,
+          0.1705
+        ],
+        "dr_incremental_donor_ci95": [
+          -213.56,
+          647.53
+        ],
+        "dr_incremental_donor_usd_per_1k": 222.63,
+        "dr_sponsor_usd_ci95": [
+          2165.12,
+          4276.61
+        ],
+        "dr_sponsor_usd_per_1k": 3098.04,
+        "dr_total_beneficiary_usd_per_1k": 4130.72,
+        "expected_unused_sponsor_budget_per_1k": 0.0,
+        "ipw_donor_usd_per_1k": 1036.84,
+        "ipw_incremental_donor_usd_per_1k": 224.92,
+        "ipw_sponsor_usd_per_1k": 3110.51,
+        "n": 10017
+      }
+    },
+    "interpretable_rfm_dormant_eq_1": {
+      "dev_oof": {
+        "action_distribution_pct": {
+          "0": 47.73,
+          "1": 52.27,
+          "2": 0.0,
+          "3": 0.0
+        },
+        "budget_utilization_pct": 33.64,
+        "downside_prob_inc_lt_zero": 0.063,
+        "dr_donor_usd_per_1k": 924.61,
+        "dr_inc_donor_per_sponsor_dollar": 0.3491,
+        "dr_inc_per_sponsor_ci95": [
+          -0.1179,
+          0.6178
+        ],
+        "dr_incremental_donor_ci95": [
+          -27.67,
+          261.09
+        ],
+        "dr_incremental_donor_usd_per_1k": 111.89,
+        "dr_sponsor_usd_ci95": [
+          211.45,
+          454.65
+        ],
+        "dr_sponsor_usd_per_1k": 320.56,
+        "dr_total_beneficiary_usd_per_1k": 1245.17,
+        "expected_unused_sponsor_budget_per_1k": 632.33,
+        "ipw_donor_usd_per_1k": 932.21,
+        "ipw_incremental_donor_usd_per_1k": 119.05,
+        "ipw_sponsor_usd_per_1k": 323.47,
+        "n": 40066
+      },
+      "holdout": {
+        "action_distribution_pct": {
+          "0": 47.33,
+          "1": 52.67,
+          "2": 0.0,
+          "3": 0.0
+        },
+        "budget_utilization_pct": 38.45,
+        "downside_prob_inc_lt_zero": 0.427,
+        "dr_donor_usd_per_1k": 850.22,
+        "dr_inc_donor_per_sponsor_dollar": 0.1233,
+        "dr_inc_per_sponsor_ci95": [
+          -2.2499,
+          0.6896
+        ],
+        "dr_incremental_donor_ci95": [
+          -271.26,
+          397.12
+        ],
+        "dr_incremental_donor_usd_per_1k": 40.17,
+        "dr_sponsor_usd_ci95": [
+          95.01,
+          654.29
+        ],
+        "dr_sponsor_usd_per_1k": 325.78,
+        "dr_total_beneficiary_usd_per_1k": 1175.99,
+        "expected_unused_sponsor_budget_per_1k": 521.42,
+        "ipw_donor_usd_per_1k": 863.58,
+        "ipw_incremental_donor_usd_per_1k": 51.66,
+        "ipw_sponsor_usd_per_1k": 339.17,
+        "n": 10017
+      }
+    },
+    "learned_uplift_cap_50pct_b0": {
+      "dev_oof": {
+        "action_distribution_pct": {
+          "0": 56.46,
+          "1": 28.98,
+          "2": 8.66,
+          "3": 5.9
+        },
+        "budget_utilization_pct": 29.07,
+        "downside_prob_inc_lt_zero": 0.544,
+        "dr_donor_usd_per_1k": 808.67,
+        "dr_inc_donor_per_sponsor_dollar": -0.0146,
+        "dr_inc_per_sponsor_ci95": [
+          -0.7093,
+          0.3688
+        ],
+        "dr_incremental_donor_ci95": [
+          -134.71,
+          132.48
+        ],
+        "dr_incremental_donor_usd_per_1k": -4.04,
+        "dr_sponsor_usd_ci95": [
+          167.94,
+          411.72
+        ],
+        "dr_sponsor_usd_per_1k": 276.99,
+        "dr_total_beneficiary_usd_per_1k": 1085.65,
+        "expected_unused_sponsor_budget_per_1k": 675.91,
+        "ipw_donor_usd_per_1k": 815.48,
+        "ipw_incremental_donor_usd_per_1k": 2.32,
+        "ipw_sponsor_usd_per_1k": 277.08,
+        "n": 40066
+      },
+      "holdout": {
+        "action_distribution_pct": {
+          "0": 57.11,
+          "1": 27.64,
+          "2": 9.24,
+          "3": 6.0
+        },
+        "budget_utilization_pct": 32.05,
+        "downside_prob_inc_lt_zero": 0.305,
+        "dr_donor_usd_per_1k": 884.28,
+        "dr_inc_donor_per_sponsor_dollar": 0.2734,
+        "dr_inc_per_sponsor_ci95": [
+          -1.278,
+          0.7085
+        ],
+        "dr_incremental_donor_ci95": [
+          -146.65,
+          368.22
+        ],
+        "dr_incremental_donor_usd_per_1k": 74.24,
+        "dr_sponsor_usd_ci95": [
+          84.09,
+          559.99
+        ],
+        "dr_sponsor_usd_per_1k": 271.54,
+        "dr_total_beneficiary_usd_per_1k": 1155.83,
+        "expected_unused_sponsor_budget_per_1k": 575.65,
+        "ipw_donor_usd_per_1k": 877.81,
+        "ipw_incremental_donor_usd_per_1k": 65.89,
+        "ipw_sponsor_usd_per_1k": 253.82,
+        "n": 10017
+      }
+    },
+    "learned_uplift_cap_75pct_b0": {
+      "dev_oof": {
+        "action_distribution_pct": {
+          "0": 46.72,
+          "1": 34.57,
+          "2": 12.49,
+          "3": 6.22
+        },
+        "budget_utilization_pct": 46.6,
+        "downside_prob_inc_lt_zero": 0.23,
+        "dr_donor_usd_per_1k": 872.51,
+        "dr_inc_donor_per_sponsor_dollar": 0.1347,
+        "dr_inc_per_sponsor_ci95": [
+          -0.2424,
+          0.3888
+        ],
+        "dr_incremental_donor_ci95": [
+          -84.27,
+          218.59
+        ],
+        "dr_incremental_donor_usd_per_1k": 59.8,
+        "dr_sponsor_usd_ci95": [
+          307.61,
+          594.42
+        ],
+        "dr_sponsor_usd_per_1k": 444.06,
+        "dr_total_beneficiary_usd_per_1k": 1316.57,
+        "expected_unused_sponsor_budget_per_1k": 508.84,
+        "ipw_donor_usd_per_1k": 878.41,
+        "ipw_incremental_donor_usd_per_1k": 65.25,
+        "ipw_sponsor_usd_per_1k": 443.87,
+        "n": 40066
+      },
+      "holdout": {
+        "action_distribution_pct": {
+          "0": 46.02,
+          "1": 34.98,
+          "2": 12.59,
+          "3": 6.41
+        },
+        "budget_utilization_pct": 46.33,
+        "downside_prob_inc_lt_zero": 0.245,
+        "dr_donor_usd_per_1k": 913.82,
+        "dr_inc_donor_per_sponsor_dollar": 0.2644,
+        "dr_inc_per_sponsor_ci95": [
+          -0.8133,
+          0.6612
+        ],
+        "dr_incremental_donor_ci95": [
+          -158.51,
+          409.61
+        ],
+        "dr_incremental_donor_usd_per_1k": 103.78,
+        "dr_sponsor_usd_ci95": [
+          160.8,
+          683.91
+        ],
+        "dr_sponsor_usd_per_1k": 392.48,
+        "dr_total_beneficiary_usd_per_1k": 1306.3,
+        "expected_unused_sponsor_budget_per_1k": 454.71,
+        "ipw_donor_usd_per_1k": 903.11,
+        "ipw_incremental_donor_usd_per_1k": 91.19,
+        "ipw_sponsor_usd_per_1k": 376.46,
+        "n": 10017
+      }
+    },
+    "learned_uplift_uncapped_abstention": {
+      "dev_oof": {
+        "action_distribution_pct": {
+          "0": 5.29,
+          "1": 46.75,
+          "2": 33.06,
+          "3": 14.91
+        },
+        "budget_utilization_pct": 148.56,
+        "downside_prob_inc_lt_zero": 0.188,
+        "dr_donor_usd_per_1k": 917.99,
+        "dr_inc_donor_per_sponsor_dollar": 0.0744,
+        "dr_inc_per_sponsor_ci95": [
+          -0.0952,
+          0.209
+        ],
+        "dr_incremental_donor_ci95": [
+          -121.34,
+          326.43
+        ],
+        "dr_incremental_donor_usd_per_1k": 105.28,
+        "dr_sponsor_usd_ci95": [
+          1169.45,
+          1677.69
+        ],
+        "dr_sponsor_usd_per_1k": 1415.63,
+        "dr_total_beneficiary_usd_per_1k": 2333.62,
+        "expected_unused_sponsor_budget_per_1k": 0.0,
+        "ipw_donor_usd_per_1k": 926.06,
+        "ipw_incremental_donor_usd_per_1k": 112.9,
+        "ipw_sponsor_usd_per_1k": 1415.68,
+        "n": 40066
+      },
+      "holdout": {
+        "action_distribution_pct": {
+          "0": 1.71,
+          "1": 47.65,
+          "2": 36.88,
+          "3": 13.77
+        },
+        "budget_utilization_pct": 165.13,
+        "downside_prob_inc_lt_zero": 0.403,
+        "dr_donor_usd_per_1k": 871.71,
+        "dr_inc_donor_per_sponsor_dollar": 0.0441,
+        "dr_inc_per_sponsor_ci95": [
+          -0.3683,
+          0.3078
+        ],
+        "dr_incremental_donor_ci95": [
+          -372.18,
+          544.34
+        ],
+        "dr_incremental_donor_usd_per_1k": 61.67,
+        "dr_sponsor_usd_ci95": [
+          911.79,
+          2014.98
+        ],
+        "dr_sponsor_usd_per_1k": 1398.94,
+        "dr_total_beneficiary_usd_per_1k": 2270.66,
+        "expected_unused_sponsor_budget_per_1k": 0.0,
+        "ipw_donor_usd_per_1k": 824.8,
+        "ipw_incremental_donor_usd_per_1k": 12.88,
+        "ipw_sponsor_usd_per_1k": 1352.65,
+        "n": 10017
+      }
+    },
+    "no_match": {
+      "dev_oof": {
+        "action_distribution_pct": {
+          "0": 100.0,
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0
+        },
+        "budget_utilization_pct": 0.0,
+        "downside_prob_inc_lt_zero": 0.0,
+        "dr_donor_usd_per_1k": 812.71,
+        "dr_inc_donor_per_sponsor_dollar": null,
+        "dr_inc_per_sponsor_ci95": null,
+        "dr_incremental_donor_ci95": [
+          0.0,
+          0.0
+        ],
+        "dr_incremental_donor_usd_per_1k": 0.0,
+        "dr_sponsor_usd_ci95": [
+          0.0,
+          0.0
+        ],
+        "dr_sponsor_usd_per_1k": 0.0,
+        "dr_total_beneficiary_usd_per_1k": 812.71,
+        "expected_unused_sponsor_budget_per_1k": 952.89,
+        "ipw_donor_usd_per_1k": 813.16,
+        "ipw_incremental_donor_usd_per_1k": 0.0,
+        "ipw_sponsor_usd_per_1k": 0.0,
+        "n": 40066
+      },
+      "holdout": {
+        "action_distribution_pct": {
+          "0": 100.0,
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0
+        },
+        "budget_utilization_pct": 0.0,
+        "downside_prob_inc_lt_zero": 0.0,
+        "dr_donor_usd_per_1k": 810.05,
+        "dr_inc_donor_per_sponsor_dollar": null,
+        "dr_inc_per_sponsor_ci95": null,
+        "dr_incremental_donor_ci95": [
+          0.0,
+          0.0
+        ],
+        "dr_incremental_donor_usd_per_1k": 0.0,
+        "dr_sponsor_usd_ci95": [
+          0.0,
+          0.0
+        ],
+        "dr_sponsor_usd_per_1k": 0.0,
+        "dr_total_beneficiary_usd_per_1k": 810.05,
+        "expected_unused_sponsor_budget_per_1k": 847.19,
+        "ipw_donor_usd_per_1k": 811.92,
+        "ipw_incremental_donor_usd_per_1k": 0.0,
+        "ipw_sponsor_usd_per_1k": 0.0,
+        "n": 10017
+      }
+    },
+    "random_1to1_matched_rate": {
+      "dev_oof": {
+        "action_distribution_pct": {
+          "0": 56.86,
+          "1": 43.14,
+          "2": 0.0,
+          "3": 0.0
+        },
+        "budget_utilization_pct": 42.29,
+        "downside_prob_inc_lt_zero": 0.499,
+        "dr_donor_usd_per_1k": 812.43,
+        "dr_inc_donor_per_sponsor_dollar": -0.0007,
+        "dr_inc_per_sponsor_ci95": [
+          -0.5065,
+          0.3088
+        ],
+        "dr_incremental_donor_ci95": [
+          -157.95,
+          153.8
+        ],
+        "dr_incremental_donor_usd_per_1k": -0.29,
+        "dr_sponsor_usd_ci95": [
+          281.71,
+          520.52
+        ],
+        "dr_sponsor_usd_per_1k": 402.97,
+        "dr_total_beneficiary_usd_per_1k": 1215.4,
+        "expected_unused_sponsor_budget_per_1k": 549.92,
+        "ipw_donor_usd_per_1k": 801.85,
+        "ipw_incremental_donor_usd_per_1k": -11.31,
+        "ipw_sponsor_usd_per_1k": 399.17,
+        "n": 40066
+      },
+      "holdout": {
+        "action_distribution_pct": {
+          "0": 55.54,
+          "1": 44.46,
+          "2": 0.0,
+          "3": 0.0
+        },
+        "budget_utilization_pct": 43.37,
+        "downside_prob_inc_lt_zero": 0.617,
+        "dr_donor_usd_per_1k": 764.68,
+        "dr_inc_donor_per_sponsor_dollar": -0.1235,
+        "dr_inc_per_sponsor_ci95": [
+          -2.2976,
+          0.5002
+        ],
+        "dr_incremental_donor_ci95": [
+          -359.95,
+          334.99
+        ],
+        "dr_incremental_donor_usd_per_1k": -45.37,
+        "dr_sponsor_usd_ci95": [
+          130.26,
+          687.7
+        ],
+        "dr_sponsor_usd_per_1k": 367.4,
+        "dr_total_beneficiary_usd_per_1k": 1132.08,
+        "expected_unused_sponsor_budget_per_1k": 479.79,
+        "ipw_donor_usd_per_1k": 789.76,
+        "ipw_incremental_donor_usd_per_1k": -22.16,
+        "ipw_sponsor_usd_per_1k": 376.46,
+        "n": 10017
+      }
+    },
+    "random_uniform_4arm": {
+      "dev_oof": {
+        "action_distribution_pct": {
+          "0": 24.94,
+          "1": 24.72,
+          "2": 25.02,
+          "3": 25.33
+        },
+        "budget_utilization_pct": 170.71,
+        "downside_prob_inc_lt_zero": 0.075,
+        "dr_donor_usd_per_1k": 969.38,
+        "dr_inc_donor_per_sponsor_dollar": 0.0963,
+        "dr_inc_per_sponsor_ci95": [
+          -0.0307,
+          0.2016
+        ],
+        "dr_incremental_donor_ci95": [
+          -43.3,
+          372.42
+        ],
+        "dr_incremental_donor_usd_per_1k": 156.66,
+        "dr_sponsor_usd_ci95": [
+          1318.42,
+          1997.25
+        ],
+        "dr_sponsor_usd_per_1k": 1626.71,
+        "dr_total_beneficiary_usd_per_1k": 2596.08,
+        "expected_unused_sponsor_budget_per_1k": 0.0,
+        "ipw_donor_usd_per_1k": 978.15,
+        "ipw_incremental_donor_usd_per_1k": 164.99,
+        "ipw_sponsor_usd_per_1k": 1642.6,
+        "n": 40066
+      },
+      "holdout": {
+        "action_distribution_pct": {
+          "0": 25.47,
+          "1": 24.58,
+          "2": 25.23,
+          "3": 24.73
+        },
+        "budget_utilization_pct": 195.73,
+        "downside_prob_inc_lt_zero": 0.175,
+        "dr_donor_usd_per_1k": 1028.48,
+        "dr_inc_donor_per_sponsor_dollar": 0.1317,
+        "dr_inc_per_sponsor_ci95": [
+          -0.1603,
+          0.3193
+        ],
+        "dr_incremental_donor_ci95": [
+          -201.41,
+          638.9
+        ],
+        "dr_incremental_donor_usd_per_1k": 218.43,
+        "dr_sponsor_usd_ci95": [
+          1114.18,
+          2315.33
+        ],
+        "dr_sponsor_usd_per_1k": 1658.17,
+        "dr_total_beneficiary_usd_per_1k": 2686.65,
+        "expected_unused_sponsor_budget_per_1k": 0.0,
+        "ipw_donor_usd_per_1k": 1012.58,
+        "ipw_incremental_donor_usd_per_1k": 200.66,
+        "ipw_sponsor_usd_per_1k": 1637.47,
+        "n": 10017
+      }
+    }
+  },
+  "randomization_audit": {
+    "dev_n": 40066,
+    "empirical_propensities": {
+      "0": 0.33319,
+      "1": 0.22229,
+      "2": 0.22231,
+      "3": 0.22221
+    },
+    "holdout_80pct_power_mde_amount_usd": 0.627,
+    "holdout_80pct_power_mde_response_pp": 1.015,
+    "holdout_n": 10017,
+    "n_total": 50083,
+    "theoretical_propensities": {
+      "0": 0.33333,
+      "1": 0.22222,
+      "2": 0.22222,
+      "3": 0.22222
+    }
+  },
+  "selected_interpretable_rule": "dormant_eq_1",
+  "splits_sha256": "491a1a054149d3e1056daa631fbe9127d53a196f25c8a69c0a933220656fe14b"
+}

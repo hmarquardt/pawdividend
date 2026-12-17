@@ -1,0 +1,87 @@
+{
+  "cross_dataset_evaluation_methodology": {
+    "protocol_steps": [
+      "Train Pawpularity vision predictor strictly on Pawpularity near-duplicate-grouped CV.",
+      "Audit domain shift (resolution, aspect ratio, species mix, covariate distribution) between Pawpularity train and Adoption images.",
+      "Score Adoption images locally out-of-sample to produce derived feature p_hat(x) with predictive uncertainty.",
+      "Evaluate whether p_hat(x) adds incremental out-of-fold predictive value for AdoptionSpeed beyond tabular covariates under RescuerID-grouped CV.",
+      "Control for confounders (Species, Age, Breed, PhotoAmt) before interpreting any association between p_hat(x) and AdoptionSpeed as visual attention disparity."
+    ],
+    "summary": "No direct record join is assumed. Predicted Pawpularity p_hat(x) computed on Adoption photos is strictly a derived synthetic feature / model prediction, NOT observed engagement."
+  },
+  "domain_shift_adoption_primary_vs_pawpularity_train": {
+    "aspect_ratio": {
+      "adoption_primary_mean": 1.0383,
+      "adoption_primary_median": 1.0,
+      "ks_p_value": 1.1174942016446534e-198,
+      "ks_statistic": 0.1956,
+      "pawpularity_mean": 0.9099,
+      "pawpularity_median": 0.75,
+      "standardized_mean_diff": 0.3639
+    },
+    "file_size_bytes": {
+      "adoption_primary_mean": 28164.8658,
+      "adoption_primary_median": 23597.5,
+      "ks_p_value": 0.0,
+      "ks_statistic": 0.7889,
+      "pawpularity_mean": 104916.2682,
+      "pawpularity_median": 91772.5,
+      "standardized_mean_diff": -1.7768
+    },
+    "height": {
+      "adoption_primary_mean": 397.5468,
+      "adoption_primary_median": 400.0,
+      "ks_p_value": 0.0,
+      "ks_statistic": 0.9268,
+      "pawpularity_mean": 904.2843,
+      "pawpularity_median": 960.0,
+      "standardized_mean_diff": -3.9016
+    },
+    "width": {
+      "adoption_primary_mean": 394.3834,
+      "adoption_primary_median": 399.0,
+      "ks_p_value": 0.0,
+      "ks_statistic": 0.7845,
+      "pawpularity_mean": 804.4263,
+      "pawpularity_median": 720.0,
+      "standardized_mean_diff": -1.9462
+    }
+  },
+  "evidence_type": "observed",
+  "generated_utc": "2026-12-17T13:08:37.754679+00:00",
+  "identifier_comparison": {
+    "adoption_petid_format": {
+      "all_alnum": true,
+      "all_hex32": false,
+      "all_hex9": true,
+      "count": 18965,
+      "max_len": 9,
+      "min_len": 9,
+      "regex_pattern_summary": "9-char lowercase hex"
+    },
+    "exact_id_overlap_count": 0,
+    "pawpularity_id_format": {
+      "all_alnum": true,
+      "all_hex32": true,
+      "all_hex9": false,
+      "count": 9920,
+      "max_len": 32,
+      "min_len": 32,
+      "regex_pattern_summary": "32-char lowercase hex"
+    }
+  },
+  "image_overlap_comparison": {
+    "adoption_images_with_exact_sha256_match": 97,
+    "adoption_total_images_checked": 72776,
+    "dhash_eq_0_pawpularity_matched_images": 1608,
+    "dhash_le_4_adoption_matched_images": 2190,
+    "dhash_le_4_adoption_primary_matched_images": 2099,
+    "dhash_le_4_pawpularity_matched_images": 2101,
+    "dhash_le_6_pawpularity_matched_images": 2115,
+    "exact_sha256_unique_hash_overlap": 96,
+    "lsh_pair_count_le_6": 2247,
+    "pawpularity_images_with_exact_sha256_match": 96,
+    "pawpularity_total_images_checked": 9920
+  },
+  "legitimate_record_linkage_exists": true
+}

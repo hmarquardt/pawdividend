@@ -1,0 +1,80 @@
+{
+  "id": "pawdividend",
+  "name": "PawDividend",
+  "parent_brand": "Elastic Banana",
+  "category": "open_source_web_application",
+  "lifecycle_status": "preview",
+  "classification": "Proposed destination \u2014 not yet registered, not deployed",
+  "visibility": "public",
+  "canonical_url": "https://pawdividend.elasticbanana.com/",
+  "alternate_urls": [],
+  "repository": {
+    "full_name": "hmarquardt/pawdividend",
+    "default_branch": "main",
+    "visibility": "to_be_confirmed"
+  },
+  "content_source_paths": [
+    "src/pawdividend/static/index.html",
+    "doc/",
+    "reports/"
+  ],
+  "purpose": "Open-source, simulation-only sponsor-matched pet care fundraising sandbox with an auditable restricted-fund ledger and an advisory Austin research comparator.",
+  "routing_guidance": "Reusable hackathon deliverable; not a commercial service. Do not route donation solicitation, editorial essays (belongs on The Peel) or authenticated research streams here.",
+  "authoring_workflow": "Local Phase 2C implementation; commit to main after owner-confirmed rights; build dist with scripts/30_build_release_artifact.py; validate with tools/web_standard_check.py check-build --browser; gated deployment after owner approval.",
+  "validation_commands": [
+    "uv run pytest -q",
+    "uv run python scripts/30_build_release_artifact.py",
+    "uv run python scripts/31_verify_release_candidate.py",
+    "python tools/web_standard_check.py check-build --dist dist --origin https://pawdividend.elasticbanana.com --no-require-analytics --browser"
+  ],
+  "publishing_mechanism": "Gated CI from hmarquardt/pawdividend main (validate job + manual workflow_dispatch deploy_production=true); no deploy target configured yet",
+  "deployment_workflow": {
+    "platform": "to_be_decided",
+    "workflow_path": ".github/workflows/ci.yml",
+    "gate": "PAWDIVIDEND_DEPLOY_ENABLED=false; manual dispatch with deploy_production=true on main after validate",
+    "target": "pawdividend"
+  },
+  "approval_requirements": "Owner release approval packet signed; contributor rights confirmed; authoritative competition rules read; physical-device checklist recorded",
+  "analytics": {
+    "provider": "cflab",
+    "site_id": null,
+    "site_slug": null,
+    "status": "not_registered"
+  },
+  "endpoints": {
+    "feeds": [],
+    "sitemaps": [
+      "https://pawdividend.elasticbanana.com/sitemap.xml"
+    ],
+    "version": "https://pawdividend.elasticbanana.com/version.json",
+    "health": "https://pawdividend.elasticbanana.com/api/health",
+    "manifests": []
+  },
+  "social_distribution_targets": [],
+  "documentation_refs": [
+    {
+      "title": "PawDividend README",
+      "url": "https://github.com/hmarquardt/pawdividend/blob/main/README.md",
+      "repo_path": "README.md"
+    },
+    {
+      "title": "Deployment runbook",
+      "url": "https://github.com/hmarquardt/pawdividend/blob/main/doc/deployment.md",
+      "repo_path": "doc/deployment.md"
+    }
+  ],
+  "evidence": {
+    "status": "unverified",
+    "sources": [
+      "local_repo"
+    ],
+    "notes": "Proposed entry only. Not applied to the canonical publishing-registry.json. No DNS, Cloudflare or CFLab Site change was made."
+  },
+  "tags": [
+    "open-source",
+    "fundraising",
+    "simulation-only",
+    "hackathon",
+    "elastic-banana"
+  ]
+}
