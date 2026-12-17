@@ -42,4 +42,4 @@ Re-evaluate Option B only if (a) judging traffic must exceed one process, or (b)
 
 ## Runtime artifact allowlist and CI gate
 
-See `doc/release-allowlist.md`, `artifacts/public/phase2c_runtime_release_manifest.json` (49 runtime files, hash-pinned; static preview `dist/` 32 files) and `.github/workflows/ci.yml` (validate on every push/PR; disabled deploy job requiring `workflow_dispatch` + `deploy_production=true` + `PAWDIVIDEND_DEPLOY_ENABLED=true`). No deploy target, token, DNS record or Cloudflare resource exists.
+See `doc/release-allowlist.md`, `artifacts/public/phase2c_runtime_release_manifest.json` (51 runtime files since Phase 2E, hash-pinned; static preview `dist/` 32 files) and `.github/workflows/ci.yml` (validate on every push/PR; disabled deploy job requiring `workflow_dispatch` + `deploy_production=true` + `PAWDIVIDEND_DEPLOY_ENABLED=true`). No deploy target, token, DNS record or Cloudflare resource exists.

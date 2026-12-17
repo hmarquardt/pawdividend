@@ -1,10 +1,10 @@
 # PawDividend release allowlist and artifact policy
 
-**Phase 2C.** This document defines exactly what may enter the runtime deployment tree and what may never enter it. The machine-readable form is `artifacts/public/phase2c_runtime_release_manifest.json`, produced by `scripts/30_build_release_artifact.py` and verified by `scripts/31_verify_release_candidate.py`.
+**Phase 2C, updated Phase 2E.** This document defines exactly what may enter the runtime deployment tree and what may never enter it. The machine-readable form is `artifacts/public/phase2c_runtime_release_manifest.json`, produced by `scripts/30_build_release_artifact.py` and verified by `scripts/31_verify_release_candidate.py`.
 
 ## Runtime allowlist (server + static surface)
 
-- `src/pawdividend/*.py` — server modules reachable from the launcher (`app`, `sandbox`, `ledger`, `reconciliation`, `receipts`, `charity_admin`, `eligibility`, `privacy`, `intelligence`, `advisory`, `sustainability`, `payment_adapter`, `allocation_research`, `db`, `config`, `demo_data`, `__init__`).
+- `src/pawdividend/*.py` — server modules reachable from the launcher (`app`, `sandbox`, `ledger`, `reconciliation`, `receipts`, `charity_admin`, `eligibility`, `privacy`, `intelligence`, `advisory`, `sustainability`, `payment_adapter`, `allocation_research`, `db`, `config`, `demo_data`, `storage`, `portability`, `__init__`).
 - `src/aifurgood/{__init__,config,governance}.py` — shared helpers imported by the server.
 - `src/pawdividend/static/{index.html,app.js,analytics.js,styles.css,sw.js,manifest.json,social-card.png,icon-192.png,icon-512.png}` and the 16 procedurally generated `demo_images/pet_*.png` fixtures.
 - `src/pawdividend/models/austin_advisory_adoption_30d.json` — the exported public-domain advisory comparator.
@@ -13,11 +13,15 @@
 
 ## Deployment support files (added Phase 2D)
 
-The container build uses three repository files that are **not** part of the 49-file runtime manifest and contain no secrets:
+The container build uses three repository files that are **not** part of the 51-file runtime manifest and contain no secrets:
 
 - `Dockerfile` — `python:3.12-slim`, installs `requirements-serving.txt`, copies only `src/aifurgood`, `src/pawdividend` and `scripts/run_pawdividend_app.py`, runs as non-root `uid 10001`.
 - `.dockerignore` — excludes `.git`, `.venv`, `data`, `artifacts/`, `dist`, `notebooks`, `reports`, `tests`, `skills` and databases from the build context.
 - `fly.toml` — single machine, `force_https`, health check on `/api/health`, no volume. See `doc/hosting-recommendation.md`. Nothing has been deployed.
+
+## Cloudflare spike files (added Phase 2E, not deployed)
+
+`deploy/cloudflare/{worker.py,wrangler.jsonc,pyproject.toml,seed_data.py,README.md}` are the Cloudflare Python Worker spike skeleton. They are **not** part of the runtime manifest, contain no account id or token, and have never been executed on Cloudflare. `deploy/cloudflare/seed_data.py` is a generated copy of the synthetic demo seed (no restricted data). See `doc/cloudflare-compatibility-spike.md`.
 
 ## Never in the deployment tree
 

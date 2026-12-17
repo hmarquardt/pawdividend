@@ -10,7 +10,7 @@ Tick each box only if the statement is true. If any answer is "no" or "not sure"
 | # | Confirm that… | Why it matters | Decision |
 |---|---|---|---|
 | 1 | **Hank Marquardt** is the copyright holder to be named in `LICENSE` (MIT) and `LICENSE-DOCS` (CC BY 4.0), with **Elastic Banana** as publishing identity | Ownership is a legal fact only you can state | ☐ yes ☐ no |
-| 2 | You hold, or have been assigned, the rights to every file in `doc/release-allowlist.md` (49 runtime files, docs, tests, scripts, generated portraits) | You are granting MIT/CC BY to the public | ☐ yes ☐ no |
+| 2 | You hold, or have been assigned, the rights to every file in `doc/release-allowlist.md` (51 runtime files, docs, tests, scripts, generated portraits) | You are granting MIT/CC BY to the public | ☐ yes ☐ no |
 | 3 | No external collaborator, employer or contractor holds rights in the allowlisted files; note any jurisdiction-specific rule about AI-assisted work you want recorded | Unknown to the repository | ☐ yes ☐ no |
 | 4 | The split **MIT for code + CC BY 4.0 for documentation**, with the competition-data and restricted-weight exclusions in `LICENSE`, `LICENSE-DOCS` and `THIRD_PARTY_NOTICES.md`, is approved as written | Licence choice belongs to you | ☐ yes ☐ no |
 | 5 | You hold no PetFinder.my competition derivative weights or embeddings that would need separate permission before release; the repository excludes them all | Competition contract knowledge is yours | ☐ yes ☐ no |

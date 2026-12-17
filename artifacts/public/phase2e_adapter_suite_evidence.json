@@ -6,13 +6,14 @@
  "emulator": "pawdividend.storage.DurableObjectSqlEmulator",
  "regression_suite": {
   "command": "PAWDIVIDEND_STORAGE_BACKEND=cloudflare_do_emulator python -m pytest -q",
-  "passed": 108,
+  "passed": 110,
   "failed": 0,
   "also_default_sqlite_backend": {
    "command": "python -m pytest -q",
-   "passed": 108,
+   "passed": 110,
    "failed": 0
-  }
+  },
+  "phase2e_test_file": "tests/test_phase2e_storage_port.py (9 tests)"
  },
  "adversarial_harness": {
   "checks_passed": 63,
