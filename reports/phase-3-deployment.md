@@ -79,3 +79,38 @@ The export API returns the object's **durable (cold) storage** state. Immediatel
 
 - Final Worker version `21343d43-fa24-416f-a8df-4cb103556398` (commit `2fb78dc`); re-ran the live validation against it: **25/25 passed**; `/version.json` reports commit `2fb78dc`, `/api/health` reports `live_fundraising_enabled: false`, cookie is `Secure; HttpOnly; SameSite=Lax`, HSTS and X-Frame-Options present.
 - GitHub `hmarquardt/pawdividend` is **private** and contains the full history through this commit.
+
+## 6. Hands-on product review guide (≈5 minutes)
+
+Open **https://pawdividend.elasticbanana.com/** in a fresh browser profile (first workspace creation takes ~4 s while the Durable Object boots; later actions are fast).
+
+1. **Donor** — landing: banner states simulation-only; campaign strip shows active pools first. Pick *Kopi* (hind-limb fracture, RM 650 remaining) → checkout scrolls in → amount `25.00` → **Submit Sandbox Contribution** → receipt shows *Personal Gift RM 25.00* and *Sponsor Matched Separately RM 25.00*, watermark *SIMULATED PROTOTYPE ACKNOWLEDGMENT*, not valid for tax filing.
+2. **Sponsor** — *Sponsor Builder* tab: **Preview Direct Grant vs Match** (see the EXP-008 disclaimer), then **Activate Simulated Campaign**.
+3. **Shelter / rescuer** — top-right **Active Role → Rescuer**, *Rescuer Intake* tab: create a fictional profile (e.g. `Harimau`) → the panel shows the documented-care rules signal and the advisory comparator line *"Research comparison only: it never sets eligibility, priority or funding."* → submit a funding need (pending review).
+4. **Charity operator** — role → *Charity Operator*: note the unverified organisation's approve button is disabled (*"Blocked: verify organisation first"*); approve your new need; **Reconciliation PASS**; optionally **Close matching early** with a reason and watch reversion grants, then reload *Reconciliation* again; **Export Ledger CSV**.
+5. **Isolation check** — open the site in a private window: it gets a separate workspace (your new campaign/need is not there).
+6. **Mobile** — open on the Pixel 9a; donor checkout, sponsor form and tabs should stack without horizontal scroll (`doc/physical-device-acceptance-checklist.md` is the fuller manual list).
+
+What you should *not* be able to do: any real payment, live outcome, official tax receipt, or enabling tax receipts (400/422 by design).
+
+## 7. Evidence index
+
+| Evidence | File |
+|---|---|
+| Deployment record (this file) | `reports/phase-3-deployment.md` |
+| Live validation 25/25 | `artifacts/public/phase3_live_validation.json` |
+| Cloud export → standalone restore 17/17 | `artifacts/public/phase3_cloud_export_restore.json` |
+| Local workerd validation 30/30 | `artifacts/public/phase2f_workers_runtime_validation.json` |
+| Export/restore procedure + measured freshness | `doc/data-portability.md` |
+| Cloudflare spike evaluation + Phase 3 results | `doc/cloudflare-compatibility-spike.md` |
+| Deploy/teardown/verification runbook | `doc/cloudflare-release-runbook.md` |
+| Worker project | `deploy/cloudflare/` |
+| Live validation script | `scripts/40_workers_runtime_validation.py` |
+| Cloud export/restore script | `scripts/42_cloud_export_restore.py` |
+| Provenance confirmation | `doc/contributor-provenance.md` |
+
+## 8. Closing status
+
+**Done and verified:** private GitHub push of the full history; provenance recorded; Cloudflare Worker deployed on the existing account and custom domain; live validation 25/25 on the final version; real Durable Object export restored into standalone SQLite 17/17; headers/cookies/version/health checks; 117 repository tests passing; private repository in sync (`0332afb`).
+
+**Awaiting you:** hands-on product review of the live URL; scoped Cloudflare API token + `PAWDIVIDEND_DEPLOY_ENABLED` for the gated CI job (B5); decision on making the repository public; dashboard confirmation of Workers plan and per-isolate metrics; the Phase 2D competition items (five official Kaggle pages, rules conflicts R1/R16, Pixel 9a checklist, notebook/video/write-up) — no submission without explicit approval.

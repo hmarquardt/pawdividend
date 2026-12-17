@@ -56,7 +56,7 @@ Runtime-only (no research stack): `pip install -r requirements-serving.txt`.
 - [Audit remediation register](doc/audit-remediation-register.md) · [Remaining blockers](reports/phase-2br-remaining-blockers.md)
 - [Competition verification](research/phase-2c-competition-verification.md) · [Compliance checklist](research/competition-compliance-checklist.md)
 - [Adoption toolkit](doc/adoption-toolkit/README.md) — practical guidance for organizations deploying PawDividend, starting with the [deployment quickstart](doc/adoption-toolkit/00-deployment-quickstart.md)
-- **Live demonstration:** https://pawdividend.elasticbanana.com/ · [Phase 3 deployment record](reports/phase-3-deployment.md)
+- **Live demonstration:** https://pawdividend.elasticbanana.com/ · [Phase 3 deployment record](reports/phase-3-deployment.md) · [Review guide](reports/phase-3-deployment.md#6-hands-on-product-review-guide-5-minutes)
 - [Phase 2F findings](reports/phase-2f-findings.md) · [Owner checklist](reports/phase-2f-owner-checklist.md) · [Cloudflare release runbook](doc/cloudflare-release-runbook.md)
 - [Phase 2E findings](reports/phase-2e-findings.md) · [Cloudflare compatibility spike](doc/cloudflare-compatibility-spike.md) · [Data portability](doc/data-portability.md)
 - [Phase 2D findings](reports/phase-2d-findings.md) · [Phase 2D decision brief](reports/phase-2d-decision-brief.md) · [Owner checklist](reports/phase-2d-owner-checklist.md) · [Hosting recommendation](doc/hosting-recommendation.md) · [Provenance checklist](doc/provenance-confirmation-checklist.md) · [Write-up draft](reports/phase-2d-writeup-draft.md)
