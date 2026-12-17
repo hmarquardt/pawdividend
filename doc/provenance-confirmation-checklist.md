@@ -3,7 +3,7 @@
 **Proposed copyright holder:** Hank Marquardt  
 **Publishing identity:** Elastic Banana  
 **Repository:** `hmarquardt/pawdividend` — **private** for the first push  
-**Status:** all seven items are **open**. Nothing may be published until every box is ticked and the dated entry is added to `doc/contributor-provenance.md`.
+**Status (2026-12-17): CONFIRMED.** All seven items were confirmed in the owner's Phase 3 written authorization (see the dated entry in `doc/contributor-provenance.md`). The tick boxes below remain for reference; the exclusions section is unchanged.
 
 Tick each box only if the statement is true. If any answer is "no" or "not sure", stop and record why in the notes column.
 

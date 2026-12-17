@@ -1,14 +1,14 @@
 {
  "schema": "pawdividend.private_push_manifest.v1",
- "generated_utc": "2026-12-17T18:23:41.856085+00:00",
+ "generated_utc": "2026-12-17T18:38:38.915527+00:00",
  "repository": "hmarquardt/pawdividend (private)",
  "branch": "main",
  "tag": "phase-2c-local-baseline",
  "remotes_configured": [],
- "push_authorized": false,
- "authorization_note": "NOT AUTHORIZED. Requires doc/provenance-confirmation-checklist.md items 1-7.",
+ "push_authorized": true,
+ "authorization_note": "Owner approved the seven provenance confirmations.",
  "file_count": 334,
- "total_bytes": 9217338,
+ "total_bytes": 9218407,
  "files": [
   {
    "path": ".dockerignore",
@@ -362,8 +362,8 @@
   },
   {
    "path": "artifacts/public/phase2c_git_history_audit.json",
-   "sha256": "72bc796c3e0d2ada8effec07f5fd3cd9da8706fef760ab01fc2cc5ccd3ac2c43",
-   "bytes": 1597
+   "sha256": "06d5374ff8421bf89c14b135f4df99e91a5aebce267ab989d9fa1b1c7d62deed",
+   "bytes": 1808
   },
   {
    "path": "artifacts/public/phase2c_runtime_release_manifest.json",
@@ -642,8 +642,8 @@
   },
   {
    "path": "doc/contributor-provenance.md",
-   "sha256": "447e04e899836315cb3d0173c26822e3ffdb6c55613a6aa6bde49e4520092731",
-   "bytes": 3845
+   "sha256": "a7c0cc6f6b7b90dfd4b503a5d1ce80810ffe94f258b8b324b50add4ef5a6f572",
+   "bytes": 4611
   },
   {
    "path": "doc/currency-accounting.md",
@@ -712,8 +712,8 @@
   },
   {
    "path": "doc/provenance-confirmation-checklist.md",
-   "sha256": "8fc98dc5ac176e0c1b44ceb29fa22fe6799b858d5abdbb9a111dd1f1d6cab47f",
-   "bytes": 2938
+   "sha256": "38fab13815df895d8bd4f322cd2a538f406a60a867fb0552afebd60fd87646e1",
+   "bytes": 3030
   },
   {
    "path": "doc/receipt-and-reporting-specification.md",

@@ -36,3 +36,7 @@ When the owner confirms items 1–7, append a dated entry below (no secrets):
 ```
 YYYY-MM-DD — Owner confirmed: copyright holder <name>; rights over allowlist files; licence split MIT/CC BY 4.0 approved; competition exclusions acknowledged. Signed: <initials>.
 ```
+
+## Recorded confirmation
+
+2026-12-17 — Owner confirmed via the Phase 3 written authorization brief: copyright holder **Hank Marquardt**; publishing identity **Elastic Banana**; rights over the allowlist files confirmed; licence split **MIT (code) / CC BY 4.0 (documentation)** approved with the stated exclusions; PawDividend name, Elastic Banana brand and `pawdividend.elasticbanana.com` approved; research notebooks and `artifacts/public/` aggregates approved for publication. Recorded by the implementation agent from that message; no separate handwritten signature was captured. The authorisation was explicitly **not** blanket permission to redistribute third-party datasets, model weights or other restricted materials — those exclusions remain in force.
