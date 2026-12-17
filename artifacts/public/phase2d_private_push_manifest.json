@@ -1,14 +1,14 @@
 {
  "schema": "pawdividend.private_push_manifest.v1",
- "generated_utc": "2026-12-17T17:27:53.744233+00:00",
+ "generated_utc": "2026-12-17T18:03:10.448517+00:00",
  "repository": "hmarquardt/pawdividend (private)",
  "branch": "main",
  "tag": "phase-2c-local-baseline",
  "remotes_configured": [],
  "push_authorized": false,
  "authorization_note": "NOT AUTHORIZED. Requires doc/provenance-confirmation-checklist.md items 1-7.",
- "file_count": 308,
- "total_bytes": 8933275,
+ "file_count": 326,
+ "total_bytes": 9150916,
  "files": [
   {
    "path": ".dockerignore",
@@ -52,8 +52,8 @@
   },
   {
    "path": "README.md",
-   "sha256": "16a9e6be66a5d5e7f3cbb78fde972a1a2c90c960ae8701ea5054e359fc422b05",
-   "bytes": 6698
+   "sha256": "8b1a6bd47766abc125dd81bcb794ae11fdbf5a54fac413d8f1913225add9095f",
+   "bytes": 6872
   },
   {
    "path": "THIRD_PARTY_NOTICES.md",
@@ -332,12 +332,12 @@
   },
   {
    "path": "artifacts/public/phase2br_independent_api_evidence.json",
-   "sha256": "38c9d0f323d109538681f8fd07f560e7eb88a15aa46645b06bf2f4f246ca435a",
+   "sha256": "e0d6c2c863d589a55991b2109fba7e8ce38fc39051703e7498e2e5f3a9d6da43",
    "bytes": 20005
   },
   {
    "path": "artifacts/public/phase2br_independent_browser_evidence.json",
-   "sha256": "971acc358b973c79cfd0d1c2d3cda42e48fc6c2844676f9055d95aa28af584e5",
+   "sha256": "e011eb6c573aa9fa7b7321fd9870c2261edc6996fa7f564e895cb2d7c7dbc238",
    "bytes": 5061
   },
   {
@@ -357,18 +357,18 @@
   },
   {
    "path": "artifacts/public/phase2c_git_history_audit.json",
-   "sha256": "c5c5bdaf90d3824dc00b175f0bfc9345cd9f7e5613e94f2e63e3bbfe36a369c3",
-   "bytes": 957
+   "sha256": "b1c15ff93e403197f1c842b3b5b2d4e8af14284d037fe51afb0b9d6b5a29048d",
+   "bytes": 1155
   },
   {
    "path": "artifacts/public/phase2c_runtime_release_manifest.json",
-   "sha256": "74885bc0e57278118d7dc7b044888dc642a83db0ed99c6041f2042b026a88143",
-   "bytes": 13039
+   "sha256": "614bc838697dbc8ad3366aa5193185c76f26ece9d9abb7a554e787afcbee252b",
+   "bytes": 13386
   },
   {
    "path": "artifacts/public/phase2c_sbom.json",
-   "sha256": "74ae9f5accd5fcc1920262bca74a3b5baedad9b896da8fea8e2f1c12d5968a39",
-   "bytes": 11925
+   "sha256": "97a3b5632d0d903f1c1fe9d525f6875937c7946de111e79540e9a3a9592044fa",
+   "bytes": 12197
   },
   {
    "path": "artifacts/public/phase2c_web_standard_check_build.json",
@@ -466,6 +466,26 @@
    "bytes": 239182
   },
   {
+   "path": "artifacts/public/phase2e_adapter_suite_evidence.json",
+   "sha256": "627bf2fb4bc2a50d27acbbe2298bcec0c5dd9c07bfc5b234ca1c0a040bd8deb9",
+   "bytes": 1332
+  },
+  {
+   "path": "artifacts/public/phase2e_do_adapter_api_evidence.json",
+   "sha256": "31fe86906833d711dae01aaadc039c05913fe754d29aac7379300f35ec51d93a",
+   "bytes": 20005
+  },
+  {
+   "path": "artifacts/public/phase2e_do_adapter_browser_evidence.json",
+   "sha256": "e011eb6c573aa9fa7b7321fd9870c2261edc6996fa7f564e895cb2d7c7dbc238",
+   "bytes": 5061
+  },
+  {
+   "path": "artifacts/public/phase2e_portability_roundtrip.json",
+   "sha256": "a32a8f68d92ef149cfa1b02e2e8fca2d95015e1d5d1a5cbfef7435c34a46b783",
+   "bytes": 2516
+  },
+  {
    "path": "artifacts/public/screenshots/desktop_impact_dashboard.png",
    "sha256": "79d4086e07ca493bdbc8bac1fc5aa2f2a4c14b5b256eb67d023bf7270d88c23e",
    "bytes": 158041
@@ -501,14 +521,39 @@
    "bytes": 2594
   },
   {
+   "path": "deploy/cloudflare/README.md",
+   "sha256": "4bda560ed7a149ce4ad31cfeb7b88c2877a7c70b4603e63382ca72b89dd25830",
+   "bytes": 2901
+  },
+  {
+   "path": "deploy/cloudflare/pyproject.toml",
+   "sha256": "d0bbe2dd4329b062b652a4d1971fa446f1c72f25d2bc40041030b1a58a7a64e9",
+   "bytes": 416
+  },
+  {
+   "path": "deploy/cloudflare/seed_data.py",
+   "sha256": "20fcca621cfb5855bc8dc93d45cef0dff18e7639f334b4a2a9d907b70563de84",
+   "bytes": 99971
+  },
+  {
+   "path": "deploy/cloudflare/worker.py",
+   "sha256": "ed078be8460ca954b3851778ba71064809f4765691a5a295662fd9263d759216",
+   "bytes": 3319
+  },
+  {
+   "path": "deploy/cloudflare/wrangler.jsonc",
+   "sha256": "57fc32d8206abd29a73dfb50314053de5d3064c3b5cc575eba665784784f9220",
+   "bytes": 833
+  },
+  {
    "path": "doc/AI Fur Good - Phase 0 Research Dossier.md",
    "sha256": "5d3bb3385910074ca56271c075a4fca39b892e536d3409cdac0bda03766f8aa4",
    "bytes": 16804
   },
   {
    "path": "doc/adoption-toolkit/00-deployment-quickstart.md",
-   "sha256": "f6cb17fd0448009263ac9207c76d9e9b2ea939d121b0c4e45c2beb84384b9397",
-   "bytes": 3752
+   "sha256": "bd5168a940578a5459a697a66023f440e34a0fa8643fb078000de0115d9b608f",
+   "bytes": 4429
   },
   {
    "path": "doc/adoption-toolkit/01-marketing-playbook.md",
@@ -552,8 +597,8 @@
   },
   {
    "path": "doc/adr-0002-hosting-and-runtime-architecture.md",
-   "sha256": "bd7644d2c812e108189e7de09f78fe5988f06e987f5a63b19e2a6fc33dde4f66",
-   "bytes": 4319
+   "sha256": "5d0bab86ff333aa1710629ece499f16eca120bcdc0bfd356ce82682b97924152",
+   "bytes": 5961
   },
   {
    "path": "doc/advisory-model-card.md",
@@ -576,6 +621,11 @@
    "bytes": 2867
   },
   {
+   "path": "doc/cloudflare-compatibility-spike.md",
+   "sha256": "4e581c65f52e5fe58720184394c8058e04aa6e85c5cd97ff95d00cc7ea7ea2e9",
+   "bytes": 11538
+  },
+  {
    "path": "doc/contributor-provenance.md",
    "sha256": "447e04e899836315cb3d0173c26822e3ffdb6c55613a6aa6bde49e4520092731",
    "bytes": 3845
@@ -586,9 +636,14 @@
    "bytes": 1858
   },
   {
+   "path": "doc/data-portability.md",
+   "sha256": "7331bd5a72cf1109de31d5f47ca202cf5339e2a88b9daa538c2bfb0ca54f6ead",
+   "bytes": 8585
+  },
+  {
    "path": "doc/deployment.md",
-   "sha256": "a643a8958dcdc34f720cca3ff33f3aedc67890174a37819413190874de4bf4fe",
-   "bytes": 4560
+   "sha256": "d51165a3f79855e3b59315ee89d171668540bf0db99a82498dbb09cbb94044cc",
+   "bytes": 5986
   },
   {
    "path": "doc/financial-invariants.md",
@@ -602,8 +657,8 @@
   },
   {
    "path": "doc/hosting-recommendation.md",
-   "sha256": "0332c8a09b31471930f1acd50af2d9c3b25c39b9fd0052803ef1ed4b2aa1280d",
-   "bytes": 6075
+   "sha256": "abb98116a595b4abd8dde0a27b25dae5f9f460d0a66137aaee0a88324665f9ea",
+   "bytes": 8235
   },
   {
    "path": "doc/integration-guide.md",
@@ -851,6 +906,16 @@
    "bytes": 7587
   },
   {
+   "path": "reports/phase-2e-decision-brief.md",
+   "sha256": "70366bc5f035c3e8bfee690f0c9588329731633040eab329b9046980ebac6fc5",
+   "bytes": 4139
+  },
+  {
+   "path": "reports/phase-2e-findings.md",
+   "sha256": "6e89601fec703782dae87f0cbe12092359348c091f6cbb5f228f79db8bafbd30",
+   "bytes": 6564
+  },
+  {
    "path": "reports/public-sandbox-threat-model.md",
    "sha256": "ecad0b686b622408ec439b6e32bcedc0cc190600503ff5feb09a926c548d265a",
    "bytes": 13225
@@ -947,8 +1012,8 @@
   },
   {
    "path": "research/publishing-registry-entry.proposed.json",
-   "sha256": "7fdf5451d70ec5d69bd926ad40bad75a13830db5331f40f2f300b9fb0e997aa0",
-   "bytes": 3293
+   "sha256": "8f5512f81bb11abc0131eb39541ded700de56f5c4c2a063fdf1c79ee87eb30a7",
+   "bytes": 3507
   },
   {
    "path": "research/reproducibility-and-governance.md",
@@ -1072,8 +1137,8 @@
   },
   {
    "path": "scripts/24_phase2br_independent_review.py",
-   "sha256": "e674b571a7c92a2d3c43cc41bad28ea19b480db464680012736f20a142378d64",
-   "bytes": 64955
+   "sha256": "55ab841edbb72cf40d073f377e34cab5714962b0d54fa2eee9871606f4b3c138",
+   "bytes": 65308
   },
   {
    "path": "scripts/25_phase2br_independent_browser.py",
@@ -1102,8 +1167,8 @@
   },
   {
    "path": "scripts/30_build_release_artifact.py",
-   "sha256": "119bfed74d01344e0a5876966c43c7a1b0d8722fc33f0ebf3a4f3144fc5d3715",
-   "bytes": 7407
+   "sha256": "f49c5dfb503c6fbd6a168ce02bb7ed14f7eb4f7ea424a58bfca43b72e08ebf10",
+   "bytes": 7433
   },
   {
    "path": "scripts/31_verify_release_candidate.py",
@@ -1139,6 +1204,16 @@
    "path": "scripts/37_build_private_push_manifest.py",
    "sha256": "66d7e91b256590c71918aad412c46e7baddfca953bb900f3262350d71694fce7",
    "bytes": 2290
+  },
+  {
+   "path": "scripts/38_export_restore_roundtrip.py",
+   "sha256": "e0ee8674d2cf30383c038281b3bb693dccf5782a94cde6b2aeddf5283a4e5e55",
+   "bytes": 6872
+  },
+  {
+   "path": "scripts/39_export_worker_seed.py",
+   "sha256": "f903e465cd06272b7020d99a2572828bc1efdf7435493f98508588bcee7d93a7",
+   "bytes": 1616
   },
   {
    "path": "scripts/run_pawdividend_app.py",
@@ -1247,8 +1322,8 @@
   },
   {
    "path": "src/pawdividend/app.py",
-   "sha256": "37f57ba7d105d3f78401a72d1a767dee24d7e0838792bf35f995b5a0c0d18a8c",
-   "bytes": 49125
+   "sha256": "f0f0e56f44b47483b273016eb870fee3ccbba34db33dab964cc3d5985e78193b",
+   "bytes": 50742
   },
   {
    "path": "src/pawdividend/charity_admin.py",
@@ -1314,6 +1389,11 @@
    "path": "src/pawdividend/payment_adapter.py",
    "sha256": "fb03426f48102e22cc6c0162a676e8505dc0f5493ba01d55218c567a11856243",
    "bytes": 5218
+  },
+  {
+   "path": "src/pawdividend/portability.py",
+   "sha256": "395c7c855639bb1e7be756433f3b8994a322b4977729d838bd12e17e034d2aba",
+   "bytes": 5085
   },
   {
    "path": "src/pawdividend/privacy.py",
@@ -1461,6 +1541,11 @@
    "bytes": 770
   },
   {
+   "path": "src/pawdividend/storage.py",
+   "sha256": "87c47ff3cffda64a47259c9119a0522eeb977c41c3bfc1f8d61ae512e74106ae",
+   "bytes": 18629
+  },
+  {
    "path": "src/pawdividend/sustainability.py",
    "sha256": "89f0f9ed9d2b345f6067cfb307f8d9c753b98678085a401a198520d7536e11d4",
    "bytes": 6812
@@ -1539,6 +1624,11 @@
    "path": "tests/test_phase2d_readiness.py",
    "sha256": "3bec00eb41945e66e0f2ea29c976cb3987ca04f3991610e44ba59e34a113a2cf",
    "bytes": 4070
+  },
+  {
+   "path": "tests/test_phase2e_storage_port.py",
+   "sha256": "83ee94f6b499c9fca1f33a2c64efebcf6cd63a711ac21da4c1afc923cb237bbe",
+   "bytes": 9153
   },
   {
    "path": "tests/test_reproducibility.py",
