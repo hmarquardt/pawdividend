@@ -1,14 +1,14 @@
 {
  "schema": "pawdividend.private_push_manifest.v1",
- "generated_utc": "2026-12-17T18:05:06.484362+00:00",
+ "generated_utc": "2026-12-17T18:23:41.856085+00:00",
  "repository": "hmarquardt/pawdividend (private)",
  "branch": "main",
  "tag": "phase-2c-local-baseline",
  "remotes_configured": [],
  "push_authorized": false,
  "authorization_note": "NOT AUTHORIZED. Requires doc/provenance-confirmation-checklist.md items 1-7.",
- "file_count": 327,
- "total_bytes": 9152929,
+ "file_count": 334,
+ "total_bytes": 9217338,
  "files": [
   {
    "path": ".dockerignore",
@@ -22,13 +22,13 @@
   },
   {
    "path": ".github/workflows/ci.yml",
-   "sha256": "b4529a34e73d4ac12f0f696cf44ce010b4dc7d50a32cef67d4c814d3ac5f815b",
-   "bytes": 1770
+   "sha256": "4a16eae1450cb6b03701dcaefd525d73b10628df89a2b030780bdca11d34fc8b",
+   "bytes": 4408
   },
   {
    "path": ".gitignore",
-   "sha256": "f22b1654cd585932cb363cd5ae394aa8c36ccd10299c1e9de09b1c33c3442630",
-   "bytes": 791
+   "sha256": "c6a3cb2f2372cbf6d6a42bd97bc9f6aaa833c46f1a36745bca7c1e59c2401317",
+   "bytes": 1151
   },
   {
    "path": ".python-version",
@@ -57,8 +57,8 @@
   },
   {
    "path": "README.md",
-   "sha256": "8b1a6bd47766abc125dd81bcb794ae11fdbf5a54fac413d8f1913225add9095f",
-   "bytes": 6872
+   "sha256": "4562d04f28910d2bad081bb3497d11a31adc66b91c4d37e22561bb5e5bf8a9d3",
+   "bytes": 7049
   },
   {
    "path": "THIRD_PARTY_NOTICES.md",
@@ -362,12 +362,12 @@
   },
   {
    "path": "artifacts/public/phase2c_git_history_audit.json",
-   "sha256": "cfa6f4bdd5b889ea07c3fa7be42689b38d35d71e251e07eb36f638eb2f01d4d9",
-   "bytes": 1382
+   "sha256": "72bc796c3e0d2ada8effec07f5fd3cd9da8706fef760ab01fc2cc5ccd3ac2c43",
+   "bytes": 1597
   },
   {
    "path": "artifacts/public/phase2c_runtime_release_manifest.json",
-   "sha256": "614bc838697dbc8ad3366aa5193185c76f26ece9d9abb7a554e787afcbee252b",
+   "sha256": "2b753bff03ab0a165cc6b56ce5cae817135b57a939c4599ac8da15eb0f89cada",
    "bytes": 13386
   },
   {
@@ -491,6 +491,11 @@
    "bytes": 2516
   },
   {
+   "path": "artifacts/public/phase2f_workers_runtime_validation.json",
+   "sha256": "0c94f23d78f42e64f8263a1ea43d4d3e82cb7d841784bfd20d8b38bcd9def54a",
+   "bytes": 8688
+  },
+  {
    "path": "artifacts/public/screenshots/desktop_impact_dashboard.png",
    "sha256": "79d4086e07ca493bdbc8bac1fc5aa2f2a4c14b5b256eb67d023bf7270d88c23e",
    "bytes": 158041
@@ -527,23 +532,23 @@
   },
   {
    "path": "deploy/cloudflare/README.md",
-   "sha256": "4bda560ed7a149ce4ad31cfeb7b88c2877a7c70b4603e63382ca72b89dd25830",
-   "bytes": 2901
+   "sha256": "a4fff857de6797726d83d62e3cc783eb743057c5cd6000bf6b74bb8d364e01cd",
+   "bytes": 2791
   },
   {
    "path": "deploy/cloudflare/pyproject.toml",
-   "sha256": "d0bbe2dd4329b062b652a4d1971fa446f1c72f25d2bc40041030b1a58a7a64e9",
-   "bytes": 416
+   "sha256": "78524dbf281d909af5f3dce070e834278b68b5b497c549b2355bf05650af0536",
+   "bytes": 463
   },
   {
    "path": "deploy/cloudflare/seed_data.py",
-   "sha256": "20fcca621cfb5855bc8dc93d45cef0dff18e7639f334b4a2a9d907b70563de84",
-   "bytes": 99971
+   "sha256": "bc70b338a5141dfe332aa91f470aea5537d5410ca54df568eaa46fa7de9dfbe3",
+   "bytes": 99990
   },
   {
    "path": "deploy/cloudflare/worker.py",
-   "sha256": "ed078be8460ca954b3851778ba71064809f4765691a5a295662fd9263d759216",
-   "bytes": 3319
+   "sha256": "6ed8ec9253b1ac51ff9a23bf43a63c42a3f505d3440b5e552032e5d39267351b",
+   "bytes": 5812
   },
   {
    "path": "deploy/cloudflare/wrangler.jsonc",
@@ -627,8 +632,13 @@
   },
   {
    "path": "doc/cloudflare-compatibility-spike.md",
-   "sha256": "4e581c65f52e5fe58720184394c8058e04aa6e85c5cd97ff95d00cc7ea7ea2e9",
-   "bytes": 11538
+   "sha256": "5a1ad29463940d3ad33ed90d0bfa4502c37b7175e78b50d7d8284d320b82e461",
+   "bytes": 16740
+  },
+  {
+   "path": "doc/cloudflare-release-runbook.md",
+   "sha256": "9780fabe2ad442144f8985e2176c0f5e7a22046f6b89388ad2b4833e7e6f53b4",
+   "bytes": 5856
   },
   {
    "path": "doc/contributor-provenance.md",
@@ -642,8 +652,8 @@
   },
   {
    "path": "doc/data-portability.md",
-   "sha256": "7331bd5a72cf1109de31d5f47ca202cf5339e2a88b9daa538c2bfb0ca54f6ead",
-   "bytes": 8585
+   "sha256": "9db9bd01bc56fe1c2868dc7b38eaa6c656ddf40ae0a7a3dd7a074c2275c256af",
+   "bytes": 8938
   },
   {
    "path": "doc/deployment.md",
@@ -662,8 +672,8 @@
   },
   {
    "path": "doc/hosting-recommendation.md",
-   "sha256": "abb98116a595b4abd8dde0a27b25dae5f9f460d0a66137aaee0a88324665f9ea",
-   "bytes": 8235
+   "sha256": "87be61b549d18549f33c8c56d135d1ccf9de91ce5a0aea179597ab593bfe6635",
+   "bytes": 8554
   },
   {
    "path": "doc/integration-guide.md",
@@ -919,6 +929,16 @@
    "path": "reports/phase-2e-findings.md",
    "sha256": "6e89601fec703782dae87f0cbe12092359348c091f6cbb5f228f79db8bafbd30",
    "bytes": 6564
+  },
+  {
+   "path": "reports/phase-2f-findings.md",
+   "sha256": "6ee589538a9ad77790a730d350af74aad6b1c8527d13f5ca4b44f1b1874b2da6",
+   "bytes": 5690
+  },
+  {
+   "path": "reports/phase-2f-owner-checklist.md",
+   "sha256": "df4a3ee28ae32936906930d128eefc94e3ec69fab78850996189ed72a5263de0",
+   "bytes": 3831
   },
   {
    "path": "reports/public-sandbox-threat-model.md",
@@ -1221,6 +1241,16 @@
    "bytes": 1616
   },
   {
+   "path": "scripts/40_workers_runtime_validation.py",
+   "sha256": "2f541f6a77c6e5f212988e9ca31b908d050270f0696ece302935a41ca7ec0704",
+   "bytes": 20519
+  },
+  {
+   "path": "scripts/41_stage_cloudflare_worker.py",
+   "sha256": "0b06921c3af0b16f718061b1831e1b5c26a124afbbb234d7b48ec344c37f5eaf",
+   "bytes": 1880
+  },
+  {
    "path": "scripts/run_pawdividend_app.py",
    "sha256": "454df8d636f64d4392ed89fa817b4d77fc270712cedd18dc724f466f590a4953",
    "bytes": 1906
@@ -1282,8 +1312,8 @@
   },
   {
    "path": "src/aifurgood/governance.py",
-   "sha256": "03a3f8a9a00642ec8ac6f0d8c8101cadf98a71c2bbd20cacb6bf504d119212ce",
-   "bytes": 8984
+   "sha256": "26c7ea2feef361f8bba88d891f1c07e8cf3d6350933e0c0e84da1b9506ba0e44",
+   "bytes": 9605
   },
   {
    "path": "src/aifurgood/inventory.py",
@@ -1317,8 +1347,8 @@
   },
   {
    "path": "src/pawdividend/advisory.py",
-   "sha256": "0b47b0ab7632b28ce43653bbb4909b755bb41363af7638d44adcb3461a78d589",
-   "bytes": 8656
+   "sha256": "66c7697cfd4579f09c52199815a1831757241d3b1a75efb8eb70f6bbe466ff78",
+   "bytes": 9309
   },
   {
    "path": "src/pawdividend/allocation_research.py",
@@ -1367,8 +1397,8 @@
   },
   {
    "path": "src/pawdividend/intelligence.py",
-   "sha256": "86d2ba23ceaa165195ed025e026bece0bfe48e16b012ee3b71869abef67fe270",
-   "bytes": 4682
+   "sha256": "73913083ed7f3d77e6e027a4c739375087ee0ca3c7b52b0a69fa53a9f2da3908",
+   "bytes": 5082
   },
   {
    "path": "src/pawdividend/ledger.py",
@@ -1547,8 +1577,8 @@
   },
   {
    "path": "src/pawdividend/storage.py",
-   "sha256": "87c47ff3cffda64a47259c9119a0522eeb977c41c3bfc1f8d61ae512e74106ae",
-   "bytes": 18629
+   "sha256": "e13a1ba853c48cb960697b5153d4810bbb31181b2a8f11475f92d59ddcd59a20",
+   "bytes": 18861
   },
   {
    "path": "src/pawdividend/sustainability.py",
@@ -1634,6 +1664,11 @@
    "path": "tests/test_phase2e_storage_port.py",
    "sha256": "83ee94f6b499c9fca1f33a2c64efebcf6cd63a711ac21da4c1afc923cb237bbe",
    "bytes": 9153
+  },
+  {
+   "path": "tests/test_phase2f_workers_compat.py",
+   "sha256": "bbfb1ff23aaece8f9d303dc72e9b5504e50f804bde3f0d37557e7d9b0145e45f",
+   "bytes": 4326
   },
   {
    "path": "tests/test_reproducibility.py",
