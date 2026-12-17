@@ -1,14 +1,14 @@
 {
  "schema": "pawdividend.private_push_manifest.v1",
- "generated_utc": "2026-12-17T17:20:58.469790+00:00",
+ "generated_utc": "2026-12-17T17:27:53.744233+00:00",
  "repository": "hmarquardt/pawdividend (private)",
  "branch": "main",
  "tag": "phase-2c-local-baseline",
  "remotes_configured": [],
  "push_authorized": false,
  "authorization_note": "NOT AUTHORIZED. Requires doc/provenance-confirmation-checklist.md items 1-7.",
- "file_count": 307,
- "total_bytes": 8921928,
+ "file_count": 308,
+ "total_bytes": 8933275,
  "files": [
   {
    "path": ".dockerignore",
@@ -52,8 +52,8 @@
   },
   {
    "path": "README.md",
-   "sha256": "5aed223c017300a7709e013730bf4cc80335453ccf83f1404dd747a8f429ba6d",
-   "bytes": 6645
+   "sha256": "16a9e6be66a5d5e7f3cbb78fde972a1a2c90c960ae8701ea5054e359fc422b05",
+   "bytes": 6698
   },
   {
    "path": "THIRD_PARTY_NOTICES.md",
@@ -332,13 +332,13 @@
   },
   {
    "path": "artifacts/public/phase2br_independent_api_evidence.json",
-   "sha256": "0dbfddf8932ea74ad64f19f202b10cd0f857e13e008273d3d4ad667a9d0c6eda",
+   "sha256": "38c9d0f323d109538681f8fd07f560e7eb88a15aa46645b06bf2f4f246ca435a",
    "bytes": 20005
   },
   {
    "path": "artifacts/public/phase2br_independent_browser_evidence.json",
-   "sha256": "93a595d1d7feea0aaa8be642eb4ffefb7c9d5443a50e59ce74559aae7fd36da3",
-   "bytes": 4947
+   "sha256": "971acc358b973c79cfd0d1c2d3cda42e48fc6c2844676f9055d95aa28af584e5",
+   "bytes": 5061
   },
   {
    "path": "artifacts/public/phase2c_advisory_model_benchmark.json",
@@ -357,8 +357,8 @@
   },
   {
    "path": "artifacts/public/phase2c_git_history_audit.json",
-   "sha256": "cbd3af79e648f0c7427b3b46c148f2199dbfe909028cfdfe58dcbce13b2c1b69",
-   "bytes": 580
+   "sha256": "c5c5bdaf90d3824dc00b175f0bfc9345cd9f7e5613e94f2e63e3bbfe36a369c3",
+   "bytes": 957
   },
   {
    "path": "artifacts/public/phase2c_runtime_release_manifest.json",
@@ -657,8 +657,8 @@
   },
   {
    "path": "doc/release-allowlist.md",
-   "sha256": "aca4aaaf252986293bf43b7f08c368b58ca98205983f936441c6eb6cff2b36b8",
-   "bytes": 3528
+   "sha256": "de0ea394787d2b075b3e6ac684a47c89a8fff46a6ece5eb12d98138e9168cdfe",
+   "bytes": 4205
   },
   {
    "path": "doc/web-project-standard-compliance.md",
@@ -817,8 +817,8 @@
   },
   {
    "path": "reports/phase-2d-decision-brief.md",
-   "sha256": "c6c509bf7eb2a12ff4ca5e8fe91889c278252792c22048ffbcfa669775fb3d93",
-   "bytes": 5911
+   "sha256": "2faae8cabe1bf3114c6cdf05c4259fd0eff4458a0db30c2561c41478cb79240d",
+   "bytes": 6046
   },
   {
    "path": "reports/phase-2d-demo-plan.md",
@@ -829,6 +829,11 @@
    "path": "reports/phase-2d-demo-storyboard.md",
    "sha256": "5a0a4266f463097cdab351799c56f924627cd2955a47368ac2264ea386f42a57",
    "bytes": 4115
+  },
+  {
+   "path": "reports/phase-2d-findings.md",
+   "sha256": "85e057cbdd06f1460abce5d9826dca9f126abf794f21b5ccfe6367b96cd3971f",
+   "bytes": 9913
   },
   {
    "path": "reports/phase-2d-owner-checklist.md",
@@ -1532,8 +1537,8 @@
   },
   {
    "path": "tests/test_phase2d_readiness.py",
-   "sha256": "f83cf6f244e1f26f793ff177c911fb069b52141ed69d67b4c3eff176114f0758",
-   "bytes": 3992
+   "sha256": "3bec00eb41945e66e0f2ea29c976cb3987ca04f3991610e44ba59e34a113a2cf",
+   "bytes": 4070
   },
   {
    "path": "tests/test_reproducibility.py",

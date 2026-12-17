@@ -11,6 +11,14 @@
 - `scripts/run_pawdividend_app.py`, `requirements-serving.txt`, `LICENSE`.
 - An optional static preview surface (`dist/`) for the web-standard validator.
 
+## Deployment support files (added Phase 2D)
+
+The container build uses three repository files that are **not** part of the 49-file runtime manifest and contain no secrets:
+
+- `Dockerfile` — `python:3.12-slim`, installs `requirements-serving.txt`, copies only `src/aifurgood`, `src/pawdividend` and `scripts/run_pawdividend_app.py`, runs as non-root `uid 10001`.
+- `.dockerignore` — excludes `.git`, `.venv`, `data`, `artifacts/`, `dist`, `notebooks`, `reports`, `tests`, `skills` and databases from the build context.
+- `fly.toml` — single machine, `force_https`, health check on `/api/health`, no volume. See `doc/hosting-recommendation.md`. Nothing has been deployed.
+
 ## Never in the deployment tree
 
 | Excluded | Reason |

@@ -2,6 +2,8 @@
 
 **Status: ready to decide. Nothing pushed, deployed, spent, submitted or published.**
 
+*Full results, gates and completion evidence: `reports/phase-2d-findings.md`. Ordered actions: `reports/phase-2d-owner-checklist.md`.
+
 ## 1. Verified competition requirements — and what is still unverified
 
 The official Kaggle pages return only a JavaScript shell to unauthenticated tooling (five URLs tried, identical byte sizes; `petfinder.my/AIFurGood` returns HTTP 403). **No official text could be archived.** Two third-party trackers were retrieved and saved under `research/competition-official/`; they agree on the substance and on these deliverables: ≤1,500-word write-up (one per team), ≤3-minute YouTube video, public restart-and-run Kaggle Notebook, live demo URL kept up during judging, public GitHub repo, and documentation of who pays, how money reaches the rescuer, which steps are simulated, validation, and cost per 1,000 active users. Reported rubric: 30% modelling · 30% effectiveness · 20% function/experience · 10% cost · 10% docs+video. They disagree with the owner's earlier statement on one point: Tavondo says up to 5 submissions a day, the owner said one per team.
