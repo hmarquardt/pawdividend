@@ -1,0 +1,223 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>PawDividend Adoption Toolkit</title><style>
+@page { size: A4; margin: 16mm; }
+body { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: #16211e;
+  font-size: 10.5pt; line-height: 1.45; }
+h1 { color: #0e4d45; font-size: 20pt; margin: 18pt 0 6pt; }
+h2 { color: #0e4d45; font-size: 14pt; margin: 12pt 0 4pt; border-bottom: 1px solid #d5ddd7; }
+h3 { font-size: 12pt; margin: 10pt 0 3pt; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0; font-size: 9.5pt; }
+th, td { border: 1px solid #c9d3cd; padding: 3pt 5pt; text-align: left; vertical-align: top; }
+th { background: #eef2ee; }
+blockquote { border-left: 3px solid #c25e00; margin: 6pt 0; padding: 3pt 8pt; background: #fef3c7; }
+code { background: #eef2ee; padding: 0 2pt; }
+.page-break { page-break-before: always; }
+.toolkit-footer { margin-top: 14pt; border-top: 1px solid #d5ddd7; font-size: 8.5pt; color: #4b5d57; }
+</style></head><body><section><p><small>Adoption Toolkit — overview</small></p><h1>PawDividend Adoption Toolkit</h1>
+<p>Practical, openly licensed (CC BY 4.0) resources for an animal welfare organization that wants to implement PawDividend for its own fundraising. These are <strong>advisory resources</strong>, not legal, tax, accounting or regulatory advice; the strategies are suggestions and <strong>not validated</strong> by experiment. Elastic Banana does not run fundraising campaigns, recruit sponsors or act as a fiscal sponsor, and nothing here is legal, tax, accounting or regulatory advice.</p>
+<blockquote><strong>Evidence honesty.</strong> Every strategy below is a <em>suggestion</em> from general fundraising practice and from PawDividend&#x27;s own design. None has been validated by a controlled trial on PawDividend users: no donor, sponsor or partner has been measured (see <code>research/phase-2b-claims-and-economics.md</code>). Where a number appears it is illustrative, not a forecast.</blockquote>
+<h2>Contents</h2>
+<table>
+<tr><th>#</th><th>Resource</th><th>Use it for</th></tr>
+<tr><td>01</td><td>Marketing playbook</td><td>Sponsor acquisition, donor engagement, community partnerships, campaign promotion, sponsor retention, ongoing sustainability</td></tr>
+<tr><td>02</td><td>Sponsor pitch sheet</td><td>One-page, fill-in the blanks conversation starter with a local business or foundation</td></tr>
+<tr><td>03</td><td>Illustrative operating economics guide</td><td>Replace the placeholder figures with your own hosting, volunteer and payment costs</td></tr>
+<tr><td>04</td><td>Launch readiness checklist</td><td>What must be true before a first real campaign</td></tr>
+<tr><td>05</td><td>Campaign starter kit</td><td>Campaign structure, need categories, sample copy, consent and disclosure wording, reconciliation routine</td></tr>
+</table>
+<h2>Printable and downloadable formats</h2>
+<div>• <strong>Combined print sheet:</strong> printable/adoption-toolkit-print.html — open in a browser and print or save as PDF.</div>
+<div>• <strong>PDF:</strong> adoption-toolkit.pdf — generated locally with headless Chromium.</div>
+<div>• <strong>Editable sources:</strong> the Markdown files above; each sheet is short enough to adapt in a text editor.</div>
+<h2>Boundaries to keep</h2>
+<div>• <strong>Simulation first.</strong> PawDividend ships with live fundraising locked. Read <code>doc/live-operation-approval-checklist.md</code> and have your own counsel and accountant confirm your jurisdiction before soliciting real money.</div>
+<div>• <strong>Charitable funds are not software funding.</strong> Restricted gifts, sponsor match pools and reversion grants are never operating revenue. If a sponsor pays an administration allowance, that is a separate commercial arrangement with its own tax and registration questions.</div>
+<div>• <strong>No guaranteed outcomes.</strong> &quot;More attention for overlooked animals&quot; is a design goal, not a measured result. Say &quot;designed to&quot; rather than &quot;proven to&quot;.</div>
+<div>• <strong>Never overstate a match.</strong> The match is capped at 1:1, depends on pool availability and the UTC window, and can be zero. Use the in-app match preview wording.</div>
+<div>• <strong>Never claim a tax receipt.</strong> PawDividend acknowledgments are simulated and carry a watermark; they are not official tax receipts.</div>
+<div>• <strong>Keep the audit trail.</strong> Close campaigns with a reason, reconcile to <code>PASS</code>, and export the ledger for your finance lead.</div>
+<h2>Licence and attribution</h2>
+<p>These resources are licensed under CC BY 4.0 (LICENSE-DOCS). Attribution when adapting: &quot;Adapted from the PawDividend Adoption Toolkit by Elastic Banana, licensed under CC BY 4.0.&quot;</p></section>
+<section class="page-break"><p><small>01 — Marketing playbook</small></p><h1>01 — Marketing playbook (advisory suggestions, not validated outcomes)</h1>
+<p>Each section states a <strong>suggested tactic</strong>, <strong>why it might work</strong>, and <strong>how you would know</strong>. Treat the &quot;how you would know&quot; as the honest test: if you cannot run it, call the tactic an assumption.</p>
+<h2>A. Sponsor acquisition (local businesses, foundations, pet-service brands)</h2>
+<table>
+<tr><th>Suggested tactic</th><th>Why it might work</th><th>How you would know</th></tr>
+<tr><td>Approach 5–10 businesses already serving pet owners (vets, groomers, pet shops) with a one-page match offer</td><td>They already sell to the same audience and may value visible community support</td><td>Count meetings held and offers accepted; ask what they expected</td></tr>
+<tr><td>Offer a <strong>capped 1:1 match</strong> with a small committed pool (e.g. RM 500) rather than an open-ended promise</td><td>A cap makes the commitment concrete and bounded; PawDividend enforces it</td><td>Percentage of conversations that convert; whether the cap felt too small or too large</td></tr>
+<tr><td>Give the sponsor a <strong>choice</strong> about unused funds: retain, or consented reversion to eligible needs</td><td>Choice reduces the fear of &quot;money going somewhere unexpected&quot;</td><td>Which option they choose and why (record verbatim)</td></tr>
+<tr><td>Show the sponsor the match preview and the reconciliation report before asking</td><td>Transparency about where money can and cannot go builds trust</td><td>Whether the report answered their first objection</td></tr>
+<tr><td>Ask for a <strong>separate</strong> review after the campaign instead of up-front extra fees</td><td>Avoids conflating a charitable match with a software purchase</td><td>Whether they would repeat; whether they asked about a fee</td></tr>
+</table>
+<p><strong>Do not</strong> imply the sponsor&#x27;s match is a donation by the sponsor to the donor, or that it is tax-deductible without confirming the sponsor&#x27;s own tax position.</p>
+<h2>B. Donor engagement</h2>
+<div>• <strong>Show the need, not the logo.</strong> The donor card leads with the documented need and remaining balance; keep that.</div>
+<div>• <strong>Make the match preview the invitation.</strong> &quot;Your RM 50 becomes RM 100 for this need&quot; is honest only when the pool is open and room exists — the app checks at submission.</div>
+<div>• <strong>Designate rather than generalise.</strong> Designated-need giving is the product&#x27;s core; resist creating an &quot;anywhere&quot; fund for convenience.</div>
+<div>• <strong>Explain the overlay/overlooked framing.</strong> The documented welfare score favours urgent and under-funded care; say that plainly instead of implying a popularity contest.</div>
+<div>• <strong>Measure what you can.</strong> Track gift count, average gift, repeat gifts and time-to-first-gift from your own records. Do not claim conversion improvements you have not measured.</div>
+<h2>C. Community partnerships</h2>
+<div>• Partner with <strong>one</strong> rescue or shelter first; the pilot is the case study.</div>
+<div>• Use the independent-rescuer model: a verified registered charity administers the rescuer&#x27;s needs; the rescuer does not need its own charitable registration.</div>
+<div>• Ask the partner for a named contact who can approve needs within a day — approval latency, not software, is the usual bottleneck.</div>
+<div>• Offer to co-present the reconciliation report to their board; it is the strongest artefact PawDividend produces.</div>
+<h2>D. Campaign promotion</h2>
+<div>• Keep one campaign per theme (e.g. &quot;Senior pets medical fund&quot;) and one currency.</div>
+<div>• Set the eligible regions and categories tightly; out-of-scope needs silently receive no match and confuse donors.</div>
+<div>• Announce the closing date (the window is enforced in UTC) and close early only with a recorded reason.</div>
+<div>• Share the receipt explanation: personal gift separate from sponsor match. Donors notice when this is clear.</div>
+<h2>E. Sponsor retention</h2>
+<div>• Send the sponsor statement and a short &quot;what your pool funded&quot; list within a week of closing.</div>
+<div>• Report <strong>matched</strong>, <strong>reverted</strong>, <strong>retained</strong> and <strong>returned</strong> amounts separately — this is exactly what the ledger records.</div>
+<div>• Ask one question: &quot;What would have to change for you to do this again?&quot;</div>
+<div>• Invite the sponsor to renew with the same cap and scope; changing terms mid-campaign breaks sponsor trust more than small caps do.</div>
+<h2>F. Operational sustainability</h2>
+<div>• Start with <strong>volunteer</strong> administration; the software is free, staff time is the real cost.</div>
+<div>• Budget hosting from <code>03-operating-economics-guide.md</code> and confirm it with the operator&#x27;s own quote.</div>
+<div>• If a sponsor or charity contributes to software costs, keep it as a <strong>separate</strong> agreement — never from restricted gifts.</div>
+<div>• Write down who owns: need approval, verification, settlement, receipts, and reconciliation. PawDividend&#x27;s roles assume those are human decisions.</div>
+<h2>What is deliberately not in this playbook</h2>
+<p>Paid acquisition, growth funnels, engagement loops, scarcity timers, donor scoring for targeting (the project&#x27;s research found no reliable evidence for it: <code>research/phase-2b-claims-and-economics.md</code>), and any strategy that hides the simulated or non-deductible status of the software.</p></section>
+<section class="page-break"><p><small>02 — Sponsor pitch sheet</small></p><h1>02 — Sponsor pitch sheet (fill in the blanks)</h1>
+<p><em>Replace every [BRACKET] and confirm the match terms before sending. This is a conversation starter, not a contract or tax advice.</em></p>
+<hr>
+<h2>Sponsor matching for [PARTNER CHARITY]&#x27;s care needs</h2>
+<p><strong>Who we are:</strong> [PARTNER CHARITY], [registration type and number], supporting [one line on animals served].</p>
+<p><strong>The problem:</strong> urgent, specific care needs — surgery, medication, dental work — are easy to overlook beside appealing adoption profiles. Small, unrestricted appeals rarely cover them.</p>
+<p><strong>The offer (one page, one decision):</strong></p>
+<div>• [SPONSOR NAME] commits a bounded matching pool of <strong>[AMOUNT, e.g. RM 1,000]</strong>.</div>
+<div>• Every donor gift to an approved need unlocks a <strong>1:1 match</strong> from the pool, capped at <strong>[PER-GIFT CAP, e.g. RM 100]</strong> per gift.</div>
+<div>• The pool is only live from <strong>[START DATE]</strong> to <strong>[END DATE]</strong> (UTC). After that, no new match can be created.</div>
+<div>• Unused funds after closing: <em>(tick one)</em></div>
+<p>  - [ ] returned to you in full / as agreed, or</p>
+<p>  - [ ] with your written consent, granted to other eligible needs in the same scope.</p>
+<div>• You receive a <strong>settlement statement</strong> showing matched, granted, retained and returned amounts, and the ledger reconciliation report.</div>
+<p><strong>What your money is — and is not</strong></p>
+<div>• Your pool is used <strong>only</strong> for the designated care needs — never for software, administration or salaries of the charity, unless you agree a separate written fee.</div>
+<div>• The software is open source (MIT). PawDividend&#x27;s operator does not take custody of funds; [PARTNER CHARITY]&#x27;s existing payment channel receives donations.</div>
+<div>• Donor acknowledgments clearly separate the donor&#x27;s personal gift from your match.</div>
+<div>• <strong>Tax position:</strong> [charity/advisor to confirm: is the sponsor&#x27;s payment a charitable donation, a sponsorship, or advertising for your business? PawDividend does not give tax advice.]</div>
+<p><strong>What we ask of you</strong></p>
+<div>• Confirm the pool amount, per-gift cap, dates, and unused-funds choice.</div>
+<div>• Approve one line of public acknowledgement: [&quot;Supported by SPONSOR&quot;] — no logo needed unless you want one.</div>
+<div>• Tell us the one thing that would make this worth repeating in [3–6] months.</div>
+<p><strong>What we will report back (within 7 days of closing)</strong></p>
+<div>• Number of donors and total donor gifts designated to matched needs.</div>
+<div>• Total matched from your pool; total granted, retained or returned.</div>
+<div>• The reconciliation result (<code>PASS</code> or the issue list) and a one-page summary.</div>
+<p><strong>Contact:</strong> [NAME], [ROLE], [EMAIL or phone]</p>
+<hr>
+<p><em>Suggested follow-up cadence (edit freely): day 0 send sheet; day 3 short call; day 7 decision; day 10 confirm terms in writing.</em></p></section>
+<section class="page-break"><p><small>03 — Illustrative operating economics guide</small></p><h1>03 — Illustrative operating economics guide</h1>
+<p><strong>This is a template, not a forecast.</strong> Replace every placeholder with a real quote from your own provider and your own volunteer or staff arrangements. PawDividend&#x27;s own figures are hypothetical; nobody has been asked to pay anything.</p>
+<h2>1. Cost lines to fill in</h2>
+<table>
+<tr><th>Line</th><th>Placeholder</th><th>Your figure</th></tr>
+<tr><td>Hosting (small container or 1 GB VPS)</td><td>USD 5–12 / month</td><td></td></tr>
+<tr><td>Backups / object storage</td><td>USD 0–3 / month</td><td></td></tr>
+<tr><td>Domain (already owned or new)</td><td>USD 0–15 / year</td><td></td></tr>
+<tr><td>TLS</td><td>USD 0 (Let&#x27;s Encrypt or proxy)</td><td></td></tr>
+<tr><td>Maintenance (patch OS, renew TLS, update lock)</td><td>[hours/month] × [rate]</td><td></td></tr>
+<tr><td>Campaign administration (approve needs, answer donors)</td><td>[hours/month] × [rate]</td><td></td></tr>
+<tr><td>Payment processing on gifts (if live)</td><td>[%] + [fixed] per gift</td><td></td></tr>
+<tr><td>Total</td><td></td><td></td></tr>
+</table>
+<p><strong>Reference points from PawDividend&#x27;s own model (hypothetical):</strong> standalone USD 137.03/month, inside an existing charity USD 84.97/month at 1,000 monthly visitors, dominated by volunteer-priced labour rather than compute. Machine-readable grid: <code>artifacts/public/phase2c_fundraising_sensitivity.json</code>. Runtime inference is negligible: the advisory comparator takes about 0.04 ms per animal on a laptop CPU.</p>
+<h2>2. Sources of cost recovery (each is an agreement your organization has to make)</h2>
+<table>
+<tr><th>Option</th><th>Typical shape</th><th>Who pays</th><th>Must remember</th></tr>
+<tr><td>Hosting supplied by the charity</td><td>In-kind</td><td>Charity</td><td>Costs nothing but needs an owner who patches it</td></tr>
+<tr><td>Grant for civic/open-source tooling</td><td>Fixed sum</td><td>Funder</td><td>Reporting burden</td></tr>
+<tr><td>Sponsor administration allowance</td><td>e.g. 5% of the sponsor&#x27;s match commitment</td><td>Sponsor, separate from the charitable gift</td><td>Commercial payment; tax and registration questions</td></tr>
+<tr><td>Platform sponsor subscription</td><td>Fixed monthly</td><td>A corporate supporter</td><td>Must buy no charitable benefit and create no donor influence</td></tr>
+<tr><td>Participating-charity software fee</td><td>Fixed monthly</td><td>Charity&#x27;s <strong>unrestricted</strong> funds</td><td>Never from restricted donations</td></tr>
+</table>
+<h2>3. Three questions your board will ask</h2>
+<div>• <strong>&quot;Who holds the money?&quot;</strong> Your existing payment channel and bank account; PawDividend is a ledger, not a custodian.</div>
+<div>• <strong>&quot;What happens if the sponsor pool is not fully used?&quot;</strong> Either retained by the sponsor or, with recorded consent and operator authorisation, granted to eligible needs — the settlement statement shows the split.</div>
+<div>• <strong>&quot;What does a donor actually get?&quot;</strong> A watermarked, simulated acknowledgement unless and until your organization is authorised to issue official receipts; the personal gift is always shown separately from the match.</div>
+<h2>4. Before you quote any number publicly</h2>
+<div>• Get one real hosting quote cheap enough to fit the table.</div>
+<div>• Count your own admin hours for one campaign.</div>
+<div>• Write the words &quot;illustrative&quot; or &quot;estimated&quot; next to every projection you publish.</div>
+<div>• Do not publish a &quot;break-even&quot; claim unless you have a signed payer.</div></section>
+<section class="page-break"><p><small>04 — Launch readiness checklist</small></p><h1>04 — Launch readiness checklist for an implementing organization</h1>
+<p>Work top to bottom. Do not skip a section because it feels bureaucratic; each one exists because a real fundraising failure mode lives there.</p>
+<h2>A. Authorization and legal</h2>
+<div>☐ Legal and accounting advisers confirmed the approach for our jurisdiction (solicitation rules, receipts, tax treatment of sponsor payments).</div>
+<div>☐ Registered charity status is real and recorded; no fictional verification flags are used in production.</div>
+<div>☐ Written agreement with the payment provider naming our organization as merchant of record.</div>
+<div>☐ Sponsor agreement template reviewed: pool amount, cap, dates, unused-funds option, reporting, acknowledgement use.</div>
+<div>☐ Board resolution or delegated authority to run a campaign and to approve needs.</div>
+<h2>B. Software configuration (live is still out of scope here)</h2>
+<div>☐ Running the latest tagged release with <code>LIVE_FUNDRAISING_ENABLED = False</code> until approval is complete.</div>
+<div>☐ <code>PAWDIVIDEND_SECURE_COOKIES=1</code>, TLS on, proxy trust configured only for our proxy.</div>
+<div>☐ Our own seed data (needs, animals, organizations) loaded with fictional placeholders removed.</div>
+<div>☐ Our authentication replaces the sandbox persona switcher before any private data exists.</div>
+<div>☐ Release artifact rebuilt from our fork; <code>scripts/31_verify_release_candidate.py</code> passes.</div>
+<h2>C. Operations and roles</h2>
+<div>☐ Named operator who approves needs within one working day.</div>
+<div>☐ Named reviewer who verifies organizations (and someone to cover holidays).</div>
+<div>☐ Backup person for settlement and reconciliation.</div>
+<div>☐ Weekly routine: check reconciliation, export ledger to finance, note anything unresolved.</div>
+<div>☐ Escalation route for a donor complaint or a sponsor question.</div>
+<h2>D. Campaign set-up</h2>
+<div>☐ Campaign scope (regions, categories) written, and checked so no eligible need silently falls outside.</div>
+<div>☐ Currency and jurisdiction confirmed; no cross-currency mixing.</div>
+<div>☐ Start and end dates (UTC) agreed with the sponsor.</div>
+<div>☐ Unused-funds option recorded with the sponsor&#x27;s consent.</div>
+<div>☐ Match preview wording checked with a person who has never seen the product.</div>
+<h2>E. Testing before launch</h2>
+<div>☐ Simulated end-to-end campaign on loopback: approval → sponsor pool → donor gift → receipt → close → reconcile PASS.</div>
+<div>☐ Donor receipt shows the personal gift separately from the sponsor match.</div>
+<div>☐ Failure paths: failed payment, canceled payment, duplicate submit, out-of-scope need, expired campaign.</div>
+<div>☐ Mobile and desktop checked on real devices (<code>doc/physical-device-acceptance-checklist.md</code>).</div>
+<div>☐ A person who has never seen the product completes a simulated gift unaided.</div>
+<h2>F. Day-one and closing</h2>
+<div>☐ Announcement copy checked: never implies a match is guaranteed or a receipt is tax-deductible.</div>
+<div>☐ Closing reminder to sponsor; close with a recorded reason.</div>
+<div>☐ Settlement statement and reconciliation report sent to sponsor within a week.</div>
+<div>☐ Funds released to the described care; evidence recorded in the need&#x27;s completion note.</div>
+<div>☐ Short retrospective: what we would repeat, what we would change, are we willing to do a second campaign?</div></section>
+<section class="page-break"><p><small>05 — Campaign starter kit</small></p><h1>05 — Campaign starter kit</h1>
+<h2>1. Campaign structure that fits the engine</h2>
+<table>
+<tr><th>Element</th><th>Guidance</th></tr>
+<tr><td>One theme, one currency</td><td>e.g. &quot;Senior pets medical fund — myr&quot;</td></tr>
+<tr><td>Scope</td><td><code>jurisdiction_scope</code> + eligible states + eligible categories; keep it narrow, it determines who receives matches</td></tr>
+<tr><td>Match ratio</td><td>1:1 capped (the engine only supports 1:1)</td></tr>
+<tr><td>Per-gift cap</td><td>Small enough that many donors can participate: typically 10–20% of the pool</td></tr>
+<tr><td>Window</td><td>2–4 weeks; the UTC deadline is enforced, do not promise a soft extension</td></tr>
+<tr><td>Unused funds</td><td>Ask the sponsor explicitly: retain or consented reversion</td></tr>
+<tr><td>Admin allowance</td><td>Optional, paid by the sponsor, separate from the pool and the gift</td></tr>
+</table>
+<h2>2. Need categories and what operators should verify</h2>
+<table>
+<tr><th>Category</th><th>Typical evidence</th></tr>
+<tr><td><code>emergency_surgery</code></td><td>Vet quote or admission note with procedure and estimate</td></tr>
+<tr><td><code>medical_treatment</code></td><td>Consultation record, treatment plan or prescription</td></tr>
+<tr><td><code>rehabilitation</code></td><td>Physiotherapy or follow-up plan with estimate</td></tr>
+<tr><td><code>vaccination_preventive</code></td><td>Vaccination or preventive-care schedule</td></tr>
+<tr><td><code>nutrition_shelter</code></td><td>Food, bedding or kennel supply request with price</td></tr>
+<tr><td><code>shared_facility</code></td><td>Shelter equipment or facility repair quote (no individual animal)</td></tr>
+</table>
+<p>Approve a need only when the need is real, the amount matches the documented evidence and the beneficiary route is verified. Record the note; it is visible to the operator and the audit log.</p>
+<h2>3. Sample campaign copy (edit before use)</h2>
+<blockquote><strong>[CAMPAIGN TITLE]</strong> — [SPONSOR] will match every gift to an approved need, up to [CAP] per gift, while the pool lasts.</blockquote>
+<p>&gt;</p>
+<blockquote>Every need below has been reviewed by [CHARITY] and has a documented veterinary estimate. You choose the specific animal you want to help; your gift only goes to that need.</blockquote>
+<p>&gt;</p>
+<blockquote>Matching is capped 1:1. When the pool is used up, or the campaign closes on [DATE] (UTC), gifts are still accepted but are not matched. Your acknowledgment shows your personal gift separately from any sponsor match.</blockquote>
+<p>&gt;</p>
+<blockquote>[CHARITY] is a registered [TYPE], registration [NUMBER]. This page is a fundraising demonstration powered by PawDividend; [insert your authorized receipting statement only if it applies].</blockquote>
+<h2>4. Disclosure wording you can paste</h2>
+<div>• <strong>Donor acknowledgment footer:</strong> &quot;Simulated prototype acknowledgment — not a registered donation and invalid for tax filing. Sponsor match is recorded separately and is not part of your personal gift.&quot;</div>
+<div>• <strong>Match preview:</strong> &quot;Estimated sponsor match RM X. Availability is checked when you submit.&quot;</div>
+<div>• <strong>Unused funds:</strong> &quot;Unused sponsor funds are either retained by the sponsor or, with recorded consent and operator authorisation, granted to other eligible needs in this campaign&#x27;s scope.&quot;</div>
+<div>• <strong>Software:</strong> &quot;PawDividend is open-source software (MIT). [CHARITY] operates this campaign; Elastic Banana provides the software only.&quot;</div>
+<h2>5. Closing routine (about 15 minutes)</h2>
+<div>• As operator, close matching with a short reason.</div>
+<div>• Read the reconciliation result; resolve any issue before telling the sponsor it is done.</div>
+<div>• Export the ledger CSV and send it to your finance contact.</div>
+<div>• Send the sponsor statement plus a one-paragraph summary.</div>
+<div>• Record completion notes on funded needs once the care is delivered.</div>
+<div>• Note for next time: what the sponsor asked, what donors asked, and what took the most time.</div></section><div class="toolkit-footer">PawDividend Adoption Toolkit — Elastic Banana. Licensed CC BY 4.0. Advisory resources only: not legal, tax or regulatory advice, and not empirically validated outcomes. PawDividend is simulation-only software; live fundraising requires the separate approval checklist.</div></body></html>

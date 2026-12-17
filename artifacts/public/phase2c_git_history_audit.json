@@ -1,0 +1,18 @@
+{
+  "generated_utc": "2026-12-17T16:57:09.255385+00:00",
+  "branch": "main",
+  "commit_count": 2,
+  "commits": [
+    "cdfd977 Record first-push manifest artifact (push still not authorized)",
+    "fda336f Phase 2C: local release engineering for the PawDividend simulation-only sandbox"
+  ],
+  "tracked_or_stageable_files": 253,
+  "ignored_paths": {
+    "data/": true,
+    "artifacts/private/": true,
+    ".venv/": true,
+    "dist/": true
+  },
+  "findings": [],
+  "passed": true
+}
