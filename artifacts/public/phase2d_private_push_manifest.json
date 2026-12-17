@@ -1,15 +1,14 @@
 {
  "schema": "pawdividend.private_push_manifest.v1",
- "generated_utc": "2026-12-17T17:20:51.413899+00:00",
+ "generated_utc": "2026-12-17T17:20:58.469790+00:00",
  "repository": "hmarquardt/pawdividend (private)",
  "branch": "main",
- "commit": "8732566a6147a5e84f29f41c8974fd4ca9195857",
  "tag": "phase-2c-local-baseline",
  "remotes_configured": [],
  "push_authorized": false,
  "authorization_note": "NOT AUTHORIZED. Requires doc/provenance-confirmation-checklist.md items 1-7.",
  "file_count": 307,
- "total_bytes": 8921737,
+ "total_bytes": 8921928,
  "files": [
   {
    "path": ".dockerignore",
@@ -1133,8 +1132,8 @@
   },
   {
    "path": "scripts/37_build_private_push_manifest.py",
-   "sha256": "51064236c9ee8b084dbbdd7425ef60a7ee892ff0e4689be00eb6efad94743bdb",
-   "bytes": 2099
+   "sha256": "66d7e91b256590c71918aad412c46e7baddfca953bb900f3262350d71694fce7",
+   "bytes": 2290
   },
   {
    "path": "scripts/run_pawdividend_app.py",

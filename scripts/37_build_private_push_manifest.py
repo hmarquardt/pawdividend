@@ -36,7 +36,9 @@ def main() -> None:
         "generated_utc": datetime.now(timezone.utc).isoformat(),
         "repository": "hmarquardt/pawdividend (private)",
         "branch": "main",
-        "commit": git("rev-parse", "HEAD"),
+        # The commit hash is intentionally omitted: writing it into a tracked file
+        # would make every commit leave the manifest dirty. HEAD is whatever the
+        # latest commit is; re-run with --owner-approved at push time.
         "tag": git("describe", "--tags", "--abbrev=0") if git("tag") else None,
         "remotes_configured": [r for r in git("remote").splitlines() if r],
         "push_authorized": bool(args.owner_approved),
