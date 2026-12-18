@@ -1,0 +1,12 @@
+{
+  "recorded_at_utc": "2026-12-18T14:34:00Z",
+  "base_url": "https://pawdividend.elasticbanana.com",
+  "method": "Playwright Chromium, fresh browser context per trial, role=rescuer, click #btn-create-animal with selected #anm-img; HTTP status and response captured from POST /api/rescuer/animals",
+  "results": [
+    {"image_filename": "pet_01_bintang.png", "http_status": 400, "response": "{\"detail\":\"Select a bundled synthetic portrait.\"}"},
+    {"image_filename": "pet_04_kuih.png", "http_status": 400, "response": "{\"detail\":\"Select a bundled synthetic portrait.\"}"},
+    {"image_filename": "pet_09_teko.png", "http_status": 400, "response": "{\"detail\":\"Select a bundled synthetic portrait.\"}"},
+    {"image_filename": null, "http_status": 200, "note": "No-photo path succeeded; created fictional profile Harimau (Demo Fictional) and returned documented-care signal + advisory comparator"}
+  ],
+  "note": "Observed on deployed revision 66a73a145aa8aedca45d929e4dc606bb14a13b12; no application change made."
+}

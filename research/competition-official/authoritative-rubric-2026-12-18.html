@@ -1,0 +1,574 @@
+<!doctype html>
+<html>
+  <head>
+    <base href="https://secure.petfinder.my/mobile/">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="format-detection" content="telephone=no">
+    <title>Kaggle AI Fur Good: Win USD 50,000 | PetFinder.my</title>
+    <meta property="og:title" content="Kaggle AI Fur Good: Win USD 50,000 | PetFinder.my" />
+    <meta name="description" content="Build AI that powers up fundraising for shelters and rescuers and win US$50,000! Join PetFinder.my's AI Fur Good hackathon now.">
+    <meta property="al:android:package" content="com.petfinder.andykoh">
+    <meta property="al:android:app_name" content="PetFinder.my">
+    <meta name="apple-itunes-app" content="app-id=381962829">
+    <meta property="og:type" content="website" />
+    <meta property="fb:app_id" content="48848050023" />
+    <!-- APP_LINK -->
+    <meta property="og:image" content="https://www.petfinder.my/images/kaggle/aifurgood/fb-aifurgood.png" />
+
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="stylesheet" href="resources/slidebars.min.css">
+    <link rel="stylesheet" href="resources/bootstrap.min.css">
+    <link href='https://fonts.googleapis.com/css?family=Josefin+Sans:400' rel='stylesheet' type='text/css'>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"> 
+    <link rel="stylesheet" href="resources/style-v2.css?v=20251215">
+    <script src="resources/petfinder-lib.js?v=20161004"></script>
+    <script src="resources/petfinder-v2.min.js?v=20250407"></script>
+    <script src="resources/jquery.truncator.js"></script>
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBNgPc1mTpIaKq2mwEdHTBTaYFhN4OtF1g&callback=Function.prototype"></script>
+  
+    
+
+</head>
+  <script>
+    var PBar;
+
+    function closeFloatingAd(perm=false) {
+        $('#adfloat').hide();
+        if (perm) {
+            document.cookie = 'PF_MOBILE_ADFLOAT' + "=1;path=/";
+            /*
+            $.cookie('PF_MOBILE_ADFLOAT', 1, {
+               path    : '/',
+               expires : 1,
+            });
+            */
+        }
+    }
+
+    function hideAppNotice() {
+        $('#appnotice').hide();
+        $('#pf_navbar').css({ top:'0px' });
+    }
+
+    /*
+    window.fbAsyncInit = function() {
+        FB.init({
+            appId      : '48848050023',
+            channelUrl : 'https://secure.petfinder.my/mobile/resources/fb_channel.html',
+            status     : true,
+            xfbml      : true,
+            version    : 'v2.3'
+        });
+    };
+    
+    (function(d, s, id) {
+        var js, fjs = d.getElementsByTagName(s)[0];
+        if (d.getElementById(id)) return;
+        js = d.createElement(s); js.id = id;
+        js.src = "//connect.facebook.net/en_US/all.js";
+        fjs.parentNode.insertBefore(js, fjs);
+    }(document, 'script', 'facebook-jssdk'));
+    */
+    </script>
+    
+    <script>
+    //var curLoc = wwGetCookie('PF_LOC');
+    
+    </script>
+<style>
+.deal_off_red_small {
+    position: absolute;
+    background-color: #fb2222;
+    top: 10px;
+    right: 10px;
+    width: 40px;
+    height: 40px;
+    border-radius: 20px;
+    color: #ffffff;
+    font-size: 16px;
+    line-height: 16px;
+    text-align: center;
+    vertical-align: middle;
+    z-index: 60;
+}
+
+@font-face {
+    font-family: 'D-DIN DIN-Bold';
+    font-style: normal;
+    font-weight: normal;
+    src: url('https://secure.petfinder.my/mobile/resources/fonts/D-DIN-Bold.woff') format('woff');
+}
+
+@font-face {
+    font-family: 'D-DIN DIN-Normal';
+    font-style: normal;
+    font-weight: normal;
+    src: url('https://secure.petfinder.my/mobile/resources/fonts/D-DIN.woff') format('woff');
+}
+
+</style>
+  
+<body>
+    <div id="appnotice" style="display:none;  width:100%; position:fixed; top:0px; left:0px; height:60px; z-index:999; background-color:#444444; padding:0px; font-size:14px;">
+    <table border=0 width=100% cellpadding=0 cellspacing=0 height=60><tr><td align=center valign=top width=20% xbgcolor=red>
+    <a href="https://www.petfinder.my/App" target=_blank><img src="https://secure.petfinder.my/images/app/icon-petfinder.png" height=45 style="border-radius:10px; margin-top:8px;" border=0></a>
+    </td>
+    <td style="font-size:14px; color:#ffffff; text-align:center;" valign=middle><a href="https://www.petfinder.my/App" target=_blank style="text-decoration:none;"><font color=#ffffff>Get PetFinder.my App Now &raquo;</font></a></td>
+    <td width=40 align=center valign=middle style="color:#ffffff; font-weight:bold; cursor:pointer;" onClick="hideAppNotice();">&#10005;</td></tr></table></div>
+
+    <div id="fb-root"></div>
+    <script>
+    window.fbAsyncInit = function() {
+        FB.init({
+            appId      : '48848050023',
+            channelUrl : 'https://secure.petfinder.my/mobile/resources/fb_channel.html',
+            status     : true,
+            xfbml      : true,
+            version    : 'v2.3'
+        });
+    };
+    
+    (function(d, s, id) {
+      var js, fjs = d.getElementsByTagName(s)[0];
+      if (d.getElementById(id)) return;
+      js = d.createElement(s); js.id = id;
+      js.src = "//connect.facebook.net/en_US/sdk.js#xfbml=1&version=v2.7&appId=48848050023";
+      fjs.parentNode.insertBefore(js, fjs);
+    }(document, 'script', 'facebook-jssdk'));
+    
+    </script>    
+  
+	<nav id="pf_navbar" style="" xonClick="PFBar.slidebars.toggle('left');" class="navbar navbar-pf navbar-fixed-top sb-slide" xclass="navbar navbar-default navbar-fixed-top sb-slide" role="navigation">
+	    			<div onClick="goURL('https://secure.petfinder.my/mobile');" xclass="sb-toggle-left navbar-left pf-toggle-left" class="pf-toggle-left" xstyle="max-width:50px; line-height:30px; padding:8px 10px 8px 10px;">
+			<img src="images/icon_back.png" xwidth="32" height="25" xstyle="margin-right:5px;">
+			</div>
+		            <div class="sb-toggle-right navbar-right" style="xbackground-color:Red; max-width:40px; padding:8px 7px 7px 7px;">
+			</div>
+		<center>
+		<div onClick="PFBar.slidebars.toggle('left');" style="height:50px; font-weight:400; font-family:'Josefin Sans', 'Roboto'; line-height:50px; color:#ffffff; font-size:2.2rem; min-width:130px; width:60%; overflow:hidden; white-space: nowrap; text-overflow: ellipsis; cursor:pointer;">
+		AI Fur Good
+		</div>
+	    </center>
+    </nav>  
+  
+    <div class="sb-slidebar sb-left">
+	    <nav>
+		<ul class="sb-menu">
+		<li onClick="PFBar.slidebars.toggle('left');"><img src="https://secure.petfinder.my/mobile/images/logo.png" alt="PetFinder.my" width="195" height="35" border="0"></li>
+        <li style="background-color:#333333;" xclass="sb-close">
+        <div onClick="goURL('https://secure.petfinder.my/mobile/account.htm');" style="width:50%; display:inline-block; xpadding-left:0.75em; height:36px; line-height:36px; font-size:16px; text-align:center;">
+        <i class="material-icons" style="font-size:20px; line-height:32px; vertical-align:top;">person</i> Account
+        </div>
+        <div onClick="goURL('https://secure.petfinder.my/mobile/notifications.htm');" style="width:40%; display:inline-block; height:36px; line-height:36px; font-size:16px; xpadding-left: 20px; text-align:center; border-left:1px solid #555555;">
+        <i class="material-icons" style="font-size:20px; line-height:32px; vertical-align:top;">notifications</i>&nbsp; 0
+        </div></li>
+        <li class="sb-close"><a href="https://secure.petfinder.my/mobile/">Find A Pet</a></li>
+        <li class="sb-close"><a href="https://secure.petfinder.my/mobile/lostandfound/">Lost & Found</a></li>
+        <!-- <li class="sb-close"><a href="https://secure.petfinder.my/mobile/classifieds/">Classifieds</a></li> -->
+        <li class="sb-close"><a href="https://secure.petfinder.my/mobile/news/">News & Articles</a></li>
+        <li class="sb-close"><a href="javascript:void(0);" onclick="goURL('https://AndyKoh.com/', true);" target="_blank">Our Story</a></li>
+        <li class="sb-close"><a href="https://secure.petfinder.my/mobile/supportus.htm" xtarget=_blank><font color=#ffcc33>Donate & Save Lives</font></a></li>
+        <li style="background-color:#333333; margin-top:20px;" xclass="sb-close">
+
+        <div style="padding-left:0.95em; height:36px; line-height:36px; font-size:16px; text-align:left;">More Resources</div></li>
+        <!--
+        <li class="sb-close"><a href="https://secure.petfinder.my/mobile/royalcaninadoptnourish.htm"><font color=#ffcc33>Royal Canin Freebie &nbsp;<img src="https://www.petfinder.my/images/app/icon_royalcanin.png" style="width:20px; vertical-align:middle;"></font></a></li>
+        -->
+        <li class="sb-close"><a href="https://secure.petfinder.my/mobile/apps.htm" xonClick="goURL('https://www.petfinder.my/App', true);">Mobile App</a></li>
+        <li class="sb-close"><a href="https://secure.petfinder.my/mobile/sponsorship.htm" xtarget=_blank><font xcolor=#ffcc33>Sponsored Pet Listing</font></a></li>
+        <li class="sb-close"><a href="https://secure.petfinder.my/mobile/petgpt.htm">PetGPT AI Writer</a></li>
+        <li class="sb-close"><a href="https://secure.petfinder.my/mobile/kaggle_aifurgood.htm">AI Fur Good: Win RM208,000!</a></li>
+        <li class="sb-close"><a href="https://secure.petfinder.my/mobile/shopping.htm">Shop & Help Animals</a></li>
+        <li class="sb-close"><a href="https://secure.petfinder.my/mobile/advertising.htm">Advertise</a></li>
+
+        <!-- <li class="sb-close"><a href="https://secure.petfinder.my/mobile/starterpack.htm">Royal Canin Starter Pack</a></li> -->
+        <!-- <li class="sb-close"><a href="https://secure.petfinder.my/mobile/royalcanin_club.htm">Royal Canin Club Free Gifts</a></li> -->
+        <!-- <li class="sb-close"><a href="https://secure.petfinder.my/mobile/starterpack_edu.htm">You Must Know</a></li> -->
+ 
+        <!--
+	    <li class="sb-close"><a href="javascript:void(0);" onClick="goURL('https://forums.petfinder.my', true);" target=_blank>Forum</a></li>
+        <li class="sb-close"><a href="https://secure.petfinder.my/mobile/account.htm">My Account</a></li>
+        <li class="sb-close"><a href="https://secure.petfinder.my/mobile/notifications.htm">Notifications</a></li>
+        -->
+
+        <li class="sb-close"><a href="javascript:void(0);" onClick="goURL('https://www.petfinder.my/?version=web', true);" target=_blank>Visit Desktop Site</a></li>
+        <li class="sb-close"><a href="https://secure.petfinder.my/mobile/contact.htm">Contact Us</a></li>
+        <li xclass="sb-close" onClick="blockClick(event);"><table width=90% cellpadding=0 cellspacing=0 style="max-width:200px; font-size:1.3em;"><tr><td onClick="goURL('https://www.facebook.com/PetFinder.my', true);" width=25% align=left><img src="https://secure.petfinder.my/mobile/images/share_facebook.png" height=36 border=0 style="margin:10px;"></td>
+        <!-- <td width=25% onClick="goURL('https://twitter.com/myPetFinder', true);" align=left><img src="https://secure.petfinder.my/mobile/images/share_twitter.png" height=36 border=0 style="margin:10px;"></td> -->
+        <td width=25% onClick="goURL('https://instagram.com/PetFinder.my', true);" align=left><img src="https://secure.petfinder.my/mobile/images/share_instagram.png" height=36 border=0 style="margin:10px;"></td>
+        <td width=25% onClick="goURL('http://KindMeal.my', true);" align=left><img src="https://secure.petfinder.my/mobile/images/icon_kindmeal_small.png" border=0 height=36 style="margin:10px;"></td>
+        </tr></table></li>
+        <li class="sb-close"></li>
+		
+        <!--
+        <li class="sb-close"><a href="https://secure.petfinder.my/mobile/uberkittens.htm" target=_blank><font xcolor=#ffcc33>UberKUCING</font></a></li>
+        <li class="sb-close"><a href="https://secure.petfinder.my/mobile/pokemongo.htm" target=_blank><font xcolor=#ffcc33>Meet The Pet Pokémons!</font></a></li>
+        <li class="sb-close"><a href="javascript:void(0);" onClick="goURL('https://www.petfinder.my/wagazine/', true);" target=_blank>WAGazine</a></li> 
+        <li class="sb-close"><a href="https://secure.petfinder.my/mobile/campaigns/worldanimalday.htm" xtarget=_blank><font color=#ffcc33>World Animal Day Contest</font></a></li>
+        -->
+		
+		</ul>
+        </nav>
+    </div>
+
+    <!-- Activity Indicator -->
+    <div id="loading" style="display:none; position:fixed; z-index:9999; background-color: rgba(0, 0, 0, 0.3); width:100%; height:100%;">
+    <div id="loading_status" style="position:absolute; padding:10px; min-height:100px; width:180px; background:rgba(0, 0, 0, 0.8); font-size:14px; color:#cccccc; border-radius:10px;">
+    <div id="loading_spinner" style="position:relative; margin-top:38px;"></div><div id="loading_msg" style="margin-top:68px; margin-bottom:15px; text-align: center;"></div>
+    </div>
+    </div>
+
+    <!-- Notification Alert -->
+    <div id="alert_layer" onClick="goURL('https://secure.petfinder.my/mobile/notifications.htm');" style="display:none; position:fixed; z-index:9999; border-radius:5px; background-color: #fb2222; color: #ffffff; font-size:14px; line-height:35px; text-align:center; width:250px; height:35px; bottom:20px; left:0; right:0; margin:auto; box-shadow: 2px 2px 2px #444444;"></div>
+
+    <!-- Floating Ad -->
+    <div id="adfloat" style="display:none; position:fixed; bottom:40px; right:25px; z-index:9000; text-align:center;">
+    <div align="right" style="position:absolute; top:-10px; right:-13px; z-index:9001; background-color:#e8e8e8; padding:3px; height:22px; width:22px; border-radius:18px; text-align:center;" onClick="closeFloatingAd(true);">
+    <div style="color:#888888; font-weight:normal; font-size:13px; line-height:14px;" title="Close">✕</div></div>
+    <div id="adfloat_image"><a href="https://secure.petfinder.my/mobile/supportus.htm">
+    <img src="https://www.petfinder.my/images/ads/banner-donate-float-300x300-v2.png" style="width:56px;" border=0></a></div>
+    </div>
+    <div id="sb-site">
+    
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+
+<style>
+  /* Kaggle "AI Fur Good" showcase (mobile). Layout follows the mobile donation page
+     (supportus_mobile-v2.htm); colours are taken from the cover image: navy #13204A with a
+     yellow-gold accent. Scoped under #aifurgood-m so it does not clobber the mobile wrapper styles.
+
+     Palette:  navy #13204A   gold (fills) #FFC42E   gold ink, large text #B88200
+               gold ink, small text #8A5F00   body text #4A5375   muted #6E7699
+               cream #FFF8E1   border #F2E4B8 */
+  #aifurgood-m *, #aifurgood-m *::before, #aifurgood-m *::after { box-sizing: border-box; }
+  #aifurgood-m { font-family: 'Nunito Sans', Verdana, sans-serif; color: #13204A; line-height: 1.4; text-align: left; background: #ffffff; }
+  #aifurgood-m a { color: #8A5F00; }
+  #aifurgood-m p { margin: 0; }
+
+  /* Top band: the cover sits on its own navy, edge to edge */
+  #aifurgood-m .band { background: #13204A; color: #ffffff; text-align: center; padding-bottom: 24px; }
+  #aifurgood-m .cover { display: block; overflow: hidden; }
+  /* Negative margins trim only the empty navy above and below the artwork */
+  #aifurgood-m .cover img { display: block; width: 100%; height: auto; margin: -2% 0 -1.5%; }
+  #aifurgood-m .intro { padding: 10px 16px 0; }
+  #aifurgood-m .kicker { display: inline-block; background: #FFEFC0; color: #8A5F00; font-weight: 800; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; }
+  #aifurgood-m .band .kicker { background: rgba(255,196,46,.16); color: #FFC42E; }
+  #aifurgood-m h1 { font-family: 'Bricolage Grotesque', 'Nunito Sans', sans-serif; font-size: 22px; line-height: 1.15; font-weight: 900; margin: 12px 0 10px; color: #ffffff; }
+  #aifurgood-m h1 .win { display: block; font-size: 36px; font-size: min(11vw, 44px); line-height: 1.05; margin-bottom: 6px; white-space: nowrap; }
+  #aifurgood-m h1 em { color: #FFC42E; font-style: normal; }
+  /* Headline prize: cross-fades between USD and the approximate MYR amount, on a loop.
+     Both figures sit in the same grid cell, so the line width never jumps.
+     6.2s cycle: each amount holds 2.5s, then a 0.6s cross-fade (2.5 / 6.2 = 40.32%,
+     3.1 / 6.2 = 50%). The first fade begins 2.5s after page load. */
+  #aifurgood-m .swap { display: inline-grid; justify-items: start; }
+  #aifurgood-m .swap > span { grid-area: 1 / 1; animation: aifgm-swap 6.2s ease-in-out infinite; }
+  #aifurgood-m .swap > span + span { opacity: 0; animation-delay: -3.1s; }
+  @keyframes aifgm-swap { 0%, 40.32% { opacity: 1; } 50%, 90.32% { opacity: 0; } 100% { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    #aifurgood-m .swap > span { animation: none; }
+    #aifurgood-m .swap > span + span { visibility: hidden; }
+  }
+  #aifurgood-m .lede { font-size: 15px; color: #C9CFE6; }
+  #aifurgood-m .cta { display: block; width: 100%; background: #FFC42E; color: #13204A; border: none; border-radius: 12px; font-family: inherit; font-weight: 900; font-size: 17px; padding: 15px; margin-top: 16px; cursor: pointer; text-align: center; text-decoration: none; box-shadow: 0 8px 20px rgba(255,196,46,.28); }
+  #aifurgood-m .ctanote { font-size: 12px; color: #9AA3C7; text-align: center; margin-top: 10px; }
+  #aifurgood-m .chips { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+  #aifurgood-m .chip { flex: 1 1 0; min-width: 96px; max-width: 150px; background: #1C2B5E; border: 1px solid #2F3F7C; border-radius: 12px; padding: 8px 4px; font-size: 12px; color: #C9CFE6; }
+  #aifurgood-m .chip b { display: block; font-size: 14px; color: #FFC42E; white-space: nowrap; }
+
+  #aifurgood-m .panel { border-radius: 18px; overflow: hidden; margin: 18px 16px; border: 1px solid #F2E4B8; box-shadow: 0 10px 30px rgba(19,32,74,.08); }
+  #aifurgood-m .main { background: #FFF8E1; padding: 22px 18px; text-align: center; }
+  #aifurgood-m .total { font-family: 'Bricolage Grotesque', 'Nunito Sans', sans-serif; font-size: 46px; line-height: 1; font-weight: 900; color: #B88200; margin: 10px 0 6px; }
+  #aifurgood-m .total-rm { font-family: 'Bricolage Grotesque', 'Nunito Sans', sans-serif; font-size: 20px; line-height: 1.1; font-weight: 800; color: #4A5375; margin: 0 0 8px; }
+  #aifurgood-m .sub { font-size: 13px; color: #4A5375; }
+  #aifurgood-m .track { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #8A5F00; margin: 18px 0 2px; }
+  #aifurgood-m .place { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #fff; border: 1.5px solid #EBDCAA; border-radius: 10px; padding: 12px 14px; margin-top: 8px; font-size: 15px; font-weight: 800; text-align: left; }
+  #aifurgood-m .place b { font-family: 'Bricolage Grotesque', 'Nunito Sans', sans-serif; font-size: 18px; font-weight: 900; }
+  #aifurgood-m .place.first { background: #FFC42E; border-color: #FFC42E; }
+  #aifurgood-m .aside { background: #FFEFC2; padding: 20px 18px; }
+  #aifurgood-m .aside h3 { font-size: 16px; font-weight: 900; margin: 0 0 4px; }
+  #aifurgood-m .aside > p { font-size: 13px; color: #4A5375; margin-top: 12px; }
+  #aifurgood-m .award { background: #fff; border: 1px solid #F2E4B8; border-radius: 12px; padding: 13px 14px; margin-top: 10px; }
+  #aifurgood-m .award .top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-weight: 900; font-size: 14px; }
+  #aifurgood-m .award .top b { color: #8A5F00; white-space: nowrap; }
+  #aifurgood-m .award p { font-size: 12.5px; color: #4A5375; margin-top: 5px; }
+
+  #aifurgood-m .stats { background: #FFC42E; color: #13204A; padding: 22px 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; text-align: center; font-family: 'Bricolage Grotesque', 'Nunito Sans', sans-serif; }
+  #aifurgood-m .stat b { display: block; font-size: 24px; font-weight: 900; }
+  #aifurgood-m .stat span { font-size: 12px; }
+
+  #aifurgood-m .sec { padding: 26px 16px; }
+  #aifurgood-m .sec.alt { background: #FFFBEF; }
+  #aifurgood-m .sech { text-align: center; margin-bottom: 18px; }
+  #aifurgood-m .sech h2 { font-family: 'Bricolage Grotesque', 'Nunito Sans', sans-serif; font-size: 20px; font-weight: 900; line-height: 1.2; margin: 8px 0; }
+  #aifurgood-m .sech h2 em { color: #B88200; font-style: normal; }
+  #aifurgood-m .sech p { font-size: 14px; color: #4A5375; }
+  #aifurgood-m .flow { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+  #aifurgood-m .flow .node { background: #fff; border: 1px solid #F2E4B8; border-radius: 999px; padding: 9px 15px; font-weight: 800; font-size: 12.5px; }
+  #aifurgood-m .flow .node:last-child { background: #FFC42E; border-color: #FFC42E; }
+  #aifurgood-m .flow .arr { color: #E0B340; font-size: 16px; font-weight: 900; }
+  #aifurgood-m .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  #aifurgood-m .tool { background: #fff; border: 1px solid #F2E4B8; border-radius: 14px; padding: 16px; }
+  #aifurgood-m .tool .ic { font-size: 22px; }
+  #aifurgood-m .tool h4 { font-size: 14px; font-weight: 900; margin: 8px 0 5px; }
+  #aifurgood-m .tool p { font-size: 12.5px; color: #4A5375; }
+  #aifurgood-m .note { text-align: center; font-size: 12.5px; color: #6E7699; margin-top: 16px; }
+
+  /* Timeline */
+  #aifurgood-m .steps { display: grid; gap: 10px; }
+  #aifurgood-m .step { display: flex; gap: 12px; align-items: flex-start; background: #FFFBEF; border: 1px solid #F2E4B8; border-radius: 14px; padding: 14px 16px; }
+  #aifurgood-m .step .num { flex-shrink: 0; width: 28px; height: 28px; line-height: 28px; text-align: center; border-radius: 999px; background: #FFEFC0; color: #8A5F00; font-weight: 900; font-size: 13px; }
+  #aifurgood-m .step .date { font-family: 'Bricolage Grotesque', 'Nunito Sans', sans-serif; font-size: 18px; font-weight: 900; line-height: 1.2; }
+  #aifurgood-m .step h4 { font-size: 13.5px; font-weight: 900; color: #8A5F00; margin: 2px 0 4px; }
+  #aifurgood-m .step p { font-size: 12.5px; color: #4A5375; }
+  #aifurgood-m .step.hot { background: #13204A; border-color: #13204A; color: #fff; }
+  #aifurgood-m .step.hot .num { background: #FFC42E; color: #13204A; }
+  #aifurgood-m .step.hot h4 { color: #FFC42E; }
+  #aifurgood-m .step.hot p { color: #C9CFE6; }
+
+  /* Eligibility, judges, rubric */
+  #aifurgood-m .box { background: #FFF8E1; border: 1px solid #F2E4B8; border-radius: 14px; padding: 18px; margin-top: 14px; }
+  #aifurgood-m .box h3 { font-family: 'Bricolage Grotesque', 'Nunito Sans', sans-serif; font-size: 17px; font-weight: 900; margin: 0 0 4px; }
+  #aifurgood-m .box .hint { font-size: 12.5px; color: #6E7699; margin-bottom: 12px; }
+  #aifurgood-m .checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  #aifurgood-m .checks li { position: relative; padding-left: 28px; font-size: 13px; color: #4A5375; }
+  #aifurgood-m .checks li::before { content: '\2713'; position: absolute; left: 0; top: 0; width: 19px; height: 19px; line-height: 19px; text-align: center; border-radius: 999px; background: #FFC42E; color: #13204A; font-size: 11px; font-weight: 900; }
+  #aifurgood-m .checks li b { color: #13204A; }
+  #aifurgood-m .judges { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  #aifurgood-m .judges li { background: #fff; border: 1px solid #F2E4B8; border-radius: 10px; padding: 10px 14px; font-size: 12.5px; color: #4A5375; }
+  #aifurgood-m .judges li b { display: block; font-size: 14.5px; color: #13204A; }
+  #aifurgood-m .judges li a { color: #13204A; text-decoration: underline; text-decoration-color: #FFC42E; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  #aifurgood-m .rubric { display: grid; gap: 14px; }
+  #aifurgood-m .crit .top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-weight: 900; font-size: 14px; }
+  #aifurgood-m .crit .top b { color: #8A5F00; font-size: 16px; }
+  #aifurgood-m .crit .bar { height: 7px; border-radius: 999px; background: #F1E6C4; margin: 6px 0; overflow: hidden; }
+  #aifurgood-m .crit .bar i { display: block; height: 100%; border-radius: 999px; background: #13204A; }
+  #aifurgood-m .crit p { font-size: 12.5px; color: #4A5375; }
+
+  #aifurgood-m .final { text-align: center; padding: 24px 16px 8px; }
+  #aifurgood-m .final h2 { font-family: 'Bricolage Grotesque', 'Nunito Sans', sans-serif; font-size: 22px; font-weight: 900; margin: 0 0 8px; }
+  #aifurgood-m .final h2 em { color: #B88200; font-style: normal; }
+  #aifurgood-m .final p { font-size: 14px; color: #4A5375; }
+  #aifurgood-m .final .cta { box-shadow: 0 8px 20px rgba(184,130,0,.26); }
+  #aifurgood-m .contactline { text-align: center; font-size: 13px; color: #4A5375; padding: 16px 16px 26px; }
+  #aifurgood-m .contactline a { color: #8A5F00; font-weight: 800; }
+</style>
+
+
+<div id="aifurgood-m">
+
+  <section class="band">
+    <a class="cover" href="https://www.kaggle.com/competitions/petfinder-ai-fur-good/" target="_blank" rel="noopener"><img src="https://secure.petfinder.my/images/kaggle/aifurgood/cover-aifurgood-v2.png" alt="PetFinder.my x Kaggle: AI Fur Good - Code fundraising AI to save millions of stray animals" width="1500" height="938"></a>
+    <div class="intro">
+      <span class="kicker">PetFinder.my &times; Kaggle &middot; AI Hackathon</span>
+      <h1><span class="win">Win <em class="swap"><span>US$50,000</span><span aria-hidden="true">RM208,000</span></em></span>Build AI That Powers Up Fundraising For <em><i>Shelters &amp; Rescuers</i>.</em></h1>
+      <p class="lede">AI Fur Good is a global Kaggle hackathon by PetFinder.my. Build a working digital fundraising system powered by data science or machine learning, and help turn everyday pet-lover moments into steady funding for food, rescue and vet care.</p>
+      <a href="https://www.kaggle.com/competitions/petfinder-ai-fur-good/" target="_blank" rel="noopener" class="cta">Join Kaggle Contest Now &rarr;</a>
+      <p class="ctanote">December 15, 2026 &ndash; February 28, 2027<br>Enter by February 21, 2027</p>
+      <div class="chips">
+        <div class="chip"><b>Dec 15, 2026</b>Start Date</div>
+        <div class="chip"><b>6 Awards</b>Up For Grabs</div>
+        <div class="chip"><b>Feb 28, 2027</b>Final Submission</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="panel">
+    <div class="main">
+      <span class="kicker">Tracks &amp; Awards</span>
+      <div class="total">US$50,000</div>
+      <div class="total-rm">&asymp;&nbsp;RM208,000</div>
+      <p class="sub">in total prizes, across the Main Track and three Category Awards.</p>
+
+      <div class="track">Main Track &middot; US$35,000</div>
+      <div class="place first"><span>&#127942; 1st Place</span><b>US$20,000</b></div>
+      <div class="place"><span>&#129352; 2nd Place</span><b>US$10,000</b></div>
+      <div class="place"><span>&#129353; 3rd Place</span><b>US$5,000</b></div>
+    </div>
+
+    <div class="aside">
+      <h3>Category Awards &middot; US$5,000 Each</h3>
+      <div class="award">
+        <div class="top"><span>Budget Deployment Award</span><b>US$5,000</b></div>
+        <p>Highest-scoring overall system with near-zero inference and hosting cost (such as classical ML, browser ONNX/WebGPU, or static hosting).</p>
+      </div>
+      <div class="award">
+        <div class="top"><span>Community Engagement Award</span><b>US$5,000</b></div>
+        <p>Best data-backed system turning verified community engagement, everyday actions or creator content into funding, including bot or abuse filtering.</p>
+      </div>
+      <div class="award">
+        <div class="top"><span>Premium Feature Award</span><b>US$5,000</b></div>
+        <p>Best digital tool or premium feature that pet owners willingly pay or donate a few dollars to use (such as a pet health tracker, photo tool, adoption page builder, or game).</p>
+      </div>
+      <p>Teams are eligible for both a Main Track award and a Category Award.</p>
+    </div>
+  </div>
+
+  <section class="sec alt">
+    <div class="sech">
+      <span class="kicker">The Challenge</span>
+      <h2>A lonely &ldquo;Donate Now&rdquo; button rarely sparks the impulse. <em><i>Your AI can.</i></em></h2>
+      <p>PetFinder.my, shelters and individual rescuers already have their hands full caring for dogs and cats, with little time for physical supply drives or pricey AI tools that cost more to run than they raise. Your mission: build fun, sustainable ways to fund animal care online.</p>
+    </div>
+    <div class="flow">
+      <span class="node">Pet-Lover Moments</span><span class="arr">&rarr;</span>
+      <span class="node">Your AI System</span><span class="arr">&rarr;</span>
+      <span class="node">Steady Funding</span><span class="arr">&rarr;</span>
+      <span class="node">Food, Rescue &amp; Vet Care</span>
+    </div>
+    <div class="tools">
+      <div class="tool"><span class="ic">&#128241;</span><h4>Website Or App</h4><p>Ship a standalone website and/or mobile app that raises funds for animal care.</p></div>
+      <div class="tool"><span class="ic">&#129513;</span><h4>PetFinder.my Add-On</h4><p>A component, plugin or service that integrates into PetFinder.my's website and/or app.</p></div>
+      <div class="tool"><span class="ic">&#129504;</span><h4>Real Models Inside</h4><p>Classical ML, statistical models, computer vision, recommenders or LLMs that do real work.</p></div>
+      <div class="tool"><span class="ic">&#128202;</span><h4>Your Choice Of Data</h4><p>PetFinder.my starter datasets, external or synthetic data, or any mix.</p></div>
+    </div>
+    <p class="note">Winning entries will be made available to PetFinder.my and to shelters and rescuers worldwide.</p>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><b>230,000</b><span>Animals Listed</span></div>
+    <div class="stat"><b>89,316</b><span>Happy Adoptions</span></div>
+    <div class="stat"><b>28,000</b><span>Rescuers &amp; Shelters</span></div>
+    <div class="stat"><b>500,000</b><span>Reached Monthly</span></div>
+  </div>
+
+  <section class="sec">
+    <div class="sech">
+      <span class="kicker">Timeline</span>
+      <h2>Four Dates To Remember</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="num">1</span><div><div class="date">Dec 15, 2026</div><h4>Start Date</h4><p>Join on Kaggle, grab the starter datasets and start building.</p></div></div>
+      <div class="step"><span class="num">2</span><div><div class="date">Feb 21, 2027</div><h4>Entry &amp; Team Merger Deadline</h4><p>Accept the competition rules before this date to compete. Last day to join or merge teams.</p></div></div>
+      <div class="step hot"><span class="num">3</span><div><div class="date">Feb 28, 2027</div><h4>Final Submission Deadline</h4><p>All Writeups, attached Notebooks and live demo links must be submitted, and stay online through judging.</p></div></div>
+      <div class="step"><span class="num">4</span><div><div class="date">Apr 30, 2027</div><h4>Winners Announced</h4><p>May be extended to May 2027 if there is a high volume of submissions.</p></div></div>
+    </div>
+    <p class="note">All deadlines are at 11:59 PM UTC on the corresponding day unless otherwise noted. The competition organizers reserve the right to update the contest timeline if they deem it necessary.</p>
+  </section>
+
+  <section class="sec alt">
+    <div class="sech">
+      <span class="kicker">What To Submit</span>
+      <h2>One Kaggle Writeup, Four Attachments</h2>
+      <p>Each team may submit one Writeup (up to 1,500 words) before the Final Submission Deadline. Unsubmitted drafts are not judged.</p>
+    </div>
+    <div class="tools">
+      <div class="tool"><span class="ic">&#127916;</span><h4>Media Gallery</h4><p>A cover image, product screenshots, and a YouTube walkthrough video of 3 minutes or less.</p></div>
+      <div class="tool"><span class="ic">&#128211;</span><h4>Public Kaggle Notebook</h4><p>Your reproducible data analysis or ML notebook, attached under Project Files.</p></div>
+      <div class="tool"><span class="ic">&#128279;</span><h4>Public Project Link</h4><p>Your live working fundraising system, kept online through judging, plus your public GitHub repository if needed.</p></div>
+      <div class="tool"><span class="ic">&#128221;</span><h4>Project Writeup</h4><p>Who pays, how money reaches rescuers, how you validated the model, and cost per 1,000 active users versus funds raised.</p></div>
+    </div>
+
+    <div class="box">
+      <h3>Eligibility</h3>
+      <p class="hint">To be scored, your submission must:</p>
+      <ul class="checks">
+        <li><b>Link to a working digital fundraising system</b> that judges can test on fresh inputs. If it uses paid APIs, you may share a demo video plus a gated or judge-only link.</li>
+        <li><b>Attach a public Kaggle Notebook</b> that runs end to end and contains the data analysis or model behind your system. Websites or apps with no data science or machine learning behind them are not eligible.</li>
+        <li><b>Stick to purely digital fundraising</b> (no physical merchandise, warehousing or delivery logistics), and never scrape or query the live PetFinder.my website or app.</li>
+        <li><b>Be submitted as a Kaggle Writeup</b> before the deadline, including a demo video of 3 minutes or less and an estimate of hosting and inference costs per 1,000 users versus expected funds raised.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sech">
+      <span class="kicker">How You're Scored</span>
+      <h2>A 100-Point Rubric That Rewards<br><em><i>Real Impact</i></em></h2>
+      <p>Reviewers first screen all eligible entries on their demo videos to shortlist the Top 100, then score them across five categories. Each is graded from 0 to 4 and scaled to its weight.</p>
+    </div>
+    <div class="box" style="margin-top:0;">
+      <div class="rubric">
+        <div class="crit"><div class="top"><span>Data Science &amp; Modeling</span><b>30%</b></div><div class="bar"><i style="width:30%;"></i></div><p>Data science or ML solves a real part of the product rather than being bolted on, with sound validation, sensible baselines and honest error analysis.</p></div>
+        <div class="crit"><div class="top"><span>Impact &amp; Viability</span><b>30%</b></div><div class="bar"><i style="width:30%;"></i></div><p>A viable path from user activity to funding, with realistic reasons to pay and practical safeguards against bots or abuse.</p></div>
+        <div class="crit"><div class="top"><span>Functionality &amp; User Experience</span><b>20%</b></div><div class="bar"><i style="width:20%;"></i></div><p>Works reliably on new inputs, delivers an intuitive user experience, and handles edge cases without breaking.</p></div>
+        <div class="crit"><div class="top"><span>Operating Cost &amp; Margin</span><b>10%</b></div><div class="bar"><i style="width:10%;"></i></div><p>Runs at a cost that PetFinder.my, shelters and individual rescuers can afford. Cheap classical models, cached outputs and client-side inference generally score higher than expensive API chains.</p></div>
+        <div class="crit"><div class="top"><span>Writeup &amp; Demo Video</span><b>10%</b></div><div class="bar"><i style="width:10%;"></i></div><p>Clear explanation of the problem, method, costs, validation results and limitations. Flashy video editing earns no extra points.</p></div>
+      </div>
+    </div>
+
+    <div class="box">
+      <h3>Judges</h3>
+      <p class="hint">Submissions are scored by a diverse judging panel.</p>
+      <ul class="judges">
+        <li><b><a href="https://AndyKoh.com/" target="_blank" rel="noopener">Andy Koh</a></b>Founder &amp; CEO, PetFinder.my</li>
+        <li><b><a href="https://www.kaggle.com/martynaplomecka" target="_blank" rel="noopener">Martyna Plomecka</a></b>Research Scientist, Google DeepMind</li>
+        <li><b><a href="https://spca.org.my/" target="_blank" rel="noopener">Kelvin Cheah</a></b>General Manager, SPCA Selangor</li>
+        <li><b><a href="https://rootsandshootsaward.my/" target="_blank" rel="noopener">TP Lim</a></b>Founder &amp; President, Jane Goodall's Roots &amp; Shoots Malaysia</li>
+        <li><b><a href="https://bmin.ai/" target="_blank" rel="noopener">Benjamin Minixhofer</a></b>PetFinder.my AI Task Force</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="final">
+    <h2>Homeless Pets Can't Code. <em>You Can.</em></h2>
+    <p>Win a share of US$50,000 and help more dogs and cats make it to their &ldquo;furever&rdquo; homes.</p>
+    <a href="https://www.kaggle.com/competitions/petfinder-ai-fur-good/" target="_blank" rel="noopener" class="cta">Join Kaggle Contest Now &rarr;</a>
+  </div>
+
+  <div class="contactline">PetFinder.my is back on Kaggle after the <a href="https://www.kaggle.com/c/petfinder-adoption-prediction/overview" target="_blank" rel="noopener">Adoption Prediction</a> and <a href="https://www.kaggle.com/competitions/petfinder-pawpularity-score/" target="_blank" rel="noopener">Pawpularity</a> competitions. Full rules and details are on the <a href="https://www.kaggle.com/competitions/petfinder-ai-fur-good/" target="_blank" rel="noopener">Kaggle contest page</a>.<br><br>Have questions or wish to join our AI Task Force? Please <a href="https://secure.petfinder.my/mobile/?action=feedback">contact us</a>.</div>
+
+</div>
+
+    </div>
+    
+    
+
+
+    <!-- Slidebars -->
+    <script src="resources/bootstrap.min.js"></script>
+    <script src="resources/slidebars.js"></script>
+    <script>
+    (function($) {
+        $(document).ready(function() {
+          PFBar = new $.slidebars({
+            siteClose: true, // true or false
+            xdisableOver: 480, // integer or false
+            hideControlClasses: true, // true or false
+            scrollLock: false // true or false
+          });
+          
+          
+		$('.pf-toggle-left').on('touchend click', function(event) {
+    		//eventHandler(event, $(this)); 
+        });		
+		
+        $('.pf-toggle-right').on('touchend click', function(event) { 
+            //eventHandler(event, $(this)); 
+        });
+        
+        
+
+        });
+      }) (jQuery);
+    </script>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WQ64V01C8N"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-WQ64V01C8N');
+    </script>
+
+    <script>
+      (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+      (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+      m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+      })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+      ga('create', 'UA-2692518-4', 'auto');
+      ga('send', 'pageview');
+    </script>
+    
+    <!-- #NOTIFICATION# -->
+
+
+    
+
+    <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6c0cfdb5fe6591f',t:'MTc5NzYyNDYzNg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6c0cfdb5fe6591f',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+    </html>
+    

@@ -1,0 +1,294 @@
+{
+  "generated_at_utc": "2026-12-18T20:15:26.566227+00:00",
+  "experiment": "PHASE6A-A intelligent sponsor campaign planning",
+  "evidence_type": "derived (model simulations) + observed (evaluation) + estimated (planner outputs)",
+  "data": {
+    "source": "Karlan & List (2007) AER merged.dta \u2014 randomized direct-mail matching experiment (2005 US donors)",
+    "sha256_dta": "7d13b9c4394c567a663c9eed27e1212204b65fe284f64edc772d7f61bdb330b5",
+    "sha256_split": "491a1a054149d3e1056daa631fbe9127d53a196f25c8a69c0a933220656fe14b",
+    "split_protocol": "Frozen 80/20 donor holdout + 5 dev folds (karlan_splits.parquet); model development/selection uses DEV only; holdout evaluated once and not tuned on.",
+    "dev_n": 40066,
+    "holdout_n": 10017
+  },
+  "model": {
+    "name": "two-part donor response model (logistic P(give) + Ridge conditional amount on safe pre-treatment RFM features)",
+    "features": [
+      "freq_isna",
+      "freq",
+      "years_isna",
+      "years",
+      "year5_isna",
+      "year5",
+      "hpa_isna",
+      "hpa",
+      "ltmedmra_isna",
+      "ltmedmra",
+      "mrm2_isna",
+      "mrm2",
+      "dormant_isna",
+      "dormant",
+      "log_freq",
+      "log_hpa",
+      "log_mrm2"
+    ],
+    "arms": [
+      "control",
+      "fixed_1to1"
+    ],
+    "selection": "Fixed a priori from existing infrastructure; no hyperparameter tuning on holdout."
+  },
+  "baselines": {
+    "arm_mean": "training fold observed give rate and mean conditional gift per arm (constant per donor)",
+    "naive_overall_mean": "overall dev mean gift applied to all donors"
+  },
+  "dev_cross_fitted_metrics": {
+    "control": {
+      "n": 13349,
+      "give_brier": 0.0172,
+      "give_logloss": 0.0826,
+      "give_auroc": 0.7318,
+      "expected_amount_mae": 1.5784,
+      "baseline_expected_amount_mae": 1.5981
+    },
+    "fixed_1to1": {
+      "n": 8906,
+      "give_brier": 0.0201,
+      "give_logloss": 0.096,
+      "give_auroc": 0.6764,
+      "expected_amount_mae": 1.8731,
+      "baseline_expected_amount_mae": 1.8927
+    }
+  },
+  "locked_holdout_evaluation": {
+    "control": {
+      "n": 3338,
+      "give_brier": 0.0172,
+      "give_logloss": 0.084,
+      "give_auroc": 0.6981,
+      "expected_amount_mae": 1.5611,
+      "baseline_expected_amount_mae": 1.5965,
+      "observed_total_per_1000_usd": 812.16,
+      "observed_bootstrap_ci95_per_1000_usd": [
+        532.02,
+        1075.79
+      ],
+      "candidate_predicted_per_1000_usd": 799.1,
+      "baseline_arm_mean_predicted_per_1000_usd": 813.54
+    },
+    "fixed_1to1": {
+      "n": 2227,
+      "give_brier": 0.0193,
+      "give_logloss": 0.0907,
+      "give_auroc": 0.7272,
+      "expected_amount_mae": 1.6655,
+      "baseline_expected_amount_mae": 1.7442,
+      "observed_total_per_1000_usd": 817.69,
+      "observed_bootstrap_ci95_per_1000_usd": [
+        514.57,
+        1203.92
+      ],
+      "candidate_predicted_per_1000_usd": 916.83,
+      "baseline_arm_mean_predicted_per_1000_usd": 966.43
+    }
+  },
+  "planner_examples": {
+    "note": "Illustrative simulation on 1,000 sampled holdout donor profiles (pre-treatment features only). Planner inputs are operator-chosen; outputs are model estimates with 95% MC intervals, not observed Malaysian fundraising.",
+    "candidate_model": {
+      "model": "candidate",
+      "inputs": {
+        "audience_donors": 1000,
+        "pool_usd": 800.0,
+        "cap_usd": 50.0,
+        "target_usd": 1500.0,
+        "n_mc": 2000
+      },
+      "direct_grant": {
+        "expected_total_to_charity_usd": 1575.97,
+        "total_ci95_usd": [
+          1176.09,
+          2073.57
+        ],
+        "expected_donor_contributions_usd": 775.97,
+        "donor_contributions_ci95_usd": [
+          376.09,
+          1273.57
+        ],
+        "expected_sponsor_spend_usd": 800.0,
+        "expected_matched_usd": 0.0,
+        "expected_unused_pool_usd": 0.0,
+        "pool_utilization_pct_mean": 0.0,
+        "pool_utilization_pct_ci95": [
+          0.0,
+          0.0
+        ],
+        "funding_target_usd": 1500.0,
+        "shortfall_probability": 0.4125,
+        "expected_shortfall_usd": 59.93,
+        "shortfall_p90_usd": 218.26,
+        "total_p10_usd": 1281.74,
+        "total_p50_usd": 1554.69,
+        "total_p90_usd": 1900.21,
+        "expected_reversion_grant_usd": 0.0
+      },
+      "capped_match_unused_retained": {
+        "expected_total_to_charity_usd": 1577.71,
+        "total_ci95_usd": [
+          845.65,
+          2313.37
+        ],
+        "expected_donor_contributions_usd": 929.9,
+        "donor_contributions_ci95_usd": [
+          468.25,
+          1535.27
+        ],
+        "expected_sponsor_spend_usd": 647.8,
+        "expected_matched_usd": 647.8,
+        "expected_unused_pool_usd": 152.2,
+        "pool_utilization_pct_mean": 80.98,
+        "pool_utilization_pct_ci95": [
+          45.71,
+          100.0
+        ],
+        "funding_target_usd": 1500.0,
+        "shortfall_probability": 0.4255,
+        "expected_shortfall_usd": 123.3,
+        "shortfall_p90_usd": 424.95,
+        "total_p10_usd": 1075.05,
+        "total_p50_usd": 1583.79,
+        "total_p90_usd": 2058.0,
+        "expected_reversion_grant_usd": 0.0
+      },
+      "capped_match_consent_reversion": {
+        "expected_total_to_charity_usd": 1729.9,
+        "total_ci95_usd": [
+          1268.25,
+          2335.27
+        ],
+        "expected_donor_contributions_usd": 929.9,
+        "donor_contributions_ci95_usd": [
+          468.25,
+          1535.27
+        ],
+        "expected_sponsor_spend_usd": 800.0,
+        "expected_matched_usd": 647.8,
+        "expected_unused_pool_usd": 152.2,
+        "pool_utilization_pct_mean": 80.98,
+        "pool_utilization_pct_ci95": [
+          45.71,
+          100.0
+        ],
+        "funding_target_usd": 1500.0,
+        "shortfall_probability": 0.2025,
+        "expected_shortfall_usd": 24.34,
+        "shortfall_p90_usd": 103.13,
+        "total_p10_usd": 1396.87,
+        "total_p50_usd": 1718.64,
+        "total_p90_usd": 2071.56,
+        "expected_reversion_grant_usd": 152.2
+      }
+    },
+    "baseline_arm_mean_model": {
+      "model": "baseline_arm_mean",
+      "inputs": {
+        "audience_donors": 1000,
+        "pool_usd": 800.0,
+        "cap_usd": 50.0,
+        "target_usd": 1500.0,
+        "n_mc": 2000
+      },
+      "direct_grant": {
+        "expected_total_to_charity_usd": 1611.16,
+        "total_ci95_usd": [
+          1177.92,
+          2150.0
+        ],
+        "expected_donor_contributions_usd": 811.16,
+        "donor_contributions_ci95_usd": [
+          377.93,
+          1350.0
+        ],
+        "expected_sponsor_spend_usd": 800.0,
+        "expected_matched_usd": 0.0,
+        "expected_unused_pool_usd": 0.0,
+        "pool_utilization_pct_mean": 0.0,
+        "pool_utilization_pct_ci95": [
+          0.0,
+          0.0
+        ],
+        "funding_target_usd": 1500.0,
+        "shortfall_probability": 0.354,
+        "expected_shortfall_usd": 54.82,
+        "shortfall_p90_usd": 215.0,
+        "total_p10_usd": 1285.0,
+        "total_p50_usd": 1590.0,
+        "total_p90_usd": 1955.0,
+        "expected_reversion_grant_usd": 0.0
+      },
+      "capped_match_unused_retained": {
+        "expected_total_to_charity_usd": 1603.29,
+        "total_ci95_usd": [
+          819.75,
+          2400.05
+        ],
+        "expected_donor_contributions_usd": 960.69,
+        "donor_contributions_ci95_usd": [
+          440.0,
+          1614.0
+        ],
+        "expected_sponsor_spend_usd": 642.61,
+        "expected_matched_usd": 642.61,
+        "expected_unused_pool_usd": 157.39,
+        "pool_utilization_pct_mean": 80.33,
+        "pool_utilization_pct_ci95": [
+          45.0,
+          100.0
+        ],
+        "funding_target_usd": 1500.0,
+        "shortfall_probability": 0.417,
+        "expected_shortfall_usd": 121.04,
+        "shortfall_p90_usd": 429.1,
+        "total_p10_usd": 1070.9,
+        "total_p50_usd": 1603.0,
+        "total_p90_usd": 2135.0,
+        "expected_reversion_grant_usd": 0.0
+      },
+      "capped_match_consent_reversion": {
+        "expected_total_to_charity_usd": 1760.69,
+        "total_ci95_usd": [
+          1240.0,
+          2414.0
+        ],
+        "expected_donor_contributions_usd": 960.69,
+        "donor_contributions_ci95_usd": [
+          440.0,
+          1614.0
+        ],
+        "expected_sponsor_spend_usd": 800.0,
+        "expected_matched_usd": 642.61,
+        "expected_unused_pool_usd": 157.39,
+        "pool_utilization_pct_mean": 80.33,
+        "pool_utilization_pct_ci95": [
+          45.0,
+          100.0
+        ],
+        "funding_target_usd": 1500.0,
+        "shortfall_probability": 0.198,
+        "expected_shortfall_usd": 24.92,
+        "shortfall_p90_usd": 100.0,
+        "total_p10_usd": 1400.0,
+        "total_p50_usd": 1735.0,
+        "total_p90_usd": 2160.4,
+        "expected_reversion_grant_usd": 157.39
+      }
+    }
+  },
+  "limitations": [
+    "2005 US direct-mail donor experiment; not Malaysian online animal-welfare donors.",
+    "Planner inputs (pool $800, cap $50, target $1,500, 1,000 donors) are illustrative inputs, not validated campaign economics.",
+    "Monte Carlo intervals reflect donor-outcome sampling under the model; model-parameter uncertainty is approximated by dev-fold comparisons, not fully propagated.",
+    "No causal claim beyond the randomized historical arms; counterfactual direct-grant vs match comparisons depend on assumptions.",
+    "Donor-level targeting remains deliberately out of scope; the planner uses audience aggregate profiles and pre-treatment features only.",
+    "Matching cap / pool consumption assumes simple sequential cap per gift in an arbitrary donor order; real campaign order effects are not modelled."
+  ],
+  "runtime_seconds": 0.4
+}

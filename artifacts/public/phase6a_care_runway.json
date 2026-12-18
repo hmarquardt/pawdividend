@@ -1,0 +1,667 @@
+{
+  "generated_at_utc": "2026-12-18T20:21:09.367307+00:00",
+  "experiment": "PHASE6A-B care runway and fundraising target planning",
+  "evidence_type": "derived (models) + observed (evaluation) + hypothetical (cost example)",
+  "data": {
+    "source": "City of Austin Animal Center intakes/outcomes (public domain)",
+    "intake_sha256": "51c698410c2f8d45dc1e137d1349178c458064d05495f83fb4faa0d19f31a879",
+    "outcome_sha256": "6c4d797df937e0aa51e0857589f5b64fa1fae645f31e3a662e10d2ee644a6c6e",
+    "episode_audit": {
+      "left_truncated_outcomes_before_first_intake": 714,
+      "closed_paired_episodes": 172143,
+      "ambiguous_multi_outcome_intervals": 104,
+      "right_censored_at_cutoff": 1585,
+      "unmatched_trailing_outcomes": 103,
+      "unclosed_before_reintake": 84,
+      "outcomes_without_any_intake_id": 815
+    },
+    "protocol": "Reuse Phase 2B Austin freeze: fit intake_year < 2020; evaluate forward 2021-2022 and unseen animals; 2023-2025 excluded (previously frozen holdout, not used or tuned on). Horizon: weekly competing-risks bins 0..11 (~84 days)."
+  },
+  "cohorts": {
+    "fit_episodes": 107088,
+    "fit_weekly_rows": 300252,
+    "forward_episodes_complete84": 22508,
+    "unseen_episodes_complete84": 21619
+  },
+  "model": {
+    "name": "discrete-time weekly multiclass competing-risks LightGBM",
+    "features": [
+      "cat",
+      "log_age",
+      "log_age_sq",
+      "age_missing",
+      "mixed",
+      "breed_missing",
+      "neutered_at_intake",
+      "has_name",
+      "it_Stray",
+      "it_Owner Surrender",
+      "it_Public Assist",
+      "it_Euthanasia Request",
+      "ic_Normal",
+      "ic_Injured",
+      "ic_Sick",
+      "ic_Nursing",
+      "ic_Aged",
+      "ic_Other",
+      "ic_Feral",
+      "ic_Pregnant",
+      "week"
+    ],
+    "classes": {
+      "0": "no event",
+      "1": "Adoption",
+      "2": "Transfer",
+      "3": "Return_to_Owner",
+      "4": "Euthanasia_Died_or_Other"
+    },
+    "hyperparameters": {
+      "n_estimators": 120,
+      "num_leaves": 15,
+      "learning_rate": 0.06,
+      "min_child_samples": 200,
+      "random_state": 42
+    },
+    "causal_claim": "none"
+  },
+  "baselines": {
+    "baseline_overall": "Aalen-Johansen weekly hazards from fit cohort (one curve for all)",
+    "baseline_species_age": "Aalen-Johansen weekly hazards by species x age band from fit cohort"
+  },
+  "evaluation": {
+    "forward_2021_2022": {
+      "n": 22508,
+      "horizons": {
+        "day_7": {
+          "adoption": {
+            "model": {
+              "n": 22508,
+              "observed_rate": 0.1589,
+              "mean_prediction": 0.1722,
+              "brier": 0.1173,
+              "auroc": 0.7773
+            },
+            "baseline_overall": {
+              "n": 22508,
+              "observed_rate": 0.1589,
+              "mean_prediction": 0.174,
+              "brier": 0.1339,
+              "auroc": 0.5
+            },
+            "baseline_species_age": {
+              "n": 22508,
+              "observed_rate": 0.1589,
+              "mean_prediction": 0.1801,
+              "brier": 0.1347,
+              "auroc": 0.5966
+            }
+          },
+          "other_exit": {
+            "model": {
+              "n": 22508,
+              "observed_rate": 0.2863,
+              "mean_prediction": 0.3104,
+              "brier": 0.1691,
+              "auroc": 0.7479
+            },
+            "baseline_overall": {
+              "n": 22508,
+              "observed_rate": 0.2863,
+              "mean_prediction": 0.3935,
+              "brier": 0.2158,
+              "auroc": 0.5
+            },
+            "baseline_species_age": {
+              "n": 22508,
+              "observed_rate": 0.2863,
+              "mean_prediction": 0.3874,
+              "brier": 0.2144,
+              "auroc": 0.5429
+            }
+          }
+        },
+        "day_28": {
+          "adoption": {
+            "model": {
+              "n": 22508,
+              "observed_rate": 0.379,
+              "mean_prediction": 0.3254,
+              "brier": 0.1866,
+              "auroc": 0.78
+            },
+            "baseline_overall": {
+              "n": 22508,
+              "observed_rate": 0.379,
+              "mean_prediction": 0.3076,
+              "brier": 0.2404,
+              "auroc": 0.5
+            },
+            "baseline_species_age": {
+              "n": 22508,
+              "observed_rate": 0.379,
+              "mean_prediction": 0.3126,
+              "brier": 0.2364,
+              "auroc": 0.5905
+            }
+          },
+          "other_exit": {
+            "model": {
+              "n": 22508,
+              "observed_rate": 0.3708,
+              "mean_prediction": 0.4297,
+              "brier": 0.1918,
+              "auroc": 0.7501
+            },
+            "baseline_overall": {
+              "n": 22508,
+              "observed_rate": 0.3708,
+              "mean_prediction": 0.5057,
+              "brier": 0.2515,
+              "auroc": 0.5
+            },
+            "baseline_species_age": {
+              "n": 22508,
+              "observed_rate": 0.3708,
+              "mean_prediction": 0.4947,
+              "brier": 0.2483,
+              "auroc": 0.5513
+            }
+          }
+        },
+        "day_56": {
+          "adoption": {
+            "model": {
+              "n": 22508,
+              "observed_rate": 0.49,
+              "mean_prediction": 0.4225,
+              "brier": 0.1992,
+              "auroc": 0.7696
+            },
+            "baseline_overall": {
+              "n": 22508,
+              "observed_rate": 0.49,
+              "mean_prediction": 0.383,
+              "brier": 0.2613,
+              "auroc": 0.5
+            },
+            "baseline_species_age": {
+              "n": 22508,
+              "observed_rate": 0.49,
+              "mean_prediction": 0.3923,
+              "brier": 0.2564,
+              "auroc": 0.5747
+            }
+          },
+          "other_exit": {
+            "model": {
+              "n": 22508,
+              "observed_rate": 0.39,
+              "mean_prediction": 0.4534,
+              "brier": 0.1955,
+              "auroc": 0.7505
+            },
+            "baseline_overall": {
+              "n": 22508,
+              "observed_rate": 0.39,
+              "mean_prediction": 0.5244,
+              "brier": 0.256,
+              "auroc": 0.5
+            },
+            "baseline_species_age": {
+              "n": 22508,
+              "observed_rate": 0.39,
+              "mean_prediction": 0.5134,
+              "brier": 0.2531,
+              "auroc": 0.5513
+            }
+          }
+        },
+        "day_84": {
+          "adoption": {
+            "model": {
+              "n": 22508,
+              "observed_rate": 0.5403,
+              "mean_prediction": 0.4771,
+              "brier": 0.2008,
+              "auroc": 0.7605
+            },
+            "baseline_overall": {
+              "n": 22508,
+              "observed_rate": 0.5403,
+              "mean_prediction": 0.4214,
+              "brier": 0.2625,
+              "auroc": 0.5
+            },
+            "baseline_species_age": {
+              "n": 22508,
+              "observed_rate": 0.5403,
+              "mean_prediction": 0.4336,
+              "brier": 0.2557,
+              "auroc": 0.5779
+            }
+          },
+          "other_exit": {
+            "model": {
+              "n": 22508,
+              "observed_rate": 0.3954,
+              "mean_prediction": 0.4607,
+              "brier": 0.1962,
+              "auroc": 0.7516
+            },
+            "baseline_overall": {
+              "n": 22508,
+              "observed_rate": 0.3954,
+              "mean_prediction": 0.5296,
+              "brier": 0.2571,
+              "auroc": 0.5
+            },
+            "baseline_species_age": {
+              "n": 22508,
+              "observed_rate": 0.3954,
+              "mean_prediction": 0.5184,
+              "brier": 0.2541,
+              "auroc": 0.5524
+            }
+          }
+        }
+      },
+      "restricted_mean_days_84": {
+        "observed_mean": 19.96,
+        "model_mean": 23.2,
+        "baseline_species_age_mean": 19.86,
+        "model_mae": 18.15,
+        "baseline_mae": 18.66
+      },
+      "competing_outcomes_84d": {
+        "Adoption": {
+          "observed_pct": 54.034,
+          "model_mean_predicted_pct": 47.71,
+          "baseline_species_age_mean_pct": 43.36
+        },
+        "Transfer": {
+          "observed_pct": 24.809,
+          "model_mean_predicted_pct": 27.056,
+          "baseline_species_age_mean_pct": 31.4
+        },
+        "Return_to_Owner": {
+          "observed_pct": 11.48,
+          "model_mean_predicted_pct": 15.287,
+          "baseline_species_age_mean_pct": 16.503
+        },
+        "Euthanasia_Died_or_Other": {
+          "observed_pct": 3.248,
+          "model_mean_predicted_pct": 3.722,
+          "baseline_species_age_mean_pct": 3.941
+        },
+        "Still_in_care": {
+          "observed_pct": 6.429,
+          "model_mean_predicted_pct": 6.224,
+          "baseline_species_age_mean_pct": 4.796
+        }
+      },
+      "adoption_84d_by_species": {
+        "Dog": {
+          "n": 12712,
+          "observed_rate": 0.5028,
+          "mean_prediction": 0.4648,
+          "brier": 0.2149,
+          "auroc": 0.7164
+        },
+        "Cat": {
+          "n": 9796,
+          "observed_rate": 0.5891,
+          "mean_prediction": 0.493,
+          "brier": 0.1826,
+          "auroc": 0.8103
+        }
+      }
+    },
+    "unseen_animals_2021_2022": {
+      "n": 21619,
+      "horizons": {
+        "day_7": {
+          "adoption": {
+            "model": {
+              "n": 21619,
+              "observed_rate": 0.161,
+              "mean_prediction": 0.1738,
+              "brier": 0.1183,
+              "auroc": 0.7785
+            },
+            "baseline_overall": {
+              "n": 21619,
+              "observed_rate": 0.161,
+              "mean_prediction": 0.174,
+              "brier": 0.1352,
+              "auroc": 0.5
+            },
+            "baseline_species_age": {
+              "n": 21619,
+              "observed_rate": 0.161,
+              "mean_prediction": 0.1824,
+              "brier": 0.1362,
+              "auroc": 0.5973
+            }
+          },
+          "other_exit": {
+            "model": {
+              "n": 21619,
+              "observed_rate": 0.2846,
+              "mean_prediction": 0.3074,
+              "brier": 0.1682,
+              "auroc": 0.7477
+            },
+            "baseline_overall": {
+              "n": 21619,
+              "observed_rate": 0.2846,
+              "mean_prediction": 0.3935,
+              "brier": 0.2155,
+              "auroc": 0.5
+            },
+            "baseline_species_age": {
+              "n": 21619,
+              "observed_rate": 0.2846,
+              "mean_prediction": 0.3848,
+              "brier": 0.214,
+              "auroc": 0.539
+            }
+          }
+        },
+        "day_28": {
+          "adoption": {
+            "model": {
+              "n": 21619,
+              "observed_rate": 0.3839,
+              "mean_prediction": 0.3278,
+              "brier": 0.1873,
+              "auroc": 0.7806
+            },
+            "baseline_overall": {
+              "n": 21619,
+              "observed_rate": 0.3839,
+              "mean_prediction": 0.3076,
+              "brier": 0.2423,
+              "auroc": 0.5
+            },
+            "baseline_species_age": {
+              "n": 21619,
+              "observed_rate": 0.3839,
+              "mean_prediction": 0.3153,
+              "brier": 0.2385,
+              "auroc": 0.587
+            }
+          },
+          "other_exit": {
+            "model": {
+              "n": 21619,
+              "observed_rate": 0.3678,
+              "mean_prediction": 0.4248,
+              "brier": 0.1911,
+              "auroc": 0.7489
+            },
+            "baseline_overall": {
+              "n": 21619,
+              "observed_rate": 0.3678,
+              "mean_prediction": 0.5057,
+              "brier": 0.2515,
+              "auroc": 0.5
+            },
+            "baseline_species_age": {
+              "n": 21619,
+              "observed_rate": 0.3678,
+              "mean_prediction": 0.4905,
+              "brier": 0.2478,
+              "auroc": 0.5469
+            }
+          }
+        },
+        "day_56": {
+          "adoption": {
+            "model": {
+              "n": 21619,
+              "observed_rate": 0.496,
+              "mean_prediction": 0.4265,
+              "brier": 0.1997,
+              "auroc": 0.7687
+            },
+            "baseline_overall": {
+              "n": 21619,
+              "observed_rate": 0.496,
+              "mean_prediction": 0.383,
+              "brier": 0.2628,
+              "auroc": 0.5
+            },
+            "baseline_species_age": {
+              "n": 21619,
+              "observed_rate": 0.496,
+              "mean_prediction": 0.3963,
+              "brier": 0.258,
+              "auroc": 0.5683
+            }
+          },
+          "other_exit": {
+            "model": {
+              "n": 21619,
+              "observed_rate": 0.3864,
+              "mean_prediction": 0.4485,
+              "brier": 0.1951,
+              "auroc": 0.749
+            },
+            "baseline_overall": {
+              "n": 21619,
+              "observed_rate": 0.3864,
+              "mean_prediction": 0.5244,
+              "brier": 0.2561,
+              "auroc": 0.5
+            },
+            "baseline_species_age": {
+              "n": 21619,
+              "observed_rate": 0.3864,
+              "mean_prediction": 0.5091,
+              "brier": 0.2528,
+              "auroc": 0.5465
+            }
+          }
+        },
+        "day_84": {
+          "adoption": {
+            "model": {
+              "n": 21619,
+              "observed_rate": 0.5473,
+              "mean_prediction": 0.4822,
+              "brier": 0.2012,
+              "auroc": 0.7589
+            },
+            "baseline_overall": {
+              "n": 21619,
+              "observed_rate": 0.5473,
+              "mean_prediction": 0.4214,
+              "brier": 0.2636,
+              "auroc": 0.5
+            },
+            "baseline_species_age": {
+              "n": 21619,
+              "observed_rate": 0.5473,
+              "mean_prediction": 0.4384,
+              "brier": 0.257,
+              "auroc": 0.5701
+            }
+          },
+          "other_exit": {
+            "model": {
+              "n": 21619,
+              "observed_rate": 0.3916,
+              "mean_prediction": 0.4557,
+              "brier": 0.1958,
+              "auroc": 0.7502
+            },
+            "baseline_overall": {
+              "n": 21619,
+              "observed_rate": 0.3916,
+              "mean_prediction": 0.5296,
+              "brier": 0.2573,
+              "auroc": 0.5
+            },
+            "baseline_species_age": {
+              "n": 21619,
+              "observed_rate": 0.3916,
+              "mean_prediction": 0.5141,
+              "brier": 0.2539,
+              "auroc": 0.5473
+            }
+          }
+        }
+      },
+      "restricted_mean_days_84": {
+        "observed_mean": 19.78,
+        "model_mean": 23.31,
+        "baseline_species_age_mean": 19.91,
+        "model_mae": 17.98,
+        "baseline_mae": 18.5
+      },
+      "competing_outcomes_84d": {
+        "Adoption": {
+          "observed_pct": 54.725,
+          "model_mean_predicted_pct": 48.219,
+          "baseline_species_age_mean_pct": 43.835
+        },
+        "Transfer": {
+          "observed_pct": 25.274,
+          "model_mean_predicted_pct": 27.358,
+          "baseline_species_age_mean_pct": 31.777
+        },
+        "Return_to_Owner": {
+          "observed_pct": 10.634,
+          "model_mean_predicted_pct": 14.508,
+          "baseline_species_age_mean_pct": 15.732
+        },
+        "Euthanasia_Died_or_Other": {
+          "observed_pct": 3.256,
+          "model_mean_predicted_pct": 3.708,
+          "baseline_species_age_mean_pct": 3.901
+        },
+        "Still_in_care": {
+          "observed_pct": 6.11,
+          "model_mean_predicted_pct": 6.207,
+          "baseline_species_age_mean_pct": 4.755
+        }
+      },
+      "adoption_84d_by_species": {
+        "Dog": {
+          "n": 11991,
+          "observed_rate": 0.5133,
+          "mean_prediction": 0.4723,
+          "brier": 0.2166,
+          "auroc": 0.7115
+        },
+        "Cat": {
+          "n": 9628,
+          "observed_rate": 0.5895,
+          "mean_prediction": 0.4945,
+          "brier": 0.182,
+          "auroc": 0.8112
+        }
+      }
+    }
+  },
+  "profile_subgroup_sanity": {
+    "n": 1038,
+    "observed_adopted_84d_pct": 49.13,
+    "model_predicted_adopted_84d_pct": 43.15,
+    "observed_transfer_84d_pct": 19.85,
+    "model_predicted_transfer_84d_pct": 19.0,
+    "observed_rto_84d_pct": 20.81,
+    "model_predicted_rto_84d_pct": 30.7,
+    "observed_restricted_mean_days_84": 23.45,
+    "model_restricted_mean_days_84": 20.03
+  },
+  "representative_examples": [
+    {
+      "label": "Young adult dog \u2014 mixed, stray intake (illustrative)",
+      "species": "Dog",
+      "age_months": 30.0,
+      "is_mixed_breed": true,
+      "is_stray": true,
+      "condition": "Normal",
+      "horizon_label": "weeks 0-11 (approx 84 days)",
+      "probability_adopted_by": {
+        "day_28": 0.3009,
+        "day_56": 0.3694,
+        "day_84": 0.4011
+      },
+      "probability_transfer_by_84d": 0.184,
+      "probability_rto_by_84d": 0.3303,
+      "probability_euth_or_other_by_84d": 0.0139,
+      "probability_still_in_care_at_84d": 0.0707,
+      "expected_days_in_care_84d_window": 21.5,
+      "baseline_species_age_expected_days": 19.4,
+      "median_days_to_exit": 7,
+      "80th_percentile_days_to_exit": 35,
+      "illustrative_daily_care_cost_myr": 25.0,
+      "expected_cost_to_exit_myr": 538.74,
+      "80pct_buffer_target_cost_myr": 875.0,
+      "target_note": "Illustrative operator-supplied daily cost; 80th-percentile time-to-exit is a buffer target, not a guarantee."
+    },
+    {
+      "label": "Juvenile cat \u2014 mixed, stray intake (illustrative)",
+      "species": "Cat",
+      "age_months": 8.0,
+      "is_mixed_breed": true,
+      "is_stray": true,
+      "condition": "Normal",
+      "horizon_label": "weeks 0-11 (approx 84 days)",
+      "probability_adopted_by": {
+        "day_28": 0.432,
+        "day_56": 0.5566,
+        "day_84": 0.6025
+      },
+      "probability_transfer_by_84d": 0.2889,
+      "probability_rto_by_84d": 0.0518,
+      "probability_euth_or_other_by_84d": 0.0082,
+      "probability_still_in_care_at_84d": 0.0486,
+      "expected_days_in_care_84d_window": 24.5,
+      "baseline_species_age_expected_days": 16.7,
+      "median_days_to_exit": 14,
+      "80th_percentile_days_to_exit": 42,
+      "illustrative_daily_care_cost_myr": 25.0,
+      "expected_cost_to_exit_myr": 611.45,
+      "80pct_buffer_target_cost_myr": 1050.0,
+      "target_note": "Illustrative operator-supplied daily cost; 80th-percentile time-to-exit is a buffer target, not a guarantee."
+    },
+    {
+      "label": "Senior dog \u2014 mixed, injured (illustrative)",
+      "species": "Dog",
+      "age_months": 96.0,
+      "is_mixed_breed": true,
+      "is_stray": true,
+      "condition": "Injured",
+      "horizon_label": "weeks 0-11 (approx 84 days)",
+      "probability_adopted_by": {
+        "day_28": 0.1585,
+        "day_56": 0.2367,
+        "day_84": 0.2824
+      },
+      "probability_transfer_by_84d": 0.2412,
+      "probability_rto_by_84d": 0.2559,
+      "probability_euth_or_other_by_84d": 0.1061,
+      "probability_still_in_care_at_84d": 0.1143,
+      "expected_days_in_care_84d_window": 27.0,
+      "baseline_species_age_expected_days": 16.7,
+      "median_days_to_exit": 14,
+      "80th_percentile_days_to_exit": 49,
+      "illustrative_daily_care_cost_myr": 25.0,
+      "expected_cost_to_exit_myr": 675.19,
+      "80pct_buffer_target_cost_myr": 1225.0,
+      "target_note": "Illustrative operator-supplied daily cost; 80th-percentile time-to-exit is a buffer target, not a guarantee."
+    }
+  ],
+  "limitations": [
+    "City of Austin municipal open-admission shelter; not Malaysian rescuer/shelter care duration.",
+    "Weekly discrete-time discretisation; expected days and quantiles are approximate and truncated at 84 days.",
+    "Competing exits include transfer, return-to-owner and euthanasia; they are not equivalent to adoption or welfare outcomes.",
+    "2021-2022 evaluation cohorts were visible to earlier development fits; no prospective untouched external test; 2023-2025 held out and not used.",
+    "Operator daily care cost is illustrative and operator-supplied; not validated Malaysian cost evidence.",
+    "Model is planning support only; it must not set eligibility, priority or funding automatically."
+  ],
+  "runtime_seconds": 32.2
+}

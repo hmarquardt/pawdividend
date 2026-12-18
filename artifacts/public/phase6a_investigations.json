@@ -1,0 +1,121 @@
+{
+  "generated_at_utc": "2026-12-18T20:16:22.400101+00:00",
+  "phase": "6A",
+  "label_inversion": {
+    "artifact_objective": "no recorded adoption at the City of Austin Animal Center within 30 days of intake",
+    "artifact_label_definition": "label=1 when no adoption is recorded inside the 30-day window, including adoption after day 30, still in shelter at day 30, and early competing exits (transfer, return to owner, euthanasia, death). Episodes with insufficient follow-up or ambiguous exits are excluded.",
+    "artifact_bands": {
+      "lower_below": 0.577904,
+      "higher_at_or_above": 0.833515,
+      "reference_distribution": "calibration-cohort (2020 intake) predicted probabilities, 25th/75th percentiles"
+    },
+    "finding": "comparator_probability is P(no recorded adoption <= 30 days); the intake UI prints it directly as 'about X% adopted within 30 days'.",
+    "ui_source_file": "src/pawdividend/static/app.js",
+    "ui_line": 847,
+    "pct_expression_line": 846,
+    "pct_expression": "const pct = Math.round(Number(adv.comparator_probability || 0) * 100);",
+    "ui_excerpt": "box.appendChild(el(\"div\", \"small\", `Advisory comparator (Austin, TX comparison data): ${adv.band_label} \u2014 about ${pct}% adopted within 30 days. Research comparison only: it never sets eligibility, priority or funding.`));",
+    "ui_uses_raw_probability_for_adopted_label": true,
+    "examples": [
+      {
+        "profile": "Dog, 30 months (Harimau-like)",
+        "comparator_probability": 0.7544,
+        "meaning_per_artifact": "P(no recorded adoption within 30 days | Austin shelter)",
+        "ui_currently_displays_pct_adopted": 75,
+        "correct_adoption_probability_pct": 24.6,
+        "absolute_error_pp": 50.9,
+        "band_label": "Typical range (Austin comparator)",
+        "band": "typical"
+      },
+      {
+        "profile": "Dog, 24 months",
+        "comparator_probability": 0.7051,
+        "meaning_per_artifact": "P(no recorded adoption within 30 days | Austin shelter)",
+        "ui_currently_displays_pct_adopted": 71,
+        "correct_adoption_probability_pct": 29.5,
+        "absolute_error_pp": 41.0,
+        "band_label": "Typical range (Austin comparator)",
+        "band": "typical"
+      },
+      {
+        "profile": "Cat, 8 months",
+        "comparator_probability": 0.4918,
+        "meaning_per_artifact": "P(no recorded adoption within 30 days | Austin shelter)",
+        "ui_currently_displays_pct_adopted": 49,
+        "correct_adoption_probability_pct": 50.8,
+        "absolute_error_pp": 1.6,
+        "band_label": "Lower than typical (Austin comparator)",
+        "band": "lower"
+      },
+      {
+        "profile": "Cat, 54 months",
+        "comparator_probability": 0.7404,
+        "meaning_per_artifact": "P(no recorded adoption within 30 days | Austin shelter)",
+        "ui_currently_displays_pct_adopted": 74,
+        "correct_adoption_probability_pct": 26.0,
+        "absolute_error_pp": 48.1,
+        "band_label": "Typical range (Austin comparator)",
+        "band": "typical"
+      }
+    ],
+    "band_label_note": "Bands are based on non-adoption probability: 'lower' means lower non-adoption (more likely adopted), 'higher' means higher non-adoption. The UI's 'Lower than typical \u2014 about X% adopted' phrasing is also ambiguous relative to the band direction.",
+    "recommended_fix": "Display comparator_probability as 'no recorded adoption within 30 days' or display (1 - comparator_probability) as 'adopted within 30 days', and align the band label wording; add a regression test; no production change made in Phase 6A.",
+    "severity": "User-facing misinterpretation of the only deployed AI score; not a money/ledger defect (advisory never sets eligibility/priority/funding)."
+  },
+  "portrait_http_400": {
+    "observed": {
+      "recorded_at_utc": "2026-12-18T14:34:00Z",
+      "base_url": "https://pawdividend.elasticbanana.com",
+      "method": "Playwright Chromium, fresh browser context per trial, role=rescuer, click #btn-create-animal with selected #anm-img; HTTP status and response captured from POST /api/rescuer/animals",
+      "results": [
+        {
+          "image_filename": "pet_01_bintang.png",
+          "http_status": 400,
+          "response": "{\"detail\":\"Select a bundled synthetic portrait.\"}"
+        },
+        {
+          "image_filename": "pet_04_kuih.png",
+          "http_status": 400,
+          "response": "{\"detail\":\"Select a bundled synthetic portrait.\"}"
+        },
+        {
+          "image_filename": "pet_09_teko.png",
+          "http_status": 400,
+          "response": "{\"detail\":\"Select a bundled synthetic portrait.\"}"
+        },
+        {
+          "image_filename": null,
+          "http_status": 200,
+          "note": "No-photo path succeeded; created fictional profile Harimau (Demo Fictional) and returned documented-care signal + advisory comparator"
+        }
+      ],
+      "note": "Observed on deployed revision 66a73a145aa8aedca45d929e4dc606bb14a13b12; no application change made."
+    },
+    "local": {
+      "allowed_images_count": 16,
+      "allowed_images_sample": [
+        "pet_01_bintang.png",
+        "pet_02_mochi.png",
+        "pet_03_kopi.png",
+        "pet_04_kuih.png",
+        "pet_05_durian.png"
+      ],
+      "demo_images_dir": "/Users/hmarquardt/aifurgood/src/pawdividend/static/demo_images",
+      "demo_images_dir_exists": true,
+      "staged_worker_package_demo_images_exists": false,
+      "dist_static_demo_images_exists": true,
+      "dist_static_demo_images_count": 16
+    },
+    "root_cause": "app.py builds ALLOWED_IMAGES with DEMO_IMAGES_DIR.glob('pet_*.png') at import time. The Cloudflare Worker serves static assets from the ASSETS binding (dist/) rather than the Python filesystem; the staging script copies *.py only (and generates advisory_artifact.py for the model JSON) but does not bundle a demo-image allowlist. In the Worker, the directory does not exist, ALLOWED_IMAGES is empty, so any non-null image_filename returns HTTP 400 'Select a bundled synthetic portrait.' The no-photo path (null) succeeds.",
+    "evidence": {
+      "app_allowlist_source": "src/pawdividend/app.py lines 149-152",
+      "config_demo_dir_source": "src/pawdividend/config.py lines 11-13",
+      "worker_assets_binding": "deploy/cloudflare/wrangler.jsonc assets.directory ../../dist",
+      "staging_script": "scripts/41_stage_cloudflare_worker.py copies *.py and generates advisory_artifact.py only",
+      "live_probe": "3 bundled filenames -> HTTP 400; no-photo -> HTTP 200"
+    },
+    "impact": "Creating a profile with a bundled portrait fails on the deployed worker; no-photo profiles work. Video capture used the genuine no-photo path. Not a funds/ledger issue.",
+    "recommended_fix": "Use a static, bundled filename allowlist (or bundle a manifest with the Worker) instead of filesystem glob; add worker-runtime regression test; no production change made in Phase 6A."
+  },
+  "production_changed": false
+}
