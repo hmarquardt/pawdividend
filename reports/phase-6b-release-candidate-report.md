@@ -100,6 +100,8 @@ Missing inputs degrade discrimination materially; with only species known the mo
 - **Central 80% interval coverage** = share of observed durations inside the predicted [q10, q90] interval (nominal 80%; internal macro 0.912 — intervals are somewhat wide).
 - **80th-percentile target coverage** = share of observed durations at or below the q80 planning target (nominal 80%; internal macro 0.821, i.e. shortfall 17.9%; external 0.772, shortfall 22.8%).
 
+**Horizon truncation (Phase 6C wording correction).** All validation outcomes are restricted to 0–84 days: for animals still in care at day 84 the observed duration was capped at 84 days, and in the Phase 6B validation code a quantile not reached inside the horizon was evaluated at the 84-day cap (`qbounds` returned 84). Therefore 80th-percentile target coverage and the pinball losses above describe performance **on the restricted 0–84 day outcome only**; they do not measure exit after day 84. The shipped Phase 6C scorer now distinguishes a reached quantile from an unreached one (`reached_within_horizon`) and never reports an unreached quantile as an exit at day 84.
+
 **Target-specific quantile loss (pinball loss, restricted 0–84 day outcomes, internal macro):** q10 3.50, q25 5.39, q50 7.17, q75 7.36, q80 **6.97**, q90 4.80. External macro: q10 4.45, q25 10.11, q50 10.89, q75 9.29, q80 **8.39**, q90 5.75. Baselines (internal): pooled3 AJ q80 9.47, domain-local AJ 9.59. Excess requested days: release **16.95** vs pooled3 AJ 28.82 / domain-local 27.00. Full values: `artifacts/public/phase6b_release_candidate.json` (`quantile_loss`, `target_80`, `quantile_coverage`).
 
 **Subgroup calibration (release candidate, internal):**

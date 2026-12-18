@@ -34,14 +34,14 @@
   {
    "path": "src/pawdividend/app.py",
    "role": "server",
-   "sha256": "b9a983b82ca264b5a16e88ef8219241886405ef0999ae3d5324c4f36ae597f4e",
-   "bytes": "54001"
+   "sha256": "adf2af0cd6f6a44bdbfdd77cc3cdddec74fab3500b9b93e9ff898fe19fc9cb1d",
+   "bytes": "54101"
   },
   {
    "path": "src/pawdividend/care_runway.py",
    "role": "server",
-   "sha256": "deec8296976bbe71a70897f3dda004ba08b0bdf770604d096083a29934015300",
-   "bytes": "17298"
+   "sha256": "5708fabdc14c4453d30e615dae78a7ab070729b547910965443e77b1cb6e2d5b",
+   "bytes": "28901"
   },
   {
    "path": "src/pawdividend/charity_admin.py",
@@ -154,8 +154,8 @@
   {
    "path": "src/pawdividend/static/app.js",
    "role": "static",
-   "sha256": "f8812968c206970056abaff57febf5dd5c3d00f7c60979d04c3e0c991d9150c2",
-   "bytes": "47134"
+   "sha256": "eb12ad36eb65b7f4b434431a1a97d52579a4577b419cf8046cb3c0875e4b02f8",
+   "bytes": "54048"
   },
   {
    "path": "src/pawdividend/static/analytics.js",
@@ -166,8 +166,8 @@
   {
    "path": "src/pawdividend/static/index.html",
    "role": "static",
-   "sha256": "2517515437ca306957c5d3492f85a372800775a749ae53cc2391b070acabf591",
-   "bytes": "28685"
+   "sha256": "cee238dd370f08b380d5195c7de45fdd54663deb3b14fc067e82c17361b9ece6",
+   "bytes": "31725"
   },
   {
    "path": "src/pawdividend/static/styles.css",
@@ -344,12 +344,12 @@
   "files": {
    "404.html": "f533b1935e1a601e69adfac45d55a0ff8bdd6f959c4b526dbca945991a7fc760",
    "LICENSE": "739b13e311a84bac4a03cd43d03ff2580b8d5e733920afa846124dd5c633ce90",
-   "index.html": "4725e459489d5f8a4b9b1f5724cafe143c35c88163f2e60ef8fb40083c30dcc3",
+   "index.html": "d237f1e2c5df5f1624e191d9724c6b4c262bfaf6587cc902e4051ce75baf3860",
    "manifest.json": "a993cd6f78448a57e13a1160efd79dffe10723853a7bf91360198689044ccc38",
    "robots.txt": "a00a33a8b7c759d9498fe14bb649ef7f8e89def76106484751e6478a17df9ac5",
    "sitemap.xml": "13ca75d559656cec8adc5d05bafca6f5959c4d011f60d1454cda328a364631d0",
    "static/analytics.js": "8ac8928ca034c2be9a666bf565acef6fef3efedb0683dbb5c4553a6032f9e9b8",
-   "static/app.js": "f8812968c206970056abaff57febf5dd5c3d00f7c60979d04c3e0c991d9150c2",
+   "static/app.js": "eb12ad36eb65b7f4b434431a1a97d52579a4577b419cf8046cb3c0875e4b02f8",
    "static/demo_images/pet_01_bintang.png": "4500cad6e3f7a090d8eeaedbbadce6f58601a7ebb9cb94b240d7dc8ee9fdcc36",
    "static/demo_images/pet_02_mochi.png": "d1a915aa95c4a9fe1ede3afc3f7701910c5c3aedcb1070f50da842ffc21e3830",
    "static/demo_images/pet_03_kopi.png": "2b2b3402a484ce3529c783df2bae8c03bfeda824a048b9e98d0545d55f4f561a",

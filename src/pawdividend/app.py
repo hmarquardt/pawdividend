@@ -295,6 +295,7 @@ class CareRunwayPlanRequest(SandboxRequest):
     daily_cost_cents: int = Field(..., gt=0, strict=True, le=1_000_000)
     currency: str = Field(pattern="^(MYR|USD)$")
     scenario: str = Field("typical", pattern="^(typical|conservative)$")
+    manual_care_days: int | None = Field(None, ge=1, le=365)
 
 
 def create_app(
@@ -1155,7 +1156,7 @@ def _workspace_app(
                 is_mixed_breed=req.is_mixed_breed, is_neutered=req.is_neutered,
                 intake_type=req.intake_type, intake_condition=req.intake_condition,
                 daily_cost_cents=req.daily_cost_cents, currency=req.currency,
-                scenario=req.scenario,
+                scenario=req.scenario, manual_care_days=req.manual_care_days,
             ),
         }
 

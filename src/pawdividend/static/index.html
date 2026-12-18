@@ -348,7 +348,8 @@
 
           <div class="info-box" id="care-runway-panel">
             <strong>Care runway &amp; fundraising target planner (planning estimate)</strong>
-            <p class="small muted">Estimates come from US public shelter data (Austin, Long Beach, Louisville). This is an explicitly labelled planning estimate — not a Malaysian prediction, not a guarantee of fundraising coverage, and it never sets eligibility, priority or funding. You supply the daily cost and can edit or override the suggested target.</p>
+            <p class="small muted">Model estimates come from US public shelter data (Austin, Long Beach, Louisville) and describe days from intake within an <strong>84-day horizon</strong>. <strong>You supply the daily care cost</strong> — it is not model-generated. This is a planning estimate, not a Malaysian prediction, not a guarantee of fundraising coverage, and it never sets eligibility, priority or funding. Every proposed target is yours to accept, edit or ignore.</p>
+            <p class="small muted">The model estimates duration from intake, not remaining care time for an animal already in care. A shelter exit (especially a transfer) does not necessarily end all care obligations.</p>
             <div class="row-2">
               <div>
                 <label for="plan-species">Species</label>
@@ -403,19 +404,36 @@
             </div>
             <div class="row-2">
               <div>
-                <label for="plan-daily-cost">Daily care cost (cents, same currency as target)</label>
-                <input id="plan-daily-cost" type="number" min="1" step="1" value="2500">
+                <label for="plan-daily-cost">Your daily care cost (<span id="plan-currency">MYR</span> per day)</label>
+                <input id="plan-daily-cost" type="number" min="0.01" step="0.01" value="25.00">
               </div>
               <div>
                 <label for="plan-scenario">Planning buffer</label>
                 <select id="plan-scenario">
-                  <option value="typical">Typical — 80th-percentile target</option>
-                  <option value="conservative">Conservative — 90th-percentile target</option>
+                  <option value="typical">Typical — 80th-percentile days</option>
+                  <option value="conservative">Conservative — 90th-percentile days</option>
                 </select>
               </div>
             </div>
             <button id="btn-plan-runway" class="btn btn-secondary" type="button">Estimate care runway &amp; target</button>
+            <p id="plan-stale-note" class="small muted hidden" role="status">Inputs changed — recalculate the planning estimate before using a target.</p>
             <div id="plan-output" class="info-box hidden"></div>
+
+            <div class="info-box" id="manual-budget-panel">
+              <strong>Manual budgeting alternative (no model estimate)</strong>
+              <p class="small muted">Choose your own care period and multiply it by the daily cost you supplied. This path is always available and uses no model estimate.</p>
+              <div class="row-2">
+                <div>
+                  <label for="plan-manual-days">Care period you choose (days)</label>
+                  <input id="plan-manual-days" type="number" min="1" max="365" step="1" value="30">
+                </div>
+                <div>
+                  <span class="small muted">Calculation</span>
+                  <div id="plan-manual-formula" class="small">30 days × RM 25.00/day = RM 750.00</div>
+                </div>
+              </div>
+              <button id="btn-plan-manual-apply" class="btn btn-secondary" type="button">Use manual budget as target</button>
+            </div>
           </div>
 
           <button id="btn-submit-need" class="btn btn-primary" type="submit">Submit Need for Operator Approval</button>
@@ -516,6 +534,13 @@
           <h3>[OBSERVED] Phase 1 Latency &amp; [ESTIMATED] MAU Economics</h3>
           <div id="economics-summary-box" class="stack-list"></div>
         </div>
+      </div>
+
+      <div class="card" id="care-runway-method-card">
+        <h3>Care runway planner — methodology and limits</h3>
+        <p class="small muted"><strong>Model:</strong> weekly discrete-time competing-risks gradient-boosted trees trained only on Austin, Long Beach and Louisville public shelter records (180,371 episodes), exported as a compact pure-Python artifact (336 KB, about 2.4 ms per profile, no paid API).</p>
+        <p class="small muted"><strong>Validation:</strong> internal chronological evaluation (adoption by 84 days: Brier 0.173, AUROC 0.815; duration MAE 16.9 days) versus simple Aalen–Johansen baselines (Brier 0.232, AUROC 0.576; MAE 21.7 days). External evaluation on Sonoma was reasonable (Brier 0.123, AUROC 0.863); Dallas showed poor base-rate calibration (adoption predicted 4.1% vs 39.6% observed). External domains were examined previously and are not untouched holdouts.</p>
+        <p class="small muted"><strong>Limits:</strong> 84-day horizon; durations beyond day 84 are right-censored; quantiles not reached are reported as not reached, never as an exit at day 84; the model estimates duration from intake, not remaining care time; no Malaysian calibration is claimed; missing inputs reduce accuracy, and low-information or materially sensitive profiles abstain from a model target and use manual budgeting. Central-80 interval coverage and 80th-percentile target coverage are different statistics; neither guarantees fundraising coverage. The planner never sets eligibility, priority, ranking or funding.</p>
       </div>
     </section>
   </main>

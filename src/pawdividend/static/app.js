@@ -312,6 +312,74 @@ function updateGiftPreview() {
     (outcome === "settled" && required && match === 0);
 }
 
+let plannerContextSignature = null;
+
+function plannerCurrency() {
+  return document.getElementById("need-currency")?.textContent === "USD" ? "USD" : "MYR";
+}
+
+function plannerInputValue(id) {
+  const node = document.getElementById(id);
+  return node ? node.value : "";
+}
+
+function plannerContext() {
+  return JSON.stringify({
+    species: plannerInputValue("plan-species"),
+    age: plannerInputValue("plan-age"),
+    intake: plannerInputValue("plan-intake"),
+    condition: plannerInputValue("plan-condition"),
+    mixed: plannerInputValue("plan-mixed"),
+    neutered: plannerInputValue("plan-neutered"),
+    daily: plannerInputValue("plan-daily-cost"),
+    scenario: plannerInputValue("plan-scenario"),
+    currency: plannerCurrency(),
+    animal: plannerInputValue("need-animal"),
+    org: plannerInputValue("need-org"),
+  });
+}
+
+function markPlannerFresh() {
+  plannerContextSignature = plannerContext();
+  const note = document.getElementById("plan-stale-note");
+  if (note) note.classList.add("hidden");
+}
+
+function invalidatePlannerIfChanged() {
+  const box = document.getElementById("plan-output");
+  if (!box || plannerContextSignature === null) return;
+  if (plannerContext() !== plannerContextSignature) {
+    plannerContextSignature = null;
+    clear(box);
+    box.classList.add("hidden");
+    const note = document.getElementById("plan-stale-note");
+    if (note) note.classList.remove("hidden");
+  }
+}
+
+function plannerDailyCostCents() {
+  const value = Number(plannerInputValue("plan-daily-cost"));
+  if (!Number.isFinite(value) || value <= 0) return null;
+  return Math.round(value * 100);
+}
+
+function updateManualBudget() {
+  const formula = document.getElementById("plan-manual-formula");
+  if (!formula) return;
+  const currency = plannerCurrency();
+  const cents = plannerDailyCostCents();
+  const days = Number(plannerInputValue("plan-manual-days"));
+  if (cents === null || !Number.isFinite(days) || days <= 0) {
+    formula.textContent = "Enter a daily cost and a care period in days.";
+    formula.dataset.targetCents = "";
+    return;
+  }
+  const wholeDays = Math.round(days);
+  const targetCents = wholeDays * cents;
+  formula.textContent = `${wholeDays} days × ${fmtMoney(cents, currency)}/day = ${fmtMoney(targetCents, currency)}`;
+  formula.dataset.targetCents = String(targetCents);
+}
+
 function renderNeedAnimals(selected) {
   const org = document.getElementById("need-org").value;
   const animal = document.getElementById("need-animal");
@@ -324,12 +392,16 @@ function renderNeedAnimals(selected) {
   restoreSelection(animal, prior);
   animal.disabled = shared;
   animal.required = !shared;
-  document.getElementById("need-currency").textContent =
-    state.bootstrap.organizations.find(o => o.id === org)?.currency || "—";
+  const orgCurrency = state.bootstrap.organizations.find(o => o.id === org)?.currency;
+  document.getElementById("need-currency").textContent = orgCurrency || "—";
+  const planCurrencyLabel = document.getElementById("plan-currency");
+  if (planCurrencyLabel) planCurrencyLabel.textContent = orgCurrency || "MYR";
   const linkedAnimal = state.bootstrap.animals.find(item => item.id === animal.value);
   const planSpecies = document.getElementById("plan-species");
   if (linkedAnimal && linkedAnimal.species && planSpecies) planSpecies.value = linkedAnimal.species;
   document.getElementById("btn-submit-need").disabled = !org || (!shared && !animal.value);
+  invalidatePlannerIfChanged();
+  updateManualBudget();
 }
 
 function renderSelectOptions() {
@@ -678,6 +750,29 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("donate-amount").addEventListener("input", updateGiftPreview);
   ["need-org", "need-scope"].forEach(id =>
     document.getElementById(id).addEventListener("change", () => renderNeedAnimals()));
+  document.getElementById("need-animal").addEventListener("change", () => {
+    const chosen = (state.bootstrap?.animals || []).find(item => item.id === document.getElementById("need-animal").value);
+    const planSpecies = document.getElementById("plan-species");
+    if (chosen && chosen.species && planSpecies) planSpecies.value = chosen.species;
+    invalidatePlannerIfChanged();
+  });
+  ["plan-species", "plan-age", "plan-intake", "plan-condition", "plan-mixed",
+   "plan-neutered", "plan-daily-cost", "plan-scenario"].forEach(id => {
+    const node = document.getElementById(id);
+    if (!node) return;
+    node.addEventListener("input", () => { invalidatePlannerIfChanged(); updateManualBudget(); });
+    node.addEventListener("change", () => { invalidatePlannerIfChanged(); updateManualBudget(); });
+  });
+  document.getElementById("plan-manual-days").addEventListener("input", updateManualBudget);
+  document.getElementById("btn-plan-manual-apply").addEventListener("click", () => {
+    updateManualBudget();
+    const formula = document.getElementById("plan-manual-formula");
+    const cents = Number(formula?.dataset.targetCents || 0);
+    if (!cents) { showToast("Enter a daily cost and a care period in days first.", true); return; }
+    document.getElementById("need-target").value = String(cents);
+    showToast(`Target set to ${fmtMoney(cents, plannerCurrency())} (manual budget: care days × your daily cost).`);
+  });
+  updateManualBudget();
   document.getElementById("btn-reopen-session").addEventListener("click", async () => {
     try {
       await apiFetch("/api/session", { method: "POST" });
@@ -893,22 +988,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.getElementById("btn-plan-runway").addEventListener("click", async () => {
     try {
-      const ageRaw = document.getElementById("plan-age").value;
-      const currencyText = document.getElementById("need-currency").textContent;
+      const dailyCostCents = plannerDailyCostCents();
+      if (dailyCostCents === null) {
+        showToast("Enter your daily care cost in normal currency units (for example 25.00).", true);
+        return;
+      }
+      const ageRaw = plannerInputValue("plan-age");
+      const manualRaw = plannerInputValue("plan-manual-days");
       const res = await apiFetch("/api/research/care-runway", {
         method: "POST",
         body: JSON.stringify({
-          species: document.getElementById("plan-species").value,
+          species: plannerInputValue("plan-species"),
           age_months: ageRaw === "" ? null : Number(ageRaw),
-          is_mixed_breed: document.getElementById("plan-mixed").value === ""
-            ? null : document.getElementById("plan-mixed").value === "true",
-          is_neutered: document.getElementById("plan-neutered").value === ""
-            ? null : document.getElementById("plan-neutered").value === "true",
-          intake_type: document.getElementById("plan-intake").value || null,
-          intake_condition: document.getElementById("plan-condition").value || null,
-          daily_cost_cents: Number(document.getElementById("plan-daily-cost").value),
-          currency: currencyText === "USD" ? "USD" : "MYR",
-          scenario: document.getElementById("plan-scenario").value,
+          is_mixed_breed: plannerInputValue("plan-mixed") === "" ? null : plannerInputValue("plan-mixed") === "true",
+          is_neutered: plannerInputValue("plan-neutered") === "" ? null : plannerInputValue("plan-neutered") === "true",
+          intake_type: plannerInputValue("plan-intake") || null,
+          intake_condition: plannerInputValue("plan-condition") || null,
+          daily_cost_cents: dailyCostCents,
+          currency: plannerCurrency(),
+          scenario: plannerInputValue("plan-scenario"),
+          manual_care_days: manualRaw === "" ? null : Number(manualRaw),
         }),
       });
       const box = document.getElementById("plan-output");
@@ -918,23 +1017,52 @@ document.addEventListener("DOMContentLoaded", () => {
         box.appendChild(el("div", "small muted", res.fallback || "Planning estimate unavailable."));
         return;
       }
+      markPlannerFresh();
       const currency = res.currency;
       const pct = (value) => `${Math.round(Number(value || 0) * 100)}%`;
-      box.appendChild(el("strong", "", `Planning estimate — ${res.scenario_label}`));
-      box.appendChild(el("div", "small", `Adoption by 28 days: ~${pct(res.adoption_by_day.day_28)} • by 84 days: ~${pct(res.adoption_by_day.day_84)} • Any other exit by 84 days: ~${pct(res.other_exit_by_84)}`));
-      box.appendChild(el("div", "small", `Expected days in care: ${res.expected_days} • Median ${res.median_days} d • 80th percentile ${res.p80_days} d • 90th percentile ${res.p90_days} d`));
-      box.appendChild(el("div", "small", `Expected cost: ${fmtMoney(res.expected_cost_cents, currency)} • Typical target (80th pct): ${fmtMoney(res.typical_target_cents, currency)} • Conservative target (90th pct): ${fmtMoney(res.conservative_target_cents, currency)}`));
-      box.appendChild(el("div", "small muted", "Planning estimate from US public shelter data (Austin, Long Beach, Louisville) — not a Malaysian prediction and not a guarantee of fundraising coverage. It never sets eligibility, priority or funding. Edit the target freely."));
-      if (res.input_quality_note) {
-        box.appendChild(el("div", "small muted", res.input_quality_note));
+      const completenessLabel = {
+        complete: "Complete inputs",
+        partial: "Partial inputs — sensitivity to missing inputs checked",
+        low_information: "Low-information profile — no model-generated target",
+      }[res.input_completeness] || res.input_completeness;
+      box.appendChild(el("strong", "", `Planning estimate — ${completenessLabel}`));
+      box.appendChild(el("div", "small", `You supplied daily care cost: ${fmtMoney(res.daily_cost_cents, currency)}/day (operator-supplied, not a model estimate).`));
+      const quantiles = res.quantiles || {};
+      const qText = (label, key) => {
+        const item = quantiles[key] || {};
+        return item.reached_within_horizon ? `${label} ${item.days} days` : `${label} not reached within 84 days`;
+      };
+      box.appendChild(el("div", "small", `Model estimate (days from intake, restricted to the ${res.expected_days_horizon_days || 84}-day horizon): expected ${res.expected_days} days in care • ${qText("median", "p50")} • ${qText("80th percentile", "p80")} • ${qText("90th percentile", "p90")}. Quantile days are upper weekly boundaries.`));
+      box.appendChild(el("div", "small", `Adoption by 28 days: ~${pct(res.adoption_by_day.day_28)} • by 84 days: ~${pct(res.adoption_by_day.day_84)} • Any other exit by 84 days: ~${pct(res.other_exit_by_84)}.`));
+      if (res.target_decision === "recommended" && res.suggested_target_cents !== null && res.suggested_target_cents !== undefined) {
+        box.appendChild(el("div", "small", `Suggested target = ${res.suggested_days} days × ${fmtMoney(res.daily_cost_cents, currency)}/day = ${fmtMoney(res.suggested_target_cents, currency)} (${res.scenario_label}).`));
+        box.appendChild(el("div", "small", `Typical buffer (80th pct): ${fmtMoney(res.typical_target_cents, currency)} • Conservative buffer (90th pct): ${fmtMoney(res.conservative_target_cents, currency)} • Expected cost (expected days × your daily cost): ${fmtMoney(res.expected_cost_cents, currency)}.`));
+        const apply = el("button", "btn btn-secondary", `Use suggested target (${fmtMoney(res.suggested_target_cents, currency)})`);
+        apply.type = "button";
+        apply.addEventListener("click", () => {
+          document.getElementById("need-target").value = String(res.suggested_target_cents);
+          showToast(`Target set to ${fmtMoney(res.suggested_target_cents, currency)} (operator-editable planning suggestion).`);
+        });
+        box.appendChild(apply);
+      } else {
+        box.appendChild(el("div", "small", `No model-generated target recommended — ${res.abstention_reason || "manual target selection required."}`));
       }
-      const apply = el("button", "btn btn-secondary", `Use ${res.scenario === "conservative" ? "conservative" : "typical"} suggested target`);
-      apply.type = "button";
-      apply.addEventListener("click", () => {
-        document.getElementById("need-target").value = String(res.suggested_target_cents);
-        showToast(`Target set to ${fmtMoney(res.suggested_target_cents, currency)} (operator-editable planning suggestion).`);
-      });
-      box.appendChild(apply);
+      if (res.sensitivity) {
+        const sense = res.sensitivity;
+        const parts = [];
+        if (sense.typical_target_cents && sense.typical_target_cents.min !== null) {
+          parts.push(`typical ${fmtMoney(sense.typical_target_cents.min, currency)} to ${fmtMoney(sense.typical_target_cents.max, currency)}`);
+        }
+        if (sense.conservative_target_cents && sense.conservative_target_cents.min !== null) {
+          parts.push(`conservative ${fmtMoney(sense.conservative_target_cents.min, currency)} to ${fmtMoney(sense.conservative_target_cents.max, currency)}`);
+        }
+        box.appendChild(el("div", "small", `Sensitivity to missing inputs (${sense.missing_inputs.join(", ")}): ${parts.join("; ") || "an alternative quantile is not reached within 84 days"} — ${sense.material ? "material, so manual target selection is required." : "not material."}`));
+      }
+      if (res.input_quality_note) box.appendChild(el("div", "small muted", res.input_quality_note));
+      box.appendChild(el("div", "small muted", "Manual budgeting alternative: choose care days × your daily cost in the panel below — no model estimate is used."));
+      box.appendChild(el("div", "small muted", "A shelter exit (especially a transfer) does not necessarily end all care obligations. The model estimates duration from intake, not remaining care time for an animal already in care. A quantile not reached within 84 days is not an exit at day 84."));
+      box.appendChild(el("div", "small muted", "Planning estimate from US public shelter data (Austin, Long Beach, Louisville) — not a Malaysian prediction and not a guarantee of fundraising coverage. It never sets eligibility, priority or funding. Edit the target freely."));
+      updateManualBudget();
     } catch (err) {
       showToast(err.message, true);
     }

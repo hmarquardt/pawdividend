@@ -30,8 +30,26 @@ OPERATOR = {"X-Demo-User-Id": "usr_operator_1", **INTENT}
 RESCUER = {"X-Demo-User-Id": "usr_rescuer_1", **INTENT}
 
 PLAN_INPUT = {
-    "species": "Dog", "age_months": 30.0, "is_mixed_breed": None, "is_neutered": None,
+    "species": "Dog", "age_months": 30.0, "is_mixed_breed": True, "is_neutered": True,
     "intake_type": "Stray", "intake_condition": "Normal",
+    "daily_cost_cents": 2500, "currency": "MYR",
+}
+
+PARTIAL_MATERIAL_INPUT = {
+    "species": "Dog", "age_months": 24.0, "is_mixed_breed": None, "is_neutered": None,
+    "intake_type": "Stray", "intake_condition": "Normal",
+    "daily_cost_cents": 2500, "currency": "MYR",
+}
+
+PARTIAL_MILD_INPUT = {
+    "species": "Dog", "age_months": 24.0, "is_mixed_breed": True, "is_neutered": None,
+    "intake_type": "Stray", "intake_condition": "Normal",
+    "daily_cost_cents": 2500, "currency": "MYR",
+}
+
+LOW_INFORMATION_INPUT = {
+    "species": "Dog", "age_months": None, "is_mixed_breed": None, "is_neutered": None,
+    "intake_type": None, "intake_condition": None,
     "daily_cost_cents": 2500, "currency": "MYR",
 }
 
@@ -60,7 +78,7 @@ def test_release_artifact_provenance_and_release_requirements():
 def test_planner_scores_deterministically_with_target_semantics():
     planner = CareRunwayPlanner()
     assert planner.available
-    kwargs = dict(PLAN_INPUT)
+    kwargs = dict(PLAN_INPUT, manual_care_days=30)
     first = planner.score(**kwargs)
     second = planner.score(**kwargs)
     assert first == second
@@ -69,18 +87,32 @@ def test_planner_scores_deterministically_with_target_semantics():
     assert first["funding_coupling"] == "none"
     assert first["operator_override_allowed"] is True
     assert first["target_is_suggestion_only"] is True
+    assert first["input_completeness"] == "complete"
+    assert first["target_decision"] == "recommended"
+    assert first["abstained_from_target"] is False
+    assert first["sensitivity"] is None
     adoption = first["adoption_by_day"]
     assert 0.0 <= adoption["day_7"] <= adoption["day_28"] <= adoption["day_56"] <= adoption["day_84"] <= 1.0
     assert (first["p10_days"] <= first["p25_days"] <= first["median_days"] <= first["p75_days"]
             <= first["p80_days"] <= first["p90_days"] <= 84)
     assert 0.0 < first["expected_days"] <= 84.0
+    assert first["expected_days_restricted_to_horizon"] is True
+    assert first["expected_days_horizon_days"] == 84
+    assert "84-day horizon" in first["expected_days_note"] and "right-censored" in first["expected_days_note"]
+    for key in ("p50", "p80", "p90"):
+        assert first["quantiles"][key]["reached_within_horizon"] is True
     assert first["suggested_target_cents"] == max(100, round(first["p80_days"] * 2500 / 100) * 100)
+    assert first["daily_cost_is_operator_supplied"] is True
+    assert first["manual_budgeting"]["operator_selected_days"] == 30
+    assert first["manual_budgeting"]["target_cents"] == 30 * 2500
     conservative = planner.score(**{**kwargs, "scenario": "conservative"})
     assert conservative["suggested_target_cents"] == max(
         100, round(conservative["p90_days"] * 2500 / 100) * 100)
     assert conservative["suggested_target_cents"] >= first["suggested_target_cents"]
     assert "central 80% interval" in first["probability_semantics"]
-    assert "80th-percentile fundraising target is a different statistic" in first["probability_semantics"]
+    assert "80th-percentile fundraising buffer is a different statistic" in first["probability_semantics"]
+    assert any("transfer may continue care" in note for note in first["interpretation_notes"])
+    assert any("not remaining care time" in note for note in first["interpretation_notes"])
     assert care_runway_public_metadata()["funding_coupling"] == "none"
 
 
@@ -203,23 +235,37 @@ def test_portrait_selection_works_without_filesystem_like_worker(monkeypatch, tm
 
 
 def test_static_ui_wires_care_runway_planner_and_correct_adoption_probability():
-    app_js = (PROJECT_ROOT / "src/pawdividend/static/app.js").read_text()
-    index_html = (PROJECT_ROOT / "src/pawdividend/static/index.html").read_text()
+    app_js = (PROJECT_ROOT / "src" / "pawdividend/static/app.js").read_text()
+    index_html = (PROJECT_ROOT / "src" / "pawdividend/static/index.html").read_text()
     assert "/api/research/care-runway" in app_js
     assert "adopted_within_30d_probability" in app_js
     for ident in ("care-runway-panel", "btn-plan-runway", "plan-output", "plan-species",
                   "plan-age", "plan-intake", "plan-condition", "plan-mixed",
-                  "plan-neutered", "plan-daily-cost", "plan-scenario"):
+                  "plan-neutered", "plan-daily-cost", "plan-scenario", "plan-currency",
+                  "plan-stale-note", "manual-budget-panel", "plan-manual-days",
+                  "plan-manual-formula", "btn-plan-manual-apply", "care-runway-method-card"):
         assert ident in index_html, ident
     for ident in ("btn-plan-runway", "plan-output", "plan-species", "plan-age",
                   "plan-intake", "plan-condition", "plan-mixed", "plan-neutered",
-                  "plan-daily-cost", "plan-scenario"):
+                  "plan-daily-cost", "plan-scenario", "plan-currency", "plan-stale-note",
+                  "plan-manual-days", "plan-manual-formula", "btn-plan-manual-apply"):
         assert ident in app_js, ident
     assert "not a Malaysian prediction" in index_html
     assert "not a guarantee of fundraising coverage" in index_html
-    assert "operator" in index_html.lower() and "edit or override" in index_html
+    assert "edit or ignore" in index_html
+    # Currency-unit UI with integer-cent accounting internally; no integer cents in the input.
+    assert "value=\"25.00\"" in index_html
+    assert "Math.round(value * 100)" in app_js
+    assert "daily_cost_cents: dailyCostCents" in app_js
+    # Stale recommendation invalidation and manual budgeting are wired.
+    assert "invalidatePlannerIfChanged" in app_js
+    assert "plan-stale-note" in app_js
+    assert "updateManualBudget" in app_js
+    assert "btn-plan-manual-apply" in app_js
+    assert "not reached within 84 days" in app_js
+    assert "expected_days_horizon_days" in app_js
     # The planner target is applied only through an explicit button click in the browser.
-    assert "Use ${res.scenario === \"conservative\"" in app_js or "suggested target" in app_js
+    assert "Use suggested target" in app_js
 
 
 def test_integration_manifest_exposes_care_runway_capability(tmp_path: Path):
@@ -241,3 +287,97 @@ def test_worker_staging_bundles_care_runway_artifact():
     manifest_builder = (PROJECT_ROOT / "scripts/30_build_release_artifact.py").read_text()
     assert '"care_runway"' in manifest_builder
     assert "CARE_RUNWAY_MODEL_PATH" in manifest_builder
+
+
+def test_low_information_abstains_from_target_and_offers_manual_budgeting():
+    planner = CareRunwayPlanner()
+    result = planner.score(**LOW_INFORMATION_INPUT, manual_care_days=30)
+    assert result["input_completeness"] == "low_information"
+    assert result["target_decision"] == "manual_required"
+    assert result["abstained_from_target"] is True
+    assert "Low-information profile" in result["abstention_reason"]
+    assert result["suggested_target_cents"] is None
+    assert result["typical_target_cents"] is None
+    assert result["conservative_target_cents"] is None
+    assert result["suggested_days"] is None
+    assert result["manual_budgeting"]["target_cents"] == 30 * 2500
+    assert result["manual_budgeting"]["operator_selected_days"] == 30
+    assert "No model estimate is used" in result["manual_budgeting"]["description"]
+    assert "suggested_target_cents" not in result or result["suggested_target_cents"] is None
+
+
+def test_partial_material_sensitivity_requires_manual_target():
+    planner = CareRunwayPlanner()
+    result = planner.score(**PARTIAL_MATERIAL_INPUT)
+    assert result["input_completeness"] == "partial"
+    assert result["target_decision"] == "manual_required"
+    assert result["abstained_from_target"] is True
+    assert "Sensitivity to missing inputs is material" in result["abstention_reason"]
+    assert result["suggested_target_cents"] is None
+    assert result["typical_target_cents"] is None
+    assert result["conservative_target_cents"] is None
+    sensitivity = result["sensitivity"]
+    assert sensitivity["material"] is True
+    assert sensitivity["missing_inputs"] == ["is_mixed_breed", "is_neutered"]
+    assert sensitivity["typical_target_cents"]["min"] == sensitivity["typical_target_cents"]["max"]
+    assert sensitivity["conservative_target_cents"]["relative_span"] > sensitivity["relative_span_threshold"]
+    assert "not an imputation" in sensitivity["method"]
+    # Unknown inputs remain unknown in the echo of inputs used.
+    assert result["inputs_used"]["is_mixed_breed"] is None
+    assert result["inputs_used"]["is_neutered"] is None
+
+
+def test_partial_non_material_sensitivity_keeps_suggestion_with_range():
+    planner = CareRunwayPlanner()
+    result = planner.score(**PARTIAL_MILD_INPUT)
+    assert result["input_completeness"] == "partial"
+    assert result["target_decision"] == "recommended"
+    assert result["abstained_from_target"] is False
+    assert result["sensitivity"]["material"] is False
+    assert result["sensitivity"]["missing_inputs"] == ["is_neutered"]
+    assert result["suggested_target_cents"] is not None
+    assert result["typical_target_cents"] is not None
+    assert result["conservative_target_cents"] is not None
+
+
+def test_unreached_quantile_is_not_reported_as_day_84_exit():
+    from pawdividend.care_runway import _quantile_days
+    assert _quantile_days([0.1, 0.2], 0.9) == (None, False)
+    assert _quantile_days([0.5, 0.91], 0.9) == (14, True)
+    planner = CareRunwayPlanner()
+    # Complete profile whose cumulative exit at 84 days stays below 90%.
+    unreached = planner.score(species="Dog", age_months=0.0, is_mixed_breed=True,
+                              is_neutered=True, intake_type="Stray", intake_condition="Other",
+                              daily_cost_cents=2500, currency="MYR", scenario="typical")
+    assert unreached["quantiles"]["p90"]["reached_within_horizon"] is False
+    assert unreached["quantiles"]["p90"]["days"] is None
+    assert unreached["p90_days"] is None
+    assert unreached["typical_target_cents"] is not None  # typical scenario still reached
+    assert unreached["conservative_target_cents"] is None  # unreached p90 is never a numeric day-84 target
+    conservative = planner.score(species="Dog", age_months=0.0, is_mixed_breed=True,
+                                 is_neutered=True, intake_type="Stray", intake_condition="Other",
+                                 daily_cost_cents=2500, currency="MYR", scenario="conservative")
+    assert conservative["target_decision"] == "manual_required"
+    assert conservative["suggested_target_cents"] is None
+    assert conservative["conservative_target_cents"] is None
+    assert "not reached within the modelled 84-day horizon" in conservative["abstention_reason"]
+    assert conservative["quantiles"]["p90"]["days"] is None
+
+
+def test_endpoint_manual_budgeting_and_validation(tmp_path: Path):
+    app = create_app(tmp_path / "seed.db")
+    with TestClient(app) as c:
+        assert c.post("/api/session", headers=INTENT).status_code == 200
+        ok = c.post("/api/research/care-runway", headers=RESCUER,
+                    json={**LOW_INFORMATION_INPUT, "manual_care_days": 30})
+        assert ok.status_code == 200
+        body = ok.json()
+        assert body["target_decision"] == "manual_required"
+        assert body["suggested_target_cents"] is None
+        assert body["manual_budgeting"]["target_cents"] == 75_000
+        bad_days = c.post("/api/research/care-runway", headers=RESCUER,
+                          json={**PLAN_INPUT, "manual_care_days": 0})
+        assert bad_days.status_code == 422
+        recommended = c.post("/api/research/care-runway", headers=RESCUER, json=PLAN_INPUT).json()
+        assert recommended["target_decision"] == "recommended"
+        assert recommended["suggested_target_cents"] == 35_000
