@@ -1,0 +1,221 @@
+{
+ "phase": "4.1",
+ "schema": "pawdividend.production_browser_acceptance.v1",
+ "base_url": "https://pawdividend.elasticbanana.com",
+ "executed_at": "2026-12-18T15:03:08.060318+00:00",
+ "browser": "chromium (playwright, real browser, public URL)",
+ "console_error_filter": "Cloudflare edge-injected RUM beacon (static.cloudflareinsights.com) blocked by CSP script-src self; third-party, not application code",
+ "contexts": [
+  "fresh-desktop-1280",
+  "returning-desktop-1280",
+  "fresh-mobile-390"
+ ],
+ "passed": 38,
+ "total": 38,
+ "all_passed": true,
+ "duration_seconds": 21.3,
+ "checks": [
+  {
+   "name": "fresh-desktop: workspace initialized (animal cards rendered)",
+   "passed": true,
+   "detail": "cards=19"
+  },
+  {
+   "name": "fresh-desktop: no static-preview marker in served page",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-desktop: static preview panel hidden",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-desktop: hero heading visible",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-desktop: hero photograph rendered",
+   "passed": true,
+   "detail": "{'complete': True, 'w': 1536, 'src': '/static/hero-cat.png'}"
+  },
+  {
+   "name": "fresh-desktop: animal portrait photograph rendered",
+   "passed": true,
+   "detail": "{'complete': True, 'w': 800, 'src': '/static/demo_images/pet_03_kopi.png'}"
+  },
+  {
+   "name": "fresh-desktop: navigation -> donor",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-desktop: navigation -> sponsor",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-desktop: navigation -> rescuer",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-desktop: navigation -> operator",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-desktop: navigation -> research",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-desktop: simulated checkout produced receipt",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-desktop: receipt does not claim an official tax receipt",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-desktop: operator reconciliation PASS shown",
+   "passed": true,
+   "detail": "RECONCILIATION | PASS | MYR | LEDGER BALANCES | Restricted charitable balance | RM 1136.00 | Operating allowance (separate) | RM 92.50 | USD | LEDGER BALANCES |"
+  },
+  {
+   "name": "fresh-desktop: operator currency groups MYR + USD present",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-desktop: no console/page errors",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "returning-desktop: workspace initialized (animal cards rendered)",
+   "passed": true,
+   "detail": "cards=19"
+  },
+  {
+   "name": "returning-desktop: no static-preview marker in served page",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "returning-desktop: static preview panel hidden",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "returning-desktop: hero heading visible",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "returning-desktop: hero photograph rendered",
+   "passed": true,
+   "detail": "{'complete': True, 'w': 1536, 'src': '/static/hero-cat.png'}"
+  },
+  {
+   "name": "returning-desktop: animal portrait photograph rendered",
+   "passed": true,
+   "detail": "{'complete': True, 'w': 800, 'src': '/static/demo_images/pet_03_kopi.png'}"
+  },
+  {
+   "name": "returning-desktop: navigation -> donor",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "returning-desktop: navigation -> sponsor",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "returning-desktop: navigation -> rescuer",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "returning-desktop: navigation -> operator",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "returning-desktop: navigation -> research",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "returning-desktop: no console/page errors",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-mobile: workspace initialized (animal cards rendered)",
+   "passed": true,
+   "detail": "cards=19"
+  },
+  {
+   "name": "fresh-mobile: no static-preview marker in served page",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-mobile: static preview panel hidden",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-mobile: hero heading visible",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-mobile: hero photograph rendered",
+   "passed": true,
+   "detail": "{'complete': True, 'w': 1536, 'src': '/static/hero-cat.png'}"
+  },
+  {
+   "name": "fresh-mobile: animal portrait photograph rendered",
+   "passed": true,
+   "detail": "{'complete': True, 'w': 800, 'src': '/static/demo_images/pet_03_kopi.png'}"
+  },
+  {
+   "name": "fresh-mobile: no horizontal overflow",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-mobile: inline checkout visible after card action",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-mobile: simulated checkout produced receipt",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-mobile: no console/page errors",
+   "passed": true,
+   "detail": ""
+  }
+ ],
+ "screenshots": [
+  "artifacts/public/phase4_production_screenshots/1280-01-donor-hero.png",
+  "artifacts/public/phase4_production_screenshots/1280-02-donor-cards.png",
+  "artifacts/public/phase4_production_screenshots/1280-03-sponsor.png",
+  "artifacts/public/phase4_production_screenshots/1280-05-operator.png",
+  "artifacts/public/phase4_production_screenshots/1280-06-research.png",
+  "artifacts/public/phase4_production_screenshots/1280-70-receipt.png",
+  "artifacts/public/phase4_production_screenshots/1280-80-returning-context.png",
+  "artifacts/public/phase4_production_screenshots/390-01-donor-hero.png",
+  "artifacts/public/phase4_production_screenshots/390-11-mobile-inline-checkout.png",
+  "artifacts/public/phase4_production_screenshots/390-12-mobile-receipt.png"
+ ]
+}
