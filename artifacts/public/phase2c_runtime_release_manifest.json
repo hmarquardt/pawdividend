@@ -22,8 +22,8 @@
   {
    "path": "src/pawdividend/advisory.py",
    "role": "server",
-   "sha256": "66c7697cfd4579f09c52199815a1831757241d3b1a75efb8eb70f6bbe466ff78",
-   "bytes": "9309"
+   "sha256": "cd381ee5db5d87eb07b764f32c623e5f03fffa9ab23c8d84ee244ab57a14ab34",
+   "bytes": "9642"
   },
   {
    "path": "src/pawdividend/allocation_research.py",
@@ -34,8 +34,14 @@
   {
    "path": "src/pawdividend/app.py",
    "role": "server",
-   "sha256": "f0f0e56f44b47483b273016eb870fee3ccbba34db33dab964cc3d5985e78193b",
-   "bytes": "50742"
+   "sha256": "b9a983b82ca264b5a16e88ef8219241886405ef0999ae3d5324c4f36ae597f4e",
+   "bytes": "54001"
+  },
+  {
+   "path": "src/pawdividend/care_runway.py",
+   "role": "server",
+   "sha256": "deec8296976bbe71a70897f3dda004ba08b0bdf770604d096083a29934015300",
+   "bytes": "17298"
   },
   {
    "path": "src/pawdividend/charity_admin.py",
@@ -46,8 +52,8 @@
   {
    "path": "src/pawdividend/config.py",
    "role": "server",
-   "sha256": "ce428c5cf9dd7c5b5299eac475dc1c0692324d4fe74f66cf12464fa14e0c4305",
-   "bytes": "4948"
+   "sha256": "206568b4b442bbf47e5c4cd585f8337b0f38b140d8bb0db9c779a1a1cf6f4d1a",
+   "bytes": "5770"
   },
   {
    "path": "src/pawdividend/db.py",
@@ -148,8 +154,8 @@
   {
    "path": "src/pawdividend/static/app.js",
    "role": "static",
-   "sha256": "483650a965284c659c6d7f71e6bdb2b27db781e34ac0d8f142c62698502bd410",
-   "bytes": "43418"
+   "sha256": "f8812968c206970056abaff57febf5dd5c3d00f7c60979d04c3e0c991d9150c2",
+   "bytes": "47134"
   },
   {
    "path": "src/pawdividend/static/analytics.js",
@@ -160,8 +166,8 @@
   {
    "path": "src/pawdividend/static/index.html",
    "role": "static",
-   "sha256": "76ff20604de07f6e47ed2a1d918171f41058a1f9b69d17ca35c93d691cfb2b5c",
-   "bytes": "25170"
+   "sha256": "2517515437ca306957c5d3492f85a372800775a749ae53cc2391b070acabf591",
+   "bytes": "28685"
   },
   {
    "path": "src/pawdividend/static/styles.css",
@@ -308,6 +314,12 @@
    "bytes": "266934"
   },
   {
+   "path": "src/pawdividend/models/care_runway_release_v1.json",
+   "role": "planning-model",
+   "sha256": "d3bb045c0402031d8df3a017ef11b6cdd2f29cfac91f84b9efd85d00169f06ed",
+   "bytes": "335747"
+  },
+  {
    "path": "scripts/run_pawdividend_app.py",
    "role": "runtime-support",
    "sha256": "454df8d636f64d4392ed89fa817b4d77fc270712cedd18dc724f466f590a4953",
@@ -326,18 +338,18 @@
    "bytes": "1532"
   }
  ],
- "runtime_file_count": 52,
+ "runtime_file_count": 54,
  "static_dist": {
   "file_count": 33,
   "files": {
    "404.html": "f533b1935e1a601e69adfac45d55a0ff8bdd6f959c4b526dbca945991a7fc760",
    "LICENSE": "739b13e311a84bac4a03cd43d03ff2580b8d5e733920afa846124dd5c633ce90",
-   "index.html": "f48846fa948a3842d6f5b8bc282b6897107e527e4e76a4d99d7b533c49791332",
+   "index.html": "4725e459489d5f8a4b9b1f5724cafe143c35c88163f2e60ef8fb40083c30dcc3",
    "manifest.json": "a993cd6f78448a57e13a1160efd79dffe10723853a7bf91360198689044ccc38",
    "robots.txt": "a00a33a8b7c759d9498fe14bb649ef7f8e89def76106484751e6478a17df9ac5",
    "sitemap.xml": "13ca75d559656cec8adc5d05bafca6f5959c4d011f60d1454cda328a364631d0",
    "static/analytics.js": "8ac8928ca034c2be9a666bf565acef6fef3efedb0683dbb5c4553a6032f9e9b8",
-   "static/app.js": "483650a965284c659c6d7f71e6bdb2b27db781e34ac0d8f142c62698502bd410",
+   "static/app.js": "f8812968c206970056abaff57febf5dd5c3d00f7c60979d04c3e0c991d9150c2",
    "static/demo_images/pet_01_bintang.png": "4500cad6e3f7a090d8eeaedbbadce6f58601a7ebb9cb94b240d7dc8ee9fdcc36",
    "static/demo_images/pet_02_mochi.png": "d1a915aa95c4a9fe1ede3afc3f7701910c5c3aedcb1070f50da842ffc21e3830",
    "static/demo_images/pet_03_kopi.png": "2b2b3402a484ce3529c783df2bae8c03bfeda824a048b9e98d0545d55f4f561a",
@@ -362,7 +374,7 @@
    "static/styles.css": "57e250465c04182e39763954fe8e53377c9959e7628634d9a56078d60be0af23",
    "static/sw.js": "c739a25bc0f2fe1f39750665c343585ff5154dc8352707c46067c3ac65a18d30",
    "sw.js": "c739a25bc0f2fe1f39750665c343585ff5154dc8352707c46067c3ac65a18d30",
-   "version.json": "32e9fb2b5f98831ced211a1bfe81043877ab4dc71f6e9f7613e827fc7643fafb"
+   "version.json": "ab2e52e80456db7b960f9a366dde7a7da4f6b389d3662ae94bec6df9ff8815fa"
   }
  }
 }

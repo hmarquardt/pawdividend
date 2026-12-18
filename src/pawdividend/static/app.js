@@ -326,6 +326,9 @@ function renderNeedAnimals(selected) {
   animal.required = !shared;
   document.getElementById("need-currency").textContent =
     state.bootstrap.organizations.find(o => o.id === org)?.currency || "—";
+  const linkedAnimal = state.bootstrap.animals.find(item => item.id === animal.value);
+  const planSpecies = document.getElementById("plan-species");
+  if (linkedAnimal && linkedAnimal.species && planSpecies) planSpecies.value = linkedAnimal.species;
   document.getElementById("btn-submit-need").disabled = !org || (!shared && !animal.value);
 }
 
@@ -843,7 +846,10 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       const adv = res.advisory_comparator || {};
       if (adv.advisory_available) {
-        const pct = Math.round(Number(adv.comparator_probability || 0) * 100);
+        const adoptionProb = adv.adopted_within_30d_probability !== undefined
+          ? Number(adv.adopted_within_30d_probability)
+          : 1 - Number(adv.comparator_probability || 0);
+        const pct = Math.round(adoptionProb * 100);
         box.appendChild(el("div", "small", `Advisory comparator (Austin, TX comparison data): ${adv.band_label} — about ${pct}% adopted within 30 days. Research comparison only: it never sets eligibility, priority or funding.`));
       } else {
         box.appendChild(el("div", "small", "Advisory comparator: abstained for these inputs, so documented-care rules are used instead."));
@@ -880,6 +886,55 @@ document.addEventListener("DOMContentLoaded", () => {
       });
       showToast(`Submitted need (${res.need.eligibility_status}) — awaiting human review.`);
       await refreshBootstrap();
+    } catch (err) {
+      showToast(err.message, true);
+    }
+  });
+
+  document.getElementById("btn-plan-runway").addEventListener("click", async () => {
+    try {
+      const ageRaw = document.getElementById("plan-age").value;
+      const currencyText = document.getElementById("need-currency").textContent;
+      const res = await apiFetch("/api/research/care-runway", {
+        method: "POST",
+        body: JSON.stringify({
+          species: document.getElementById("plan-species").value,
+          age_months: ageRaw === "" ? null : Number(ageRaw),
+          is_mixed_breed: document.getElementById("plan-mixed").value === ""
+            ? null : document.getElementById("plan-mixed").value === "true",
+          is_neutered: document.getElementById("plan-neutered").value === ""
+            ? null : document.getElementById("plan-neutered").value === "true",
+          intake_type: document.getElementById("plan-intake").value || null,
+          intake_condition: document.getElementById("plan-condition").value || null,
+          daily_cost_cents: Number(document.getElementById("plan-daily-cost").value),
+          currency: currencyText === "USD" ? "USD" : "MYR",
+          scenario: document.getElementById("plan-scenario").value,
+        }),
+      });
+      const box = document.getElementById("plan-output");
+      box.classList.remove("hidden");
+      clear(box);
+      if (!res.planning_available) {
+        box.appendChild(el("div", "small muted", res.fallback || "Planning estimate unavailable."));
+        return;
+      }
+      const currency = res.currency;
+      const pct = (value) => `${Math.round(Number(value || 0) * 100)}%`;
+      box.appendChild(el("strong", "", `Planning estimate — ${res.scenario_label}`));
+      box.appendChild(el("div", "small", `Adoption by 28 days: ~${pct(res.adoption_by_day.day_28)} • by 84 days: ~${pct(res.adoption_by_day.day_84)} • Any other exit by 84 days: ~${pct(res.other_exit_by_84)}`));
+      box.appendChild(el("div", "small", `Expected days in care: ${res.expected_days} • Median ${res.median_days} d • 80th percentile ${res.p80_days} d • 90th percentile ${res.p90_days} d`));
+      box.appendChild(el("div", "small", `Expected cost: ${fmtMoney(res.expected_cost_cents, currency)} • Typical target (80th pct): ${fmtMoney(res.typical_target_cents, currency)} • Conservative target (90th pct): ${fmtMoney(res.conservative_target_cents, currency)}`));
+      box.appendChild(el("div", "small muted", "Planning estimate from US public shelter data (Austin, Long Beach, Louisville) — not a Malaysian prediction and not a guarantee of fundraising coverage. It never sets eligibility, priority or funding. Edit the target freely."));
+      if (res.input_quality_note) {
+        box.appendChild(el("div", "small muted", res.input_quality_note));
+      }
+      const apply = el("button", "btn btn-secondary", `Use ${res.scenario === "conservative" ? "conservative" : "typical"} suggested target`);
+      apply.type = "button";
+      apply.addEventListener("click", () => {
+        document.getElementById("need-target").value = String(res.suggested_target_cents);
+        showToast(`Target set to ${fmtMoney(res.suggested_target_cents, currency)} (operator-editable planning suggestion).`);
+      });
+      box.appendChild(apply);
     } catch (err) {
       showToast(err.message, true);
     }

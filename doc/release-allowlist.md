@@ -4,10 +4,11 @@
 
 ## Runtime allowlist (server + static surface)
 
-- `src/pawdividend/*.py` — server modules reachable from the launcher (`app`, `sandbox`, `ledger`, `reconciliation`, `receipts`, `charity_admin`, `eligibility`, `privacy`, `intelligence`, `advisory`, `sustainability`, `payment_adapter`, `allocation_research`, `db`, `config`, `demo_data`, `storage`, `portability`, `__init__`).
+- `src/pawdividend/*.py` — server modules reachable from the launcher (`app`, `sandbox`, `ledger`, `reconciliation`, `receipts`, `charity_admin`, `eligibility`, `privacy`, `intelligence`, `advisory`, `care_runway`, `sustainability`, `payment_adapter`, `allocation_research`, `db`, `config`, `demo_data`, `storage`, `portability`, `__init__`).
 - `src/aifurgood/{__init__,config,governance}.py` — shared helpers imported by the server.
 - `src/pawdividend/static/{index.html,app.js,analytics.js,styles.css,sw.js,manifest.json,social-card.png,icon-192.png,icon-512.png}` and the 16 procedurally generated `demo_images/pet_*.png` fixtures.
 - `src/pawdividend/models/austin_advisory_adoption_30d.json` — the exported public-domain advisory comparator.
+- `src/pawdividend/models/care_runway_release_v1.json` — the Phase 6B multi-shelter care-runway planning artifact (Austin public domain, Long Beach CC BY 4.0, Louisville PDDL; Sonoma and Dallas not used for training).
 - `scripts/run_pawdividend_app.py`, `requirements-serving.txt`, `LICENSE`.
 - An optional static preview surface (`dist/`) for the web-standard validator.
 
@@ -46,3 +47,7 @@ The container build uses three repository files that are **not** part of the 51-
 ## Advisory model artifact
 
 `austin_advisory_adoption_30d.json` derives only from City of Austin public-domain records. It contains no PetFinder.my data, no competition identifiers and no restricted weights, and is covered by the repository MIT license with provenance recorded inside the artifact and in `research/model-license-register.md`.
+
+## Care-runway planning artifact (Phase 6B)
+
+`care_runway_release_v1.json` (~336 KB) is a compact pure-Python tree ensemble trained only on Austin (public domain), Long Beach (CC BY 4.0) and Louisville (PDDL) harmonized shelter episodes. Sonoma County and Dallas records were **not** used for training; they served only as external evaluation domains where their terms permit, and their outcomes were already examined in Phase 6A.1 (not prospective holdouts). No PetFinder.my data, no restricted weights and no row-level records are included. Scoring is pure Python standard library (~2.4 ms per profile) with no paid API. See `doc/care-runway-model-card.md`.

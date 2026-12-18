@@ -21,6 +21,7 @@ from pawdividend.app import render_404_html, render_index_html
 from pawdividend.config import (
     STATIC_PREVIEW_MARKER, index_has_static_preview_marker,
     AUSTIN_ADVISORY_MODEL_PATH,
+    CARE_RUNWAY_MODEL_PATH,
     CANONICAL_ORIGIN,
     PARENT_BRAND,
     PROJECT_ROOT,
@@ -38,7 +39,7 @@ FORBIDDEN_SUFFIXES = (
     ".zip", ".tar", ".gz", ".env", ".md",
 )
 SERVER_MODULES = (
-    "__init__", "advisory", "allocation_research", "app", "charity_admin", "config", "db",
+    "__init__", "advisory", "allocation_research", "app", "care_runway", "charity_admin", "config", "db",
     "demo_data", "eligibility", "intelligence", "ledger", "payment_adapter", "portability",
     "privacy", "receipts", "reconciliation", "sandbox", "storage", "sustainability",
 )
@@ -78,6 +79,10 @@ def build_runtime_allowlist() -> list[dict[str, str]]:
     entries.append({
         "path": str(AUSTIN_ADVISORY_MODEL_PATH.relative_to(PROJECT_ROOT)),
         "role": "advisory-model",
+    })
+    entries.append({
+        "path": str(CARE_RUNWAY_MODEL_PATH.relative_to(PROJECT_ROOT)),
+        "role": "planning-model",
     })
     for rel in ("scripts/run_pawdividend_app.py", "requirements-serving.txt", "LICENSE"):
         entries.append({"path": rel, "role": "runtime-support"})

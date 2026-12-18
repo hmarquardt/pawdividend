@@ -12,6 +12,7 @@ PawDividend is MIT-licensed fundraising infrastructure. An established charity, 
 | Match quote | `AccountingLedger.quote_match` / `POST /api/integration/v1/match-quote` | You need to preview a match in your own checkout without writing to the ledger |
 | Welfare rules | `pawdividend.intelligence.IntelligenceService.evaluate_documented_welfare_need` | You want a transparent, reviewable need-priority score with no fitted parameters |
 | Advisory comparator | `pawdividend.advisory.AdoptionOutcomeComparator` | You want the Austin research comparator as a labelled, non-authoritative signal |
+| Care runway planner | `pawdividend.care_runway.CareRunwayPlanner` | You want a labelled planning estimate (US multi-shelter prior) for care duration and a suggested fundraising target; the operator supplies daily cost and may override |
 | Payment boundary | `pawdividend.payment_adapter.PaymentAdapter` | You replace the simulated adapter with your processor in your own approved deployment |
 
 ## 2. Documented HTTP surface (reference application)
@@ -21,6 +22,7 @@ PawDividend is MIT-licensed fundraising infrastructure. An established charity, 
 | `/api/integration/v1/manifest` | GET | Capability list, invariants, licence, endpoint index |
 | `/api/integration/v1/match-quote` | POST | Pure match preview for `{campaign_id, need_id, donor_amount_cents}`; returns `match_cents`, scope, window and reasons; writes nothing |
 | `/api/advisory/adoption-comparator` | POST | Advisory Austin 30-day comparator with abstention and fallback |
+| `/api/research/care-runway` | POST | Care-runway and fundraising-target planning estimate (operator-supplied daily cost; suggestion only; never sets eligibility, ranking or funding) |
 | `/api/research/sustainability` | GET | Illustrative cost-recovery model (hypothetical inputs) |
 | `/api/operator/reconcile` | GET | Full reconciliation report (operator role) |
 

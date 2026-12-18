@@ -27,6 +27,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from aifurgood.config import ARTIFACTS_PUBLIC_DIR, GLOBAL_SEED
 from aifurgood.governance import load_json, utc_now_iso
 from pawdividend.advisory import AdoptionOutcomeComparator, advisory_public_metadata
+from pawdividend.care_runway import CareRunwayPlanner
 from pawdividend.allocation_research import (
     compare_all_policies,
     generate_independent_synthetic_cohort,
@@ -34,6 +35,7 @@ from pawdividend.allocation_research import (
 from pawdividend.charity_admin import CharityAdminService, OrganizationComplianceError
 from pawdividend.config import (
     ANALYTICS_SITE_ID_ENV,
+    BUNDLED_DEMO_PORTRAITS,
     CANONICAL_ORIGIN,
     CONTENT_SECURITY_POLICY,
     DEFAULT_SESSION_TTL_SECONDS,
@@ -146,10 +148,26 @@ def render_404_html(request: Request) -> str:
 </html>
 """
 
-ALLOWED_IMAGES = {
-    p.name: p for p in DEMO_IMAGES_DIR.glob("pet_*.png")
-    if p.is_file() and not p.is_symlink() and p.stat().st_size <= 1_000_000
-}
+def bundled_portrait_allowlist(demo_dir: Path | None = None) -> dict[str, Path]:
+    """Allowed synthetic portraits for every runtime (Phase 6B defect fix).
+
+    Cloudflare Python Workers serve static assets through the ASSETS binding, so a
+    filesystem glob of DEMO_IMAGES_DIR is empty there and every non-null portrait was
+    rejected with HTTP 400. The static bundled allowlist keeps validation identical
+    everywhere; a missing local file degrades inside ``estimate_photo_quality``.
+    """
+    base = Path(demo_dir) if demo_dir is not None else DEMO_IMAGES_DIR
+    names = set(BUNDLED_DEMO_PORTRAITS)
+    try:
+        for path in base.glob("pet_*.png"):
+            if path.is_file() and not path.is_symlink() and path.stat().st_size <= 1_000_000:
+                names.add(path.name)
+    except OSError:
+        pass
+    return {name: base / name for name in sorted(names)}
+
+
+ALLOWED_IMAGES = bundled_portrait_allowlist()
 
 
 class SandboxRequest(BaseModel):
@@ -263,6 +281,20 @@ class AdvisoryRequest(SandboxRequest):
     age_months: float | None = Field(None, ge=0.0, le=300.0)
     is_mixed_breed: bool | None = None
     is_stray_intake: bool | None = None
+
+
+class CareRunwayPlanRequest(SandboxRequest):
+    """Operator planning inputs: care-runway estimate with operator-supplied daily cost."""
+
+    species: str | None = Field(None, pattern="^(Dog|Cat)$")
+    age_months: float | None = Field(None, ge=0.0, le=300.0)
+    is_mixed_breed: bool | None = None
+    is_neutered: bool | None = None
+    intake_type: str | None = Field(None, pattern="^(Stray|Owner_Surrender|Other)$")
+    intake_condition: str | None = Field(None, pattern="^(Normal|Injured|Sick_or_Medical|Other)$")
+    daily_cost_cents: int = Field(..., gt=0, strict=True, le=1_000_000)
+    currency: str = Field(pattern="^(MYR|USD)$")
+    scenario: str = Field("typical", pattern="^(typical|conservative)$")
 
 
 def create_app(
@@ -443,6 +475,17 @@ def advisory_comparator() -> AdoptionOutcomeComparator:
     if _ADVISORY_COMPARATOR is None or not _ADVISORY_COMPARATOR.available:
         _ADVISORY_COMPARATOR = AdoptionOutcomeComparator()
     return _ADVISORY_COMPARATOR
+
+
+_CARE_RUNWAY_PLANNER: CareRunwayPlanner | None = None
+
+
+def care_runway_planner() -> CareRunwayPlanner:
+    """Share one parsed care-runway planning artifact across workspaces once available."""
+    global _CARE_RUNWAY_PLANNER
+    if _CARE_RUNWAY_PLANNER is None or not _CARE_RUNWAY_PLANNER.available:
+        _CARE_RUNWAY_PLANNER = CareRunwayPlanner()
+    return _CARE_RUNWAY_PLANNER
 
 
 def _workspace_app(
@@ -1097,6 +1140,25 @@ def _workspace_app(
             ),
         }
 
+    @app.post("/api/research/care-runway")
+    def care_runway_endpoint(req: CareRunwayPlanRequest) -> dict[str, Any]:
+        """Care runway and target planning estimate (Phase 6B Care Runway Planner).
+
+        Planning suggestion only: the operator supplies the daily cost and may edit or
+        override the suggested target. This endpoint never writes money, never changes
+        eligibility/priority/ranking and never guarantees fundraising coverage.
+        """
+        return {
+            "simulated_only": True,
+            **care_runway_planner().score(
+                species=req.species, age_months=req.age_months,
+                is_mixed_breed=req.is_mixed_breed, is_neutered=req.is_neutered,
+                intake_type=req.intake_type, intake_condition=req.intake_condition,
+                daily_cost_cents=req.daily_cost_cents, currency=req.currency,
+                scenario=req.scenario,
+            ),
+        }
+
     @app.get("/api/research/sustainability")
     def sustainability_endpoint() -> dict[str, Any]:
         return {"simulated_only": True, **sustainability_model()}
@@ -1113,7 +1175,8 @@ def _workspace_app(
             "capabilities": [
                 "designated_need_gifts", "capped_1to1_matching", "consented_reversion",
                 "restricted_fund_ledger", "reconciliation", "match_quote",
-                "advisory_austin_comparator", "documented_welfare_ranking",
+                "advisory_austin_comparator", "care_runway_planner",
+                "documented_welfare_ranking",
             ],
             "invariants": [
                 "one currency per organization, need, campaign and posting",
@@ -1126,6 +1189,7 @@ def _workspace_app(
                 "manifest": "/api/integration/v1/manifest",
                 "match_quote": "/api/integration/v1/match-quote",
                 "advisory_comparator": "/api/advisory/adoption-comparator",
+                "care_runway_planner": "/api/research/care-runway",
                 "sustainability_model": "/api/research/sustainability",
                 "reconcile": "/api/operator/reconcile",
             },
@@ -1133,6 +1197,12 @@ def _workspace_app(
                 "available": advisory_comparator().available,
                 "funding_coupling": "none",
                 "artifact": "austin_advisory_adoption_30d.json",
+            },
+            "care_runway": {
+                "available": care_runway_planner().available,
+                "funding_coupling": "none",
+                "operator_override": True,
+                "artifact": "care_runway_release_v1.json",
             },
             "documentation": "doc/integration-guide.md",
         }

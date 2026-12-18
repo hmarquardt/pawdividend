@@ -49,6 +49,7 @@ Calibration in 2020: mean predicted 0.6981 vs observed 0.6981. Runtime latency â
 
 ## Ethos and safeguards
 
+- Phase 6B corrected the intake label direction: `comparator_probability` is P(no recorded adoption within 30 days); the response now also exposes `adopted_within_30d_probability` and the UI prints the adoption probability. Band labels say "non-adoption" explicitly.
 - The model is deliberately separated from `IntelligenceService.evaluate_documented_welfare_need`, which is a transparent rules function with no fitted parameters and is what actually orders needs.
 - The UI labels the comparator as an Austin research signal and repeats "not a Malaysian adoption probability".
 - A missing or corrupt artifact degrades to a rules-based fallback message rather than an error.

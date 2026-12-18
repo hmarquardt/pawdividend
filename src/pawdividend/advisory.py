@@ -45,6 +45,10 @@ def advisory_public_metadata() -> dict[str, Any]:
         "source_population": "City of Austin Animal Center public-domain intake and outcome records (dogs and cats)",
         "horizon_days": 30,
         "target": "absence of a recorded adoption at the Austin shelter within 30 days of intake",
+        "probability_semantics": (
+            "comparator_probability is P(no recorded adoption within 30 days); "
+            "adopted_within_30d_probability is its complement (P(adopted within 30 days))."
+        ),
         "not_for": list(NOT_FOR),
         "funding_coupling": "none",
         "disclaimer": (
@@ -203,16 +207,17 @@ class AdoptionOutcomeComparator:
         probability = _sigmoid(float(calibration["intercept"]) + float(calibration["coef"]) * raw)
         bands = self._artifact["bands"]
         if probability < float(bands["lower_below"]):
-            band, band_label = "lower", "Lower than typical (Austin comparator)"
+            band, band_label = "lower", "Lower non-adoption than typical (Austin comparator)"
         elif probability >= float(bands["higher_at_or_above"]):
-            band, band_label = "higher", "Higher than typical (Austin comparator)"
+            band, band_label = "higher", "Higher non-adoption than typical (Austin comparator)"
         else:
-            band, band_label = "typical", "Typical range (Austin comparator)"
+            band, band_label = "typical", "Typical non-adoption range (Austin comparator)"
         return {
             "advisory_available": True,
             "abstained": False,
             "artifact_id": self._artifact.get("artifact_id"),
             "comparator_probability": round(probability, 4),
+            "adopted_within_30d_probability": round(1.0 - probability, 4),
             "band": band,
             "band_label": band_label,
             "unknown_inputs": [

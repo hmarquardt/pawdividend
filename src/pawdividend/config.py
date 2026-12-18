@@ -17,6 +17,18 @@ ONNX_MOBILENET_PATH: Path = (
 AUSTIN_OPEN_MODEL_PATH: Path = MODELS_DIR / "austin_open_adoption_model.json"
 # Advisory comparator artifact (public-domain Austin fit, exported for pure-Python scoring).
 AUSTIN_ADVISORY_MODEL_PATH: Path = MODELS_DIR / "austin_advisory_adoption_30d.json"
+# Phase 6B: multi-shelter care-runway planning artifact (Austin, Long Beach, Louisville).
+CARE_RUNWAY_MODEL_PATH: Path = MODELS_DIR / "care_runway_release_v1.json"
+
+# Phase 6B defect fix: static bundled synthetic-portrait allowlist. Cloudflare Python Workers
+# serve static assets through the ASSETS binding, so a filesystem glob of DEMO_IMAGES_DIR is
+# empty there; the static tuple keeps portrait validation identical in every runtime.
+BUNDLED_DEMO_PORTRAITS: tuple[str, ...] = (
+    "pet_01_bintang.png", "pet_02_mochi.png", "pet_03_kopi.png", "pet_04_kuih.png",
+    "pet_05_durian.png", "pet_06_santan.png", "pet_07_ciku.png", "pet_08_laksa.png",
+    "pet_09_teko.png", "pet_10_pandan.png", "pet_11_milo.png", "pet_12_kaya.png",
+    "pet_13_serai.png", "pet_14_halia.png", "pet_15_rotiboy.png", "pet_16_kelapa.png",
+)
 
 # Brand / canonical origin (Elastic Banana portfolio standard).
 PROJECT_NAME: str = "PawDividend"

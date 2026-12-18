@@ -1,9 +1,9 @@
 {
-  "generated_utc": "2026-12-18T20:56:50.315254+00:00",
+  "generated_utc": "2026-12-18T21:26:16.736410+00:00",
   "branch": "main",
   "commit_count": 42,
   "commits": [
-    "bbc17cb Phase 6A.1: multi-shelter dataset acquisition, harmonization and comparative validation",
+    "95fdc53 Phase 6A.1: multi-shelter dataset acquisition, harmonization and comparative validation",
     "b3dcd91 Phase 6A: mechanism selection \u2014 sponsor planning vs care runway; rubric, bugs, recommendation",
     "5c861a3 Phase 5C soundtrack revision: hopeful major-key arrangements A/B/C; Onyx eliminated; Marin reference",
     "98d5c5f Phase 5C: blind voice/soundtrack auditions, video workspace setup, visual preparation",
@@ -24,7 +24,7 @@
     "0332afb Align Phase 3 repository-state tests with the authorized private push; refresh git audit",
     "7b7f55f Record final Phase 3 deployment identifiers and live validation (25/25 on final version)"
   ],
-  "tracked_or_stageable_files": 464,
+  "tracked_or_stageable_files": 477,
   "ignored_paths": {
     "data/": true,
     "artifacts/private/": true,

@@ -346,6 +346,78 @@
             </div>
           </div>
 
+          <div class="info-box" id="care-runway-panel">
+            <strong>Care runway &amp; fundraising target planner (planning estimate)</strong>
+            <p class="small muted">Estimates come from US public shelter data (Austin, Long Beach, Louisville). This is an explicitly labelled planning estimate — not a Malaysian prediction, not a guarantee of fundraising coverage, and it never sets eligibility, priority or funding. You supply the daily cost and can edit or override the suggested target.</p>
+            <div class="row-2">
+              <div>
+                <label for="plan-species">Species</label>
+                <select id="plan-species">
+                  <option value="Dog">Dog</option>
+                  <option value="Cat">Cat</option>
+                </select>
+              </div>
+              <div>
+                <label for="plan-age">Age (months)</label>
+                <input id="plan-age" type="number" min="0" max="300" value="30">
+              </div>
+            </div>
+            <div class="row-2">
+              <div>
+                <label for="plan-intake">Intake type</label>
+                <select id="plan-intake">
+                  <option value="Stray">Stray</option>
+                  <option value="Owner_Surrender">Owner surrender</option>
+                  <option value="Other">Other</option>
+                  <option value="">Unknown</option>
+                </select>
+              </div>
+              <div>
+                <label for="plan-condition">Intake condition</label>
+                <select id="plan-condition">
+                  <option value="Normal">Normal</option>
+                  <option value="Injured">Injured</option>
+                  <option value="Sick_or_Medical">Sick or medical</option>
+                  <option value="Other">Other</option>
+                  <option value="">Unknown</option>
+                </select>
+              </div>
+            </div>
+            <div class="row-2">
+              <div>
+                <label for="plan-mixed">Mixed breed?</label>
+                <select id="plan-mixed">
+                  <option value="">Unknown</option>
+                  <option value="true">Yes</option>
+                  <option value="false">No</option>
+                </select>
+              </div>
+              <div>
+                <label for="plan-neutered">Neutered / spayed?</label>
+                <select id="plan-neutered">
+                  <option value="">Unknown</option>
+                  <option value="true">Yes</option>
+                  <option value="false">No</option>
+                </select>
+              </div>
+            </div>
+            <div class="row-2">
+              <div>
+                <label for="plan-daily-cost">Daily care cost (cents, same currency as target)</label>
+                <input id="plan-daily-cost" type="number" min="1" step="1" value="2500">
+              </div>
+              <div>
+                <label for="plan-scenario">Planning buffer</label>
+                <select id="plan-scenario">
+                  <option value="typical">Typical — 80th-percentile target</option>
+                  <option value="conservative">Conservative — 90th-percentile target</option>
+                </select>
+              </div>
+            </div>
+            <button id="btn-plan-runway" class="btn btn-secondary" type="button">Estimate care runway &amp; target</button>
+            <div id="plan-output" class="info-box hidden"></div>
+          </div>
+
           <button id="btn-submit-need" class="btn btn-primary" type="submit">Submit Need for Operator Approval</button>
         </form>
       </div>

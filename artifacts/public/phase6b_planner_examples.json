@@ -1,0 +1,172 @@
+{
+  "generated_at_utc": "2026-12-18T21:06:56.369532+00:00",
+  "note": "Representative planning outputs from the shipped pure-Python artifact. Daily cost RM 25/day is illustrative and operator-supplied. Planning estimate from US public shelter data (Austin, Long Beach, Louisville) \u2014 not a Malaysian prediction and not a guarantee of fundraising coverage. It never sets eligibility, priority or funding.",
+  "artifact": "src/pawdividend/models/care_runway_release_v1.json",
+  "examples": [
+    {
+      "profile": "young_adult_dog",
+      "inputs": {
+        "species": "Dog",
+        "age_months": 30.0,
+        "is_mixed_breed": true,
+        "is_neutered": true,
+        "intake_type": "Stray",
+        "intake_condition": "Normal"
+      },
+      "daily_cost_cents": 2500,
+      "currency": "MYR",
+      "adoption_by_day": {
+        "day_7": 0.0893,
+        "day_28": 0.1702,
+        "day_56": 0.1999,
+        "day_84": 0.2133
+      },
+      "other_exit_by_84": 0.7578,
+      "expected_days": 13.51,
+      "median_days": 7,
+      "p10_days": 7,
+      "p80_days": 14,
+      "p90_days": 28,
+      "expected_cost_cents": 33773,
+      "typical_target_cents": 35000,
+      "conservative_target_cents": 70000,
+      "suggested_target_cents_typical_scenario": 35000,
+      "suggested_target_cents_conservative_scenario": 70000,
+      "target_is_suggestion_only": true,
+      "operator_override_allowed": true,
+      "funding_coupling": "none"
+    },
+    {
+      "profile": "juvenile_cat",
+      "inputs": {
+        "species": "Cat",
+        "age_months": 8.0,
+        "is_mixed_breed": true,
+        "is_neutered": true,
+        "intake_type": "Stray",
+        "intake_condition": "Normal"
+      },
+      "daily_cost_cents": 2500,
+      "currency": "MYR",
+      "adoption_by_day": {
+        "day_7": 0.1329,
+        "day_28": 0.307,
+        "day_56": 0.3688,
+        "day_84": 0.3913
+      },
+      "other_exit_by_84": 0.5826,
+      "expected_days": 17.22,
+      "median_days": 7,
+      "p10_days": 7,
+      "p80_days": 21,
+      "p90_days": 42,
+      "expected_cost_cents": 43043,
+      "typical_target_cents": 52500,
+      "conservative_target_cents": 105000,
+      "suggested_target_cents_typical_scenario": 52500,
+      "suggested_target_cents_conservative_scenario": 105000,
+      "target_is_suggestion_only": true,
+      "operator_override_allowed": true,
+      "funding_coupling": "none"
+    },
+    {
+      "profile": "senior_injured_dog",
+      "inputs": {
+        "species": "Dog",
+        "age_months": 96.0,
+        "is_mixed_breed": true,
+        "is_neutered": true,
+        "intake_type": "Stray",
+        "intake_condition": "Injured"
+      },
+      "daily_cost_cents": 2500,
+      "currency": "MYR",
+      "adoption_by_day": {
+        "day_7": 0.0454,
+        "day_28": 0.128,
+        "day_56": 0.1676,
+        "day_84": 0.19
+      },
+      "other_exit_by_84": 0.7391,
+      "expected_days": 19.53,
+      "median_days": 7,
+      "p10_days": 7,
+      "p80_days": 28,
+      "p90_days": 63,
+      "expected_cost_cents": 48819,
+      "typical_target_cents": 70000,
+      "conservative_target_cents": 157500,
+      "suggested_target_cents_typical_scenario": 70000,
+      "suggested_target_cents_conservative_scenario": 157500,
+      "target_is_suggestion_only": true,
+      "operator_override_allowed": true,
+      "funding_coupling": "none"
+    },
+    {
+      "profile": "owner_surrender_sick_cat",
+      "inputs": {
+        "species": "Cat",
+        "age_months": 60.0,
+        "is_mixed_breed": false,
+        "is_neutered": false,
+        "intake_type": "Owner_Surrender",
+        "intake_condition": "Sick_or_Medical"
+      },
+      "daily_cost_cents": 2500,
+      "currency": "MYR",
+      "adoption_by_day": {
+        "day_7": 0.0331,
+        "day_28": 0.0872,
+        "day_56": 0.1262,
+        "day_84": 0.1454
+      },
+      "other_exit_by_84": 0.8024,
+      "expected_days": 16.93,
+      "median_days": 7,
+      "p10_days": 7,
+      "p80_days": 21,
+      "p90_days": 49,
+      "expected_cost_cents": 42318,
+      "typical_target_cents": 52500,
+      "conservative_target_cents": 122500,
+      "suggested_target_cents_typical_scenario": 52500,
+      "suggested_target_cents_conservative_scenario": 122500,
+      "target_is_suggestion_only": true,
+      "operator_override_allowed": true,
+      "funding_coupling": "none"
+    },
+    {
+      "profile": "unknown_optional_inputs_dog",
+      "inputs": {
+        "species": "Dog",
+        "age_months": null,
+        "is_mixed_breed": null,
+        "is_neutered": null,
+        "intake_type": null,
+        "intake_condition": null
+      },
+      "daily_cost_cents": 2500,
+      "currency": "MYR",
+      "adoption_by_day": {
+        "day_7": 0.0061,
+        "day_28": 0.0182,
+        "day_56": 0.0231,
+        "day_84": 0.0242
+      },
+      "other_exit_by_84": 0.9462,
+      "expected_days": 16.08,
+      "median_days": 7,
+      "p10_days": 7,
+      "p80_days": 21,
+      "p90_days": 35,
+      "expected_cost_cents": 40211,
+      "typical_target_cents": 52500,
+      "conservative_target_cents": 87500,
+      "suggested_target_cents_typical_scenario": 52500,
+      "suggested_target_cents_conservative_scenario": 87500,
+      "target_is_suggestion_only": true,
+      "operator_override_allowed": true,
+      "funding_coupling": "none"
+    }
+  ]
+}
