@@ -85,6 +85,8 @@ def finish_common(df: pd.DataFrame, shelter: str, cutoff: pd.Timestamp) -> pd.Da
 
 def load_austin() -> tuple[pd.DataFrame, dict]:
     in_df = pd.read_csv(EXT / "austin_animal_center" / "aac_intakes_2013_2025.csv", low_memory=False)
+    if "name" not in in_df.columns:  # sanitised snapshot omits pet names; has_name is not used downstream
+        in_df["name"] = ""
     out_df = pd.read_csv(EXT / "austin_animal_center" / "aac_outcomes_2013_2025.csv", low_memory=False)
     ep, audit = _construct_episodes(in_df, out_df)
     ep = ep[ep["animal_type"].isin(["Dog", "Cat"])].copy()

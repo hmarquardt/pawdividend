@@ -1285,6 +1285,8 @@ print("Retrained compact model vs deployed artifact max abs probability differen
             source = source.replace("__EXPECTED_SHA256__", expected_json)
         if "__NOTEBOOK_COMMIT__" in source:
             source = source.replace("__NOTEBOOK_COMMIT__", commit)
+        source = source.replace("v1.0.0", manifest["snapshot_version"])
+        source = source.replace("16 files, ~98 MB", f"16 files, ~{manifest['total_bytes'] / 1e6:.0f} MB")
         if cell["cell_type"] == "code":
             compile(source, "<notebook-cell>", "exec")
         cell["source"] = source.splitlines(keepends=True)

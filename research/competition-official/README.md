@@ -1,6 +1,6 @@
 # Competition documentation archive (PetFinder.my — AI Fur Good)
 
-This folder holds the authoritative competition material the submission depends on. **It is incomplete: the official Kaggle pages have not yet been saved.** Nothing here has been edited to agree with PawDividend; where a source is secondary it is labelled as such.
+This folder holds the authoritative competition material the submission depends on. **ARCHIVE COMPLETE (Phase 6F, 2026-12-18):** the official competition pages were retrieved through the authenticated Kaggle API (`competition pages`) and saved verbatim as `kaggle-competition-pages-2026-12-18.json` (competition `petfinder-ai-fur-good`; pages: `Description`, `Timeline`, `Submission Requirements`, `data-description`, `Evaluation`, `rules`, `abstract`, `tracks-and-awards`, `judges`; retrieved 2026-12-18T23:17:41Z). `scripts/36_verify_competition_archive.py` now reads that snapshot (or the signed-in HTML saves if present) and prints **ARCHIVE COMPLETE**; the reconciled requirements are in `research/phase-6f-official-requirements-reconciliation.md`. Nothing here has been edited to agree with PawDividend; secondary sources remain labelled as such.
 
 ## Retrieval attempts (unauthenticated tooling)
 

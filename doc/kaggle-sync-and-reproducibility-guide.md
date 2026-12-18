@@ -4,8 +4,8 @@
 
 ## 0. Current status (2026-12-18)
 
-- **Prepared and verified locally:** dataset snapshot `v1.0.0` (16 files, 98 MB, checksum-verified, exact retrain parity), final notebook `notebooks/pawdividend_competition_notebook.ipynb` (36 cells, 8 figures, **0 errors**, 20.6 s local CPU / 727.3 MB RSS, reproduced metrics identical to the deployed artifact).
-- **Executed on Kaggle (definitive run):** OAuth authorised for username `hmarquardt`. Private dataset https://www.kaggle.com/datasets/hmarquardt/pawdividend-care-runway-data created (16 snapshot files, 98.0 MB; **checksums verified 16/16 in the notebook**). Private notebook https://www.kaggle.com/code/hmarquardt/pawdividend-competition-notebook **version 1** pushed and executed: status **COMPLETE**, CPU, internet off, accelerator none, **60.1 s** wall-clock, **667.3 MB** peak RSS, **8 figures**, **0 errors**; metrics identical (Brier 0.1735 / AUROC 0.8154 / MAE 16.8867; max discrepancy **0.0**; retrained vs deployed artifact **0.0**; pure-Python vs LightGBM **2.67e-08**; planner **5/5**). Kaggle environment: Python 3.13.18, numpy 2.1.3, pandas 2.3.3, scikit-learn 1.6.1, LightGBM 4.6.0, matplotlib 3.10.0 — no compatibility changes needed.
+- **Current snapshot (Phase 6F, privacy-sanitised):** dataset `v1.1.0` — 16 files, **47.7 MB**, raw CSVs reduced to the columns required to reproduce the harmonised episodes (pet names, addresses, coordinates and ZIP codes withheld; re-harmonisation parity verified identical, `artifacts/public/phase6f_dataset_pii_audit.json`). Local rebuild + clean-kernel execution: 36 cells, 8 figures, **0 errors**, 22.9 s local CPU / 638.2 MB RSS, snapshot verified 16 files | 47.7 MB, reproduced metrics identical to the deployed artifact (Brier 0.1735 / AUROC 0.8154 / MAE 16.8867; discrepancy 0.0).
+- **Executed on Kaggle (definitive run, current):** OAuth authorised for username `hmarquardt`. Private dataset https://www.kaggle.com/datasets/hmarquardt/pawdividend-care-runway-data snapshot **v1.1.0** (16 files, 47.7 MB). Private notebook https://www.kaggle.com/code/hmarquardt/pawdividend-competition-notebook **version 2** pushed and executed: status **COMPLETE**, CPU, internet off, accelerator none, **60.9 s** wall-clock, **694.9 MB** peak RSS, **8 figures**, **0 errors**; 16/16 checksums verified; metrics identical (Brier 0.1735 / AUROC 0.8154 / MAE 16.8867; max discrepancy **0.0**; retrained vs deployed artifact **0.0**; pure-Python vs LightGBM **2.67e-08**; planner **5/5**). Kaggle environment: Python 3.13.18, numpy 2.1.3, pandas 2.3.3, scikit-learn 1.6.1, LightGBM 4.6.0, matplotlib 3.10.0. Earlier version 1 (snapshot v1.0.0) remains recorded in `reports/phase-6d-findings.md`.
 - **Recorded evidence:** `artifacts/public/phase6d_kaggle_execution.json` (12/12 checks) and `phase6d_kaggle_execution_log.txt`; notebook/dataset remain **private**; public release and competition submission are owner-only and not executed (§6).
 
 ## 1. Authoritative repository and privacy
@@ -84,7 +84,7 @@ cd ~/aifurgood
 
 # 3. Upload the checksum-verified dataset (first run creates; later runs add a version)
 .venv/bin/python scripts/65_kaggle_sync.py --push-dataset --kaggle-username <your-kaggle-username> \
-    --dataset-version-notes "Snapshot v1.0.0 - public shelter data, compact model, aggregate evidence"
+    --dataset-version-notes "Snapshot v1.1.0 - privacy-sanitised public shelter data, compact model, aggregate evidence"
 
 # 4. Push the private notebook and execute it on Kaggle CPU (no GPU, internet off)
 .venv/bin/python scripts/65_kaggle_sync.py --push-kernel --kaggle-username <your-kaggle-username> --timeout 10800
@@ -101,7 +101,7 @@ cd ~/aifurgood
     --notes "Definitive Kaggle execution; metrics/parity printed in final cell"
 ```
 
-Every action appends its command and stdout/stderr tail to `artifacts/public/phase6d_kaggle_execution.json` (no secrets are ever printed or stored). **This sequence was executed successfully on 2026-12-18 after owner OAuth login: dataset created privately, kernel version 1 pushed and COMPLETE, identifiers recorded; the Pandas/Kaggle environment details are in the execution artifact.**
+Every action appends its command and stdout/stderr tail to `artifacts/public/phase6d_kaggle_execution.json` (no secrets are ever printed or stored). **This sequence was executed successfully on 2026-12-18 after owner OAuth login: dataset created privately, kernel version 1 pushed and COMPLETE, identifiers recorded; the Pandas/Kaggle environment details are in the execution artifact. Phase 6F re-published sanitised snapshot v1.1.0 and re-executed the rebuilt notebook as **version 2 COMPLETE** (`reports/phase-6f-dataset-privacy-audit.md`).**
 
 ## 5. Owner-authorised execution — completed run and reusable instructions
 
@@ -134,7 +134,7 @@ Observed locally: 36 cells, 0 errors, 8 figures, 20.6 s wall-clock, 727 MB peak 
 Only after the owner accepts the Kaggle execution evidence:
 
 1. Confirm the repository private-push state and the competition rules on notebook/dataset public visibility.
-2. In the Kaggle dataset settings, optionally make the dataset public (`v1.0.0`; licences already documented). In the notebook settings, make the notebook public and verify the URL renders without credentials.
+2. In the Kaggle dataset settings, optionally make the dataset public (`v1.1.0`; licences and sanitisation already documented). In the notebook settings, make the notebook public and verify the URL renders without credentials.
 3. Owner completes the official Kaggle competition submit flow (never automated here).
 4. Update `reports/phase-5a-judge-readme.md` / write-up placeholders `[PUBLIC KAGGLE NOTEBOOK URL]` and `[PUBLIC REPOSITORY URL]`.
 5. Do not re-enable the paused video pipeline without a separate decision.

@@ -12,7 +12,7 @@ def _manifest() -> dict:
 
 def test_dataset_manifest_is_scoped_to_redistributable_sources():
     manifest = _manifest()
-    assert manifest["snapshot_version"] == "v1.0.0"
+    assert manifest["snapshot_version"] == "v1.1.0"
     files = manifest["files"]
     assert len(files) == 16
     joined = " ".join(files)
@@ -22,6 +22,15 @@ def test_dataset_manifest_is_scoped_to_redistributable_sources():
         assert any(token in name for name in files), token
     for entry in files.values():
         assert len(entry["sha256"]) == 64 and entry["bytes"] > 0
+    sanitized = {name: entry for name, entry in files.items() if entry.get("sanitized")}
+    assert len(sanitized) == 4
+    for name in ("austin_intakes", "austin_outcomes", "long_beach", "louisville"):
+        assert any(name in key for key in sanitized), name
+    removed = {token for entry in sanitized.values() for token in entry["columns_removed"]}
+    for token in ("name", "animal_name", "found_location", "crossing", "latitude", "longitude", "geopoint", "sourcezipcode"):
+        assert token in removed, token
+    assert manifest["sanitization"]["files_sanitized"] == sorted(sanitized)
+    assert files["pawdividend_karlan_list_AER_merged.dta"].get("sanitized") is False
     retrain = manifest["retrain_verification"]
     assert retrain["reproduced_within_1e-6"] is True
     assert retrain["max_abs_metric_difference"] == 0.0
@@ -87,7 +96,7 @@ def test_sync_and_provenance_guides_cover_requirements():
 def test_kaggle_execution_recorded_and_verified():
     state = json.loads((PROJECT_ROOT / "artifacts" / "public" / "phase6d_kaggle_execution.json").read_text())
     assert state["execution_status"] == "COMPLETE"
-    assert state["executed_version_identifier"] == "1"
+    assert state["executed_version_identifier"] == "2"
     assert state["kernel_url"] == "https://www.kaggle.com/code/hmarquardt/pawdividend-competition-notebook"
     assert state["dataset_url"] == "https://www.kaggle.com/datasets/hmarquardt/pawdividend-care-runway-data"
     assert state["checks_passed"] == state["checks_total"] and all(state["checks"].values())

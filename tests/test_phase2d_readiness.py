@@ -82,9 +82,14 @@ def test_deployment_skeletons_are_safe_and_not_deployed():
     assert "artifacts/private" in ignore and "data" in ignore
 
 
-def test_competition_archive_stays_incomplete_and_push_matches_recorded_confirmation():
+def test_competition_archive_complete_via_authenticated_api_snapshot_and_push_matches_confirmation():
     archive = json.loads((PROJECT_ROOT / "research/competition-official/archive_manifest.json").read_text())
-    assert archive["complete"] is False
+    # Phase 6F: the official Kaggle pages were retrieved through the authenticated API and
+    # saved as research/competition-official/kaggle-competition-pages-2026-12-18.json.
+    assert archive["complete"] is True
+    assert all(page["present"] for page in archive["pages"].values())
+    assert all(all(page["required_phrases"].values()) for page in archive["pages"].values())
+    assert archive["api_snapshot"]["competition"] == "petfinder-ai-fur-good"
     push = json.loads((PROJECT_ROOT / "artifacts/public/phase2d_private_push_manifest.json").read_text())
     provenance = (PROJECT_ROOT / "doc/contributor-provenance.md").read_text()
     # Phase 3: push authorisation is only valid alongside the recorded owner confirmation.

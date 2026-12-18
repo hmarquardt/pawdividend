@@ -1,6 +1,6 @@
 # PawDividend — care, not popularity.
 
-> **DRAFT for owner review (Phase 6D final notebook revision, 2026-12-18).** This is the proposed root README when the repository becomes public at submission. It is not installed as the root `README.md` yet; the developer README remains in place until the owner approves the public release.
+> **Judge-facing root README (Phase 6F final release preparation, 2026-12-18).** Installed as the root `README.md` for the public repository; the engineering/developer README is preserved at [`DEVELOPER_README.md`](DEVELOPER_README.md). Repository, Kaggle dataset and notebook are private until the owner publishes them at competition submission (deadline 2027-02-28, 23:59 UTC); the live simulation demo is public now.
 
 **Open-source, simulation-only sponsor-matched fundraising software for animal welfare organizations.** Built for PetFinder.my *AI Fur Good* by Elastic Banana. PawDividend is not a fundraising operator, fiscal sponsor or payment processor, and it does not handle real money.
 
@@ -44,7 +44,7 @@ PawDividend makes one documented care need visible, lets a local sponsor match i
 | Workerd runtime validation (local pywrangler + production) | **30/30 local** (incl. Durable Object SQLite export/restore) and **25/25 live** — personas, accounting, reconciliation, exports, isolation, 5 concurrent users |
 | Repository test suite | **159 passed** (includes Playwright mobile/desktop E2E, release verifier, web-standards checks) |
 | Atomic financial integrity | **12 fault-injection tests** prove a failure at any write point leaves no partial postings |
-| Final competition notebook | `notebooks/pawdividend_competition_notebook.ipynb` — 36 cells, 8 figures, 0 errors locally (20.6 s CPU): trains the Care Runway release model from the checksum-verified snapshot `hmarquardt/pawdividend-care-runway-data` v1.0.0, validates against Aalen–Johansen baselines, exports compact trees and reproduces the deployed artifact exactly (max discrepancy 0.0); advisory comparator AUROC 0.7372 / Brier 0.2050; **Executed on Kaggle** — private notebook `hmarquardt/pawdividend-competition-notebook` version 1, status COMPLETE (CPU, internet off; 60.1 s, 667 MB RSS, 16/16 checksums, 8 figures, 0 errors, metrics identical; [sync guide](doc/kaggle-sync-and-reproducibility-guide.md)) |
+| Final competition notebook | `notebooks/pawdividend_competition_notebook.ipynb` — 36 cells, 8 figures, 0 errors: trains the Care Runway release model from the checksum-verified snapshot `hmarquardt/pawdividend-care-runway-data` **v1.1.0** (privacy-sanitised raw columns, 16 files, 47.7 MB), validates against Aalen–Johansen baselines, exports compact trees and reproduces the deployed artifact exactly (max discrepancy 0.0); advisory comparator AUROC 0.7372 / Brier 0.2050; **executed on Kaggle** — private notebook `hmarquardt/pawdividend-competition-notebook` **version 2, status COMPLETE** (CPU, internet off; 60.9 s, 695 MB RSS, 16/16 checksums, 8 figures, 0 errors, metric discrepancy 0.0, pure-Python vs LightGBM parity 2.67e-08; [sync guide](doc/kaggle-sync-and-reproducibility-guide.md)) |
 | Adoption toolkit | Nine-part operator toolkit + printable PDF in `doc/adoption-toolkit/` |
 
 **Starting points in the repository:** [final write-up](reports/phase-5a-final-writeup.md) · [final competition notebook](notebooks/pawdividend_competition_notebook.ipynb) · [Kaggle sync guide](doc/kaggle-sync-and-reproducibility-guide.md) · [dataset provenance](research/phase6d-dataset-provenance.md) · [hypothesis register](research/hypothesis-register.md) · [care-runway model card](doc/care-runway-model-card.md) · [advisory model card](doc/advisory-model-card.md) · [Adoption Toolkit](doc/adoption-toolkit/README.md) · [review gate](reports/phase-5a-review-gate.md)
@@ -56,10 +56,14 @@ Code is **MIT**; documentation is **CC BY 4.0**. A charity can self-host the doc
 ## Try it and read it
 
 - **Live demo (simulation only):** https://pawdividend.elasticbanana.com/
-- **Repository:** [PUBLIC REPOSITORY URL — owner fills at submission]
-- **Competition notebook:** [PUBLIC KAGGLE NOTEBOOK URL — owner fills at submission]
-- **Competition write-up:** [WRITE-UP LINK — owner fills at submission]
-- **Demo video (≤ 3 minutes):** [VIDEO URL — owner fills at submission]
+- **Repository (public at submission):** https://github.com/hmarquardt/pawdividend
+- **Competition notebook (Kaggle, public at submission):** https://www.kaggle.com/code/hmarquardt/pawdividend-competition-notebook
+- **Competition dataset (Kaggle, public at submission):** https://www.kaggle.com/datasets/hmarquardt/pawdividend-care-runway-data
+- **Competition write-up:** [reports/phase-5a-final-writeup.md](reports/phase-5a-final-writeup.md) (the Kaggle Writeup link is added when the single entry is submitted)
+- **Demo video (2:55, ≤ 3 minutes):** [VIDEO URL — owner fills after YouTube upload]
+- **Official requirements reconciliation:** [research/phase-6f-official-requirements-reconciliation.md](research/phase-6f-official-requirements-reconciliation.md)
+- **Dataset privacy audit & licences:** [reports/phase-6f-dataset-privacy-audit.md](reports/phase-6f-dataset-privacy-audit.md) · [dataset provenance](research/phase6d-dataset-provenance.md)
+- **Developer documentation:** [DEVELOPER_README.md](DEVELOPER_README.md)
 
 ## What PawDividend is not — and what we do not claim
 

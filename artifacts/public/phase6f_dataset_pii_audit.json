@@ -1,0 +1,131 @@
+{
+  "phase": "6F",
+  "generated_at_utc": "2026-12-18T23:28:04.711436+00:00",
+  "snapshot_version": "v1.1.0",
+  "snapshot_directory": "build/kaggle/pawdividend-care-runway-data",
+  "snapshot_total_bytes": 47763609,
+  "forbidden_columns_found": [],
+  "raw_csvs": {
+    "pawdividend_austin_intakes_2013_2025.csv": {
+      "rows": 173812,
+      "expected_rows": 173812,
+      "rows_match": true,
+      "columns": [
+        "animal_id",
+        "datetime",
+        "intake_type",
+        "intake_condition",
+        "animal_type",
+        "sex_upon_intake",
+        "age_upon_intake",
+        "breed"
+      ],
+      "required_present": true,
+      "forbidden_present": [],
+      "sanitized": true
+    },
+    "pawdividend_austin_outcomes_2013_2025.csv": {
+      "rows": 173775,
+      "expected_rows": 173775,
+      "rows_match": true,
+      "columns": [
+        "animal_id",
+        "datetime",
+        "outcome_type"
+      ],
+      "required_present": true,
+      "forbidden_present": [],
+      "sanitized": true
+    },
+    "pawdividend_long_beach_intakes_outcomes.csv": {
+      "rows": 58582,
+      "expected_rows": 58582,
+      "rows_match": true,
+      "columns": [
+        "kennel_identity",
+        "animal_type",
+        "sex",
+        "dob",
+        "intake_date",
+        "intake_cond",
+        "intake_type",
+        "outcome_date",
+        "outcome_type"
+      ],
+      "required_present": true,
+      "forbidden_present": [],
+      "sanitized": true
+    },
+    "pawdividend_louisville_intake_outcome.csv": {
+      "rows": 65585,
+      "expected_rows": 65585,
+      "rows_match": true,
+      "columns": [
+        "animalid",
+        "intype",
+        "indate",
+        "outtype",
+        "outdate",
+        "animaltype",
+        "sex",
+        "breed"
+      ],
+      "required_present": true,
+      "forbidden_present": [],
+      "sanitized": true
+    }
+  },
+  "karlan_list": {
+    "rows": 50083,
+    "columns": 51,
+    "direct_identifier_columns": [],
+    "note": "CC0 1.0 as published; donor-level covariates (treatment arms, gift amounts, census-block aggregates) \u2014 no names, addresses, emails, phones or other direct identifiers; retained unchanged for the donor-matching experiment."
+  },
+  "aggregate_json_files_scanned": [
+    "pawdividend_agg_adoption_experiments.json",
+    "pawdividend_agg_causal_fundraising.json",
+    "pawdividend_agg_pawpularity_experiments.json",
+    "pawdividend_agg_phase6a1_dataset_inventory.json",
+    "pawdividend_agg_phase6a1_harmonization_audit.json",
+    "pawdividend_agg_phase6a1_multi_shelter_validation.json",
+    "pawdividend_agg_phase6b_ablation_and_temporal.json",
+    "pawdividend_agg_phase6b_planner_examples.json",
+    "pawdividend_agg_phase6b_release_candidate.json"
+  ],
+  "aggregate_row_level_keys_found": [],
+  "model_artifact_top_level_keys": [
+    "artifact_id",
+    "classes",
+    "created_utc",
+    "external_domains_used_for_training",
+    "external_evaluation_disclosure",
+    "external_evaluation_domains",
+    "feature_order",
+    "horizon_days",
+    "horizon_weeks",
+    "hyperparameters",
+    "inference_benchmark",
+    "limitations"
+  ],
+  "checks": {
+    "no_forbidden_columns_in_raw_csvs": true,
+    "required_columns_present": true,
+    "row_counts_unchanged": true,
+    "karlan_no_direct_identifiers": true,
+    "aggregates_no_row_level_keys": true,
+    "reharmonization_identical": true
+  },
+  "reharmonization": {
+    "reharmonized_from_sanitized_csvs": 249262,
+    "snapshot_parquet_rows": 249262,
+    "identical_to_snapshot_parquet": true,
+    "per_shelter_rows": {
+      "austin": 138476,
+      "long_beach": 46245,
+      "louisville": 64541
+    }
+  },
+  "checks_passed": 6,
+  "checks_total": 6,
+  "runtime_seconds": 23.8
+}

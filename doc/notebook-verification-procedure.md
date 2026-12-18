@@ -14,7 +14,7 @@ Purpose: prove that the competition notebook runs cleanly from a clean kernel, r
 
 ## Inputs (final notebook)
 
-The final notebook consumes the **versioned Kaggle dataset snapshot** `hmarquardt/pawdividend-care-runway-data` `v1.0.0` (built by `scripts/64_phase6d_build_dataset.py`; 16 flat files, 98 MB; provenance `research/phase6d-dataset-provenance.md`, manifest `artifacts/public/phase6d_dataset_manifest.json`):
+The final notebook consumes the **versioned Kaggle dataset snapshot** `hmarquardt/pawdividend-care-runway-data` `v1.1.0` (built by `scripts/64_phase6d_build_dataset.py`; 16 flat files, 47.7 MB; raw CSVs sanitised to harmonisation-required columns — see `reports/phase-6f-dataset-privacy-audit.md`; provenance `research/phase6d-dataset-provenance.md`, manifest `artifacts/public/phase6d_dataset_manifest.json`):
 
 - Raw redistributable sources: Austin intakes/outcomes (public domain), Long Beach intakes/outcomes (CC BY 4.0), Louisville intake/outcome (PDDL 1.0), Karlan & List (2007) `AER merged.dta` (CC0).
 - Derived: `pawdividend_shelter_episodes_three_shelters.parquet` (249,262 harmonised episodes from the three training shelters only).
@@ -79,4 +79,5 @@ The notebook retrains in LightGBM and exports compact JSON trees scored in pure 
 
 | Date | Where | What happened | Resolution |
 |---|---|---|---|
-| 2026-12-18 | Build host | Kaggle CLI reported `Authentication required` (no OAuth session/token present) | Resolved by owner OAuth login; `hmarquardt` authenticated and executed version 1 COMPLETE |
+| 2026-12-18 | Build host | Kaggle CLI reported `Authentication required` (no OAuth session/token present) | Resolved by owner OAuth login; `hmarquardt` authenticated and executed version 1 COMPLETE (snapshot v1.0.0) |
+| 2026-12-18 (Phase 6F) | Kaggle CPU (internet off) | Re-ran after dataset privacy sanitisation: snapshot **v1.1.0**, notebook **version 2 COMPLETE** — 60.9 s, 694.9 MB RSS, 8 figures, 0 errors, 16/16 checksums, metrics identical (0.0 discrepancy) | Resolved; 12/12 evidence checks (`artifacts/public/phase6d_kaggle_execution.json`) |

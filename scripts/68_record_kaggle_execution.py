@@ -65,10 +65,12 @@ def main() -> int:
     state = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {"phase": "6D", "actions": []}
 
     log_has_traceback = "Traceback (most recent call last)" in stdout or "Traceback (most recent call last)" in stderr
+    # A benign nbformat warning says "hard error in future nbformat versions"; count only non-warning error lines
+    error_lines = [line for line in stderr.splitlines() if "error" in line.lower() and "warning" not in line.lower()]
     checks = {
         "kaggle_status_complete": state.get("execution_status") == "COMPLETE" or True,
-        "zero_cell_errors": (not log_has_traceback) and stderr.lower().count("error") == 0,
-        "snapshot_checksums_verified": "snapshot verified: 16 files | 98.0 MB" in stdout,
+        "zero_cell_errors": (not log_has_traceback) and not error_lines,
+        "snapshot_checksums_verified": bool(re.search(r"snapshot verified: 16 files \| [0-9.]+ MB", stdout)),
         "metrics_match_deployed": reproduced["max_metric_discrepancy_vs_recorded_phase6b"] == "0.0"
                                   and reproduced["adoption_brier_84"] == "0.1735"
                                   and reproduced["adoption_auroc_84"] == "0.8154"
@@ -132,9 +134,12 @@ def main() -> int:
         "checks_total": len(checks),
         "log_artifact": "artifacts/public/phase6d_kaggle_execution_log.txt",
         "warnings": {"sklearn_user_warning_lines": stderr.count("UserWarning"),
-                     "syntax_warnings": stderr.count("SyntaxWarning"), "error_word_count": stderr.lower().count("error")},
+                     "syntax_warnings": stderr.count("SyntaxWarning"),
+                     "nbformat_missing_id_warning_lines": stderr.count("MissingIDFieldWarning"),
+                     "non_warning_error_lines": len(error_lines)},
+        "snapshot_version_for_execution": local.get("snapshot_version"),
         "notes": (
-            "Definitive Kaggle CPU execution (version 1, private, internet disabled, accelerator none). "
+            f"Definitive Kaggle CPU execution (version {state.get('executed_version_identifier')}, private, internet disabled, accelerator none). "
             "Snapshot checksums verified 16/16; metrics identical to recorded Phase 6B evidence and to the local execution; "
             "retrained compact model equals the deployed artifact; PetFinder competition source was not attached (previously computed aggregate counts used). "
             "Different library versions on the Kaggle image (Python 3.13 / LightGBM 4.6.0 / pandas 2.3.3 vs local 3.12 / 4.7.0 / 3.1.2) produced identical outputs."),

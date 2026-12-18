@@ -23,8 +23,26 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 STAGE_DEFAULT = ROOT / "build" / "kaggle" / "pawdividend-care-runway-data"
 MANIFEST_OUT = ROOT / "artifacts" / "public" / "phase6d_dataset_manifest.json"
-SNAPSHOT_VERSION = "v1.0.0"
+SNAPSHOT_VERSION = "v1.1.0"
 RELEASE_SHELTERS = ("austin", "long_beach", "louisville")
+
+# Phase 6F privacy sanitisation: only the raw columns required to reproduce the
+# harmonised three-shelter episode snapshot (scripts/53_phase6a1_harmonize_shelters.py)
+# are redistributed. Withheld: pet names (name / animal_name), location and street
+# address text (found_location / crossing), exact coordinates (latitude / longitude /
+# geopoint), ZIP / jurisdiction codes (sourcezipcode / jurisdiction), colours, free-text
+# reasons, kennel codes, record object ids and administrative flags.
+SANITIZE_COLUMNS = {
+    "pawdividend_austin_intakes_2013_2025.csv": [
+        "animal_id", "datetime", "intake_type", "intake_condition", "animal_type",
+        "sex_upon_intake", "age_upon_intake", "breed"],
+    "pawdividend_austin_outcomes_2013_2025.csv": ["animal_id", "datetime", "outcome_type"],
+    "pawdividend_long_beach_intakes_outcomes.csv": [
+        "kennel_identity", "animal_type", "sex", "dob", "intake_date", "intake_cond",
+        "intake_type", "outcome_date", "outcome_type"],
+    "pawdividend_louisville_intake_outcome.csv": [
+        "animalid", "intype", "indate", "outtype", "outdate", "animaltype", "sex", "breed"],
+}
 
 RAW = (
     {"key": "pawdividend_austin_intakes_2013_2025.csv", "src": "data/external/austin_animal_center/aac_intakes_2013_2025.csv",
@@ -103,7 +121,7 @@ def verify_retrain(staged_parquet: Path) -> dict:
 
 
 DATASET_DESCRIPTION = (
-    "PawDividend (AI Fur Good) reproducible dataset snapshot v1.0.0. Contains: "
+    "PawDividend (AI Fur Good) reproducible dataset snapshot v1.1.0 (sanitised raw columns: no pet names, addresses, coordinates or ZIP codes). Contains: "
     "(1) raw public-domain City of Austin Animal Center intake/outcome CSVs; "
     "(2) City of Long Beach Animal Care Services intakes/outcomes (CC BY 4.0); "
     "(3) Louisville Metro Animal Services intake/outcome records (PDDL 1.0); "
@@ -118,7 +136,7 @@ DATASET_DESCRIPTION = (
     "The release model was trained only on Austin, Long Beach and Louisville records."
 )
 
-README = """# PawDividend care-runway public dataset (snapshot v1.0.0)
+README = """# PawDividend care-runway public dataset (snapshot v1.1.0)
 
 Built for the AI Fur Good competition notebook `pawdividend-competition-notebook`.
 Every file is checksum-verified by the notebook against the SHA-256 values in
@@ -136,6 +154,27 @@ Every file is checksum-verified by the notebook against the SHA-256 values in
 | `pawdividend_shelter_episodes_three_shelters.parquet` | Harmonised dog/cat shelter episodes for Austin, Long Beach and Louisville (fit + eval periods, 249,262 episodes) | Derived from the three sources above; same per-source licences | Derived work by the PawDividend project |
 | `pawdividend_agg_*.json` | Previously computed public aggregate evidence (validation metrics, ablations, dataset inventory, harmonisation audit) | MIT / CC BY 4.0 project documentation | PawDividend project |
 | `pawdividend_model_care_runway_release_v1.json` | Shipped compact Care Runway model artifact (336 KB; MIT) | MIT | PawDividend project |
+
+## Privacy sanitisation (snapshot v1.1.0)
+
+Only the raw columns required to reproduce the harmonised episode snapshot are redistributed.
+Withheld from the Austin, Long Beach and Louisville raw CSVs:
+
+- pet names (`name`, `animal_name`);
+- location text and street addresses (`found_location`, `crossing`);
+- exact coordinates (`latitude`, `longitude`, `geopoint`);
+- ZIP / jurisdiction codes (`sourcezipcode`, `jurisdiction`);
+- unused fields (colours, free-text reasons, kennel codes, record object ids, administrative flags).
+
+Columns kept: Austin intakes `animal_id, datetime, intake_type, intake_condition, animal_type,
+sex_upon_intake, age_upon_intake, breed`; Austin outcomes `animal_id, datetime, outcome_type`;
+Long Beach `kennel_identity, animal_type, sex, dob, intake_date, intake_cond, intake_type,
+outcome_date, outcome_type`; Louisville `animalid, intype, indate, outtype, outdate, animaltype,
+sex, breed`. Row counts are unchanged.
+
+The harmonised parquet already carries only salted-hash animal keys and intake-time features; it
+is unchanged. The Karlan & List (2007) CC0 donor-experiment microdata is retained as published:
+donor-level covariates only, no names, addresses, emails, phone numbers or other direct identifiers.
 
 ## What is intentionally excluded
 
@@ -181,9 +220,26 @@ def main() -> int:
             raise SystemExit(f"checksum mismatch for {item['src']}: {digest}")
         target = stage / item["key"]
         target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(source, target)
-        files[item["key"]] = {"bytes": target.stat().st_size, "sha256": digest,
-                                "licence": item["licence"], "attribution": item["attribution"], "source": item["source"]}
+        keep = SANITIZE_COLUMNS.get(item["key"])
+        if keep:
+            raw = pd.read_csv(source, low_memory=False)
+            missing = [c for c in keep if c not in raw.columns]
+            if missing:
+                raise SystemExit(f"sanitisation columns missing in {item['src']}: {missing}")
+            removed = [c for c in raw.columns if c not in keep]
+            raw[keep].to_csv(target, index=False)
+            files[item["key"]] = {
+                "bytes": target.stat().st_size, "sha256": sha256_file(target),
+                "rows": int(len(raw)), "sanitized": True,
+                "columns_kept": keep, "columns_removed": removed,
+                "source_sha256_original": digest, "source_bytes_original": source.stat().st_size,
+                "licence": item["licence"], "attribution": item["attribution"], "source": item["source"]}
+        else:
+            shutil.copy2(source, target)
+            files[item["key"]] = {
+                "bytes": target.stat().st_size, "sha256": digest, "sanitized": False,
+                "note": "retained as published (CC0 1.0); donor-level covariates only, no direct identifiers",
+                "licence": item["licence"], "attribution": item["attribution"], "source": item["source"]}
 
     full = pd.read_parquet(ROOT / "data" / "derived" / "phase6a1_harmonized_episodes.parquet")
     subset = full[full["shelter"].isin(RELEASE_SHELTERS)].copy()
@@ -248,6 +304,13 @@ def main() -> int:
             "Dallas Animal Services raw records — no licence field; aggregate external-evaluation metrics only",
             "PetFinder.my competition records, images, identifiers and restricted derivative weights — authorised Kaggle competition access only",
             "No row-level restricted data, no private GitHub credentials, no production API dependency"],
+        "sanitization": {
+            "version": SNAPSHOT_VERSION,
+            "policy": "Raw CSVs redistributed as column subsets containing only fields required to reproduce the harmonised snapshot; pet names, location/street addresses, coordinates, ZIP codes and unused fields withheld.",
+            "withheld_field_classes": ["pet names", "location and street address text", "exact coordinates", "ZIP / jurisdiction codes", "colours, free-text reasons, kennel codes, record ids, administrative flags"],
+            "files_sanitized": sorted(k for k, v in files.items() if v.get("sanitized")),
+            "harness": "scripts/69_phase6f_sanitization_audit.py",
+        },
         "retrain_verification": retrain,
         "runtime_seconds": round(time.time() - started, 2),
     }

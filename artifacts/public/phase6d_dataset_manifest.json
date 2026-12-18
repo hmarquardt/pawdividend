@@ -1,35 +1,138 @@
 {
   "phase": "6D",
-  "generated_at_utc": "2026-12-18T22:08:38.080477+00:00",
-  "snapshot_version": "v1.0.0",
+  "generated_at_utc": "2026-12-18T23:27:47.732886+00:00",
+  "snapshot_version": "v1.1.0",
   "kaggle_dataset_id": "hmarquardt/pawdividend-care-runway-data",
   "local_staging_directory": "build/kaggle/pawdividend-care-runway-data (gitignored; rebuilt by scripts/64_phase6d_build_dataset.py)",
   "kaggle_dataset_licence_field": "other (mixed per-file licences documented in description and DATASET_README.md)",
   "files": {
     "pawdividend_austin_intakes_2013_2025.csv": {
-      "bytes": 32329902,
-      "sha256": "51c698410c2f8d45dc1e137d1349178c458064d05495f83fb4faa0d19f31a879",
+      "bytes": 16082766,
+      "sha256": "38b3e0ca8046a5c1152992e1c07b7ac4f26284469744e23a7d25ca47b09995ef",
+      "rows": 173812,
+      "sanitized": true,
+      "columns_kept": [
+        "animal_id",
+        "datetime",
+        "intake_type",
+        "intake_condition",
+        "animal_type",
+        "sex_upon_intake",
+        "age_upon_intake",
+        "breed"
+      ],
+      "columns_removed": [
+        "name",
+        "datetime2",
+        "found_location",
+        "color"
+      ],
+      "source_sha256_original": "51c698410c2f8d45dc1e137d1349178c458064d05495f83fb4faa0d19f31a879",
+      "source_bytes_original": 32329902,
       "licence": "Public domain (City of Austin Open Data, licenseId PUBLIC_DOMAIN)",
       "attribution": "City of Austin, Texas \u2014 data.austintexas.gov",
       "source": "https://data.austintexas.gov/Health-and-Community-Services/Austin-Animal-Center-Intakes-10-01-2013-to-05-05-2/wter-evkm"
     },
     "pawdividend_austin_outcomes_2013_2025.csv": {
-      "bytes": 25221481,
-      "sha256": "6c4d797df937e0aa51e0857589f5b64fa1fae645f31e3a662e10d2ee644a6c6e",
+      "bytes": 6646789,
+      "sha256": "556e6f1be06cafc880ddcd0e77c3d915b909344fb7d130529bd9d9d09efe75f4",
+      "rows": 173775,
+      "sanitized": true,
+      "columns_kept": [
+        "animal_id",
+        "datetime",
+        "outcome_type"
+      ],
+      "columns_removed": [
+        "date_of_birth",
+        "name",
+        "monthyear",
+        "outcome_subtype",
+        "animal_type",
+        "sex_upon_outcome",
+        "age_upon_outcome",
+        "breed",
+        "color"
+      ],
+      "source_sha256_original": "6c4d797df937e0aa51e0857589f5b64fa1fae645f31e3a662e10d2ee644a6c6e",
+      "source_bytes_original": 25221481,
       "licence": "Public domain (City of Austin Open Data, licenseId PUBLIC_DOMAIN)",
       "attribution": "City of Austin, Texas \u2014 data.austintexas.gov",
       "source": "https://data.austintexas.gov/Health-and-Community-Services/Austin-Animal-Center-Outcomes-10-01-2013-to-05-05-2/9t4d-g238"
     },
     "pawdividend_long_beach_intakes_outcomes.csv": {
-      "bytes": 16289594,
-      "sha256": "64a151bb15d3ac28ef3f2b03441352174c4da2a7c01cafaeb809cc15a59d8726",
+      "bytes": 4658878,
+      "sha256": "0e544445c4bd26247f975d8cb450ca7b95a24161d08625b7b94f1d0616573291",
+      "rows": 58582,
+      "sanitized": true,
+      "columns_kept": [
+        "kennel_identity",
+        "animal_type",
+        "sex",
+        "dob",
+        "intake_date",
+        "intake_cond",
+        "intake_type",
+        "outcome_date",
+        "outcome_type"
+      ],
+      "columns_removed": [
+        "animal_id",
+        "animal_name",
+        "primary_color",
+        "secondary_color",
+        "intake_subtype",
+        "reason",
+        "crossing",
+        "jurisdiction",
+        "outcome_subtype",
+        "latitude",
+        "longitude",
+        "intake_is_dead",
+        "geopoint",
+        "intake_duration",
+        "is_current_month",
+        "outcome_is_dead",
+        "outcome_is_current",
+        "outcome_is_other",
+        "outcome_is_alive",
+        "was_outcome_alive"
+      ],
+      "source_sha256_original": "64a151bb15d3ac28ef3f2b03441352174c4da2a7c01cafaeb809cc15a59d8726",
+      "source_bytes_original": 16289594,
       "licence": "CC BY 4.0",
       "attribution": "City of Long Beach Animal Care Services (data.longbeach.gov)",
       "source": "https://data.longbeach.gov/explore/dataset/animal-shelter-intakes-and-outcomes/"
     },
     "pawdividend_louisville_intake_outcome.csv": {
-      "bytes": 8758226,
-      "sha256": "08bf4519a188fc3c9e266b8ccd83029a2b4d77a8900d5806d3201cf640a3fad8",
+      "bytes": 4974318,
+      "sha256": "cbc968b27411875af9365eeee042edc62161db6282c7beb7575c08e721139288",
+      "rows": 65585,
+      "sanitized": true,
+      "columns_kept": [
+        "animalid",
+        "intype",
+        "indate",
+        "outtype",
+        "outdate",
+        "animaltype",
+        "sex",
+        "breed"
+      ],
+      "columns_removed": [
+        "kennel",
+        "jurisdiction",
+        "insubtype",
+        "surreason",
+        "outsubtype",
+        "bites",
+        "petsize",
+        "color",
+        "sourcezipcode",
+        "ObjectId"
+      ],
+      "source_sha256_original": "08bf4519a188fc3c9e266b8ccd83029a2b4d77a8900d5806d3201cf640a3fad8",
+      "source_bytes_original": 8758226,
       "licence": "PDDL 1.0 (Open Data Commons Public Domain Dedication and License)",
       "attribution": "Louisville Metro Government Open Data (attribution optional)",
       "source": "https://louisville-metro-opendata-lojic.hub.arcgis.com/datasets/LOJIC::louisville-metro-ky-animal-service-intake-and-outcome/about"
@@ -37,6 +140,8 @@
     "pawdividend_karlan_list_AER_merged.dta": {
       "bytes": 5367918,
       "sha256": "7d13b9c4394c567a663c9eed27e1212204b65fe284f64edc772d7f61bdb330b5",
+      "sanitized": false,
+      "note": "retained as published (CC0 1.0); donor-level covariates only, no direct identifiers",
       "licence": "CC0 1.0 Universal",
       "attribution": "Karlan & List (2007), AER 97(5):1774\u20131793; Harvard Dataverse doi:10.7910/DVN/27853",
       "source": "https://doi.org/10.7910/DVN/27853"
@@ -110,13 +215,31 @@
     }
   },
   "file_count": 16,
-  "total_bytes": 97984558,
+  "total_bytes": 47748106,
   "exclusions": [
     "Sonoma County raw records \u2014 County Terms of Use, no explicit open redistribution licence; aggregate external-evaluation metrics only",
     "Dallas Animal Services raw records \u2014 no licence field; aggregate external-evaluation metrics only",
     "PetFinder.my competition records, images, identifiers and restricted derivative weights \u2014 authorised Kaggle competition access only",
     "No row-level restricted data, no private GitHub credentials, no production API dependency"
   ],
+  "sanitization": {
+    "version": "v1.1.0",
+    "policy": "Raw CSVs redistributed as column subsets containing only fields required to reproduce the harmonised snapshot; pet names, location/street addresses, coordinates, ZIP codes and unused fields withheld.",
+    "withheld_field_classes": [
+      "pet names",
+      "location and street address text",
+      "exact coordinates",
+      "ZIP / jurisdiction codes",
+      "colours, free-text reasons, kennel codes, record ids, administrative flags"
+    ],
+    "files_sanitized": [
+      "pawdividend_austin_intakes_2013_2025.csv",
+      "pawdividend_austin_outcomes_2013_2025.csv",
+      "pawdividend_long_beach_intakes_outcomes.csv",
+      "pawdividend_louisville_intake_outcome.csv"
+    ],
+    "harness": "scripts/69_phase6f_sanitization_audit.py"
+  },
   "retrain_verification": {
     "episodes": 249262,
     "fit_episodes": 180371,
@@ -142,5 +265,5 @@
     "reproduced_within_1e-6": true,
     "note": "Snapshot retrains the Phase 6B/6C release candidate (Austin + Long Beach + Louisville fit periods; equal shelter weights; frozen hyperparameters)."
   },
-  "runtime_seconds": 6.41
+  "runtime_seconds": 8.6
 }

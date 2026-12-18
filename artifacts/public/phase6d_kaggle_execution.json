@@ -86,29 +86,108 @@
       "stdout_tail": "tream_name\":\"stderr\",\"time\":85.334733212,\"data\":\"[NbConvertApp] Converting notebook __notebook__.ipynb to html\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":86.34766703,\"data\":\"[NbConvertApp] Support files will be in __results___files/\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":86.347754693,\"data\":\"[NbConvertApp] Making directory __results___files\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":86.348079084,\"data\":\"[NbConvertApp] Making directory __results___files\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":86.348343548,\"data\":\"[NbConvertApp] Making directory __results___files\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":86.348586786,\"data\":\"[NbConvertApp] Making directory __results___files\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":86.348803874,\"data\":\"[NbConvertApp] Making directory __results___files\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":86.349050136,\"data\":\"[NbConvertApp] Making directory __results___files\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":86.349273294,\"data\":\"[NbConvertApp] Making directory __results___files\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":86.349487608,\"data\":\"[NbConvertApp] Making directory __results___files\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":86.34979888,\"data\":\"[NbConvertApp] Writing 696956 bytes to __results__.html\\n\"}\n]\n",
       "stderr_tail": "",
       "kernel": "hmarquardt/pawdividend-competition-notebook"
+    },
+    {
+      "at_utc": "2026-12-18T23:30:04.474632+00:00",
+      "action": "push_dataset",
+      "command": [
+        "datasets",
+        "version",
+        "-p",
+        "/Users/hmarquardt/aifurgood/build/kaggle/pawdividend-care-runway-data",
+        "-m",
+        "Snapshot v1.1.0: privacy-sanitized raw columns (pet names, street addresses, GPS coordinates and ZIP codes withheld); harmonised parquet, model artifact and licences unchanged",
+        "--keep-tabular"
+      ],
+      "returncode": 0,
+      "stdout_tail": "ng_beach_intakes_outcomes.csv (4MB)\nStarting upload for file SOURCE_CHECKSUMS.json\nUpload successful: SOURCE_CHECKSUMS.json (9KB)\nStarting upload for file pawdividend_austin_outcomes_2013_2025.csv\nUpload successful: pawdividend_austin_outcomes_2013_2025.csv (6MB)\nStarting upload for file pawdividend_austin_intakes_2013_2025.csv\nUpload successful: pawdividend_austin_intakes_2013_2025.csv (15MB)\nStarting upload for file DATASET_README.md\nUpload successful: DATASET_README.md (5KB)\nStarting upload for file pawdividend_shelter_episodes_three_shelters.parquet\nUpload successful: pawdividend_shelter_episodes_three_shelters.parquet (9MB)\nStarting upload for file pawdividend_louisville_intake_outcome.csv\nUpload successful: pawdividend_louisville_intake_outcome.csv (5MB)\nStarting upload for file pawdividend_model_care_runway_release_v1.json\nUpload successful: pawdividend_model_care_runway_release_v1.json (328KB)\nStarting upload for file pawdividend_agg_phase6a1_multi_shelter_validation.json\nUpload successful: pawdividend_agg_phase6a1_multi_shelter_validation.json (101KB)\nThe following are not valid tags and could not be added to the dataset: ['animal welfare', 'shelter', 'survival analysis']\n",
+      "stderr_tail": "   | 512k/8.94M [00:00<00:04, 2.06MB/s]\n 38%|\u2588\u2588\u2588\u258a      | 3.41M/8.94M [00:00<00:00, 12.7MB/s]\n 63%|\u2588\u2588\u2588\u2588\u2588\u2588\u258e   | 5.62M/8.94M [00:00<00:00, 16.1MB/s]\n 82%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f | 7.30M/8.94M [00:00<00:00, 15.4MB/s]\n 99%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589| 8.86M/8.94M [00:00<00:00, 14.9MB/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 8.94M/8.94M [00:01<00:00, 8.28MB/s]\n\n  0%|          | 0.00/4.74M [00:00<?, ?B/s]\n  3%|\u258e         | 160k/4.74M [00:00<00:04, 1.01MB/s]\n 12%|\u2588\u258f        | 576k/4.74M [00:00<00:01, 2.51MB/s]\n 62%|\u2588\u2588\u2588\u2588\u2588\u2588\u258f   | 2.92M/4.74M [00:00<00:00, 11.3MB/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 4.74M/4.74M [00:00<00:00, 6.28MB/s]\n\n  0%|          | 0.00/328k [00:00<?, ?B/s]\n 49%|\u2588\u2588\u2588\u2588\u2589     | 160k/328k [00:00<00:00, 1.11MB/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 328k/328k [00:00<00:00, 750kB/s] \n\n  0%|          | 0.00/101k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 101k/101k [00:00<00:00, 269kB/s]\n",
+      "dataset_id": "hmarquardt/pawdividend-care-runway-data",
+      "snapshot_version": "v1.1.0"
+    },
+    {
+      "at_utc": "2026-12-18T23:30:36.367538+00:00",
+      "action": "push_kernel",
+      "command": [
+        "kernels",
+        "push",
+        "-p",
+        "/Users/hmarquardt/aifurgood/build/kaggle/pawdividend-competition-notebook",
+        "--timeout",
+        "10800"
+      ],
+      "returncode": 0,
+      "stdout_tail": "Kernel version 2 successfully pushed.  Please check progress at https://www.kaggle.com/code/hmarquardt/pawdividend-competition-notebook\n",
+      "stderr_tail": "",
+      "kernel_url": "https://www.kaggle.com/code/hmarquardt/pawdividend-competition-notebook",
+      "ran": true
+    },
+    {
+      "at_utc": "2026-12-18T23:32:45.779817+00:00",
+      "action": "kernels_output",
+      "command": [
+        "kernels",
+        "output",
+        "hmarquardt/pawdividend-competition-notebook",
+        "-p",
+        "/Users/hmarquardt/aifurgood/build/kaggle/notebook-outputs"
+      ],
+      "returncode": 0,
+      "stdout_tail": "Kernel log downloaded to /Users/hmarquardt/aifurgood/build/kaggle/notebook-outputs/pawdividend-competition-notebook.log \n",
+      "stderr_tail": "",
+      "kernel": "hmarquardt/pawdividend-competition-notebook"
+    },
+    {
+      "at_utc": "2026-12-18T23:32:46.526723+00:00",
+      "action": "kernels_pull",
+      "command": [
+        "kernels",
+        "pull",
+        "hmarquardt/pawdividend-competition-notebook",
+        "-p",
+        "/Users/hmarquardt/aifurgood/build/kaggle/notebook-pull",
+        "-m"
+      ],
+      "returncode": 0,
+      "stdout_tail": "Source code and metadata downloaded to /Users/hmarquardt/aifurgood/build/kaggle/notebook-pull\n",
+      "stderr_tail": "",
+      "kernel": "hmarquardt/pawdividend-competition-notebook"
+    },
+    {
+      "at_utc": "2026-12-18T23:32:47.042726+00:00",
+      "action": "kernels_logs",
+      "command": [
+        "kernels",
+        "logs",
+        "hmarquardt/pawdividend-competition-notebook"
+      ],
+      "returncode": 0,
+      "stdout_tail": "tream_name\":\"stderr\",\"time\":89.198892897,\"data\":\"[NbConvertApp] Converting notebook __notebook__.ipynb to html\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":90.221394597,\"data\":\"[NbConvertApp] Support files will be in __results___files/\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":90.221423751,\"data\":\"[NbConvertApp] Making directory __results___files\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":90.221736075,\"data\":\"[NbConvertApp] Making directory __results___files\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":90.221876831,\"data\":\"[NbConvertApp] Making directory __results___files\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":90.22218946,\"data\":\"[NbConvertApp] Making directory __results___files\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":90.22235146,\"data\":\"[NbConvertApp] Making directory __results___files\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":90.222600083,\"data\":\"[NbConvertApp] Making directory __results___files\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":90.222741279,\"data\":\"[NbConvertApp] Making directory __results___files\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":90.222946532,\"data\":\"[NbConvertApp] Making directory __results___files\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":90.223358888,\"data\":\"[NbConvertApp] Writing 696954 bytes to __results__.html\\n\"}\n]\n",
+      "stderr_tail": "",
+      "kernel": "hmarquardt/pawdividend-competition-notebook"
     }
   ],
   "kaggle_dataset_id": "hmarquardt/pawdividend-care-runway-data",
-  "snapshot_version": "v1.0.0",
+  "snapshot_version": "v1.1.0",
   "kernel_url": "https://www.kaggle.com/code/hmarquardt/pawdividend-competition-notebook",
   "last_push_ran": true,
-  "recorded_at_utc": "2026-12-18T22:21:54.318512+00:00",
+  "recorded_at_utc": "2026-12-18T23:33:18.636428+00:00",
   "kaggle_username": "hmarquardt",
   "auth_method": "OAUTH",
   "dataset_url": "https://www.kaggle.com/datasets/hmarquardt/pawdividend-care-runway-data",
   "dataset_visibility": "private (created without --public; CLI reported 'Your private Dataset is being created')",
   "kernel_id_no": 153167504,
-  "executed_version_identifier": "1",
+  "executed_version_identifier": "2",
   "execution_status": "COMPLETE",
   "execution_environment": "Kaggle CPU notebook; Python 3.13.18; numpy 2.1.3; pandas 2.3.3; scikit-learn 1.6.1; lightgbm 4.6.0; matplotlib 3.10.0; internet disabled; accelerator none; image gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
-  "execution_runtime_seconds": "60.1",
+  "execution_runtime_seconds": "60.9",
   "execution": {
     "status": "COMPLETE",
-    "version_identifier": "1",
-    "executed_at_utc": "2026-12-18T22:20:20.989708+00:00",
-    "notebook_wall_clock_seconds": 60.1,
-    "peak_process_rss_mb": 667.3,
-    "training_seconds": 10.1,
+    "version_identifier": "2",
+    "executed_at_utc": "2026-12-18T23:32:00.593025+00:00",
+    "notebook_wall_clock_seconds": 60.9,
+    "peak_process_rss_mb": 694.9,
+    "training_seconds": 10.3,
     "figure_outputs": 8,
     "kernel_metadata": {
       "id": "hmarquardt/pawdividend-competition-notebook",
@@ -167,19 +246,19 @@
     "max_metric_discrepancy_vs_recorded_phase6b": "0.0",
     "pure_python_vs_lightgbm_max_abs_probability_difference": "2.67e-08",
     "retrained_vs_deployed_artifact_max_abs_probability_difference": "0.0",
-    "pure_python_ms_per_profile": "4.69",
-    "training_seconds": "10.1",
+    "pure_python_ms_per_profile": "4.67",
+    "training_seconds": "10.3",
     "training_episodes": "180371",
     "weekly_rows": "576667",
     "trees_trained": "500",
     "missingness_rule_accuracy": "1.0",
     "planner_agreement": "5/5",
     "documented_care_order_invariant": "True",
-    "wall_clock_seconds": "60.1",
-    "peak_process_rss_mb": "667.3",
-    "executed_utc": "2026-12-18T22:20:20.989708+00:00",
-    "notebook_build_commit": "6e8fbd67b16d3c07b7dd20df39c1b7f6a922dd25",
-    "snapshot_version": "v1.0.0",
+    "wall_clock_seconds": "60.9",
+    "peak_process_rss_mb": "694.9",
+    "executed_utc": "2026-12-18T23:32:00.593025+00:00",
+    "notebook_build_commit": "927b98e263479c6d09ca8b87e2b9ed52acf944a4",
+    "snapshot_version": "v1.1.0",
     "petfinder_competition_attached": "False"
   },
   "checks": {
@@ -202,7 +281,9 @@
   "warnings": {
     "sklearn_user_warning_lines": 432,
     "syntax_warnings": 2,
-    "error_word_count": 0
+    "nbformat_missing_id_warning_lines": 1,
+    "non_warning_error_lines": 0
   },
-  "notes": "Definitive Kaggle CPU execution (version 1, private, internet disabled, accelerator none). Snapshot checksums verified 16/16; metrics identical to recorded Phase 6B evidence and to the local execution; retrained compact model equals the deployed artifact; PetFinder competition source was not attached (previously computed aggregate counts used). Different library versions on the Kaggle image (Python 3.13 / LightGBM 4.6.0 / pandas 2.3.3 vs local 3.12 / 4.7.0 / 3.1.2) produced identical outputs."
+  "notes": "Definitive Kaggle CPU execution (version 2, private, internet disabled, accelerator none). Snapshot checksums verified 16/16; metrics identical to recorded Phase 6B evidence and to the local execution; retrained compact model equals the deployed artifact; PetFinder competition source was not attached (previously computed aggregate counts used). Different library versions on the Kaggle image (Python 3.13 / LightGBM 4.6.0 / pandas 2.3.3 vs local 3.12 / 4.7.0 / 3.1.2) produced identical outputs.",
+  "snapshot_version_for_execution": null
 }

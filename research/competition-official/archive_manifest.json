@@ -1,41 +1,76 @@
 {
-  "generated_at": "2026-12-18T18:22:30.362134+00:00",
+  "generated_at": "2026-12-18T23:35:57.201474+00:00",
   "archive_dir": "research/competition-official",
   "pages": {
     "official-overview.html": {
-      "present": false,
-      "required_phrases": [
-        "submission",
-        "deadline"
-      ]
+      "present": true,
+      "source": "kaggle-competition-pages-2026-12-18.json -> Description, Timeline",
+      "bytes": 2791,
+      "visible_characters": 2788,
+      "required_phrases": {
+        "submission": true,
+        "deadline": true
+      }
     },
     "official-submission-requirements.html": {
-      "present": false,
-      "required_phrases": [
-        "writeup",
-        "notebook",
-        "video"
-      ]
+      "present": true,
+      "source": "kaggle-competition-pages-2026-12-18.json -> Submission Requirements",
+      "bytes": 2246,
+      "visible_characters": 2246,
+      "required_phrases": {
+        "writeup": true,
+        "notebook": true,
+        "video": true
+      }
     },
     "official-data.html": {
-      "present": false,
-      "required_phrases": [
-        "data"
-      ]
+      "present": true,
+      "source": "kaggle-competition-pages-2026-12-18.json -> data-description",
+      "bytes": 1809,
+      "visible_characters": 1809,
+      "required_phrases": {
+        "data": true
+      }
     },
     "official-rules.html": {
-      "present": false,
-      "required_phrases": [
-        "eligib",
-        "team"
-      ]
+      "present": true,
+      "source": "kaggle-competition-pages-2026-12-18.json -> rules",
+      "bytes": 35487,
+      "visible_characters": 35361,
+      "required_phrases": {
+        "eligib": true,
+        "team": true
+      }
     },
     "official-evaluation.html": {
-      "present": false,
-      "required_phrases": [
-        "criteria"
-      ]
+      "present": true,
+      "source": "kaggle-competition-pages-2026-12-18.json -> Evaluation",
+      "bytes": 4014,
+      "visible_characters": 4002,
+      "required_phrases": {
+        "rubric": true,
+        "weight": true,
+        "eligibility": true
+      }
     }
   },
-  "complete": false
+  "complete": true,
+  "api_snapshot": {
+    "file": "kaggle-competition-pages-2026-12-18.json",
+    "sha256": "06ffe18496dfc2913c6f05a73e073f53e0b7f4a09eb574d8635f2b4e05706169",
+    "bytes": 47948,
+    "retrieved_at_utc": "2026-12-18T23:17:41.131242+00:00",
+    "competition": "petfinder-ai-fur-good",
+    "pages": [
+      "Description",
+      "Evaluation",
+      "Submission Requirements",
+      "Timeline",
+      "abstract",
+      "data-description",
+      "judges",
+      "rules",
+      "tracks-and-awards"
+    ]
+  }
 }

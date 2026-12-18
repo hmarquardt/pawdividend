@@ -23,7 +23,7 @@ KERNEL_DIR = ROOT / "build" / "kaggle" / "pawdividend-competition-notebook"
 DEFAULT_OUT = ROOT / "artifacts" / "public" / "phase6d_kaggle_execution.json"
 KERNEL_SLUG = "pawdividend-competition-notebook"
 DATASET_SLUG = "pawdividend-care-runway-data"
-SNAPSHOT_VERSION = "v1.0.0"
+SNAPSHOT_VERSION = "v1.1.0"
 AUTH_HELP = (
     "Kaggle CLI is not authenticated. Owner action required:\n"
     "  1. Preferred OAuth: run `kaggle auth login` (interactive browser) in a terminal where the CLI is installed.\n"

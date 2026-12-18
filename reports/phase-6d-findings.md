@@ -1,5 +1,7 @@
 # Phase 6D — final competition notebook, Kaggle execution and verified evidence
 
+> **Phase 6F addendum (2026-12-18):** the dataset snapshot was privacy-sanitised to **v1.1.0** (pet names, addresses, coordinates and ZIP codes withheld; re-harmonisation parity verified) and the rebuilt notebook was re-executed on Kaggle as **version 2, status COMPLETE** (60.9 s, 694.9 MB RSS, 8 figures, 0 errors, 16/16 checksums, metrics identical, max discrepancy 0.0). The version 1 / v1.0.0 record below is retained as history; see `reports/phase-6f-dataset-privacy-audit.md` and `reports/phase-6f-findings.md`.
+
 **Date:** 2026-12-18 · **Status: COMPLETED AT THE FINAL COMPETITION EVIDENCE ACCEPTANCE GATE.** Application frozen (no code/config/deploy change); repository private; notebook and dataset kept **private**; no Kaggle competition submission; no public release; no video production resumed; no model changes.
 
 **Verified Kaggle execution:**

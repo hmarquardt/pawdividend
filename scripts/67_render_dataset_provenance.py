@@ -21,7 +21,7 @@ def main() -> int:
     content = f'''# Phase 6D — Kaggle dataset provenance and licensing manifest
 
 **Snapshot:** `{m['snapshot_version']}` · **Kaggle dataset id:** `{m['kaggle_dataset_id']}` · **Generated:** {m['generated_at_utc']}
-**Local staging:** `dist/kaggle/pawdividend-care-runway-data/` (gitignored; {m['file_count']} files, {m['total_bytes'] / 1e6:.1f} MB; rebuild with `scripts/64_phase6d_build_dataset.py`)
+**Local staging:** `build/kaggle/pawdividend-care-runway-data/` (gitignored; {m['file_count']} files, {m['total_bytes'] / 1e6:.1f} MB; rebuild with `scripts/64_phase6d_build_dataset.py`)
 **Machine-readable manifest:** `artifacts/public/phase6d_dataset_manifest.json`
 **Kaggle dataset licence field:** `{m['kaggle_dataset_licence_field']}` — each file retains its own licence (documented below and in `DATASET_README.md` / `SOURCE_CHECKSUMS.json` inside the dataset).
 
@@ -45,6 +45,18 @@ Full SHA-256 values are in `artifacts/public/phase6d_dataset_manifest.json` and 
 - `pawdividend_model_care_runway_release_v1.json` is the shipped compact model artifact (MIT), trained only on those three sources — **no Sonoma, Dallas or PetFinder.my data or weights**.
 - `pawdividend_agg_*.json` are public aggregate evidence artifacts (MIT / CC BY 4.0 project documentation) with aggregate metrics only and no row-level restricted records.
 
+## 4. Privacy sanitisation (Phase 6F, snapshot v1.1.0)
+
+Raw CSVs are redistributed as **column subsets containing only the fields required to reproduce the harmonised snapshot**; row counts are unchanged. Withheld from the Austin, Long Beach and Louisville CSVs:
+
+- pet names (`name`, `animal_name`);
+- location text and street addresses (`found_location`, `crossing`);
+- exact coordinates (`latitude`, `longitude`, `geopoint`);
+- ZIP / jurisdiction codes (`sourcezipcode`, `jurisdiction`);
+- unused fields (colours, free-text reasons, kennel codes, record object ids, administrative flags).
+
+Per-file `columns_kept`, `columns_removed`, `source_sha256_original` and `source_bytes_original` are recorded in `artifacts/public/phase6d_dataset_manifest.json`, and the audit (forbidden-column scan, redistribution-rights review and re-harmonisation parity check) is in `artifacts/public/phase6f_dataset_pii_audit.json`. The harmonised parquet already carries only salted-hash animal keys and intake-time features and is unchanged. The Karlan & List (2007) CC0 donor-experiment microdata is retained as published (donor-level covariates only; no direct identifiers).
+
 ## 4. Exclusions (why files are absent)
 
 - **Sonoma County** raw records: County Terms of Use with no explicit open redistribution licence. External evaluation only; aggregate metrics only. Lawful local reproduction: download from https://data.sonomacounty.ca.gov/d/924a-vesw under its Terms of Use and run `scripts/59_phase6b_ablations_temporal.py` locally.
@@ -63,7 +75,7 @@ Full SHA-256 values are in `artifacts/public/phase6d_dataset_manifest.json` and 
 
 - Snapshot version `{m['snapshot_version']}`. Kaggle treats each `kaggle datasets version` call as an immutable dataset version; the notebook verifies checksums embedded at build time, so a changed dataset fails closed until the notebook is rebuilt.
 - Rebuild: `python scripts/64_phase6d_build_dataset.py --kaggle-username <username>` then `python scripts/63_build_phase6d_notebook.py --kaggle-username <username>` (regenerates the clean notebook, kernel metadata and this manifest via `scripts/67_render_dataset_provenance.py`).
-- Dataset metadata: `dist/kaggle/pawdividend-care-runway-data/dataset-metadata.json` uses `licenses: [{{"name": "other"}}]` because the snapshot mixes public-domain, CC0, CC BY 4.0, PDDL and MIT terms; the description and `DATASET_README.md` enumerate each.
+- Dataset metadata: `build/kaggle/pawdividend-care-runway-data/dataset-metadata.json` uses `licenses: [{{"name": "other"}}]` because the snapshot mixes public-domain, CC0, CC BY 4.0, PDDL and MIT terms; the description and `DATASET_README.md` enumerate each.
 '''
     OUT.write_text(content, encoding="utf-8")
     print("wrote", OUT)

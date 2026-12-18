@@ -1,7 +1,7 @@
 # Phase 6D — Kaggle dataset provenance and licensing manifest
 
-**Snapshot:** `v1.0.0` · **Kaggle dataset id:** `hmarquardt/pawdividend-care-runway-data` · **Generated:** 2026-12-18T22:08:38.080477+00:00
-**Local staging:** `dist/kaggle/pawdividend-care-runway-data/` (gitignored; 16 files, 98.0 MB; rebuild with `scripts/64_phase6d_build_dataset.py`)
+**Snapshot:** `v1.1.0` · **Kaggle dataset id:** `hmarquardt/pawdividend-care-runway-data` · **Generated:** 2026-12-18T23:27:47.732886+00:00
+**Local staging:** `build/kaggle/pawdividend-care-runway-data/` (gitignored; 16 files, 47.7 MB; rebuild with `scripts/64_phase6d_build_dataset.py`)
 **Machine-readable manifest:** `artifacts/public/phase6d_dataset_manifest.json`
 **Kaggle dataset licence field:** `other (mixed per-file licences documented in description and DATASET_README.md)` — each file retains its own licence (documented below and in `DATASET_README.md` / `SOURCE_CHECKSUMS.json` inside the dataset).
 
@@ -18,11 +18,11 @@
 | `pawdividend_agg_phase6b_ablation_and_temporal.json` | 25,591 | `9eb20ca3f7dd72e4...` | MIT / CC BY 4.0 project aggregate evidence (no row-level restricted records) | artifacts/public/phase6b_ablation_and_temporal.json |
 | `pawdividend_agg_phase6b_planner_examples.json` | 5,311 | `5542fa3309e9f3f0...` | MIT / CC BY 4.0 project aggregate evidence (no row-level restricted records) | artifacts/public/phase6b_planner_examples.json |
 | `pawdividend_agg_phase6b_release_candidate.json` | 66,729 | `914dca36f2bde6a4...` | MIT / CC BY 4.0 project aggregate evidence (no row-level restricted records) | artifacts/public/phase6b_release_candidate.json |
-| `pawdividend_austin_intakes_2013_2025.csv` | 32,329,902 | `51c698410c2f8d45...` | Public domain (City of Austin Open Data, licenseId PUBLIC_DOMAIN) | City of Austin, Texas — data.austintexas.gov |
-| `pawdividend_austin_outcomes_2013_2025.csv` | 25,221,481 | `6c4d797df937e0aa...` | Public domain (City of Austin Open Data, licenseId PUBLIC_DOMAIN) | City of Austin, Texas — data.austintexas.gov |
+| `pawdividend_austin_intakes_2013_2025.csv` | 16,082,766 | `38b3e0ca8046a5c1...` | Public domain (City of Austin Open Data, licenseId PUBLIC_DOMAIN) | City of Austin, Texas — data.austintexas.gov |
+| `pawdividend_austin_outcomes_2013_2025.csv` | 6,646,789 | `556e6f1be06cafc8...` | Public domain (City of Austin Open Data, licenseId PUBLIC_DOMAIN) | City of Austin, Texas — data.austintexas.gov |
 | `pawdividend_karlan_list_AER_merged.dta` | 5,367,918 | `7d13b9c4394c567a...` | CC0 1.0 Universal | Karlan & List (2007), AER 97(5):1774–1793; Harvard Dataverse doi:10.7910/DVN/27853 |
-| `pawdividend_long_beach_intakes_outcomes.csv` | 16,289,594 | `64a151bb15d3ac28...` | CC BY 4.0 | City of Long Beach Animal Care Services (data.longbeach.gov) |
-| `pawdividend_louisville_intake_outcome.csv` | 8,758,226 | `08bf4519a188fc3c...` | PDDL 1.0 (Open Data Commons Public Domain Dedication and License) | Louisville Metro Government Open Data (attribution optional) |
+| `pawdividend_long_beach_intakes_outcomes.csv` | 4,658,878 | `0e544445c4bd2624...` | CC BY 4.0 | City of Long Beach Animal Care Services (data.longbeach.gov) |
+| `pawdividend_louisville_intake_outcome.csv` | 4,974,318 | `cbc968b27411875a...` | PDDL 1.0 (Open Data Commons Public Domain Dedication and License) | Louisville Metro Government Open Data (attribution optional) |
 | `pawdividend_model_care_runway_release_v1.json` | 335,747 | `d3bb045c0402031d...` | MIT code; trained only on public domain / CC BY 4.0 / PDDL shelter data | src/pawdividend/models/care_runway_release_v1.json |
 | `pawdividend_shelter_episodes_three_shelters.parquet` | 9,379,333 | `0859fd5559c06de3...` | Derived only from Austin (public domain), Long Beach (CC BY 4.0) and Louisville (PDDL) records | PawDividend harmonisation (scripts/53_phase6a1_harmonize_shelters.py) |
 
@@ -55,6 +55,18 @@ Full SHA-256 values are in `artifacts/public/phase6d_dataset_manifest.json` and 
 - `pawdividend_model_care_runway_release_v1.json` is the shipped compact model artifact (MIT), trained only on those three sources — **no Sonoma, Dallas or PetFinder.my data or weights**.
 - `pawdividend_agg_*.json` are public aggregate evidence artifacts (MIT / CC BY 4.0 project documentation) with aggregate metrics only and no row-level restricted records.
 
+## 4. Privacy sanitisation (Phase 6F, snapshot v1.1.0)
+
+Raw CSVs are redistributed as **column subsets containing only the fields required to reproduce the harmonised snapshot**; row counts are unchanged. Withheld from the Austin, Long Beach and Louisville CSVs:
+
+- pet names (`name`, `animal_name`);
+- location text and street addresses (`found_location`, `crossing`);
+- exact coordinates (`latitude`, `longitude`, `geopoint`);
+- ZIP / jurisdiction codes (`sourcezipcode`, `jurisdiction`);
+- unused fields (colours, free-text reasons, kennel codes, record object ids, administrative flags).
+
+Per-file `columns_kept`, `columns_removed`, `source_sha256_original` and `source_bytes_original` are recorded in `artifacts/public/phase6d_dataset_manifest.json`, and the audit (forbidden-column scan, redistribution-rights review and re-harmonisation parity check) is in `artifacts/public/phase6f_dataset_pii_audit.json`. The harmonised parquet already carries only salted-hash animal keys and intake-time features and is unchanged. The Karlan & List (2007) CC0 donor-experiment microdata is retained as published (donor-level covariates only; no direct identifiers).
+
 ## 4. Exclusions (why files are absent)
 
 - **Sonoma County** raw records: County Terms of Use with no explicit open redistribution licence. External evaluation only; aggregate metrics only. Lawful local reproduction: download from https://data.sonomacounty.ca.gov/d/924a-vesw under its Terms of Use and run `scripts/59_phase6b_ablations_temporal.py` locally.
@@ -71,6 +83,6 @@ Full SHA-256 values are in `artifacts/public/phase6d_dataset_manifest.json` and 
 
 ## 6. Versioning and rebuild
 
-- Snapshot version `v1.0.0`. Kaggle treats each `kaggle datasets version` call as an immutable dataset version; the notebook verifies checksums embedded at build time, so a changed dataset fails closed until the notebook is rebuilt.
+- Snapshot version `v1.1.0`. Kaggle treats each `kaggle datasets version` call as an immutable dataset version; the notebook verifies checksums embedded at build time, so a changed dataset fails closed until the notebook is rebuilt.
 - Rebuild: `python scripts/64_phase6d_build_dataset.py --kaggle-username <username>` then `python scripts/63_build_phase6d_notebook.py --kaggle-username <username>` (regenerates the clean notebook, kernel metadata and this manifest via `scripts/67_render_dataset_provenance.py`).
-- Dataset metadata: `dist/kaggle/pawdividend-care-runway-data/dataset-metadata.json` uses `licenses: [{"name": "other"}]` because the snapshot mixes public-domain, CC0, CC BY 4.0, PDDL and MIT terms; the description and `DATASET_README.md` enumerate each.
+- Dataset metadata: `build/kaggle/pawdividend-care-runway-data/dataset-metadata.json` uses `licenses: [{"name": "other"}]` because the snapshot mixes public-domain, CC0, CC BY 4.0, PDDL and MIT terms; the description and `DATASET_README.md` enumerate each.

@@ -75,7 +75,7 @@ def main() -> int:
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "notebook": "notebooks/pawdividend_competition_notebook.ipynb",
         "notebook_sha256": hashlib.sha256(NOTEBOOK.read_bytes()).hexdigest(),
-        "execution_context": "local clean kernel (nbconvert --execute) against the staged Kaggle dataset snapshot v1.0.0; Kaggle-hosted execution is the definitive run and requires owner authorization",
+        "execution_context": "local clean kernel (nbconvert --execute) against the staged Kaggle dataset snapshot (v1.1.0, privacy-sanitised); Kaggle-hosted execution is the definitive run",
         "cells": len(notebook["cells"]),
         "code_cells": sum(1 for cell in notebook["cells"] if cell["cell_type"] == "code"),
         "markdown_cells": sum(1 for cell in notebook["cells"] if cell["cell_type"] == "markdown"),
