@@ -1,6 +1,6 @@
 # Phase 6F — findings: final competition release preparation
 
-**Date:** 2026-12-18 · **Status: STOPPED BEFORE owner authorisation for visibility changes, video upload or competition submission.** The repository, Kaggle dataset and Kaggle notebook remain **private**; the film is approved but not uploaded; the competition entry is not submitted; the deployed application and model are unchanged (`06cb9ab6`, `sandbox_simulated_only`).
+**Phase 6F commit:** `c4eb06fb036d700bc2d51a6a23e8f9f8a7f154ea` (content) · **Date:** 2026-12-18 · **Status: STOPPED BEFORE owner authorisation for visibility changes, video upload or competition submission.** The repository, Kaggle dataset and Kaggle notebook remain **private**; the film is approved but not uploaded; the competition entry is not submitted; the deployed application and model are unchanged (`06cb9ab6`, `sandbox_simulated_only`).
 
 **Hard constraints honoured:** no application changes; no model training changes; no deployment; no repository/dataset/notebook visibility change; no YouTube upload; no Kaggle submission; no new expenses; every dataset/model redistribution boundary preserved.
 

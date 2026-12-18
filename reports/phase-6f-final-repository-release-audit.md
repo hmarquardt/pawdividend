@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-18 · **Scope:** audit of the private repository `hmarquardt/pawdividend` against the public-release requirements of the PetFinder.my *AI Fur Good* competition (`research/phase-6f-official-requirements-reconciliation.md`). **Nothing was made public, uploaded or submitted; the deployed application was not changed.**
 
-**Audited revision:** `927b98e` (Phase 6E) plus the Phase 6F documentation/evidence commit on `main` (see `reports/phase-6f-findings.md` for the recorded hash). **Deployed application revision:** `06cb9ab6c484a8d4030ed6ca9aebc3491c77f227` (unchanged; Worker `46c42184-68da-4a84-a653-13061a4f4e60`).
+**Audited revision:** `927b98e` (Phase 6E) plus the Phase 6F content commit **`c4eb06fb036d700bc2d51a6a23e8f9f8a7f154ea`** on `main` (documentation/evidence only; a documentation-only follow-up records this line). **Deployed application revision:** `06cb9ab6c484a8d4030ed6ca9aebc3491c77f227` (unchanged; Worker `46c42184-68da-4a84-a653-13061a4f4e60`).
 
 ## 1. Release-readiness checks
 
@@ -49,7 +49,7 @@
 
 ## 4. Repository synchronisation record
 
-Filled after commit/push: local HEAD = `{HEAD_HASH}`; remote `origin/main` = `{REMOTE_HASH}` (match); `git status --short` = clean; repository **PRIVATE**.
+Phase 6F content commit `c4eb06fb036d700bc2d51a6a23e8f9f8a7f154ea` was pushed to `origin/main` (fast-forward `927b98e..c4eb06f`); the remote `origin/main` matched local HEAD at that push; this audit line is committed in a documentation-only follow-up; working tree clean; repository **PRIVATE**.
 
 ## 5. Outstanding owner-only actions (release blockers by authorisation, not by engineering)
 
