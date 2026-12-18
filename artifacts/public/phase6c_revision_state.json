@@ -1,9 +1,57 @@
 {
- "generated_at": "2026-12-18T21:38:34.068066+00:00",
+ "generated_at": "2026-12-18T21:45:07.075096+00:00",
  "base_url": "https://pawdividend.elasticbanana.com",
  "deployed_code_revision": "06cb9ab6c484a8d4030ed6ca9aebc3491c77f227",
- "repository_head": "06cb9ab6c484a8d4030ed6ca9aebc3491c77f227",
- "commits_after_deployed_revision": [],
+ "repository_head": "cc2c383100f08d8d9176bbc7cadb2347bc086e7f",
+ "commits_after_deployed_revision": [
+  {
+   "commit": "cc2c383100f08d8d9176bbc7cadb2347bc086e7f",
+   "subject": "Phase 6C: deployed verification evidence, refreshed notebook/write-up/README and findings",
+   "files": [
+    ".gitignore",
+    "README.md",
+    "artifacts/public/phase2c_git_history_audit.json",
+    "artifacts/public/phase2c_runtime_release_manifest.json",
+    "artifacts/public/phase6c_live_acceptance.json",
+    "artifacts/public/phase6c_live_validation.json",
+    "artifacts/public/phase6c_notebook_validation.json",
+    "artifacts/public/phase6c_production_browser_evidence.json",
+    "artifacts/public/phase6c_production_screenshots/1280-01-donor-hero.png",
+    "artifacts/public/phase6c_production_screenshots/1280-02-donor-cards.png",
+    "artifacts/public/phase6c_production_screenshots/1280-80-returning-context.png",
+    "artifacts/public/phase6c_production_screenshots/1280-manual-budget.png",
+    "artifacts/public/phase6c_production_screenshots/1280-need-submitted.png",
+    "artifacts/public/phase6c_production_screenshots/1280-operator-approved.png",
+    "artifacts/public/phase6c_production_screenshots/1280-operator-reconcile.png",
+    "artifacts/public/phase6c_production_screenshots/1280-operator.png",
+    "artifacts/public/phase6c_production_screenshots/1280-planner-abstain.png",
+    "artifacts/public/phase6c_production_screenshots/1280-planner-complete.png",
+    "artifacts/public/phase6c_production_screenshots/1280-planner-stale.png",
+    "artifacts/public/phase6c_production_screenshots/1280-portrait-intake.png",
+    "artifacts/public/phase6c_production_screenshots/1280-research.png",
+    "artifacts/public/phase6c_production_screenshots/1280-sponsor-backed-receipt.png",
+    "artifacts/public/phase6c_production_screenshots/1280-sponsor.png",
+    "artifacts/public/phase6c_production_screenshots/1280-target-accepted-edited.png",
+    "artifacts/public/phase6c_production_screenshots/390-01-donor-hero.png",
+    "artifacts/public/phase6c_production_screenshots/390-20-planner-mobile.png",
+    "artifacts/public/phase6c_production_screenshots/390-80-returning-mobile.png",
+    "artifacts/public/phase6c_production_screenshots/390-planner-complete.png",
+    "artifacts/public/phase6c_production_screenshots/390-portrait-intake.png",
+    "artifacts/public/phase6c_production_screenshots/390-target-accepted-edited.png",
+    "artifacts/public/phase6c_revision_state.json",
+    "artifacts/public/phase6c_workers_local_acceptance.json",
+    "artifacts/public/phase6c_workers_runtime_validation.json",
+    "doc/care-runway-model-card.md",
+    "doc/notebook-verification-procedure.md",
+    "notebooks/phase_5a_competition_notebook.ipynb",
+    "reports/phase-5a-final-writeup.md",
+    "reports/phase-5a-judge-readme.md",
+    "reports/phase-5a-rubric-review.md",
+    "reports/phase-6c-findings.md",
+    "scripts/62_phase6c_production_browser.py"
+   ]
+  }
+ ],
  "runtime_files_changed_since_deploy": [],
  "runtime_file_count": 54,
  "checks_passed": 6,
@@ -31,7 +79,7 @@
    "passed": true,
    "detail": {
     "deployed": "06cb9ab6c484a8d4030ed6ca9aebc3491c77f227",
-    "head": "06cb9ab6c484a8d4030ed6ca9aebc3491c77f227"
+    "head": "cc2c383100f08d8d9176bbc7cadb2347bc086e7f"
    }
   },
   {
@@ -39,7 +87,7 @@
    "passed": true,
    "detail": {
     "runtime_changed": [],
-    "commits_since_deploy": 0
+    "commits_since_deploy": 1
    }
   },
   {
@@ -53,9 +101,14 @@
    "check": "every commit since the deploy is documentation/evidence/scripting only",
    "passed": true,
    "detail": {
-    "commits": []
+    "commits": [
+     {
+      "commit": "cc2c3831",
+      "subject": "Phase 6C: deployed verification evidence, refreshed notebook/write-up/README and findings"
+     }
+    ]
    }
   }
  ],
- "statement": "Deployed code revision 06cb9ab6 is an ancestor of HEAD 06cb9ab6; 0 later commit(s) touch documentation/evidence only; no runtime allowlist file changed since deploy."
+ "statement": "Deployed code revision 06cb9ab6 is an ancestor of HEAD cc2c3831; 1 later commit(s) touch documentation/evidence only; no runtime allowlist file changed since deploy."
 }
