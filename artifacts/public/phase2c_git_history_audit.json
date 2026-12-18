@@ -1,8 +1,10 @@
 {
-  "generated_utc": "2026-12-18T23:36:31.781519+00:00",
+  "generated_utc": "2026-12-18T23:39:30.827664+00:00",
   "branch": "main",
-  "commit_count": 49,
+  "commit_count": 51,
   "commits": [
+    "3a0d9cc Phase 6F: record release-audit commit hash (documentation only)",
+    "c4eb06f Phase 6F: final competition release preparation",
     "927b98e Phase 6E: final PawDividend film candidate \u2014 narration, soundtrack B, live capture, render and QA evidence",
     "d347823 Phase 6D: Kaggle execution completed and verified (private notebook v1, private dataset v1.0.0)",
     "cda7854 Phase 6D: final competition notebook, Kaggle dataset snapshot and sync tooling",
@@ -20,11 +22,9 @@
     "66a73a1 Phase 4.1: production build is interactive again; static preview explicit-only + deploy artifact invariant + SW/HTML cache correction",
     "e40042c Add Phase 4 release report",
     "8c7e295 Record Phase 4 live validation (25/25 on deployed revision 20d059f)",
-    "20d059f Phase 4 final presentation pass: compact mobile chrome, checkbox alignment, hidden empty containers, hero CTA (320-1920 audit; standards 0/0; harness 17/17; 129 tests)",
-    "1029800 Complete Phase 4 report for revised photographic candidate (rev 2)",
-    "2153a90 Phase 4 revision: photographic hero, AI-generated fictional animal imagery, light header, mobile inline checkout"
+    "20d059f Phase 4 final presentation pass: compact mobile chrome, checkbox alignment, hidden empty containers, hero CTA (320-1920 audit; standards 0/0; harness 17/17; 129 tests)"
   ],
-  "tracked_or_stageable_files": 543,
+  "tracked_or_stageable_files": 545,
   "ignored_paths": {
     "data/": true,
     "artifacts/private/": true,
