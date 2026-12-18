@@ -1,0 +1,231 @@
+{
+  "generated_at_utc": "2026-12-18T22:57:36.159436+00:00",
+  "base_url": "https://pawdividend.elasticbanana.com",
+  "version": {
+    "project": "pawdividend",
+    "parent_brand": "Elastic Banana",
+    "commit": "06cb9ab6c484a8d4030ed6ca9aebc3491c77f227",
+    "mode": "sandbox_simulated_only"
+  },
+  "health": {
+    "status": "ok",
+    "mode": "sandbox_simulated_only",
+    "live_fundraising_enabled": false
+  },
+  "narration": {
+    "provider": "openai_realtime",
+    "model": "gpt-realtime-2.1",
+    "voice": "marin",
+    "total_speech_s": 162.0,
+    "total_timeline_s": 175.1,
+    "verification": {
+      "enabled": true,
+      "stt_model": "whisper-1",
+      "max_attempts_per_scene": 3,
+      "scenes_total": 12,
+      "scenes_verified": 12,
+      "all_passed": true,
+      "closing_tagline_verified": true,
+      "total_attempts": 13,
+      "total_retries": 1,
+      "synthesis_estimated_usd": 0.2676,
+      "verification_stt_estimated_usd": 0.017875,
+      "track_total_estimated_usd": 0.285475,
+      "accepted_only_cache_policy": true
+    }
+  },
+  "soundtrack": {
+    "arrangement": "B \u2014 Small Acts, Big Difference",
+    "bpm": 112,
+    "key": "D major",
+    "preset": "mix_b_small_acts_19db",
+    "preset_config": {
+      "label": "Small Acts, Big Difference \u2014 hopeful, audible, ~19 dB during-speech separation",
+      "base_gain_db": 2.4,
+      "speech_pocket_eq_hz": 2400,
+      "speech_pocket_eq_db": -2.0,
+      "duck_threshold": 0.03,
+      "duck_ratio": 2.0,
+      "duck_attack_ms": 90,
+      "duck_release_ms": 650,
+      "duck_makeup": 1.0,
+      "music_weight": 1.0,
+      "measured_during_speech_separation_db": 19.02,
+      "measured_gap_bloom_db": 7.16
+    },
+    "master_mix_metrics": {
+      "input_lufs": -13.06,
+      "output_lufs": -13.99,
+      "output_true_peak_dbtp": -1.5,
+      "output_lra_lu": 3.1,
+      "narration_stem_lufs": -14.0,
+      "music_pre_duck_lufs": -17.72,
+      "music_post_duck_lufs": -23.09,
+      "music_post_duck_true_peak_dbtp": -7.55,
+      "music_post_duck_lra_lu": 4.7,
+      "effective_ducking_db": 5.37,
+      "narration_to_music_pre_duck_delta_db": 3.72,
+      "narration_to_music_post_duck_delta_db": 9.09,
+      "preset_name": "mix_b_small_acts_19db",
+      "preset_config": {
+        "label": "Small Acts, Big Difference \u2014 hopeful, audible, ~19 dB during-speech separation",
+        "base_gain_db": 2.4,
+        "speech_pocket_eq_hz": 2400,
+        "speech_pocket_eq_db": -2.0,
+        "duck_threshold": 0.03,
+        "duck_ratio": 2.0,
+        "duck_attack_ms": 90,
+        "duck_release_ms": 650,
+        "duck_makeup": 1.0,
+        "music_weight": 1.0,
+        "measured_during_speech_separation_db": 19.02,
+        "measured_gap_bloom_db": 7.16
+      }
+    },
+    "narration_metrics": {
+      "input_lufs": -18.66,
+      "output_lufs": -14.0,
+      "output_true_peak_dbtp": -1.5,
+      "output_lra_lu": 3.3
+    }
+  },
+  "evidence": {
+    "care_runway_internal": {
+      "release_candidate": {
+        "adoption_brier_28": 0.1438,
+        "adoption_brier_84": 0.1735,
+        "adoption_auroc_84": 0.8154,
+        "other_exit_auroc_84": 0.8026,
+        "duration_mae_days": 16.8867,
+        "duration_bias_days": 2.4267,
+        "central_80_interval_coverage": 0.9121,
+        "target_80_coverage": 0.8206,
+        "shortfall_rate": 0.1794,
+        "mean_shortfall_days": 4.4767,
+        "mean_excess_requested_days": 16.95,
+        "pinball_loss_q80": 6.9686,
+        "pinball_loss_q50": 7.1711
+      },
+      "pooled3_aj_baseline": {
+        "adoption_brier_28": 0.1876,
+        "adoption_brier_84": 0.2316,
+        "adoption_auroc_84": 0.5757,
+        "other_exit_auroc_84": 0.5715,
+        "duration_mae_days": 21.7467,
+        "duration_bias_days": 4.1667,
+        "central_80_interval_coverage": 0.9243,
+        "target_80_coverage": 0.839,
+        "shortfall_rate": 0.161,
+        "mean_shortfall_days": 4.64,
+        "mean_excess_requested_days": 28.82,
+        "pinball_loss_q80": 9.4747,
+        "pinball_loss_q50": 8.5713
+      },
+      "domain_local_aj_baseline": {
+        "adoption_brier_28": 0.1843,
+        "adoption_brier_84": 0.2283,
+        "adoption_auroc_84": 0.5967,
+        "other_exit_auroc_84": 0.5954,
+        "duration_mae_days": 21.7667,
+        "duration_bias_days": 4.08,
+        "central_80_interval_coverage": 0.92,
+        "target_80_coverage": 0.8203,
+        "shortfall_rate": 0.1797,
+        "mean_shortfall_days": 5.2333,
+        "mean_excess_requested_days": 27.0033,
+        "pinball_loss_q80": 9.5864,
+        "pinball_loss_q50": 8.6227
+      }
+    },
+    "external_dallas": {
+      "n": 45020,
+      "brier": 0.361,
+      "auroc": 0.6263,
+      "mean_pred": 0.0407,
+      "observed": 0.3958
+    },
+    "external_sonoma": {
+      "n": 5942,
+      "brier": 0.1225,
+      "auroc": 0.863,
+      "mean_pred": 0.2592,
+      "observed": 0.2301
+    },
+    "kaggle": {
+      "execution_status": "COMPLETE",
+      "version": "1",
+      "url": "https://www.kaggle.com/code/hmarquardt/pawdividend-competition-notebook",
+      "wall_clock_s": 60.1,
+      "figures": 8,
+      "reproduced": {
+        "adoption_brier_84": "0.1735",
+        "adoption_auroc_84": "0.8154",
+        "duration_mae_days": "16.8867",
+        "max_metric_discrepancy_vs_recorded_phase6b": "0.0",
+        "pure_python_vs_lightgbm_max_abs_probability_difference": "2.67e-08",
+        "retrained_vs_deployed_artifact_max_abs_probability_difference": "0.0",
+        "pure_python_ms_per_profile": "4.69",
+        "training_seconds": "10.1",
+        "training_episodes": "180371",
+        "weekly_rows": "576667",
+        "trees_trained": "500",
+        "missingness_rule_accuracy": "1.0",
+        "planner_agreement": "5/5",
+        "documented_care_order_invariant": "True",
+        "wall_clock_seconds": "60.1",
+        "peak_process_rss_mb": "667.3",
+        "executed_utc": "2026-12-18T22:20:20.989708+00:00",
+        "notebook_build_commit": "6e8fbd67b16d3c07b7dd20df39c1b7f6a922dd25",
+        "snapshot_version": "v1.0.0",
+        "petfinder_competition_attached": "False"
+      },
+      "checks": {
+        "kaggle_status_complete": true,
+        "zero_cell_errors": true,
+        "snapshot_checksums_verified": true,
+        "metrics_match_deployed": true,
+        "compact_parity_within_1e-6": true,
+        "retrained_equals_deployed_artifact": true,
+        "planner_decisions_agree": true,
+        "figures_rendered": true,
+        "private_cpu_internet_off": true,
+        "documented_care_order_invariant": true,
+        "local_and_kaggle_metrics_identical": true,
+        "petfinder_not_attached_expectation_recorded": true
+      }
+    },
+    "model_bytes": 335747,
+    "training_episodes": 180371
+  },
+  "claims": {
+    "allowed": [
+      "US multi-shelter planning prior",
+      "internal chronological validation vs Aalen-Johansen baselines",
+      "external Sonoma held up; Dallas showed calibration failure",
+      "Kaggle CPU reproduction identical to deployed evidence",
+      "consent-based sponsor matching and documented-care allocation",
+      "operator-controlled, editable planning targets"
+    ],
+    "prohibited": [
+      "Malaysian predictive validation",
+      "measured donation or adoption uplift",
+      "guaranteed care funding",
+      "that shelter exit ends all care obligations",
+      "remaining care time for animals already in care"
+    ]
+  },
+  "checks": {
+    "deployed_revision_06cb9ab6": true,
+    "simulation_only": true,
+    "narration_verified_12_of_12": true,
+    "narration_is_marin": true,
+    "soundtrack_B_d_major_112": true,
+    "kaggle_complete": true,
+    "kaggle_metrics_identical": true,
+    "internal_auroc_0_8154_baseline_0_5757": true,
+    "duration_mae_16_89_vs_21_75": true,
+    "dallas_calibration_limitation": true,
+    "model_bytes_335747": true
+  },
+  "passed": true
+}

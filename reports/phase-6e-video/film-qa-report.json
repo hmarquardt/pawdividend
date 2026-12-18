@@ -1,0 +1,334 @@
+{
+  "generated_at_utc": "2026-12-18T23:04:39.385057+00:00",
+  "phase": "6E-final-film-candidate",
+  "mp4": "out/pawdividend-care-not-popularity-candidate.mp4",
+  "duration_s": 175.133,
+  "size_mb": 81.34,
+  "video": {
+    "codec": "h264",
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "pix_fmt": "yuv420p",
+    "bitrate_kbps": 3705.7
+  },
+  "audio": {
+    "codec": "aac",
+    "sample_rate": 48000,
+    "channels": 2,
+    "bitrate_kbps": 182.1,
+    "integrated_lufs": -14.0,
+    "true_peak_dbtp": -1.44,
+    "lra_lu": 3.1,
+    "peak_sample": 0.8575,
+    "clipped_samples": 0,
+    "longest_silence_s": 2.1
+  },
+  "captions": {
+    "count": 46,
+    "first_start_s": 1.0,
+    "last_end_s": 173.3,
+    "words": 369
+  },
+  "checks": {
+    "mp4 exists": {
+      "ok": true,
+      "detail": "/Users/hmarquardt/pawdividend-video/out/pawdividend-care-not-popularity-candidate.mp4"
+    },
+    "resolution 1920x1080": {
+      "ok": true,
+      "detail": "1920x1080"
+    },
+    "fps 30": {
+      "ok": true,
+      "detail": "30/1"
+    },
+    "video h264 yuv420p bt709": {
+      "ok": true,
+      "detail": "h264 yuv420p"
+    },
+    "audio aac 48kHz stereo": {
+      "ok": true,
+      "detail": "aac 48000 2ch"
+    },
+    "embedded English subtitle track": {
+      "ok": true,
+      "detail": "mov_text"
+    },
+    "duration within 165\u2013180 s (target 2:50, max 3:00)": {
+      "ok": true,
+      "detail": 175.13
+    },
+    "duration matches scene manifest (+/-0.6 s)": {
+      "ok": true,
+      "detail": "mp4=175.13 manifest=175.133"
+    },
+    "loudness near -14 LUFS": {
+      "ok": true,
+      "detail": -14.0
+    },
+    "true peak <= -1.0 dBTP": {
+      "ok": true,
+      "detail": -1.44
+    },
+    "no sample clipping": {
+      "ok": true,
+      "detail": {
+        "peak": 0.8575,
+        "clipped_samples": 0
+      }
+    },
+    "no internal silence longer than 2.5 s": {
+      "ok": true,
+      "detail": 2.1
+    },
+    "caption cues present and monotonic": {
+      "ok": true,
+      "detail": 46
+    },
+    "captions stay inside the film": {
+      "ok": true,
+      "detail": "last cue ends 173.30"
+    },
+    "caption text covers the narration": {
+      "ok": true,
+      "detail": "captions=369 narration=369"
+    },
+    "scene timings are contiguous": {
+      "ok": true,
+      "detail": "end=175.10"
+    },
+    "scene frames sum to total": {
+      "ok": true,
+      "detail": 5254
+    },
+    "all 12 scenes independently transcription-verified (WER 0)": {
+      "ok": true,
+      "detail": {
+        "all_passed": true,
+        "scenes_verified": 12,
+        "scenes_total": 12,
+        "closing_tagline_verified": true
+      }
+    },
+    "narration provider Marin / audio": {
+      "ok": true,
+      "detail": "openai_realtime/gpt-realtime-2.1/marin"
+    },
+    "soundtrack B used with ~19 dB during-speech separation": {
+      "ok": true,
+      "detail": 19.02
+    },
+    "mastered narration and mix within spec": {
+      "ok": true,
+      "detail": {
+        "narration_lufs": -14.0,
+        "mix_lufs": -13.99,
+        "tp": -1.5
+      }
+    },
+    "live capture: 32/32 checks, revision 06cb9ab6, no page errors": {
+      "ok": true,
+      "detail": "32/32"
+    },
+    "care-runway internal metrics match verified evidence": {
+      "ok": true,
+      "detail": {
+        "auroc": 0.8154,
+        "mae": 16.8867
+      }
+    },
+    "Dallas calibration limitation recorded": {
+      "ok": true,
+      "detail": {
+        "pred": 0.0407,
+        "obs": 0.3958
+      }
+    },
+    "Kaggle execution evidence: COMPLETE, 60.1 s, all checks": {
+      "ok": true,
+      "detail": {
+        "status": "COMPLETE",
+        "seconds": 60.1
+      }
+    },
+    "Kaggle metrics identical / parity": {
+      "ok": true,
+      "detail": {
+        "disc": "0.0"
+      }
+    },
+    "new Phase 6 chart plates exist (Observed tags)": {
+      "ok": true,
+      "detail": [
+        "out/stills/chart-v09-observed-care-runway.png",
+        "out/stills/chart-v09b-observed-external-limits.png",
+        "out/stills/chart-v10-observed-kaggle-execution.png"
+      ]
+    },
+    "required disclosures present": {
+      "ok": true,
+      "detail": {
+        "fictional_ai_generated_animals": true,
+        "simulated_fundraising_no_real_payments": true,
+        "ai_generated_narration": true,
+        "operator_controlled_targets": true,
+        "not_malaysian_prediction": true
+      }
+    },
+    "contact sheet built (12 representative frames)": {
+      "ok": true,
+      "detail": "/Users/hmarquardt/pawdividend-video/out/pawdividend-contact-sheet.png"
+    }
+  },
+  "checks_passed": 29,
+  "checks_total": 29,
+  "all_passed": true,
+  "extracted_frames": [
+    {
+      "scene": "scene-01",
+      "tag": "early",
+      "timestamp_s": 3.81,
+      "file": "out/qa-frames/scene-01-early-3.8s.png"
+    },
+    {
+      "scene": "scene-01",
+      "tag": "mid",
+      "timestamp_s": 10.07,
+      "file": "out/qa-frames/scene-01-mid-10.1s.png"
+    },
+    {
+      "scene": "scene-02",
+      "tag": "early",
+      "timestamp_s": 17.99,
+      "file": "out/qa-frames/scene-02-early-18.0s.png"
+    },
+    {
+      "scene": "scene-02",
+      "tag": "mid",
+      "timestamp_s": 22.48,
+      "file": "out/qa-frames/scene-02-mid-22.5s.png"
+    },
+    {
+      "scene": "scene-03",
+      "tag": "early",
+      "timestamp_s": 29.72,
+      "file": "out/qa-frames/scene-03-early-29.7s.png"
+    },
+    {
+      "scene": "scene-03",
+      "tag": "mid",
+      "timestamp_s": 35.51,
+      "file": "out/qa-frames/scene-03-mid-35.5s.png"
+    },
+    {
+      "scene": "scene-04",
+      "tag": "early",
+      "timestamp_s": 44.3,
+      "file": "out/qa-frames/scene-04-early-44.3s.png"
+    },
+    {
+      "scene": "scene-04",
+      "tag": "mid",
+      "timestamp_s": 52.91,
+      "file": "out/qa-frames/scene-04-mid-52.9s.png"
+    },
+    {
+      "scene": "scene-05",
+      "tag": "early",
+      "timestamp_s": 62.56,
+      "file": "out/qa-frames/scene-05-early-62.6s.png"
+    },
+    {
+      "scene": "scene-05",
+      "tag": "mid",
+      "timestamp_s": 67.75,
+      "file": "out/qa-frames/scene-05-mid-67.8s.png"
+    },
+    {
+      "scene": "scene-06",
+      "tag": "early",
+      "timestamp_s": 76.05,
+      "file": "out/qa-frames/scene-06-early-76.0s.png"
+    },
+    {
+      "scene": "scene-06",
+      "tag": "mid",
+      "timestamp_s": 84.0,
+      "file": "out/qa-frames/scene-06-mid-84.0s.png"
+    },
+    {
+      "scene": "scene-07",
+      "tag": "early",
+      "timestamp_s": 93.11,
+      "file": "out/qa-frames/scene-07-early-93.1s.png"
+    },
+    {
+      "scene": "scene-07",
+      "tag": "mid",
+      "timestamp_s": 97.97,
+      "file": "out/qa-frames/scene-07-mid-98.0s.png"
+    },
+    {
+      "scene": "scene-08",
+      "tag": "early",
+      "timestamp_s": 105.09,
+      "file": "out/qa-frames/scene-08-early-105.1s.png"
+    },
+    {
+      "scene": "scene-08",
+      "tag": "mid",
+      "timestamp_s": 110.15,
+      "file": "out/qa-frames/scene-08-mid-110.2s.png"
+    },
+    {
+      "scene": "scene-09",
+      "tag": "early",
+      "timestamp_s": 118.35,
+      "file": "out/qa-frames/scene-09-early-118.3s.png"
+    },
+    {
+      "scene": "scene-09",
+      "tag": "mid",
+      "timestamp_s": 127.48,
+      "file": "out/qa-frames/scene-09-mid-127.5s.png"
+    },
+    {
+      "scene": "scene-10",
+      "tag": "early",
+      "timestamp_s": 137.99,
+      "file": "out/qa-frames/scene-10-early-138.0s.png"
+    },
+    {
+      "scene": "scene-10",
+      "tag": "mid",
+      "timestamp_s": 144.12,
+      "file": "out/qa-frames/scene-10-mid-144.1s.png"
+    },
+    {
+      "scene": "scene-11",
+      "tag": "early",
+      "timestamp_s": 151.11,
+      "file": "out/qa-frames/scene-11-early-151.1s.png"
+    },
+    {
+      "scene": "scene-11",
+      "tag": "mid",
+      "timestamp_s": 154.25,
+      "file": "out/qa-frames/scene-11-mid-154.2s.png"
+    },
+    {
+      "scene": "scene-12",
+      "tag": "early",
+      "timestamp_s": 160.85,
+      "file": "out/qa-frames/scene-12-early-160.8s.png"
+    },
+    {
+      "scene": "scene-12",
+      "tag": "mid",
+      "timestamp_s": 168.89,
+      "file": "out/qa-frames/scene-12-mid-168.9s.png"
+    }
+  ],
+  "contact_sheet": "out/pawdividend-contact-sheet.png"
+}

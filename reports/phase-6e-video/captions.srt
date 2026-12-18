@@ -1,0 +1,183 @@
+1
+00:00:01,000 --> 00:00:03,730
+Some animals wait longer than others.
+
+2
+00:00:03,770 --> 00:00:09,269
+In Malaysia, an animal's chance can turn on a photograph — and on how many
+
+3
+00:00:09,309 --> 00:00:10,392
+strangers stop.
+
+4
+00:00:10,432 --> 00:00:14,250
+This is about the ones that wait for a second look.
+
+5
+00:00:15,750 --> 00:00:17,951
+We looked at the records first.
+
+6
+00:00:17,991 --> 00:00:22,723
+History and photographs carried signals — patterns, not a verdict.
+
+7
+00:00:22,763 --> 00:00:25,800
+Twelve simple photo-quality flags did not.
+
+8
+00:00:26,700 --> 00:00:31,644
+Donor targeting did not hold: in a randomized trial it never beat a simple
+
+9
+00:00:31,684 --> 00:00:33,395
+match — so we left it out.
+
+10
+00:00:33,435 --> 00:00:38,513
+Matching beat a direct grant only when unused funds reached the rescuer — an
+
+11
+00:00:38,553 --> 00:00:39,900
+estimate, not a law.
+
+12
+00:00:40,800 --> 00:00:47,173
+So we trained a care-duration model on 180,371 public shelter records from
+
+13
+00:00:47,213 --> 00:00:48,560
+three US cities.
+
+14
+00:00:48,600 --> 00:00:50,987
+It beat the simple baseline.
+
+15
+00:00:51,027 --> 00:00:54,973
+On Dallas it did not calibrate — so we say so.
+
+16
+00:00:55,013 --> 00:00:59,000
+A US planning prior, not Malaysian validation.
+
+17
+00:00:59,800 --> 00:01:06,828
+It retrains on a free Kaggle CPU in about a minute — every checksum verified,
+
+18
+00:01:06,868 --> 00:01:09,031
+every metric reproduced.
+
+19
+00:01:09,071 --> 00:01:11,550
+The model is 336 kilobytes.
+
+20
+00:01:12,550 --> 00:01:14,494
+PawDividend is what remained.
+
+21
+00:01:14,534 --> 00:01:19,487
+A shelter adds a documented need; an operator checks it; a sponsor caps a
+
+22
+00:01:19,527 --> 00:01:24,617
+one-to-one pool; a donor gives to one named need — the ledger follows every
+
+23
+00:01:24,657 --> 00:01:25,164
+ringgit.
+
+24
+00:01:25,204 --> 00:01:29,650
+With consent, unused funds become grants to other approved needs.
+
+25
+00:01:30,550 --> 00:01:34,755
+A donor chooses Kopi, a fictional dog, and gives fifty ringgit.
+
+26
+00:01:34,795 --> 00:01:39,741
+They see the sponsor match before confirming — and the receipt keeps gift,
+
+27
+00:01:39,781 --> 00:01:41,600
+match and simulation apart.
+
+28
+00:01:42,400 --> 00:01:46,683
+A sponsor sees two futures: give directly, or offer a capped match.
+
+29
+00:01:46,723 --> 00:01:51,587
+Consent decides whether unused money becomes grants to other approved needs.
+
+30
+00:01:51,627 --> 00:01:53,950
+Unticked, it returns to the sponsor.
+
+31
+00:01:54,750 --> 00:01:58,638
+A rescuer adds Harimau with a synthetic portrait.
+
+32
+00:01:58,678 --> 00:02:04,891
+The Care Runway Planner takes a few details and the rescuer's own daily cost —
+
+33
+00:02:04,931 --> 00:02:06,495
+twenty-five ringgit.
+
+34
+00:02:06,535 --> 00:02:10,263
+Fourteen days suggests a target of 350 ringgit.
+
+35
+00:02:10,303 --> 00:02:13,750
+The rescuer can accept, edit, or ignore it.
+
+36
+00:02:14,650 --> 00:02:18,383
+When inputs are incomplete, the planner says so.
+
+37
+00:02:18,423 --> 00:02:24,358
+If plausible answers change the number too much, it refuses a model target —
+
+38
+00:02:24,398 --> 00:02:28,800
+and offers manual budgeting: care days times daily cost.
+
+39
+00:02:29,600 --> 00:02:32,455
+The rescuer's target is stored as chosen.
+
+40
+00:02:32,495 --> 00:02:36,450
+An operator approves the need — and the books reconcile.
+
+41
+00:02:37,450 --> 00:02:40,565
+This is a simulation, built to be adopted.
+
+42
+00:02:40,605 --> 00:02:45,823
+MIT licensed code and Creative Commons documentation, with an operator
+
+43
+00:02:45,863 --> 00:02:46,424
+toolkit.
+
+44
+00:02:46,464 --> 00:02:47,401
+Try it today.
+
+45
+00:02:47,441 --> 00:02:51,683
+And the next time an overlooked animal waits, look twice.
+
+46
+00:02:51,723 --> 00:02:53,300
+Care, not popularity.
