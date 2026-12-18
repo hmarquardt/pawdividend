@@ -1,0 +1,764 @@
+{
+  "generated_at_utc": "2026-12-18T20:57:04.277781+00:00",
+  "phase": "6A.1",
+  "note": "Raw datasets are acquired locally under gitignored data/external/; this inventory is aggregate metadata only. No PetFinder.my endpoints were used and no restricted data or weights are published.",
+  "acquired_datasets": [
+    {
+      "shelter": "austin",
+      "name": "Austin Animal Center Intakes and Outcomes (2013-10-01 to 2025-05-05)",
+      "source_page": "https://data.austintexas.gov/Health-and-Community-Services/Austin-Animal-Center-Intakes-10-01-2013-to-05-05-2/wter-evkm",
+      "licence": "Public domain (City of Austin open data; licenseId PUBLIC_DOMAIN in Socrata metadata; research/external-data-register.md)",
+      "redistribution": "permitted (public domain)",
+      "local_raw": "data/external/austin_animal_center/",
+      "acquired": "prior Phase 0A",
+      "raw_rows": 173812,
+      "dog_cat_rows": 163853,
+      "raw_rows_note": "173,812 intake rows / 173,775 outcome rows (prior acquisition); clean Dog+Cat episodes 163,853 in earlier phase, 138,476 intakes <2023 used here",
+      "harmonized": {
+        "episodes": 138476,
+        "fit_episodes": 107088,
+        "eval_episodes": 22516,
+        "date_min": "2013-10-01 07:51:00+00:00",
+        "date_max": "2022-12-31 20:32:00+00:00",
+        "species": {
+          "Dog": 82471,
+          "Cat": 56005
+        },
+        "events": {
+          "Adoption": 67318,
+          "Transfer": 40612,
+          "Return_to_Owner": 24472,
+          "Euthanasia_Died": 5395,
+          "Censored": 587,
+          "Other_Exit": 92
+        },
+        "missing_pct": {
+          "age_months": 0.0,
+          "is_mixed_breed": 0.0,
+          "neutered_at_intake": 0.0,
+          "intake_type_h": 0.0,
+          "intake_condition_h": 0.0
+        },
+        "age_bands": {
+          "0-3m": 45611,
+          "4-12m": 38886,
+          "13-36m": 29004,
+          "37-84m": 15206,
+          ">84m": 9761,
+          "Unknown": 8
+        }
+      }
+    },
+    {
+      "shelter": "sonoma",
+      "name": "Animal Shelter Intake and Outcome",
+      "source_page": "https://data.sonomacounty.ca.gov/d/924a-vesw",
+      "licence": null,
+      "redistribution": null,
+      "columns": [
+        "Name",
+        "Type",
+        "Breed",
+        "Color",
+        "Sex",
+        "Size",
+        "Date Of Birth",
+        "Impound Number",
+        "Kennel Number",
+        "Animal ID",
+        "Intake Date",
+        "Outcome Date",
+        "Days in Shelter",
+        "Intake Type",
+        "Intake Subtype",
+        "Outcome Type",
+        "Outcome Subtype",
+        "Intake Condition",
+        "Outcome Condition",
+        "Intake Jurisdiction",
+        "Outcome Jurisdiction",
+        "Outcome Zip Code",
+        "Location",
+        "Count",
+        "Zip Codes"
+      ],
+      "raw_rows": 34966,
+      "dog_cat_rows": 31984,
+      "files": {
+        "sonoma_animal_shelter_intake_outcome.csv": {
+          "bytes": 10498800,
+          "sha256": "8925b809293dc94690950506df0982a7de20d549d167a56984de8294b6ac9563"
+        },
+        "sonoma_924a-vesw_metadata.json": {
+          "bytes": 40797,
+          "sha256": "55d60bf7dc102cffc60de25b3717b63592f0bb30940726d957e2d93604a426d6"
+        }
+      },
+      "local_raw": null,
+      "acquisition_seconds": 2.3,
+      "harmonized": {
+        "episodes": 31984,
+        "fit_episodes": 22337,
+        "eval_episodes": 5942,
+        "date_min": "2013-08-17 00:00:00+00:00",
+        "date_max": "2026-12-17 00:00:00+00:00",
+        "species": {
+          "Dog": 19822,
+          "Cat": 12162
+        },
+        "events": {
+          "Return_to_Owner": 11184,
+          "Adoption": 9332,
+          "Transfer": 6435,
+          "Euthanasia_Died": 4726,
+          "Censored": 160,
+          "Other_Exit": 147
+        },
+        "missing_pct": {
+          "age_months": 19.2,
+          "is_mixed_breed": 0.0,
+          "neutered_at_intake": 0.0,
+          "intake_type_h": 0.0,
+          "intake_condition_h": 0.0
+        },
+        "age_bands": {
+          "Unknown": 6134,
+          "13-36m": 5684,
+          "0-3m": 5518,
+          "37-84m": 5157,
+          "4-12m": 5016,
+          ">84m": 4475
+        }
+      }
+    },
+    {
+      "shelter": "long_beach",
+      "name": "Animal Shelter Data",
+      "source_page": "https://data.longbeach.gov/explore/dataset/animal-shelter-intakes-and-outcomes/",
+      "licence": null,
+      "redistribution": null,
+      "columns": [
+        "kennel_identity",
+        "animal_id",
+        "animal_name",
+        "animal_type",
+        "primary_color",
+        "secondary_color",
+        "sex",
+        "dob",
+        "intake_date",
+        "intake_cond",
+        "intake_type",
+        "intake_subtype",
+        "reason",
+        "outcome_date",
+        "crossing",
+        "jurisdiction",
+        "outcome_type",
+        "outcome_subtype",
+        "latitude",
+        "longitude",
+        "intake_is_dead",
+        "geopoint",
+        "intake_duration",
+        "is_current_month",
+        "outcome_is_dead",
+        "outcome_is_current",
+        "outcome_is_other",
+        "outcome_is_alive",
+        "was_outcome_alive"
+      ],
+      "raw_rows": 58582,
+      "dog_cat_rows": 46245,
+      "files": {
+        "long_beach_animal_shelter_intakes_outcomes.csv": {
+          "bytes": 16289594,
+          "sha256": "64a151bb15d3ac28ef3f2b03441352174c4da2a7c01cafaeb809cc15a59d8726"
+        },
+        "long_beach_metadata.json": {
+          "bytes": 12933,
+          "sha256": "0f7c01436b8b591d34d7434869ec0a7e5e19c8aa36e6be8728846e3ae880ff5a"
+        }
+      },
+      "local_raw": null,
+      "acquisition_seconds": 4.9,
+      "harmonized": {
+        "episodes": 46245,
+        "fit_episodes": 32632,
+        "eval_episodes": 9362,
+        "date_min": "2013-07-24 00:00:00+00:00",
+        "date_max": "2026-12-17 00:00:00+00:00",
+        "species": {
+          "Cat": 27753,
+          "Dog": 18492
+        },
+        "events": {
+          "Transfer": 19907,
+          "Adoption": 12410,
+          "Euthanasia_Died": 7359,
+          "Return_to_Owner": 5794,
+          "Other_Exit": 533,
+          "Censored": 242
+        },
+        "missing_pct": {
+          "age_months": 3.5,
+          "is_mixed_breed": 100.0,
+          "neutered_at_intake": 0.0,
+          "intake_type_h": 0.0,
+          "intake_condition_h": 0.0
+        },
+        "age_bands": {
+          "0-3m": 16872,
+          "4-12m": 7966,
+          "37-84m": 7932,
+          "13-36m": 7052,
+          ">84m": 4801,
+          "Unknown": 1622
+        }
+      }
+    },
+    {
+      "shelter": "louisville",
+      "name": "Animal_IO_Data",
+      "source_page": "https://louisville-metro-opendata-lojic.hub.arcgis.com/datasets/LOJIC::louisville-metro-ky-animal-service-intake-and-outcome/about",
+      "licence": null,
+      "redistribution": null,
+      "columns": [
+        "kennel",
+        "animalid",
+        "jurisdiction",
+        "intype",
+        "insubtype",
+        "indate",
+        "surreason",
+        "outtype",
+        "outsubtype",
+        "outdate",
+        "animaltype",
+        "sex",
+        "bites",
+        "petsize",
+        "color",
+        "breed",
+        "sourcezipcode",
+        "ObjectId"
+      ],
+      "raw_rows": 65585,
+      "dog_cat_rows": 64541,
+      "files": {
+        "louisville_animal_services_intake_outcome.csv": {
+          "bytes": 8758226,
+          "sha256": "08bf4519a188fc3c9e266b8ccd83029a2b4d77a8900d5806d3201cf640a3fad8"
+        },
+        "louisville_feature_metadata.json": {
+          "bytes": 9441,
+          "sha256": "8b0f47c71e50e470c12ace8098ab26ee5fb2ab377fe53da49c384231ee3fb8d9"
+        }
+      },
+      "local_raw": null,
+      "acquisition_seconds": 57.8,
+      "harmonized": {
+        "episodes": 64541,
+        "fit_episodes": 40651,
+        "eval_episodes": 19711,
+        "date_min": "2022-01-01 00:00:00+00:00",
+        "date_max": "2026-11-14 00:00:00+00:00",
+        "species": {
+          "Dog": 34349,
+          "Cat": 30192
+        },
+        "events": {
+          "Other_Exit": 19348,
+          "Adoption": 16971,
+          "Censored": 11672,
+          "Return_to_Owner": 6707,
+          "Transfer": 5117,
+          "Euthanasia_Died": 4726
+        },
+        "missing_pct": {
+          "age_months": 100.0,
+          "is_mixed_breed": 0.0,
+          "neutered_at_intake": 0.0,
+          "intake_type_h": 0.0,
+          "intake_condition_h": 0.0
+        },
+        "age_bands": {
+          "Unknown": 64541
+        }
+      }
+    },
+    {
+      "shelter": "dallas",
+      "name": "Dallas Animal Shelter Data Fiscal Year 2000 - Present",
+      "source_page": "https://www.dallasopendata.com/d/txcn-ne83",
+      "licence": null,
+      "redistribution": null,
+      "columns": [
+        "Animal_Id",
+        "Animal_Type",
+        "Animal_Breed",
+        "Kennel_Number",
+        "Kennel_Status",
+        "Tag_Type",
+        "Activity_Number",
+        "Activity_Sequence",
+        "Source_Id",
+        "Census_Tract",
+        "Council_District",
+        "jurisdiction",
+        "Intake_Type",
+        "Intake_Subtype",
+        "Intake_Total",
+        "Reason",
+        "Staff_Id",
+        "Intake_Date",
+        "Intake_Time",
+        "Due_Out",
+        "Intake_Condition",
+        "Hold_Request",
+        "Outcome_Type",
+        "Outcome_Subtype",
+        "Outcome_Date",
+        "Outcome_Time",
+        "Receipt_Number",
+        "Impound_Number",
+        "Service_Request_Number",
+        "Outcome_Condition",
+        "Chip_Status",
+        "Animal_Origin",
+        "Additional_Information",
+        "Month",
+        "Year"
+      ],
+      "raw_rows": 232401,
+      "dog_cat_rows": 191197,
+      "files": {
+        "dallas_animal_services_dogs_cats_fy2019_2026.csv": {
+          "bytes": 66205098,
+          "sha256": "d6aa6ec47bb90a5d4e2e65380069f41a9906b31212e26951dbb64a60838b8004"
+        },
+        "dallas_txcn-ne83_metadata.json": {
+          "bytes": 63537,
+          "sha256": "66411315f5b9a89253c84ffdbccd7da89b96ddc7a92f1a22496925c61f17802a"
+        }
+      },
+      "local_raw": null,
+      "acquisition_seconds": 35.7,
+      "harmonized": {
+        "episodes": 191197,
+        "fit_episodes": 139026,
+        "eval_episodes": 45020,
+        "date_min": "2018-10-01 00:00:00+00:00",
+        "date_max": "2025-10-08 00:00:00+00:00",
+        "species": {
+          "Dog": 143255,
+          "Cat": 47942
+        },
+        "events": {
+          "Adoption": 72941,
+          "Return_to_Owner": 33573,
+          "Transfer": 30686,
+          "Euthanasia_Died": 27407,
+          "Other_Exit": 25762,
+          "Censored": 828
+        },
+        "missing_pct": {
+          "age_months": 100.0,
+          "is_mixed_breed": 0.0,
+          "neutered_at_intake": 100.0,
+          "intake_type_h": 0.0,
+          "intake_condition_h": 0.0
+        },
+        "age_bands": {
+          "Unknown": 191197
+        }
+      }
+    }
+  ],
+  "not_acquired_or_excluded": [
+    {
+      "source": "Shelter Animals Count (animal-level data)",
+      "url": "https://www.shelteranimalscount.org/animal-level-data/",
+      "status": "Not acquired",
+      "reason": "Request page states dataset requests are closed for remainder of the year (check 2027); available for a fee for research/non-commercial use under a Data Use Agreement; not open downloadable microdata."
+    },
+    {
+      "source": "Shelter Animals Count (public dashboards)",
+      "url": "https://www.shelteranimalscount.org/explore-the-data/",
+      "status": "Not acquired",
+      "reason": "Aggregate dashboards only; not animal-level records."
+    },
+    {
+      "source": "Malaysian / Southeast Asian public historical animal-level shelter microdata",
+      "status": "None located",
+      "reason": "No public historical animal-level intake/outcome dataset found for Malaysia, Singapore, Thailand, Indonesia, Vietnam or Philippines in searches of a 635-dataset open-pet-data directory (PawsitivID), national open-data portals and web searches. PawsitivID has no Malaysia/Singapore entries; Thailand/Indonesia/Philippines appear only in a cross-country owned/street/shelter population-estimate dataset (not animal-level outcomes). Existing PetFinder.my Adoption Prediction archive is restricted and listing-level."
+    },
+    {
+      "source": "Taiwan Animal Adoption (data.gov.tw dataset 85903)",
+      "status": "Investigated \u2014 excluded",
+      "reason": "East Asia, not Southeast Asia; active adoption-listing snapshot (posting/open/close dates), not historical intake/outcome records or competing exits; open government licence but not suitable for multi-shelter care-runway validation."
+    },
+    {
+      "source": "PetFinder.my Adoption Prediction archive (local restricted)",
+      "status": "Restricted local only",
+      "reason": "14,993 listing records, ordinal AdoptionSpeed intervals, no dates/competing outcomes; local feasibility analysis only; no redistribution or model weights."
+    }
+  ],
+  "harmonization": {
+    "common_schema": [
+      "shelter",
+      "animal_key",
+      "intake_date",
+      "outcome_date",
+      "los_days",
+      "event",
+      "animal_type",
+      "age_months",
+      "age_band",
+      "is_mixed_breed",
+      "neutered_at_intake",
+      "intake_type_h",
+      "intake_condition_h",
+      "complete84",
+      "period"
+    ],
+    "event_map": {
+      "Adoption": "recorded adoption",
+      "Transfer": "transfer/rescue/other placement",
+      "Return_to_Owner": "RTO",
+      "Euthanasia_Died": "euthanasia/died/disposal",
+      "Other_Exit": "other administrative exit",
+      "Censored": "missing outcome or still in care at cutoff"
+    },
+    "shelters": [
+      {
+        "shelter": "austin",
+        "episodes": 138476,
+        "fit": 107088,
+        "eval": 22516,
+        "date_min": "2013-10-01 07:51:00+00:00",
+        "date_max": "2022-12-31 20:32:00+00:00",
+        "events": {
+          "Adoption": 67318,
+          "Transfer": 40612,
+          "Return_to_Owner": 24472,
+          "Euthanasia_Died": 5395,
+          "Censored": 587,
+          "Other_Exit": 92
+        },
+        "species": {
+          "Dog": 82471,
+          "Cat": 56005
+        },
+        "missing_pct": {
+          "age_months": 0.0,
+          "is_mixed_breed": 0.0,
+          "neutered_at_intake": 0.0,
+          "intake_type_h": 0.0,
+          "intake_condition_h": 0.0
+        },
+        "age_bands": {
+          "0-3m": 45611,
+          "4-12m": 38886,
+          "13-36m": 29004,
+          "37-84m": 15206,
+          ">84m": 9761,
+          "Unknown": 8
+        }
+      },
+      {
+        "shelter": "sonoma",
+        "episodes": 31984,
+        "fit": 22337,
+        "eval": 5942,
+        "date_min": "2013-08-17 00:00:00+00:00",
+        "date_max": "2026-12-17 00:00:00+00:00",
+        "events": {
+          "Return_to_Owner": 11184,
+          "Adoption": 9332,
+          "Transfer": 6435,
+          "Euthanasia_Died": 4726,
+          "Censored": 160,
+          "Other_Exit": 147
+        },
+        "species": {
+          "Dog": 19822,
+          "Cat": 12162
+        },
+        "missing_pct": {
+          "age_months": 19.2,
+          "is_mixed_breed": 0.0,
+          "neutered_at_intake": 0.0,
+          "intake_type_h": 0.0,
+          "intake_condition_h": 0.0
+        },
+        "age_bands": {
+          "Unknown": 6134,
+          "13-36m": 5684,
+          "0-3m": 5518,
+          "37-84m": 5157,
+          "4-12m": 5016,
+          ">84m": 4475
+        }
+      },
+      {
+        "shelter": "long_beach",
+        "episodes": 46245,
+        "fit": 32632,
+        "eval": 9362,
+        "date_min": "2013-07-24 00:00:00+00:00",
+        "date_max": "2026-12-17 00:00:00+00:00",
+        "events": {
+          "Transfer": 19907,
+          "Adoption": 12410,
+          "Euthanasia_Died": 7359,
+          "Return_to_Owner": 5794,
+          "Other_Exit": 533,
+          "Censored": 242
+        },
+        "species": {
+          "Cat": 27753,
+          "Dog": 18492
+        },
+        "missing_pct": {
+          "age_months": 3.5,
+          "is_mixed_breed": 100.0,
+          "neutered_at_intake": 0.0,
+          "intake_type_h": 0.0,
+          "intake_condition_h": 0.0
+        },
+        "age_bands": {
+          "0-3m": 16872,
+          "4-12m": 7966,
+          "37-84m": 7932,
+          "13-36m": 7052,
+          ">84m": 4801,
+          "Unknown": 1622
+        }
+      },
+      {
+        "shelter": "louisville",
+        "episodes": 64541,
+        "fit": 40651,
+        "eval": 19711,
+        "date_min": "2022-01-01 00:00:00+00:00",
+        "date_max": "2026-11-14 00:00:00+00:00",
+        "events": {
+          "Other_Exit": 19348,
+          "Adoption": 16971,
+          "Censored": 11672,
+          "Return_to_Owner": 6707,
+          "Transfer": 5117,
+          "Euthanasia_Died": 4726
+        },
+        "species": {
+          "Dog": 34349,
+          "Cat": 30192
+        },
+        "missing_pct": {
+          "age_months": 100.0,
+          "is_mixed_breed": 0.0,
+          "neutered_at_intake": 0.0,
+          "intake_type_h": 0.0,
+          "intake_condition_h": 0.0
+        },
+        "age_bands": {
+          "Unknown": 64541
+        }
+      },
+      {
+        "shelter": "dallas",
+        "episodes": 191197,
+        "fit": 139026,
+        "eval": 45020,
+        "date_min": "2018-10-01 00:00:00+00:00",
+        "date_max": "2025-10-08 00:00:00+00:00",
+        "events": {
+          "Adoption": 72941,
+          "Return_to_Owner": 33573,
+          "Transfer": 30686,
+          "Euthanasia_Died": 27407,
+          "Other_Exit": 25762,
+          "Censored": 828
+        },
+        "species": {
+          "Dog": 143255,
+          "Cat": 47942
+        },
+        "missing_pct": {
+          "age_months": 100.0,
+          "is_mixed_breed": 0.0,
+          "neutered_at_intake": 100.0,
+          "intake_type_h": 0.0,
+          "intake_condition_h": 0.0
+        },
+        "age_bands": {
+          "Unknown": 191197
+        }
+      }
+    ],
+    "load_audits": {
+      "austin": {
+        "episode_audit": {
+          "left_truncated_outcomes_before_first_intake": 714,
+          "closed_paired_episodes": 172143,
+          "ambiguous_multi_outcome_intervals": 104,
+          "right_censored_at_cutoff": 1585,
+          "unmatched_trailing_outcomes": 103,
+          "unclosed_before_reintake": 84,
+          "outcomes_without_any_intake_id": 815
+        }
+      },
+      "sonoma": {
+        "raw_rows": 34966,
+        "dog_cat_rows": 31984,
+        "cutoff": "2026-12-18 00:00:00+00:00",
+        "fit_window": "<2023-01-01",
+        "eval_window": "2023-01-01..2025-06-30 (complete 84d)"
+      },
+      "long_beach": {
+        "raw_rows": 58582,
+        "dog_cat_rows": 46245,
+        "cutoff": "2026-12-18 00:00:00+00:00",
+        "fit_window": "<2024-01-01",
+        "eval_window": "2024-01-01..2025-12-31 (complete 84d)",
+        "note": "no breed field; mixed indicator missing for all"
+      },
+      "louisville": {
+        "raw_rows": 65585,
+        "dog_cat_rows": 64541,
+        "cutoff": "2026-12-14 00:00:00+00:00",
+        "fit_window": "<2025-01-01",
+        "eval_window": "2025-01-01..2026-06-30 (complete 84d)",
+        "note": "no age/sex? sex present; no age/condition fields"
+      },
+      "dallas": {
+        "raw_rows": 232401,
+        "after_dedup": 232401,
+        "dog_cat_rows": 191197,
+        "dropped_intermediate_foster_treatment": 41204,
+        "cutoff": "2025-10-09 00:00:00+00:00",
+        "fit_window": "<2024-01-01",
+        "eval_window": "2024-01-01..2025-06-30 (complete 84d)",
+        "note": "activity-based dataset; FOSTER/TREATMENT outcome rows dropped as non-terminal; no age/sex fields"
+      }
+    }
+  },
+  "malaysian_archive_feasibility": {
+    "generated_at_utc": "2026-12-18T20:49:13.179379+00:00",
+    "experiment": "PHASE6A.1 Malaysian archive interval-censored feasibility (LOCAL RESTRICTED DATA)",
+    "data_publication": "NONE \u2014 aggregate metrics only; no IDs, names, descriptions, row-level data or model weights saved",
+    "local_only_restricted_data": true,
+    "model_weights_saved": false,
+    "n_listings": 14993,
+    "columns_available": [
+      "Type",
+      "Name",
+      "Age",
+      "Breed1",
+      "Breed2",
+      "Gender",
+      "Color1",
+      "Color2",
+      "Color3",
+      "MaturitySize",
+      "FurLength",
+      "Vaccinated",
+      "Dewormed",
+      "Sterilized",
+      "Health",
+      "Quantity",
+      "Fee",
+      "State",
+      "RescuerID",
+      "VideoAmt",
+      "Description",
+      "PetID",
+      "PhotoAmt",
+      "AdoptionSpeed"
+    ],
+    "has_dates_or_exact_times": false,
+    "adoptionspeed_interval_definition": {
+      "source": "competition documentation / research/reproducibility-and-governance.md",
+      "0": "same day as listing",
+      "1": "1-7 days",
+      "2": "8-30 days",
+      "3": "31-90 days",
+      "4": ">100 days / no adoption (right-censored at 100 days; 91-100 day gap not separately defined)"
+    },
+    "counts_by_interval": {
+      "0": 410,
+      "1": 3090,
+      "2": 4037,
+      "3": 3259,
+      "4": 4197
+    },
+    "group_holdout": {
+      "train_n": 11988,
+      "holdout_n": 3005,
+      "rescuer_overlap_train_holdout": 0,
+      "note": "RescuerID overlap=0 indicates grouped holdout; final model never used RescuerID as feature."
+    },
+    "features_used": [
+      "Type",
+      "Breed1",
+      "Breed2",
+      "Gender",
+      "Color1",
+      "Color2",
+      "Color3",
+      "MaturitySize",
+      "FurLength",
+      "Vaccinated",
+      "Dewormed",
+      "Sterilized",
+      "Health",
+      "State",
+      "Age",
+      "Quantity",
+      "Fee",
+      "VideoAmt",
+      "PhotoAmt"
+    ],
+    "excluded_features": [
+      "PetID",
+      "RescuerID",
+      "Name",
+      "Description",
+      "AdoptionSpeed"
+    ],
+    "grouped_time_model": {
+      "type": "5-class discrete interval hazard / multiclass model (LightGBM)",
+      "evaluates_on_frozen_holdout_once": true,
+      "hyperparameters": {
+        "n_estimators": 150,
+        "num_leaves": 31,
+        "learning_rate": 0.05,
+        "min_child_samples": 50,
+        "seed": 42
+      }
+    },
+    "holdout_metrics": {
+      "n": 3005,
+      "qwk_argmax": 0.2927,
+      "qwk_majority_baseline": 0.0,
+      "class4_auroc": 0.7568,
+      "class4_brier": 0.1669,
+      "multiclass_logloss": 1.3902,
+      "mean_abs_interval_error": 1.0156
+    },
+    "feasibility_conclusion": "PARTIAL \u2014 archive supports a grouped/interval-censored listing-outcome model (5 discrete intervals; class 4 right-censored >100d) using pre-outcome listing features without RescuerID; but it has no listing or outcome dates, exact times, competing outcomes (transfer/death/return), or pre-listing shelter time, so it cannot estimate continuous time-in-care or care runway. Restricted licence forbids redistribution of data or weights; not deployable in the public app; do not equate time from listing to adoption with total time in care.",
+    "limitations": [
+      "AdoptionSpeed=4 is right-censored at >100 days and group 3 ends at 90 days; no dates or exact durations.",
+      "No competing-outcome categories beyond ordinal adoption windows; transfers/euthanasia are not separately observed.",
+      "RescuerID cannot be used at inference (grouped holdout, no overlap) and listing-level data are restricted competition data.",
+      "Distinct interval boundaries and group definitions come from competition documentation; not a clinical/welfare outcome.",
+      "No Malaysian public historical animal-level shelter intake/outcome dataset was located; this archive is restricted and listing-level only."
+    ],
+    "runtime_seconds": 2.4
+  },
+  "protocol_notes": [
+    "Harmonization windows: Austin fit<2020, eval 2021-2022, 2023-2025 excluded; Sonoma fit<2023, eval 2023-2025H1; Long Beach fit<2024, eval 2024-2025; Louisville fit<2025, eval 2025-2026H1; Dallas fit<2024, eval 2024-2025H1 (FY2019-2026 subset).",
+    "Episode filters: Dog/Cat only; valid intake date; missing outcome censored at dataset cutoff; eval requires complete 84-day follow-up."
+  ]
+}

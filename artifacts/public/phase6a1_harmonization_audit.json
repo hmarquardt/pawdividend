@@ -1,0 +1,243 @@
+{
+  "generated_at_utc": "2026-12-18T20:47:45.068294+00:00",
+  "note": "Harmonized local episodes; raw/derived data are gitignored. Aggregate audit only; animal keys are hashed.",
+  "common_schema": [
+    "shelter",
+    "animal_key",
+    "intake_date",
+    "outcome_date",
+    "los_days",
+    "event",
+    "animal_type",
+    "age_months",
+    "age_band",
+    "is_mixed_breed",
+    "neutered_at_intake",
+    "intake_type_h",
+    "intake_condition_h",
+    "complete84",
+    "period"
+  ],
+  "event_map": {
+    "Adoption": "recorded adoption",
+    "Transfer": "transfer/rescue/other placement",
+    "Return_to_Owner": "RTO",
+    "Euthanasia_Died": "euthanasia/died/disposal",
+    "Other_Exit": "other administrative exit",
+    "Censored": "missing outcome or still in care at cutoff"
+  },
+  "shelters": [
+    {
+      "shelter": "austin",
+      "episodes": 138476,
+      "fit": 107088,
+      "eval": 22516,
+      "date_min": "2013-10-01 07:51:00+00:00",
+      "date_max": "2022-12-31 20:32:00+00:00",
+      "events": {
+        "Adoption": 67318,
+        "Transfer": 40612,
+        "Return_to_Owner": 24472,
+        "Euthanasia_Died": 5395,
+        "Censored": 587,
+        "Other_Exit": 92
+      },
+      "species": {
+        "Dog": 82471,
+        "Cat": 56005
+      },
+      "missing_pct": {
+        "age_months": 0.0,
+        "is_mixed_breed": 0.0,
+        "neutered_at_intake": 0.0,
+        "intake_type_h": 0.0,
+        "intake_condition_h": 0.0
+      },
+      "age_bands": {
+        "0-3m": 45611,
+        "4-12m": 38886,
+        "13-36m": 29004,
+        "37-84m": 15206,
+        ">84m": 9761,
+        "Unknown": 8
+      }
+    },
+    {
+      "shelter": "sonoma",
+      "episodes": 31984,
+      "fit": 22337,
+      "eval": 5942,
+      "date_min": "2013-08-17 00:00:00+00:00",
+      "date_max": "2026-12-17 00:00:00+00:00",
+      "events": {
+        "Return_to_Owner": 11184,
+        "Adoption": 9332,
+        "Transfer": 6435,
+        "Euthanasia_Died": 4726,
+        "Censored": 160,
+        "Other_Exit": 147
+      },
+      "species": {
+        "Dog": 19822,
+        "Cat": 12162
+      },
+      "missing_pct": {
+        "age_months": 19.2,
+        "is_mixed_breed": 0.0,
+        "neutered_at_intake": 0.0,
+        "intake_type_h": 0.0,
+        "intake_condition_h": 0.0
+      },
+      "age_bands": {
+        "Unknown": 6134,
+        "13-36m": 5684,
+        "0-3m": 5518,
+        "37-84m": 5157,
+        "4-12m": 5016,
+        ">84m": 4475
+      }
+    },
+    {
+      "shelter": "long_beach",
+      "episodes": 46245,
+      "fit": 32632,
+      "eval": 9362,
+      "date_min": "2013-07-24 00:00:00+00:00",
+      "date_max": "2026-12-17 00:00:00+00:00",
+      "events": {
+        "Transfer": 19907,
+        "Adoption": 12410,
+        "Euthanasia_Died": 7359,
+        "Return_to_Owner": 5794,
+        "Other_Exit": 533,
+        "Censored": 242
+      },
+      "species": {
+        "Cat": 27753,
+        "Dog": 18492
+      },
+      "missing_pct": {
+        "age_months": 3.5,
+        "is_mixed_breed": 100.0,
+        "neutered_at_intake": 0.0,
+        "intake_type_h": 0.0,
+        "intake_condition_h": 0.0
+      },
+      "age_bands": {
+        "0-3m": 16872,
+        "4-12m": 7966,
+        "37-84m": 7932,
+        "13-36m": 7052,
+        ">84m": 4801,
+        "Unknown": 1622
+      }
+    },
+    {
+      "shelter": "louisville",
+      "episodes": 64541,
+      "fit": 40651,
+      "eval": 19711,
+      "date_min": "2022-01-01 00:00:00+00:00",
+      "date_max": "2026-11-14 00:00:00+00:00",
+      "events": {
+        "Other_Exit": 19348,
+        "Adoption": 16971,
+        "Censored": 11672,
+        "Return_to_Owner": 6707,
+        "Transfer": 5117,
+        "Euthanasia_Died": 4726
+      },
+      "species": {
+        "Dog": 34349,
+        "Cat": 30192
+      },
+      "missing_pct": {
+        "age_months": 100.0,
+        "is_mixed_breed": 0.0,
+        "neutered_at_intake": 0.0,
+        "intake_type_h": 0.0,
+        "intake_condition_h": 0.0
+      },
+      "age_bands": {
+        "Unknown": 64541
+      }
+    },
+    {
+      "shelter": "dallas",
+      "episodes": 191197,
+      "fit": 139026,
+      "eval": 45020,
+      "date_min": "2018-10-01 00:00:00+00:00",
+      "date_max": "2025-10-08 00:00:00+00:00",
+      "events": {
+        "Adoption": 72941,
+        "Return_to_Owner": 33573,
+        "Transfer": 30686,
+        "Euthanasia_Died": 27407,
+        "Other_Exit": 25762,
+        "Censored": 828
+      },
+      "species": {
+        "Dog": 143255,
+        "Cat": 47942
+      },
+      "missing_pct": {
+        "age_months": 100.0,
+        "is_mixed_breed": 0.0,
+        "neutered_at_intake": 100.0,
+        "intake_type_h": 0.0,
+        "intake_condition_h": 0.0
+      },
+      "age_bands": {
+        "Unknown": 191197
+      }
+    }
+  ],
+  "load_audits": {
+    "austin": {
+      "episode_audit": {
+        "left_truncated_outcomes_before_first_intake": 714,
+        "closed_paired_episodes": 172143,
+        "ambiguous_multi_outcome_intervals": 104,
+        "right_censored_at_cutoff": 1585,
+        "unmatched_trailing_outcomes": 103,
+        "unclosed_before_reintake": 84,
+        "outcomes_without_any_intake_id": 815
+      }
+    },
+    "sonoma": {
+      "raw_rows": 34966,
+      "dog_cat_rows": 31984,
+      "cutoff": "2026-12-18 00:00:00+00:00",
+      "fit_window": "<2023-01-01",
+      "eval_window": "2023-01-01..2025-06-30 (complete 84d)"
+    },
+    "long_beach": {
+      "raw_rows": 58582,
+      "dog_cat_rows": 46245,
+      "cutoff": "2026-12-18 00:00:00+00:00",
+      "fit_window": "<2024-01-01",
+      "eval_window": "2024-01-01..2025-12-31 (complete 84d)",
+      "note": "no breed field; mixed indicator missing for all"
+    },
+    "louisville": {
+      "raw_rows": 65585,
+      "dog_cat_rows": 64541,
+      "cutoff": "2026-12-14 00:00:00+00:00",
+      "fit_window": "<2025-01-01",
+      "eval_window": "2025-01-01..2026-06-30 (complete 84d)",
+      "note": "no age/sex? sex present; no age/condition fields"
+    },
+    "dallas": {
+      "raw_rows": 232401,
+      "after_dedup": 232401,
+      "dog_cat_rows": 191197,
+      "dropped_intermediate_foster_treatment": 41204,
+      "cutoff": "2025-10-09 00:00:00+00:00",
+      "fit_window": "<2024-01-01",
+      "eval_window": "2024-01-01..2025-06-30 (complete 84d)",
+      "note": "activity-based dataset; FOSTER/TREATMENT outcome rows dropped as non-terminal; no age/sex fields"
+    }
+  },
+  "total_rows": 472443
+}

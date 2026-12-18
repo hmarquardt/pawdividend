@@ -1,0 +1,204 @@
+{
+  "generated_at_utc": "2026-12-18T20:45:56.356027+00:00",
+  "note": "Raw data stored under gitignored data/external/; this manifest records sources, licences and checksums.",
+  "datasets": [
+    {
+      "shelter": "sonoma",
+      "name": "Animal Shelter Intake and Outcome",
+      "source_page": "https://data.sonomacounty.ca.gov/d/924a-vesw",
+      "url_csv": "https://data.sonomacounty.ca.gov/resource/924a-vesw.csv?$limit=100000",
+      "url_metadata": "https://data.sonomacounty.ca.gov/api/views/924a-vesw.json",
+      "license_field": "none stated",
+      "attribution": "County of Sonoma Department of Health Services",
+      "columns": [
+        "Name",
+        "Type",
+        "Breed",
+        "Color",
+        "Sex",
+        "Size",
+        "Date Of Birth",
+        "Impound Number",
+        "Kennel Number",
+        "Animal ID",
+        "Intake Date",
+        "Outcome Date",
+        "Days in Shelter",
+        "Intake Type",
+        "Intake Subtype",
+        "Outcome Type",
+        "Outcome Subtype",
+        "Intake Condition",
+        "Outcome Condition",
+        "Intake Jurisdiction",
+        "Outcome Jurisdiction",
+        "Outcome Zip Code",
+        "Location",
+        "Count",
+        "Zip Codes"
+      ],
+      "files": {
+        "sonoma_animal_shelter_intake_outcome.csv": {
+          "bytes": 10498800,
+          "sha256": "8925b809293dc94690950506df0982a7de20d549d167a56984de8294b6ac9563"
+        },
+        "sonoma_924a-vesw_metadata.json": {
+          "bytes": 40797,
+          "sha256": "55d60bf7dc102cffc60de25b3717b63592f0bb30940726d957e2d93604a426d6"
+        }
+      },
+      "acquisition_seconds": 2.3
+    },
+    {
+      "shelter": "long_beach",
+      "name": "Animal Shelter Data",
+      "source_page": "https://data.longbeach.gov/explore/dataset/animal-shelter-intakes-and-outcomes/",
+      "url_csv": "https://data.longbeach.gov/api/explore/v2.1/catalog/datasets/animal-shelter-intakes-and-outcomes/exports/csv?delimiter=%2C&list_separator=%2C&quote_all=false&with_bom=true",
+      "url_metadata": "https://data.longbeach.gov/api/explore/v2.1/catalog/datasets/animal-shelter-intakes-and-outcomes",
+      "license": "CC BY",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "publisher": "City of Long Beach Animal Care Services",
+      "columns": [
+        "kennel_identity",
+        "animal_id",
+        "animal_name",
+        "animal_type",
+        "primary_color",
+        "secondary_color",
+        "sex",
+        "dob",
+        "intake_date",
+        "intake_cond",
+        "intake_type",
+        "intake_subtype",
+        "reason",
+        "outcome_date",
+        "crossing",
+        "jurisdiction",
+        "outcome_type",
+        "outcome_subtype",
+        "latitude",
+        "longitude",
+        "intake_is_dead",
+        "geopoint",
+        "intake_duration",
+        "is_current_month",
+        "outcome_is_dead",
+        "outcome_is_current",
+        "outcome_is_other",
+        "outcome_is_alive",
+        "was_outcome_alive"
+      ],
+      "files": {
+        "long_beach_animal_shelter_intakes_outcomes.csv": {
+          "bytes": 16289594,
+          "sha256": "64a151bb15d3ac28ef3f2b03441352174c4da2a7c01cafaeb809cc15a59d8726"
+        },
+        "long_beach_metadata.json": {
+          "bytes": 12933,
+          "sha256": "0f7c01436b8b591d34d7434869ec0a7e5e19c8aa36e6be8728846e3ae880ff5a"
+        }
+      },
+      "acquisition_seconds": 4.9
+    },
+    {
+      "shelter": "louisville",
+      "name": "Animal_IO_Data",
+      "source_page": "https://louisville-metro-opendata-lojic.hub.arcgis.com/datasets/LOJIC::louisville-metro-ky-animal-service-intake-and-outcome/about",
+      "url_featureserver": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/Animal_IO_Data/FeatureServer/0",
+      "license": "PDDL (Open Data Commons Public Domain Dedication and License) per terms page",
+      "attribution": "Louisville Metro Government Open Data (attribution optional)",
+      "columns": [
+        "kennel",
+        "animalid",
+        "jurisdiction",
+        "intype",
+        "insubtype",
+        "indate",
+        "surreason",
+        "outtype",
+        "outsubtype",
+        "outdate",
+        "animaltype",
+        "sex",
+        "bites",
+        "petsize",
+        "color",
+        "breed",
+        "sourcezipcode",
+        "ObjectId"
+      ],
+      "records_downloaded": 65585,
+      "records_reported": 65585,
+      "files": {
+        "louisville_animal_services_intake_outcome.csv": {
+          "bytes": 8758226,
+          "sha256": "08bf4519a188fc3c9e266b8ccd83029a2b4d77a8900d5806d3201cf640a3fad8"
+        },
+        "louisville_feature_metadata.json": {
+          "bytes": 9441,
+          "sha256": "8b0f47c71e50e470c12ace8098ab26ee5fb2ab377fe53da49c384231ee3fb8d9"
+        }
+      },
+      "acquisition_seconds": 57.8
+    },
+    {
+      "shelter": "dallas",
+      "name": "Dallas Animal Shelter Data Fiscal Year 2000 - Present",
+      "source_page": "https://www.dallasopendata.com/d/txcn-ne83",
+      "url_api": "https://www.dallasopendata.com/resource/txcn-ne83.json",
+      "license_field": "none stated (City of Dallas Open Data Policy; attribution City of Dallas)",
+      "attribution": "City of Dallas",
+      "date_selection": "fiscal years FY2019\u2013FY2026; dogs and cats",
+      "columns": [
+        "Animal_Id",
+        "Animal_Type",
+        "Animal_Breed",
+        "Kennel_Number",
+        "Kennel_Status",
+        "Tag_Type",
+        "Activity_Number",
+        "Activity_Sequence",
+        "Source_Id",
+        "Census_Tract",
+        "Council_District",
+        "jurisdiction",
+        "Intake_Type",
+        "Intake_Subtype",
+        "Intake_Total",
+        "Reason",
+        "Staff_Id",
+        "Intake_Date",
+        "Intake_Time",
+        "Due_Out",
+        "Intake_Condition",
+        "Hold_Request",
+        "Outcome_Type",
+        "Outcome_Subtype",
+        "Outcome_Date",
+        "Outcome_Time",
+        "Receipt_Number",
+        "Impound_Number",
+        "Service_Request_Number",
+        "Outcome_Condition",
+        "Chip_Status",
+        "Animal_Origin",
+        "Additional_Information",
+        "Month",
+        "Year"
+      ],
+      "records_downloaded": 232401,
+      "files": {
+        "dallas_animal_services_dogs_cats_fy2019_2026.csv": {
+          "bytes": 66205098,
+          "sha256": "d6aa6ec47bb90a5d4e2e65380069f41a9906b31212e26951dbb64a60838b8004"
+        },
+        "dallas_txcn-ne83_metadata.json": {
+          "bytes": 63537,
+          "sha256": "66411315f5b9a89253c84ffdbccd7da89b96ddc7a92f1a22496925c61f17802a"
+        }
+      },
+      "acquisition_seconds": 35.7
+    }
+  ]
+}

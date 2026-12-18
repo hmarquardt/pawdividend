@@ -1,0 +1,113 @@
+{
+  "generated_at_utc": "2026-12-18T20:49:13.179379+00:00",
+  "experiment": "PHASE6A.1 Malaysian archive interval-censored feasibility (LOCAL RESTRICTED DATA)",
+  "data_publication": "NONE \u2014 aggregate metrics only; no IDs, names, descriptions, row-level data or model weights saved",
+  "local_only_restricted_data": true,
+  "model_weights_saved": false,
+  "n_listings": 14993,
+  "columns_available": [
+    "Type",
+    "Name",
+    "Age",
+    "Breed1",
+    "Breed2",
+    "Gender",
+    "Color1",
+    "Color2",
+    "Color3",
+    "MaturitySize",
+    "FurLength",
+    "Vaccinated",
+    "Dewormed",
+    "Sterilized",
+    "Health",
+    "Quantity",
+    "Fee",
+    "State",
+    "RescuerID",
+    "VideoAmt",
+    "Description",
+    "PetID",
+    "PhotoAmt",
+    "AdoptionSpeed"
+  ],
+  "has_dates_or_exact_times": false,
+  "adoptionspeed_interval_definition": {
+    "source": "competition documentation / research/reproducibility-and-governance.md",
+    "0": "same day as listing",
+    "1": "1-7 days",
+    "2": "8-30 days",
+    "3": "31-90 days",
+    "4": ">100 days / no adoption (right-censored at 100 days; 91-100 day gap not separately defined)"
+  },
+  "counts_by_interval": {
+    "0": 410,
+    "1": 3090,
+    "2": 4037,
+    "3": 3259,
+    "4": 4197
+  },
+  "group_holdout": {
+    "train_n": 11988,
+    "holdout_n": 3005,
+    "rescuer_overlap_train_holdout": 0,
+    "note": "RescuerID overlap=0 indicates grouped holdout; final model never used RescuerID as feature."
+  },
+  "features_used": [
+    "Type",
+    "Breed1",
+    "Breed2",
+    "Gender",
+    "Color1",
+    "Color2",
+    "Color3",
+    "MaturitySize",
+    "FurLength",
+    "Vaccinated",
+    "Dewormed",
+    "Sterilized",
+    "Health",
+    "State",
+    "Age",
+    "Quantity",
+    "Fee",
+    "VideoAmt",
+    "PhotoAmt"
+  ],
+  "excluded_features": [
+    "PetID",
+    "RescuerID",
+    "Name",
+    "Description",
+    "AdoptionSpeed"
+  ],
+  "grouped_time_model": {
+    "type": "5-class discrete interval hazard / multiclass model (LightGBM)",
+    "evaluates_on_frozen_holdout_once": true,
+    "hyperparameters": {
+      "n_estimators": 150,
+      "num_leaves": 31,
+      "learning_rate": 0.05,
+      "min_child_samples": 50,
+      "seed": 42
+    }
+  },
+  "holdout_metrics": {
+    "n": 3005,
+    "qwk_argmax": 0.2927,
+    "qwk_majority_baseline": 0.0,
+    "class4_auroc": 0.7568,
+    "class4_brier": 0.1669,
+    "multiclass_logloss": 1.3902,
+    "mean_abs_interval_error": 1.0156
+  },
+  "feasibility_conclusion": "PARTIAL \u2014 archive supports a grouped/interval-censored listing-outcome model (5 discrete intervals; class 4 right-censored >100d) using pre-outcome listing features without RescuerID; but it has no listing or outcome dates, exact times, competing outcomes (transfer/death/return), or pre-listing shelter time, so it cannot estimate continuous time-in-care or care runway. Restricted licence forbids redistribution of data or weights; not deployable in the public app; do not equate time from listing to adoption with total time in care.",
+  "limitations": [
+    "AdoptionSpeed=4 is right-censored at >100 days and group 3 ends at 90 days; no dates or exact durations.",
+    "No competing-outcome categories beyond ordinal adoption windows; transfers/euthanasia are not separately observed.",
+    "RescuerID cannot be used at inference (grouped holdout, no overlap) and listing-level data are restricted competition data.",
+    "Distinct interval boundaries and group definitions come from competition documentation; not a clinical/welfare outcome.",
+    "No Malaysian public historical animal-level shelter intake/outcome dataset was located; this archive is restricted and listing-level only."
+  ],
+  "runtime_seconds": 2.4
+}

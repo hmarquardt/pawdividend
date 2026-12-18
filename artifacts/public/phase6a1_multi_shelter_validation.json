@@ -1,0 +1,3559 @@
+{
+  "generated_at_utc": "2026-12-18T20:54:09.447878+00:00",
+  "experiment": "PHASE6A.1 multi-shelter care-runway validation",
+  "protocol": "Harmonized episodes from five US municipal/county shelters. Fit/eval chronological windows per shelter; Austin preserved: fit<2020, eval 2021-2022, 2023-2025 excluded. LOSO: pooled trained on other shelters' fit periods; site-calibrated pooled uses one hazard-scale alpha fit on the held-out shelter's FIT period only. No tuning on eval cohorts.",
+  "shelters": {
+    "austin": {
+      "fit_episodes": 107088,
+      "eval_episodes": 22516
+    },
+    "sonoma": {
+      "fit_episodes": 22337,
+      "eval_episodes": 5942
+    },
+    "long_beach": {
+      "fit_episodes": 32632,
+      "eval_episodes": 9362
+    },
+    "louisville": {
+      "fit_episodes": 40651,
+      "eval_episodes": 19711
+    },
+    "dallas": {
+      "fit_episodes": 139026,
+      "eval_episodes": 45020
+    }
+  },
+  "model": {
+    "name": "discrete-time weekly multiclass competing-risks LightGBM",
+    "H": 12,
+    "horizon_days": 84,
+    "features_common": [
+      "cat",
+      "log_age",
+      "log_age_sq",
+      "age_missing",
+      "mixed",
+      "mixed_missing",
+      "neutered",
+      "neutered_missing",
+      "it_stray",
+      "it_owner",
+      "it_other",
+      "cond_normal",
+      "cond_injured",
+      "cond_sick",
+      "cond_other"
+    ],
+    "features_site": [
+      "cat",
+      "log_age",
+      "log_age_sq",
+      "age_missing",
+      "mixed",
+      "mixed_missing",
+      "neutered",
+      "neutered_missing",
+      "it_stray",
+      "it_owner",
+      "it_other",
+      "cond_normal",
+      "cond_injured",
+      "cond_sick",
+      "cond_other",
+      "site_austin",
+      "site_sonoma",
+      "site_long_beach",
+      "site_louisville",
+      "site_dallas"
+    ],
+    "hyperparameters": {
+      "n_estimators": 100,
+      "num_leaves": 15,
+      "learning_rate": 0.06,
+      "min_child_samples": 200,
+      "seed": 42
+    },
+    "pooled_weights": "equal total weight per shelter",
+    "site_calibration_grid": [
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0,
+      1.05,
+      1.1,
+      1.15,
+      1.2,
+      1.25,
+      1.3,
+      1.35,
+      1.4,
+      1.45,
+      1.5,
+      1.55,
+      1.6,
+      1.65,
+      1.7,
+      1.75,
+      1.8,
+      1.85,
+      1.9,
+      1.95,
+      2.0,
+      2.05,
+      2.1,
+      2.15,
+      2.2,
+      2.25,
+      2.3,
+      2.35,
+      2.4,
+      2.45,
+      2.5
+    ]
+  },
+  "chronological": {
+    "austin": {
+      "n_eval": 22516,
+      "models": {
+        "shelter_aj_baseline": {
+          "n": 22516,
+          "adoption": {
+            "day_28": {
+              "n": 22516,
+              "brier": 0.2364,
+              "auroc": 0.5905,
+              "mean_pred": 0.3125,
+              "observed": 0.3788
+            },
+            "day_56": {
+              "n": 22516,
+              "brier": 0.2565,
+              "auroc": 0.5746,
+              "mean_pred": 0.3921,
+              "observed": 0.4898
+            },
+            "day_84": {
+              "n": 22516,
+              "brier": 0.2558,
+              "auroc": 0.5778,
+              "mean_pred": 0.4334,
+              "observed": 0.5401
+            }
+          },
+          "other_exit_84": {
+            "n": 22516,
+            "brier": 0.2541,
+            "auroc": 0.5525,
+            "mean_pred": 0.5183,
+            "observed": 0.3952
+          },
+          "care_duration_days": {
+            "observed_mean": 19.99,
+            "predicted_mean": 19.88,
+            "mean_abs_error": 18.68,
+            "bias_pred_minus_obs": -0.11
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.7068,
+            "coverage_80_interval_q10_q90": 0.8748
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 28.74,
+            "shortfall_rate": 0.2466,
+            "mean_shortfall_days": 6.94,
+            "mean_excess_requested_days": 15.69
+          },
+          "by_species": {
+            "Dog": {
+              "n": 12718,
+              "adoption_brier": 0.2397,
+              "adoption_auroc": 0.6229,
+              "target_shortfall_rate": 0.2795
+            },
+            "Cat": {
+              "n": 9798,
+              "adoption_brier": 0.2767,
+              "adoption_auroc": 0.5476,
+              "target_shortfall_rate": 0.2038
+            }
+          }
+        },
+        "pooled_aj_baseline": {
+          "n": 22516,
+          "adoption": {
+            "day_28": {
+              "n": 22516,
+              "brier": 0.2396,
+              "auroc": 0.5907,
+              "mean_pred": 0.2836,
+              "observed": 0.3788
+            },
+            "day_56": {
+              "n": 22516,
+              "brier": 0.2627,
+              "auroc": 0.5767,
+              "mean_pred": 0.3596,
+              "observed": 0.4898
+            },
+            "day_84": {
+              "n": 22516,
+              "brier": 0.2641,
+              "auroc": 0.5797,
+              "mean_pred": 0.397,
+              "observed": 0.5401
+            }
+          },
+          "other_exit_84": {
+            "n": 22516,
+            "brier": 0.2633,
+            "auroc": 0.5561,
+            "mean_pred": 0.555,
+            "observed": 0.3952
+          },
+          "care_duration_days": {
+            "observed_mean": 19.99,
+            "predicted_mean": 20.31,
+            "mean_abs_error": 18.94,
+            "bias_pred_minus_obs": 0.32
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.7081,
+            "coverage_80_interval_q10_q90": 0.8808
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 31.84,
+            "shortfall_rate": 0.2178,
+            "mean_shortfall_days": 6.19,
+            "mean_excess_requested_days": 18.04
+          },
+          "by_species": {
+            "Dog": {
+              "n": 12718,
+              "adoption_brier": 0.2434,
+              "adoption_auroc": 0.6229,
+              "target_shortfall_rate": 0.2404
+            },
+            "Cat": {
+              "n": 9798,
+              "adoption_brier": 0.2909,
+              "adoption_auroc": 0.5476,
+              "target_shortfall_rate": 0.1885
+            }
+          }
+        },
+        "austin_only": {
+          "n": 22516,
+          "adoption": {
+            "day_28": {
+              "n": 22516,
+              "brier": 0.1942,
+              "auroc": 0.7639,
+              "mean_pred": 0.3097,
+              "observed": 0.3788
+            },
+            "day_56": {
+              "n": 22516,
+              "brier": 0.2158,
+              "auroc": 0.7454,
+              "mean_pred": 0.3858,
+              "observed": 0.4898
+            },
+            "day_84": {
+              "n": 22516,
+              "brier": 0.2221,
+              "auroc": 0.7297,
+              "mean_pred": 0.4266,
+              "observed": 0.5401
+            }
+          },
+          "other_exit_84": {
+            "n": 22516,
+            "brier": 0.2201,
+            "auroc": 0.7273,
+            "mean_pred": 0.5232,
+            "observed": 0.3952
+          },
+          "care_duration_days": {
+            "observed_mean": 19.99,
+            "predicted_mean": 20.11,
+            "mean_abs_error": 17.8,
+            "bias_pred_minus_obs": 0.13
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.7092,
+            "coverage_80_interval_q10_q90": 0.8899
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 30.04,
+            "shortfall_rate": 0.2401,
+            "mean_shortfall_days": 6.06,
+            "mean_excess_requested_days": 16.11
+          },
+          "by_species": {
+            "Dog": {
+              "n": 12718,
+              "adoption_brier": 0.2263,
+              "adoption_auroc": 0.6938,
+              "target_shortfall_rate": 0.2701
+            },
+            "Cat": {
+              "n": 9798,
+              "adoption_brier": 0.2166,
+              "adoption_auroc": 0.7897,
+              "target_shortfall_rate": 0.2011
+            }
+          }
+        },
+        "pooled": {
+          "n": 22516,
+          "adoption": {
+            "day_28": {
+              "n": 22516,
+              "brier": 0.1986,
+              "auroc": 0.7659,
+              "mean_pred": 0.2864,
+              "observed": 0.3788
+            },
+            "day_56": {
+              "n": 22516,
+              "brier": 0.2261,
+              "auroc": 0.7372,
+              "mean_pred": 0.3588,
+              "observed": 0.4898
+            },
+            "day_84": {
+              "n": 22516,
+              "brier": 0.2375,
+              "auroc": 0.7179,
+              "mean_pred": 0.3882,
+              "observed": 0.5401
+            }
+          },
+          "other_exit_84": {
+            "n": 22516,
+            "brier": 0.2409,
+            "auroc": 0.7086,
+            "mean_pred": 0.5711,
+            "observed": 0.3952
+          },
+          "care_duration_days": {
+            "observed_mean": 19.99,
+            "predicted_mean": 20.14,
+            "mean_abs_error": 18.3,
+            "bias_pred_minus_obs": 0.15
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.716,
+            "coverage_80_interval_q10_q90": 0.8792
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 30.52,
+            "shortfall_rate": 0.2257,
+            "mean_shortfall_days": 6.12,
+            "mean_excess_requested_days": 16.66
+          },
+          "by_species": {
+            "Dog": {
+              "n": 12718,
+              "adoption_brier": 0.2335,
+              "adoption_auroc": 0.6899,
+              "target_shortfall_rate": 0.2245
+            },
+            "Cat": {
+              "n": 9798,
+              "adoption_brier": 0.2426,
+              "adoption_auroc": 0.7739,
+              "target_shortfall_rate": 0.2273
+            }
+          }
+        },
+        "pooled_site": {
+          "n": 22516,
+          "adoption": {
+            "day_28": {
+              "n": 22516,
+              "brier": 0.19,
+              "auroc": 0.7753,
+              "mean_pred": 0.3187,
+              "observed": 0.3788
+            },
+            "day_56": {
+              "n": 22516,
+              "brier": 0.2131,
+              "auroc": 0.7527,
+              "mean_pred": 0.3902,
+              "observed": 0.4898
+            },
+            "day_84": {
+              "n": 22516,
+              "brier": 0.2214,
+              "auroc": 0.7357,
+              "mean_pred": 0.4228,
+              "observed": 0.5401
+            }
+          },
+          "other_exit_84": {
+            "n": 22516,
+            "brier": 0.2222,
+            "auroc": 0.7263,
+            "mean_pred": 0.5316,
+            "observed": 0.3952
+          },
+          "care_duration_days": {
+            "observed_mean": 19.99,
+            "predicted_mean": 19.67,
+            "mean_abs_error": 18.01,
+            "bias_pred_minus_obs": -0.32
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.7168,
+            "coverage_80_interval_q10_q90": 0.8907
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 29.76,
+            "shortfall_rate": 0.2334,
+            "mean_shortfall_days": 6.17,
+            "mean_excess_requested_days": 15.94
+          },
+          "by_species": {
+            "Dog": {
+              "n": 12718,
+              "adoption_brier": 0.2239,
+              "adoption_auroc": 0.6997,
+              "target_shortfall_rate": 0.2426
+            },
+            "Cat": {
+              "n": 9798,
+              "adoption_brier": 0.2182,
+              "adoption_auroc": 0.7994,
+              "target_shortfall_rate": 0.2215
+            }
+          }
+        }
+      }
+    },
+    "sonoma": {
+      "n_eval": 5942,
+      "models": {
+        "shelter_aj_baseline": {
+          "n": 5942,
+          "adoption": {
+            "day_28": {
+              "n": 5942,
+              "brier": 0.0824,
+              "auroc": 0.746,
+              "mean_pred": 0.1963,
+              "observed": 0.0623
+            },
+            "day_56": {
+              "n": 5942,
+              "brier": 0.1427,
+              "auroc": 0.7695,
+              "mean_pred": 0.2911,
+              "observed": 0.1695
+            },
+            "day_84": {
+              "n": 5942,
+              "brier": 0.1536,
+              "auroc": 0.7989,
+              "mean_pred": 0.3234,
+              "observed": 0.2301
+            }
+          },
+          "other_exit_84": {
+            "n": 5942,
+            "brier": 0.1707,
+            "auroc": 0.7783,
+            "mean_pred": 0.6445,
+            "observed": 0.7126
+          },
+          "care_duration_days": {
+            "observed_mean": 23.06,
+            "predicted_mean": 22.0,
+            "mean_abs_error": 20.11,
+            "bias_pred_minus_obs": -1.06
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.6725,
+            "coverage_80_interval_q10_q90": 0.8462
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 33.77,
+            "shortfall_rate": 0.2762,
+            "mean_shortfall_days": 6.51,
+            "mean_excess_requested_days": 17.22
+          },
+          "by_species": {
+            "Dog": {
+              "n": 3808,
+              "adoption_brier": 0.1252,
+              "adoption_auroc": 0.7674,
+              "target_shortfall_rate": 0.2345
+            },
+            "Cat": {
+              "n": 2134,
+              "adoption_brier": 0.2044,
+              "adoption_auroc": 0.7284,
+              "target_shortfall_rate": 0.3505
+            }
+          }
+        },
+        "pooled_aj_baseline": {
+          "n": 5942,
+          "adoption": {
+            "day_28": {
+              "n": 5942,
+              "brier": 0.1046,
+              "auroc": 0.517,
+              "mean_pred": 0.2562,
+              "observed": 0.0623
+            },
+            "day_56": {
+              "n": 5942,
+              "brier": 0.1611,
+              "auroc": 0.5985,
+              "mean_pred": 0.3156,
+              "observed": 0.1695
+            },
+            "day_84": {
+              "n": 5942,
+              "brier": 0.1795,
+              "auroc": 0.6937,
+              "mean_pred": 0.3432,
+              "observed": 0.2301
+            }
+          },
+          "other_exit_84": {
+            "n": 5942,
+            "brier": 0.2033,
+            "auroc": 0.676,
+            "mean_pred": 0.6034,
+            "observed": 0.7126
+          },
+          "care_duration_days": {
+            "observed_mean": 23.06,
+            "predicted_mean": 19.82,
+            "mean_abs_error": 20.2,
+            "bias_pred_minus_obs": -3.24
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.6245,
+            "coverage_80_interval_q10_q90": 0.8551
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 30.02,
+            "shortfall_rate": 0.3002,
+            "mean_shortfall_days": 7.81,
+            "mean_excess_requested_days": 14.77
+          },
+          "by_species": {
+            "Dog": {
+              "n": 3808,
+              "adoption_brier": 0.1554,
+              "adoption_auroc": 0.7403,
+              "target_shortfall_rate": 0.2897
+            },
+            "Cat": {
+              "n": 2134,
+              "adoption_brier": 0.2225,
+              "adoption_auroc": 0.6484,
+              "target_shortfall_rate": 0.3191
+            }
+          }
+        },
+        "austin_only": {
+          "n": 5942,
+          "adoption": {
+            "day_28": {
+              "n": 5942,
+              "brier": 0.0681,
+              "auroc": 0.7561,
+              "mean_pred": 0.1508,
+              "observed": 0.0623
+            },
+            "day_56": {
+              "n": 5942,
+              "brier": 0.114,
+              "auroc": 0.7955,
+              "mean_pred": 0.2041,
+              "observed": 0.1695
+            },
+            "day_84": {
+              "n": 5942,
+              "brier": 0.1459,
+              "auroc": 0.7394,
+              "mean_pred": 0.2685,
+              "observed": 0.2301
+            }
+          },
+          "other_exit_84": {
+            "n": 5942,
+            "brier": 0.1784,
+            "auroc": 0.6773,
+            "mean_pred": 0.6714,
+            "observed": 0.7126
+          },
+          "care_duration_days": {
+            "observed_mean": 23.06,
+            "predicted_mean": 21.42,
+            "mean_abs_error": 21.48,
+            "bias_pred_minus_obs": -1.64
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.6451,
+            "coverage_80_interval_q10_q90": 0.8364
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 34.03,
+            "shortfall_rate": 0.2991,
+            "mean_shortfall_days": 8.72,
+            "mean_excess_requested_days": 19.7
+          },
+          "by_species": {
+            "Dog": {
+              "n": 3808,
+              "adoption_brier": 0.1315,
+              "adoption_auroc": 0.627,
+              "target_shortfall_rate": 0.2818
+            },
+            "Cat": {
+              "n": 2134,
+              "adoption_brier": 0.1715,
+              "adoption_auroc": 0.8391,
+              "target_shortfall_rate": 0.3299
+            }
+          }
+        },
+        "pooled": {
+          "n": 5942,
+          "adoption": {
+            "day_28": {
+              "n": 5942,
+              "brier": 0.0674,
+              "auroc": 0.8684,
+              "mean_pred": 0.1539,
+              "observed": 0.0623
+            },
+            "day_56": {
+              "n": 5942,
+              "brier": 0.0925,
+              "auroc": 0.9061,
+              "mean_pred": 0.2188,
+              "observed": 0.1695
+            },
+            "day_84": {
+              "n": 5942,
+              "brier": 0.0883,
+              "auroc": 0.9365,
+              "mean_pred": 0.2435,
+              "observed": 0.2301
+            }
+          },
+          "other_exit_84": {
+            "n": 5942,
+            "brier": 0.1113,
+            "auroc": 0.9126,
+            "mean_pred": 0.6906,
+            "observed": 0.7126
+          },
+          "care_duration_days": {
+            "observed_mean": 23.06,
+            "predicted_mean": 21.7,
+            "mean_abs_error": 19.16,
+            "bias_pred_minus_obs": -1.37
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.6528,
+            "coverage_80_interval_q10_q90": 0.8627
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 31.7,
+            "shortfall_rate": 0.2811,
+            "mean_shortfall_days": 6.43,
+            "mean_excess_requested_days": 15.08
+          },
+          "by_species": {
+            "Dog": {
+              "n": 3808,
+              "adoption_brier": 0.082,
+              "adoption_auroc": 0.9136,
+              "target_shortfall_rate": 0.2726
+            },
+            "Cat": {
+              "n": 2134,
+              "adoption_brier": 0.0995,
+              "adoption_auroc": 0.9392,
+              "target_shortfall_rate": 0.2962
+            }
+          }
+        },
+        "pooled_site": {
+          "n": 5942,
+          "adoption": {
+            "day_28": {
+              "n": 5942,
+              "brier": 0.0627,
+              "auroc": 0.8859,
+              "mean_pred": 0.1312,
+              "observed": 0.0623
+            },
+            "day_56": {
+              "n": 5942,
+              "brier": 0.0858,
+              "auroc": 0.9209,
+              "mean_pred": 0.1995,
+              "observed": 0.1695
+            },
+            "day_84": {
+              "n": 5942,
+              "brier": 0.0787,
+              "auroc": 0.9486,
+              "mean_pred": 0.2237,
+              "observed": 0.2301
+            }
+          },
+          "other_exit_84": {
+            "n": 5942,
+            "brier": 0.0831,
+            "auroc": 0.9528,
+            "mean_pred": 0.7459,
+            "observed": 0.7126
+          },
+          "care_duration_days": {
+            "observed_mean": 23.06,
+            "predicted_mean": 19.66,
+            "mean_abs_error": 17.12,
+            "bias_pred_minus_obs": -3.4
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.6367,
+            "coverage_80_interval_q10_q90": 0.8342
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 27.46,
+            "shortfall_rate": 0.3029,
+            "mean_shortfall_days": 6.73,
+            "mean_excess_requested_days": 11.12
+          },
+          "by_species": {
+            "Dog": {
+              "n": 3808,
+              "adoption_brier": 0.0723,
+              "adoption_auroc": 0.9389,
+              "target_shortfall_rate": 0.2965
+            },
+            "Cat": {
+              "n": 2134,
+              "adoption_brier": 0.0901,
+              "adoption_auroc": 0.9443,
+              "target_shortfall_rate": 0.3144
+            }
+          }
+        }
+      }
+    },
+    "long_beach": {
+      "n_eval": 9362,
+      "models": {
+        "shelter_aj_baseline": {
+          "n": 9362,
+          "adoption": {
+            "day_28": {
+              "n": 9362,
+              "brier": 0.1338,
+              "auroc": 0.6921,
+              "mean_pred": 0.1267,
+              "observed": 0.1702
+            },
+            "day_56": {
+              "n": 9362,
+              "brier": 0.1808,
+              "auroc": 0.6642,
+              "mean_pred": 0.1743,
+              "observed": 0.2474
+            },
+            "day_84": {
+              "n": 9362,
+              "brier": 0.2098,
+              "auroc": 0.6579,
+              "mean_pred": 0.1977,
+              "observed": 0.3003
+            }
+          },
+          "other_exit_84": {
+            "n": 9362,
+            "brier": 0.2294,
+            "auroc": 0.651,
+            "mean_pred": 0.742,
+            "observed": 0.6392
+          },
+          "care_duration_days": {
+            "observed_mean": 20.4,
+            "predicted_mean": 21.03,
+            "mean_abs_error": 20.37,
+            "bias_pred_minus_obs": 0.63
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.7176,
+            "coverage_80_interval_q10_q90": 0.8852
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 31.55,
+            "shortfall_rate": 0.2341,
+            "mean_shortfall_days": 6.89,
+            "mean_excess_requested_days": 18.04
+          },
+          "by_species": {
+            "Dog": {
+              "n": 3700,
+              "adoption_brier": 0.234,
+              "adoption_auroc": 0.6794,
+              "target_shortfall_rate": 0.2359
+            },
+            "Cat": {
+              "n": 5662,
+              "adoption_brier": 0.194,
+              "adoption_auroc": 0.6131,
+              "target_shortfall_rate": 0.233
+            }
+          }
+        },
+        "pooled_aj_baseline": {
+          "n": 9362,
+          "adoption": {
+            "day_28": {
+              "n": 9362,
+              "brier": 0.1418,
+              "auroc": 0.6146,
+              "mean_pred": 0.2377,
+              "observed": 0.1702
+            },
+            "day_56": {
+              "n": 9362,
+              "brier": 0.1889,
+              "auroc": 0.559,
+              "mean_pred": 0.3196,
+              "observed": 0.2474
+            },
+            "day_84": {
+              "n": 9362,
+              "brier": 0.2112,
+              "auroc": 0.5814,
+              "mean_pred": 0.3594,
+              "observed": 0.3003
+            }
+          },
+          "other_exit_84": {
+            "n": 9362,
+            "brier": 0.2306,
+            "auroc": 0.5815,
+            "mean_pred": 0.5857,
+            "observed": 0.6392
+          },
+          "care_duration_days": {
+            "observed_mean": 20.4,
+            "predicted_mean": 21.44,
+            "mean_abs_error": 20.14,
+            "bias_pred_minus_obs": 1.03
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.723,
+            "coverage_80_interval_q10_q90": 0.8889
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 35.56,
+            "shortfall_rate": 0.2039,
+            "mean_shortfall_days": 5.65,
+            "mean_excess_requested_days": 20.8
+          },
+          "by_species": {
+            "Dog": {
+              "n": 3700,
+              "adoption_brier": 0.2285,
+              "adoption_auroc": 0.5948,
+              "target_shortfall_rate": 0.2286
+            },
+            "Cat": {
+              "n": 5662,
+              "adoption_brier": 0.1999,
+              "adoption_auroc": 0.5551,
+              "target_shortfall_rate": 0.1877
+            }
+          }
+        },
+        "austin_only": {
+          "n": 9362,
+          "adoption": {
+            "day_28": {
+              "n": 9362,
+              "brier": 0.1282,
+              "auroc": 0.7438,
+              "mean_pred": 0.1785,
+              "observed": 0.1702
+            },
+            "day_56": {
+              "n": 9362,
+              "brier": 0.1742,
+              "auroc": 0.688,
+              "mean_pred": 0.2522,
+              "observed": 0.2474
+            },
+            "day_84": {
+              "n": 9362,
+              "brier": 0.2058,
+              "auroc": 0.6366,
+              "mean_pred": 0.3072,
+              "observed": 0.3003
+            }
+          },
+          "other_exit_84": {
+            "n": 9362,
+            "brier": 0.2391,
+            "auroc": 0.5957,
+            "mean_pred": 0.6208,
+            "observed": 0.6392
+          },
+          "care_duration_days": {
+            "observed_mean": 20.4,
+            "predicted_mean": 22.41,
+            "mean_abs_error": 20.45,
+            "bias_pred_minus_obs": 2.0
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.6645,
+            "coverage_80_interval_q10_q90": 0.8865
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 37.11,
+            "shortfall_rate": 0.2277,
+            "mean_shortfall_days": 6.05,
+            "mean_excess_requested_days": 22.76
+          },
+          "by_species": {
+            "Dog": {
+              "n": 3700,
+              "adoption_brier": 0.2467,
+              "adoption_auroc": 0.5501,
+              "target_shortfall_rate": 0.327
+            },
+            "Cat": {
+              "n": 5662,
+              "adoption_brier": 0.1791,
+              "adoption_auroc": 0.7079,
+              "target_shortfall_rate": 0.1628
+            }
+          }
+        },
+        "pooled": {
+          "n": 9362,
+          "adoption": {
+            "day_28": {
+              "n": 9362,
+              "brier": 0.1095,
+              "auroc": 0.862,
+              "mean_pred": 0.1591,
+              "observed": 0.1702
+            },
+            "day_56": {
+              "n": 9362,
+              "brier": 0.1299,
+              "auroc": 0.87,
+              "mean_pred": 0.2317,
+              "observed": 0.2474
+            },
+            "day_84": {
+              "n": 9362,
+              "brier": 0.1363,
+              "auroc": 0.8789,
+              "mean_pred": 0.2666,
+              "observed": 0.3003
+            }
+          },
+          "other_exit_84": {
+            "n": 9362,
+            "brier": 0.1341,
+            "auroc": 0.8849,
+            "mean_pred": 0.6589,
+            "observed": 0.6392
+          },
+          "care_duration_days": {
+            "observed_mean": 20.4,
+            "predicted_mean": 24.3,
+            "mean_abs_error": 18.08,
+            "bias_pred_minus_obs": 3.89
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.7732,
+            "coverage_80_interval_q10_q90": 0.9515
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 39.12,
+            "shortfall_rate": 0.1414,
+            "mean_shortfall_days": 3.28,
+            "mean_excess_requested_days": 22.0
+          },
+          "by_species": {
+            "Dog": {
+              "n": 3700,
+              "adoption_brier": 0.1676,
+              "adoption_auroc": 0.8493,
+              "target_shortfall_rate": 0.1768
+            },
+            "Cat": {
+              "n": 5662,
+              "adoption_brier": 0.1159,
+              "adoption_auroc": 0.9026,
+              "target_shortfall_rate": 0.1183
+            }
+          }
+        },
+        "pooled_site": {
+          "n": 9362,
+          "adoption": {
+            "day_28": {
+              "n": 9362,
+              "brier": 0.1106,
+              "auroc": 0.8622,
+              "mean_pred": 0.1568,
+              "observed": 0.1702
+            },
+            "day_56": {
+              "n": 9362,
+              "brier": 0.1324,
+              "auroc": 0.8653,
+              "mean_pred": 0.2279,
+              "observed": 0.2474
+            },
+            "day_84": {
+              "n": 9362,
+              "brier": 0.138,
+              "auroc": 0.8771,
+              "mean_pred": 0.2633,
+              "observed": 0.3003
+            }
+          },
+          "other_exit_84": {
+            "n": 9362,
+            "brier": 0.1341,
+            "auroc": 0.8858,
+            "mean_pred": 0.6604,
+            "observed": 0.6392
+          },
+          "care_duration_days": {
+            "observed_mean": 20.4,
+            "predicted_mean": 24.23,
+            "mean_abs_error": 17.99,
+            "bias_pred_minus_obs": 3.82
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.7723,
+            "coverage_80_interval_q10_q90": 0.9511
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 39.34,
+            "shortfall_rate": 0.1396,
+            "mean_shortfall_days": 3.21,
+            "mean_excess_requested_days": 22.15
+          },
+          "by_species": {
+            "Dog": {
+              "n": 3700,
+              "adoption_brier": 0.1723,
+              "adoption_auroc": 0.8467,
+              "target_shortfall_rate": 0.1789
+            },
+            "Cat": {
+              "n": 5662,
+              "adoption_brier": 0.1157,
+              "adoption_auroc": 0.903,
+              "target_shortfall_rate": 0.1139
+            }
+          }
+        }
+      }
+    },
+    "louisville": {
+      "n_eval": 19711,
+      "models": {
+        "shelter_aj_baseline": {
+          "n": 19711,
+          "adoption": {
+            "day_28": {
+              "n": 19711,
+              "brier": 0.1827,
+              "auroc": 0.5527,
+              "mean_pred": 0.1872,
+              "observed": 0.2375
+            },
+            "day_56": {
+              "n": 19711,
+              "brier": 0.2093,
+              "auroc": 0.5588,
+              "mean_pred": 0.2134,
+              "observed": 0.2892
+            },
+            "day_84": {
+              "n": 19711,
+              "brier": 0.2194,
+              "auroc": 0.5545,
+              "mean_pred": 0.2188,
+              "observed": 0.3084
+            }
+          },
+          "other_exit_84": {
+            "n": 19711,
+            "brier": 0.2385,
+            "auroc": 0.5827,
+            "mean_pred": 0.5412,
+            "observed": 0.5816
+          },
+          "care_duration_days": {
+            "observed_mean": 18.44,
+            "predicted_mean": 30.16,
+            "mean_abs_error": 26.25,
+            "bias_pred_minus_obs": 11.72
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.9071,
+            "coverage_80_interval_q10_q90": 1.0
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 63.85,
+            "shortfall_rate": 0.0583,
+            "mean_shortfall_days": 1.87,
+            "mean_excess_requested_days": 47.28
+          },
+          "by_species": {
+            "Dog": {
+              "n": 10254,
+              "adoption_brier": 0.2392,
+              "adoption_auroc": 0.5,
+              "target_shortfall_rate": 0.0
+            },
+            "Cat": {
+              "n": 9457,
+              "adoption_brier": 0.1979,
+              "adoption_auroc": 0.5,
+              "target_shortfall_rate": 0.1215
+            }
+          }
+        },
+        "pooled_aj_baseline": {
+          "n": 19711,
+          "adoption": {
+            "day_28": {
+              "n": 19711,
+              "brier": 0.1859,
+              "auroc": 0.5527,
+              "mean_pred": 0.31,
+              "observed": 0.2375
+            },
+            "day_56": {
+              "n": 19711,
+              "brier": 0.2059,
+              "auroc": 0.5588,
+              "mean_pred": 0.3263,
+              "observed": 0.2892
+            },
+            "day_84": {
+              "n": 19711,
+              "brier": 0.2127,
+              "auroc": 0.5545,
+              "mean_pred": 0.3289,
+              "observed": 0.3084
+            }
+          },
+          "other_exit_84": {
+            "n": 19711,
+            "brier": 0.2432,
+            "auroc": 0.5827,
+            "mean_pred": 0.6093,
+            "observed": 0.5816
+          },
+          "care_duration_days": {
+            "observed_mean": 18.44,
+            "predicted_mean": 17.64,
+            "mean_abs_error": 19.77,
+            "bias_pred_minus_obs": -0.8
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.727,
+            "coverage_80_interval_q10_q90": 0.8423
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 24.64,
+            "shortfall_rate": 0.2198,
+            "mean_shortfall_days": 8.46,
+            "mean_excess_requested_days": 14.66
+          },
+          "by_species": {
+            "Dog": {
+              "n": 10254,
+              "adoption_brier": 0.2286,
+              "adoption_auroc": 0.5,
+              "target_shortfall_rate": 0.244
+            },
+            "Cat": {
+              "n": 9457,
+              "adoption_brier": 0.1955,
+              "adoption_auroc": 0.5,
+              "target_shortfall_rate": 0.1936
+            }
+          }
+        },
+        "austin_only": {
+          "n": 19711,
+          "adoption": {
+            "day_28": {
+              "n": 19711,
+              "brier": 0.23,
+              "auroc": 0.7546,
+              "mean_pred": 0.0133,
+              "observed": 0.2375
+            },
+            "day_56": {
+              "n": 19711,
+              "brier": 0.2616,
+              "auroc": 0.7153,
+              "mean_pred": 0.0454,
+              "observed": 0.2892
+            },
+            "day_84": {
+              "n": 19711,
+              "brier": 0.2097,
+              "auroc": 0.5894,
+              "mean_pred": 0.27,
+              "observed": 0.3084
+            }
+          },
+          "other_exit_84": {
+            "n": 19711,
+            "brier": 0.2728,
+            "auroc": 0.3925,
+            "mean_pred": 0.6231,
+            "observed": 0.5816
+          },
+          "care_duration_days": {
+            "observed_mean": 18.44,
+            "predicted_mean": 33.92,
+            "mean_abs_error": 30.51,
+            "bias_pred_minus_obs": 15.48
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.884,
+            "coverage_80_interval_q10_q90": 0.9295
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 70.59,
+            "shortfall_rate": 0.1094,
+            "mean_shortfall_days": 4.22,
+            "mean_excess_requested_days": 56.37
+          },
+          "by_species": {
+            "Dog": {
+              "n": 10254,
+              "adoption_brier": 0.2314,
+              "adoption_auroc": 0.5736,
+              "target_shortfall_rate": 0.1522
+            },
+            "Cat": {
+              "n": 9457,
+              "adoption_brier": 0.1862,
+              "adoption_auroc": 0.5873,
+              "target_shortfall_rate": 0.0629
+            }
+          }
+        },
+        "pooled": {
+          "n": 19711,
+          "adoption": {
+            "day_28": {
+              "n": 19711,
+              "brier": 0.1232,
+              "auroc": 0.8615,
+              "mean_pred": 0.217,
+              "observed": 0.2375
+            },
+            "day_56": {
+              "n": 19711,
+              "brier": 0.1439,
+              "auroc": 0.8481,
+              "mean_pred": 0.2472,
+              "observed": 0.2892
+            },
+            "day_84": {
+              "n": 19711,
+              "brier": 0.1518,
+              "auroc": 0.8426,
+              "mean_pred": 0.2554,
+              "observed": 0.3084
+            }
+          },
+          "other_exit_84": {
+            "n": 19711,
+            "brier": 0.1853,
+            "auroc": 0.7948,
+            "mean_pred": 0.6292,
+            "observed": 0.5816
+          },
+          "care_duration_days": {
+            "observed_mean": 18.44,
+            "predicted_mean": 21.89,
+            "mean_abs_error": 15.27,
+            "bias_pred_minus_obs": 3.45
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.801,
+            "coverage_80_interval_q10_q90": 0.9098
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 27.78,
+            "shortfall_rate": 0.16,
+            "mean_shortfall_days": 3.74,
+            "mean_excess_requested_days": 13.09
+          },
+          "by_species": {
+            "Dog": {
+              "n": 10254,
+              "adoption_brier": 0.1829,
+              "adoption_auroc": 0.7708,
+              "target_shortfall_rate": 0.1362
+            },
+            "Cat": {
+              "n": 9457,
+              "adoption_brier": 0.1181,
+              "adoption_auroc": 0.8559,
+              "target_shortfall_rate": 0.1858
+            }
+          }
+        },
+        "pooled_site": {
+          "n": 19711,
+          "adoption": {
+            "day_28": {
+              "n": 19711,
+              "brier": 0.1222,
+              "auroc": 0.8602,
+              "mean_pred": 0.2294,
+              "observed": 0.2375
+            },
+            "day_56": {
+              "n": 19711,
+              "brier": 0.1424,
+              "auroc": 0.8473,
+              "mean_pred": 0.259,
+              "observed": 0.2892
+            },
+            "day_84": {
+              "n": 19711,
+              "brier": 0.1502,
+              "auroc": 0.8416,
+              "mean_pred": 0.2668,
+              "observed": 0.3084
+            }
+          },
+          "other_exit_84": {
+            "n": 19711,
+            "brier": 0.1848,
+            "auroc": 0.7944,
+            "mean_pred": 0.6112,
+            "observed": 0.5816
+          },
+          "care_duration_days": {
+            "observed_mean": 18.44,
+            "predicted_mean": 22.19,
+            "mean_abs_error": 14.96,
+            "bias_pred_minus_obs": 3.75
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.801,
+            "coverage_80_interval_q10_q90": 0.8782
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 27.35,
+            "shortfall_rate": 0.1623,
+            "mean_shortfall_days": 3.78,
+            "mean_excess_requested_days": 12.7
+          },
+          "by_species": {
+            "Dog": {
+              "n": 10254,
+              "adoption_brier": 0.1802,
+              "adoption_auroc": 0.7673,
+              "target_shortfall_rate": 0.1407
+            },
+            "Cat": {
+              "n": 9457,
+              "adoption_brier": 0.1178,
+              "adoption_auroc": 0.8563,
+              "target_shortfall_rate": 0.1858
+            }
+          }
+        }
+      }
+    },
+    "dallas": {
+      "n_eval": 45020,
+      "models": {
+        "shelter_aj_baseline": {
+          "n": 45020,
+          "adoption": {
+            "day_28": {
+              "n": 45020,
+              "brier": 0.2356,
+              "auroc": 0.494,
+              "mean_pred": 0.3663,
+              "observed": 0.3746
+            },
+            "day_56": {
+              "n": 45020,
+              "brier": 0.2404,
+              "auroc": 0.4848,
+              "mean_pred": 0.3822,
+              "observed": 0.394
+            },
+            "day_84": {
+              "n": 45020,
+              "brier": 0.2407,
+              "auroc": 0.4839,
+              "mean_pred": 0.3842,
+              "observed": 0.3958
+            }
+          },
+          "other_exit_84": {
+            "n": 45020,
+            "brier": 0.2417,
+            "auroc": 0.4836,
+            "mean_pred": 0.6086,
+            "observed": 0.5994
+          },
+          "care_duration_days": {
+            "observed_mean": 9.22,
+            "predicted_mean": 14.29,
+            "mean_abs_error": 12.6,
+            "bias_pred_minus_obs": 5.07
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.7838,
+            "coverage_80_interval_q10_q90": 0.9503
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 18.86,
+            "shortfall_rate": 0.1761,
+            "mean_shortfall_days": 2.78,
+            "mean_excess_requested_days": 12.42
+          },
+          "by_species": {
+            "Dog": {
+              "n": 31265,
+              "adoption_brier": 0.2429,
+              "adoption_auroc": 0.5,
+              "target_shortfall_rate": 0.1987
+            },
+            "Cat": {
+              "n": 13755,
+              "adoption_brier": 0.2359,
+              "adoption_auroc": 0.5,
+              "target_shortfall_rate": 0.1247
+            }
+          }
+        },
+        "pooled_aj_baseline": {
+          "n": 45020,
+          "adoption": {
+            "day_28": {
+              "n": 45020,
+              "brier": 0.2382,
+              "auroc": 0.506,
+              "mean_pred": 0.3121,
+              "observed": 0.3746
+            },
+            "day_56": {
+              "n": 45020,
+              "brier": 0.2426,
+              "auroc": 0.5152,
+              "mean_pred": 0.3304,
+              "observed": 0.394
+            },
+            "day_84": {
+              "n": 45020,
+              "brier": 0.2428,
+              "auroc": 0.5161,
+              "mean_pred": 0.3334,
+              "observed": 0.3958
+            }
+          },
+          "other_exit_84": {
+            "n": 45020,
+            "brier": 0.24,
+            "auroc": 0.5164,
+            "mean_pred": 0.6073,
+            "observed": 0.5994
+          },
+          "care_duration_days": {
+            "observed_mean": 9.22,
+            "predicted_mean": 17.92,
+            "mean_abs_error": 14.8,
+            "bias_pred_minus_obs": 8.69
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.8239,
+            "coverage_80_interval_q10_q90": 0.9719
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 25.86,
+            "shortfall_rate": 0.144,
+            "mean_shortfall_days": 1.65,
+            "mean_excess_requested_days": 18.29
+          },
+          "by_species": {
+            "Dog": {
+              "n": 31265,
+              "adoption_brier": 0.2456,
+              "adoption_auroc": 0.5,
+              "target_shortfall_rate": 0.1621
+            },
+            "Cat": {
+              "n": 13755,
+              "adoption_brier": 0.2362,
+              "adoption_auroc": 0.5,
+              "target_shortfall_rate": 0.1028
+            }
+          }
+        },
+        "austin_only": {
+          "n": 45020,
+          "adoption": {
+            "day_28": {
+              "n": 45020,
+              "brier": 0.3611,
+              "auroc": 0.5871,
+              "mean_pred": 0.0173,
+              "observed": 0.3746
+            },
+            "day_56": {
+              "n": 45020,
+              "brier": 0.3455,
+              "auroc": 0.5579,
+              "mean_pred": 0.0649,
+              "observed": 0.394
+            },
+            "day_84": {
+              "n": 45020,
+              "brier": 0.2578,
+              "auroc": 0.5226,
+              "mean_pred": 0.3294,
+              "observed": 0.3958
+            }
+          },
+          "other_exit_84": {
+            "n": 45020,
+            "brier": 0.2522,
+            "auroc": 0.5112,
+            "mean_pred": 0.6043,
+            "observed": 0.5994
+          },
+          "care_duration_days": {
+            "observed_mean": 9.22,
+            "predicted_mean": 34.33,
+            "mean_abs_error": 26.54,
+            "bias_pred_minus_obs": 25.11
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.9847,
+            "coverage_80_interval_q10_q90": 0.9956
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 66.73,
+            "shortfall_rate": 0.0079,
+            "mean_shortfall_days": 0.13,
+            "mean_excess_requested_days": 57.64
+          },
+          "by_species": {
+            "Dog": {
+              "n": 31265,
+              "adoption_brier": 0.2627,
+              "adoption_auroc": 0.5204,
+              "target_shortfall_rate": 0.0108
+            },
+            "Cat": {
+              "n": 13755,
+              "adoption_brier": 0.2466,
+              "adoption_auroc": 0.6531,
+              "target_shortfall_rate": 0.0014
+            }
+          }
+        },
+        "pooled": {
+          "n": 45020,
+          "adoption": {
+            "day_28": {
+              "n": 45020,
+              "brier": 0.2149,
+              "auroc": 0.6827,
+              "mean_pred": 0.4264,
+              "observed": 0.3746
+            },
+            "day_56": {
+              "n": 45020,
+              "brier": 0.2185,
+              "auroc": 0.6832,
+              "mean_pred": 0.4482,
+              "observed": 0.394
+            },
+            "day_84": {
+              "n": 45020,
+              "brier": 0.219,
+              "auroc": 0.6833,
+              "mean_pred": 0.4526,
+              "observed": 0.3958
+            }
+          },
+          "other_exit_84": {
+            "n": 45020,
+            "brier": 0.2208,
+            "auroc": 0.6858,
+            "mean_pred": 0.5401,
+            "observed": 0.5994
+          },
+          "care_duration_days": {
+            "observed_mean": 9.22,
+            "predicted_mean": 14.19,
+            "mean_abs_error": 11.58,
+            "bias_pred_minus_obs": 4.97
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.8762,
+            "coverage_80_interval_q10_q90": 0.9465
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 21.56,
+            "shortfall_rate": 0.0964,
+            "mean_shortfall_days": 1.38,
+            "mean_excess_requested_days": 13.71
+          },
+          "by_species": {
+            "Dog": {
+              "n": 31265,
+              "adoption_brier": 0.2165,
+              "adoption_auroc": 0.687,
+              "target_shortfall_rate": 0.1049
+            },
+            "Cat": {
+              "n": 13755,
+              "adoption_brier": 0.2246,
+              "adoption_auroc": 0.684,
+              "target_shortfall_rate": 0.0771
+            }
+          }
+        },
+        "pooled_site": {
+          "n": 45020,
+          "adoption": {
+            "day_28": {
+              "n": 45020,
+              "brier": 0.2161,
+              "auroc": 0.6803,
+              "mean_pred": 0.4287,
+              "observed": 0.3746
+            },
+            "day_56": {
+              "n": 45020,
+              "brier": 0.2197,
+              "auroc": 0.6815,
+              "mean_pred": 0.4496,
+              "observed": 0.394
+            },
+            "day_84": {
+              "n": 45020,
+              "brier": 0.2201,
+              "auroc": 0.6814,
+              "mean_pred": 0.4531,
+              "observed": 0.3958
+            }
+          },
+          "other_exit_84": {
+            "n": 45020,
+            "brier": 0.2217,
+            "auroc": 0.6789,
+            "mean_pred": 0.5405,
+            "observed": 0.5994
+          },
+          "care_duration_days": {
+            "observed_mean": 9.22,
+            "predicted_mean": 14.13,
+            "mean_abs_error": 11.49,
+            "bias_pred_minus_obs": 4.91
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.8768,
+            "coverage_80_interval_q10_q90": 0.946
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 21.09,
+            "shortfall_rate": 0.1035,
+            "mean_shortfall_days": 1.47,
+            "mean_excess_requested_days": 13.34
+          },
+          "by_species": {
+            "Dog": {
+              "n": 31265,
+              "adoption_brier": 0.2166,
+              "adoption_auroc": 0.6866,
+              "target_shortfall_rate": 0.1151
+            },
+            "Cat": {
+              "n": 13755,
+              "adoption_brier": 0.2281,
+              "adoption_auroc": 0.6839,
+              "target_shortfall_rate": 0.0771
+            }
+          }
+        }
+      }
+    }
+  },
+  "leave_one_shelter_out": {
+    "austin": {
+      "n_eval": 22516,
+      "n_train_episodes": 234646,
+      "models": {
+        "shelter_aj_baseline": {
+          "n": 22516,
+          "adoption": {
+            "day_28": {
+              "n": 22516,
+              "brier": 0.2364,
+              "auroc": 0.5905,
+              "mean_pred": 0.3125,
+              "observed": 0.3788
+            },
+            "day_56": {
+              "n": 22516,
+              "brier": 0.2565,
+              "auroc": 0.5746,
+              "mean_pred": 0.3921,
+              "observed": 0.4898
+            },
+            "day_84": {
+              "n": 22516,
+              "brier": 0.2558,
+              "auroc": 0.5778,
+              "mean_pred": 0.4334,
+              "observed": 0.5401
+            }
+          },
+          "other_exit_84": {
+            "n": 22516,
+            "brier": 0.2541,
+            "auroc": 0.5525,
+            "mean_pred": 0.5183,
+            "observed": 0.3952
+          },
+          "care_duration_days": {
+            "observed_mean": 19.99,
+            "predicted_mean": 19.88,
+            "mean_abs_error": 18.68,
+            "bias_pred_minus_obs": -0.11
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.7068,
+            "coverage_80_interval_q10_q90": 0.8748
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 28.74,
+            "shortfall_rate": 0.2466,
+            "mean_shortfall_days": 6.94,
+            "mean_excess_requested_days": 15.69
+          },
+          "by_species": {
+            "Dog": {
+              "n": 12718,
+              "adoption_brier": 0.2397,
+              "adoption_auroc": 0.6229,
+              "target_shortfall_rate": 0.2795
+            },
+            "Cat": {
+              "n": 9798,
+              "adoption_brier": 0.2767,
+              "adoption_auroc": 0.5476,
+              "target_shortfall_rate": 0.2038
+            }
+          }
+        },
+        "pooled_aj_baseline_loso": {
+          "n": 22516,
+          "adoption": {
+            "day_28": {
+              "n": 22516,
+              "brier": 0.2619,
+              "auroc": 0.609,
+              "mean_pred": 0.1926,
+              "observed": 0.3788
+            },
+            "day_56": {
+              "n": 22516,
+              "brier": 0.2912,
+              "auroc": 0.5862,
+              "mean_pred": 0.2684,
+              "observed": 0.4898
+            },
+            "day_84": {
+              "n": 22516,
+              "brier": 0.2999,
+              "auroc": 0.5836,
+              "mean_pred": 0.297,
+              "observed": 0.5401
+            }
+          },
+          "other_exit_84": {
+            "n": 22516,
+            "brier": 0.3012,
+            "auroc": 0.5656,
+            "mean_pred": 0.654,
+            "observed": 0.3952
+          },
+          "care_duration_days": {
+            "observed_mean": 19.99,
+            "predicted_mean": 21.94,
+            "mean_abs_error": 19.89,
+            "bias_pred_minus_obs": 1.95
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.7436,
+            "coverage_80_interval_q10_q90": 0.8839
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 33.81,
+            "shortfall_rate": 0.2126,
+            "mean_shortfall_days": 6.0,
+            "mean_excess_requested_days": 19.83
+          },
+          "by_species": {
+            "Dog": {
+              "n": 12718,
+              "adoption_brier": 0.2776,
+              "adoption_auroc": 0.6229,
+              "target_shortfall_rate": 0.1913
+            },
+            "Cat": {
+              "n": 9798,
+              "adoption_brier": 0.3288,
+              "adoption_auroc": 0.5884,
+              "target_shortfall_rate": 0.2404
+            }
+          }
+        },
+        "austin_only": {
+          "n": 22516,
+          "adoption": {
+            "day_28": {
+              "n": 22516,
+              "brier": 0.1942,
+              "auroc": 0.7639,
+              "mean_pred": 0.3097,
+              "observed": 0.3788
+            },
+            "day_56": {
+              "n": 22516,
+              "brier": 0.2158,
+              "auroc": 0.7454,
+              "mean_pred": 0.3858,
+              "observed": 0.4898
+            },
+            "day_84": {
+              "n": 22516,
+              "brier": 0.2221,
+              "auroc": 0.7297,
+              "mean_pred": 0.4266,
+              "observed": 0.5401
+            }
+          },
+          "other_exit_84": {
+            "n": 22516,
+            "brier": 0.2201,
+            "auroc": 0.7273,
+            "mean_pred": 0.5232,
+            "observed": 0.3952
+          },
+          "care_duration_days": {
+            "observed_mean": 19.99,
+            "predicted_mean": 20.11,
+            "mean_abs_error": 17.8,
+            "bias_pred_minus_obs": 0.13
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.7092,
+            "coverage_80_interval_q10_q90": 0.8899
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 30.04,
+            "shortfall_rate": 0.2401,
+            "mean_shortfall_days": 6.06,
+            "mean_excess_requested_days": 16.11
+          },
+          "by_species": {
+            "Dog": {
+              "n": 12718,
+              "adoption_brier": 0.2263,
+              "adoption_auroc": 0.6938,
+              "target_shortfall_rate": 0.2701
+            },
+            "Cat": {
+              "n": 9798,
+              "adoption_brier": 0.2166,
+              "adoption_auroc": 0.7897,
+              "target_shortfall_rate": 0.2011
+            }
+          }
+        },
+        "pooled_loso": {
+          "n": 22516,
+          "adoption": {
+            "day_28": {
+              "n": 22516,
+              "brier": 0.3193,
+              "auroc": 0.6661,
+              "mean_pred": 0.0906,
+              "observed": 0.3788
+            },
+            "day_56": {
+              "n": 22516,
+              "brier": 0.4053,
+              "auroc": 0.6314,
+              "mean_pred": 0.1236,
+              "observed": 0.4898
+            },
+            "day_84": {
+              "n": 22516,
+              "brier": 0.4458,
+              "auroc": 0.6052,
+              "mean_pred": 0.1342,
+              "observed": 0.5401
+            }
+          },
+          "other_exit_84": {
+            "n": 22516,
+            "brier": 0.4729,
+            "auroc": 0.5781,
+            "mean_pred": 0.8409,
+            "observed": 0.3952
+          },
+          "care_duration_days": {
+            "observed_mean": 19.99,
+            "predicted_mean": 18.46,
+            "mean_abs_error": 19.07,
+            "bias_pred_minus_obs": -1.53
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.6383,
+            "coverage_80_interval_q10_q90": 0.8029
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 26.59,
+            "shortfall_rate": 0.2734,
+            "mean_shortfall_days": 8.47,
+            "mean_excess_requested_days": 15.07
+          },
+          "by_species": {
+            "Dog": {
+              "n": 12718,
+              "adoption_brier": 0.4097,
+              "adoption_auroc": 0.5792,
+              "target_shortfall_rate": 0.2168
+            },
+            "Cat": {
+              "n": 9798,
+              "adoption_brier": 0.4926,
+              "adoption_auroc": 0.6715,
+              "target_shortfall_rate": 0.347
+            }
+          }
+        },
+        "pooled_loso_site_calibrated": {
+          "n": 22516,
+          "adoption": {
+            "day_28": {
+              "n": 22516,
+              "brier": 0.3256,
+              "auroc": 0.6708,
+              "mean_pred": 0.0733,
+              "observed": 0.3788
+            },
+            "day_56": {
+              "n": 22516,
+              "brier": 0.4052,
+              "auroc": 0.6369,
+              "mean_pred": 0.1151,
+              "observed": 0.4898
+            },
+            "day_84": {
+              "n": 22516,
+              "brier": 0.4417,
+              "auroc": 0.6089,
+              "mean_pred": 0.1345,
+              "observed": 0.5401
+            }
+          },
+          "other_exit_84": {
+            "n": 22516,
+            "brier": 0.4207,
+            "auroc": 0.5477,
+            "mean_pred": 0.7701,
+            "observed": 0.3952
+          },
+          "care_duration_days": {
+            "observed_mean": 19.99,
+            "predicted_mean": 29.18,
+            "mean_abs_error": 23.77,
+            "bias_pred_minus_obs": 9.19
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.6792,
+            "coverage_80_interval_q10_q90": 0.9127
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 50.5,
+            "shortfall_rate": 0.1461,
+            "mean_shortfall_days": 3.46,
+            "mean_excess_requested_days": 33.98
+          },
+          "by_species": {
+            "Dog": {
+              "n": 12718,
+              "adoption_brier": 0.4064,
+              "adoption_auroc": 0.5789,
+              "target_shortfall_rate": 0.1037
+            },
+            "Cat": {
+              "n": 9798,
+              "adoption_brier": 0.4875,
+              "adoption_auroc": 0.6815,
+              "target_shortfall_rate": 0.2012
+            }
+          }
+        }
+      },
+      "site_calibration": {
+        "alpha": 0.65,
+        "calibration_fit_n": 107088,
+        "calibration_objective": 0.31262
+      }
+    },
+    "sonoma": {
+      "n_eval": 5942,
+      "n_train_episodes": 319397,
+      "models": {
+        "shelter_aj_baseline": {
+          "n": 5942,
+          "adoption": {
+            "day_28": {
+              "n": 5942,
+              "brier": 0.0824,
+              "auroc": 0.746,
+              "mean_pred": 0.1963,
+              "observed": 0.0623
+            },
+            "day_56": {
+              "n": 5942,
+              "brier": 0.1427,
+              "auroc": 0.7695,
+              "mean_pred": 0.2911,
+              "observed": 0.1695
+            },
+            "day_84": {
+              "n": 5942,
+              "brier": 0.1536,
+              "auroc": 0.7989,
+              "mean_pred": 0.3234,
+              "observed": 0.2301
+            }
+          },
+          "other_exit_84": {
+            "n": 5942,
+            "brier": 0.1707,
+            "auroc": 0.7783,
+            "mean_pred": 0.6445,
+            "observed": 0.7126
+          },
+          "care_duration_days": {
+            "observed_mean": 23.06,
+            "predicted_mean": 22.0,
+            "mean_abs_error": 20.11,
+            "bias_pred_minus_obs": -1.06
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.6725,
+            "coverage_80_interval_q10_q90": 0.8462
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 33.77,
+            "shortfall_rate": 0.2762,
+            "mean_shortfall_days": 6.51,
+            "mean_excess_requested_days": 17.22
+          },
+          "by_species": {
+            "Dog": {
+              "n": 3808,
+              "adoption_brier": 0.1252,
+              "adoption_auroc": 0.7674,
+              "target_shortfall_rate": 0.2345
+            },
+            "Cat": {
+              "n": 2134,
+              "adoption_brier": 0.2044,
+              "adoption_auroc": 0.7284,
+              "target_shortfall_rate": 0.3505
+            }
+          }
+        },
+        "pooled_aj_baseline_loso": {
+          "n": 5942,
+          "adoption": {
+            "day_28": {
+              "n": 5942,
+              "brier": 0.1085,
+              "auroc": 0.4923,
+              "mean_pred": 0.2621,
+              "observed": 0.0623
+            },
+            "day_56": {
+              "n": 5942,
+              "brier": 0.165,
+              "auroc": 0.5205,
+              "mean_pred": 0.3177,
+              "observed": 0.1695
+            },
+            "day_84": {
+              "n": 5942,
+              "brier": 0.1842,
+              "auroc": 0.6554,
+              "mean_pred": 0.3449,
+              "observed": 0.2301
+            }
+          },
+          "other_exit_84": {
+            "n": 5942,
+            "brier": 0.2084,
+            "auroc": 0.6561,
+            "mean_pred": 0.5994,
+            "observed": 0.7126
+          },
+          "care_duration_days": {
+            "observed_mean": 23.06,
+            "predicted_mean": 19.54,
+            "mean_abs_error": 20.19,
+            "bias_pred_minus_obs": -3.52
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.622,
+            "coverage_80_interval_q10_q90": 0.8536
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 29.15,
+            "shortfall_rate": 0.3055,
+            "mean_shortfall_days": 8.0,
+            "mean_excess_requested_days": 14.09
+          },
+          "by_species": {
+            "Dog": {
+              "n": 3808,
+              "adoption_brier": 0.159,
+              "adoption_auroc": 0.7403,
+              "target_shortfall_rate": 0.2978
+            },
+            "Cat": {
+              "n": 2134,
+              "adoption_brier": 0.2291,
+              "adoption_auroc": 0.5908,
+              "target_shortfall_rate": 0.3191
+            }
+          }
+        },
+        "austin_only": {
+          "n": 5942,
+          "adoption": {
+            "day_28": {
+              "n": 5942,
+              "brier": 0.0681,
+              "auroc": 0.7561,
+              "mean_pred": 0.1508,
+              "observed": 0.0623
+            },
+            "day_56": {
+              "n": 5942,
+              "brier": 0.114,
+              "auroc": 0.7955,
+              "mean_pred": 0.2041,
+              "observed": 0.1695
+            },
+            "day_84": {
+              "n": 5942,
+              "brier": 0.1459,
+              "auroc": 0.7394,
+              "mean_pred": 0.2685,
+              "observed": 0.2301
+            }
+          },
+          "other_exit_84": {
+            "n": 5942,
+            "brier": 0.1784,
+            "auroc": 0.6773,
+            "mean_pred": 0.6714,
+            "observed": 0.7126
+          },
+          "care_duration_days": {
+            "observed_mean": 23.06,
+            "predicted_mean": 21.42,
+            "mean_abs_error": 21.48,
+            "bias_pred_minus_obs": -1.64
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.6451,
+            "coverage_80_interval_q10_q90": 0.8364
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 34.03,
+            "shortfall_rate": 0.2991,
+            "mean_shortfall_days": 8.72,
+            "mean_excess_requested_days": 19.7
+          },
+          "by_species": {
+            "Dog": {
+              "n": 3808,
+              "adoption_brier": 0.1315,
+              "adoption_auroc": 0.627,
+              "target_shortfall_rate": 0.2818
+            },
+            "Cat": {
+              "n": 2134,
+              "adoption_brier": 0.1715,
+              "adoption_auroc": 0.8391,
+              "target_shortfall_rate": 0.3299
+            }
+          }
+        },
+        "pooled_loso": {
+          "n": 5942,
+          "adoption": {
+            "day_28": {
+              "n": 5942,
+              "brier": 0.0761,
+              "auroc": 0.8233,
+              "mean_pred": 0.1888,
+              "observed": 0.0623
+            },
+            "day_56": {
+              "n": 5942,
+              "brier": 0.1105,
+              "auroc": 0.8597,
+              "mean_pred": 0.2395,
+              "observed": 0.1695
+            },
+            "day_84": {
+              "n": 5942,
+              "brier": 0.1176,
+              "auroc": 0.8903,
+              "mean_pred": 0.2651,
+              "observed": 0.2301
+            }
+          },
+          "other_exit_84": {
+            "n": 5942,
+            "brier": 0.157,
+            "auroc": 0.8289,
+            "mean_pred": 0.6449,
+            "observed": 0.7126
+          },
+          "care_duration_days": {
+            "observed_mean": 23.06,
+            "predicted_mean": 22.33,
+            "mean_abs_error": 21.43,
+            "bias_pred_minus_obs": -0.73
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.6365,
+            "coverage_80_interval_q10_q90": 0.8731
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 33.58,
+            "shortfall_rate": 0.2957,
+            "mean_shortfall_days": 7.54,
+            "mean_excess_requested_days": 18.06
+          },
+          "by_species": {
+            "Dog": {
+              "n": 3808,
+              "adoption_brier": 0.1034,
+              "adoption_auroc": 0.8783,
+              "target_shortfall_rate": 0.2818
+            },
+            "Cat": {
+              "n": 2134,
+              "adoption_brier": 0.143,
+              "adoption_auroc": 0.9012,
+              "target_shortfall_rate": 0.3205
+            }
+          }
+        },
+        "pooled_loso_site_calibrated": {
+          "n": 5942,
+          "adoption": {
+            "day_28": {
+              "n": 5942,
+              "brier": 0.0804,
+              "auroc": 0.8192,
+              "mean_pred": 0.1931,
+              "observed": 0.0623
+            },
+            "day_56": {
+              "n": 5942,
+              "brier": 0.1081,
+              "auroc": 0.8516,
+              "mean_pred": 0.2191,
+              "observed": 0.1695
+            },
+            "day_84": {
+              "n": 5942,
+              "brier": 0.1154,
+              "auroc": 0.8826,
+              "mean_pred": 0.2296,
+              "observed": 0.2301
+            }
+          },
+          "other_exit_84": {
+            "n": 5942,
+            "brier": 0.1502,
+            "auroc": 0.8295,
+            "mean_pred": 0.7305,
+            "observed": 0.7126
+          },
+          "care_duration_days": {
+            "observed_mean": 23.06,
+            "predicted_mean": 14.34,
+            "mean_abs_error": 20.47,
+            "bias_pred_minus_obs": -8.72
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.5034,
+            "coverage_80_interval_q10_q90": 0.6365
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 18.99,
+            "shortfall_rate": 0.4655,
+            "mean_shortfall_days": 13.08,
+            "mean_excess_requested_days": 9.01
+          },
+          "by_species": {
+            "Dog": {
+              "n": 3808,
+              "adoption_brier": 0.0991,
+              "adoption_auroc": 0.8554,
+              "target_shortfall_rate": 0.4196
+            },
+            "Cat": {
+              "n": 2134,
+              "adoption_brier": 0.1445,
+              "adoption_auroc": 0.9038,
+              "target_shortfall_rate": 0.5473
+            }
+          }
+        }
+      },
+      "site_calibration": {
+        "alpha": 1.4,
+        "calibration_fit_n": 22336,
+        "calibration_objective": 0.13114
+      }
+    },
+    "long_beach": {
+      "n_eval": 9362,
+      "n_train_episodes": 309102,
+      "models": {
+        "shelter_aj_baseline": {
+          "n": 9362,
+          "adoption": {
+            "day_28": {
+              "n": 9362,
+              "brier": 0.1338,
+              "auroc": 0.6921,
+              "mean_pred": 0.1267,
+              "observed": 0.1702
+            },
+            "day_56": {
+              "n": 9362,
+              "brier": 0.1808,
+              "auroc": 0.6642,
+              "mean_pred": 0.1743,
+              "observed": 0.2474
+            },
+            "day_84": {
+              "n": 9362,
+              "brier": 0.2098,
+              "auroc": 0.6579,
+              "mean_pred": 0.1977,
+              "observed": 0.3003
+            }
+          },
+          "other_exit_84": {
+            "n": 9362,
+            "brier": 0.2294,
+            "auroc": 0.651,
+            "mean_pred": 0.742,
+            "observed": 0.6392
+          },
+          "care_duration_days": {
+            "observed_mean": 20.4,
+            "predicted_mean": 21.03,
+            "mean_abs_error": 20.37,
+            "bias_pred_minus_obs": 0.63
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.7176,
+            "coverage_80_interval_q10_q90": 0.8852
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 31.55,
+            "shortfall_rate": 0.2341,
+            "mean_shortfall_days": 6.89,
+            "mean_excess_requested_days": 18.04
+          },
+          "by_species": {
+            "Dog": {
+              "n": 3700,
+              "adoption_brier": 0.234,
+              "adoption_auroc": 0.6794,
+              "target_shortfall_rate": 0.2359
+            },
+            "Cat": {
+              "n": 5662,
+              "adoption_brier": 0.194,
+              "adoption_auroc": 0.6131,
+              "target_shortfall_rate": 0.233
+            }
+          }
+        },
+        "pooled_aj_baseline_loso": {
+          "n": 9362,
+          "adoption": {
+            "day_28": {
+              "n": 9362,
+              "brier": 0.1473,
+              "auroc": 0.608,
+              "mean_pred": 0.2655,
+              "observed": 0.1702
+            },
+            "day_56": {
+              "n": 9362,
+              "brier": 0.2,
+              "auroc": 0.565,
+              "mean_pred": 0.3606,
+              "observed": 0.2474
+            },
+            "day_84": {
+              "n": 9362,
+              "brier": 0.223,
+              "auroc": 0.5839,
+              "mean_pred": 0.4062,
+              "observed": 0.3003
+            }
+          },
+          "other_exit_84": {
+            "n": 9362,
+            "brier": 0.2424,
+            "auroc": 0.5715,
+            "mean_pred": 0.5411,
+            "observed": 0.6392
+          },
+          "care_duration_days": {
+            "observed_mean": 20.4,
+            "predicted_mean": 21.65,
+            "mean_abs_error": 20.11,
+            "bias_pred_minus_obs": 1.25
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.7308,
+            "coverage_80_interval_q10_q90": 0.8844
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 33.76,
+            "shortfall_rate": 0.2168,
+            "mean_shortfall_days": 5.99,
+            "mean_excess_requested_days": 19.35
+          },
+          "by_species": {
+            "Dog": {
+              "n": 3700,
+              "adoption_brier": 0.2292,
+              "adoption_auroc": 0.5948,
+              "target_shortfall_rate": 0.2354
+            },
+            "Cat": {
+              "n": 5662,
+              "adoption_brier": 0.219,
+              "adoption_auroc": 0.5594,
+              "target_shortfall_rate": 0.2047
+            }
+          }
+        },
+        "austin_only": {
+          "n": 9362,
+          "adoption": {
+            "day_28": {
+              "n": 9362,
+              "brier": 0.1282,
+              "auroc": 0.7438,
+              "mean_pred": 0.1785,
+              "observed": 0.1702
+            },
+            "day_56": {
+              "n": 9362,
+              "brier": 0.1742,
+              "auroc": 0.688,
+              "mean_pred": 0.2522,
+              "observed": 0.2474
+            },
+            "day_84": {
+              "n": 9362,
+              "brier": 0.2058,
+              "auroc": 0.6366,
+              "mean_pred": 0.3072,
+              "observed": 0.3003
+            }
+          },
+          "other_exit_84": {
+            "n": 9362,
+            "brier": 0.2391,
+            "auroc": 0.5957,
+            "mean_pred": 0.6208,
+            "observed": 0.6392
+          },
+          "care_duration_days": {
+            "observed_mean": 20.4,
+            "predicted_mean": 22.41,
+            "mean_abs_error": 20.45,
+            "bias_pred_minus_obs": 2.0
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.6645,
+            "coverage_80_interval_q10_q90": 0.8865
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 37.11,
+            "shortfall_rate": 0.2277,
+            "mean_shortfall_days": 6.05,
+            "mean_excess_requested_days": 22.76
+          },
+          "by_species": {
+            "Dog": {
+              "n": 3700,
+              "adoption_brier": 0.2467,
+              "adoption_auroc": 0.5501,
+              "target_shortfall_rate": 0.327
+            },
+            "Cat": {
+              "n": 5662,
+              "adoption_brier": 0.1791,
+              "adoption_auroc": 0.7079,
+              "target_shortfall_rate": 0.1628
+            }
+          }
+        },
+        "pooled_loso": {
+          "n": 9362,
+          "adoption": {
+            "day_28": {
+              "n": 9362,
+              "brier": 0.1155,
+              "auroc": 0.8214,
+              "mean_pred": 0.1784,
+              "observed": 0.1702
+            },
+            "day_56": {
+              "n": 9362,
+              "brier": 0.1442,
+              "auroc": 0.8268,
+              "mean_pred": 0.286,
+              "observed": 0.2474
+            },
+            "day_84": {
+              "n": 9362,
+              "brier": 0.1495,
+              "auroc": 0.8413,
+              "mean_pred": 0.3262,
+              "observed": 0.3003
+            }
+          },
+          "other_exit_84": {
+            "n": 9362,
+            "brier": 0.1583,
+            "auroc": 0.841,
+            "mean_pred": 0.6288,
+            "observed": 0.6392
+          },
+          "care_duration_days": {
+            "observed_mean": 20.4,
+            "predicted_mean": 22.89,
+            "mean_abs_error": 18.59,
+            "bias_pred_minus_obs": 2.48
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.7341,
+            "coverage_80_interval_q10_q90": 0.8906
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 34.05,
+            "shortfall_rate": 0.1972,
+            "mean_shortfall_days": 4.94,
+            "mean_excess_requested_days": 18.58
+          },
+          "by_species": {
+            "Dog": {
+              "n": 3700,
+              "adoption_brier": 0.1903,
+              "adoption_auroc": 0.7849,
+              "target_shortfall_rate": 0.2122
+            },
+            "Cat": {
+              "n": 5662,
+              "adoption_brier": 0.1229,
+              "adoption_auroc": 0.8915,
+              "target_shortfall_rate": 0.1874
+            }
+          }
+        },
+        "pooled_loso_site_calibrated": {
+          "n": 9362,
+          "adoption": {
+            "day_28": {
+              "n": 9362,
+              "brier": 0.1289,
+              "auroc": 0.8435,
+              "mean_pred": 0.0855,
+              "observed": 0.1702
+            },
+            "day_56": {
+              "n": 9362,
+              "brier": 0.1484,
+              "auroc": 0.8451,
+              "mean_pred": 0.1856,
+              "observed": 0.2474
+            },
+            "day_84": {
+              "n": 9362,
+              "brier": 0.1542,
+              "auroc": 0.8518,
+              "mean_pred": 0.2624,
+              "observed": 0.3003
+            }
+          },
+          "other_exit_84": {
+            "n": 9362,
+            "brier": 0.2825,
+            "auroc": 0.8478,
+            "mean_pred": 0.3091,
+            "observed": 0.6392
+          },
+          "care_duration_days": {
+            "observed_mean": 20.4,
+            "predicted_mean": 55.04,
+            "mean_abs_error": 39.13,
+            "bias_pred_minus_obs": 34.63
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.3874,
+            "coverage_80_interval_q10_q90": 0.9426
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 84.0,
+            "shortfall_rate": 0.0,
+            "mean_shortfall_days": 0.0,
+            "mean_excess_requested_days": 63.59
+          },
+          "by_species": {
+            "Dog": {
+              "n": 3700,
+              "adoption_brier": 0.2005,
+              "adoption_auroc": 0.8029,
+              "target_shortfall_rate": 0.0
+            },
+            "Cat": {
+              "n": 5662,
+              "adoption_brier": 0.1239,
+              "adoption_auroc": 0.8932,
+              "target_shortfall_rate": 0.0
+            }
+          }
+        }
+      },
+      "site_calibration": {
+        "alpha": 0.3,
+        "calibration_fit_n": 32631,
+        "calibration_objective": 0.12395
+      }
+    },
+    "louisville": {
+      "n_eval": 19711,
+      "n_train_episodes": 301083,
+      "models": {
+        "shelter_aj_baseline": {
+          "n": 19711,
+          "adoption": {
+            "day_28": {
+              "n": 19711,
+              "brier": 0.1827,
+              "auroc": 0.5527,
+              "mean_pred": 0.1872,
+              "observed": 0.2375
+            },
+            "day_56": {
+              "n": 19711,
+              "brier": 0.2093,
+              "auroc": 0.5588,
+              "mean_pred": 0.2134,
+              "observed": 0.2892
+            },
+            "day_84": {
+              "n": 19711,
+              "brier": 0.2194,
+              "auroc": 0.5545,
+              "mean_pred": 0.2188,
+              "observed": 0.3084
+            }
+          },
+          "other_exit_84": {
+            "n": 19711,
+            "brier": 0.2385,
+            "auroc": 0.5827,
+            "mean_pred": 0.5412,
+            "observed": 0.5816
+          },
+          "care_duration_days": {
+            "observed_mean": 18.44,
+            "predicted_mean": 30.16,
+            "mean_abs_error": 26.25,
+            "bias_pred_minus_obs": 11.72
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.9071,
+            "coverage_80_interval_q10_q90": 1.0
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 63.85,
+            "shortfall_rate": 0.0583,
+            "mean_shortfall_days": 1.87,
+            "mean_excess_requested_days": 47.28
+          },
+          "by_species": {
+            "Dog": {
+              "n": 10254,
+              "adoption_brier": 0.2392,
+              "adoption_auroc": 0.5,
+              "target_shortfall_rate": 0.0
+            },
+            "Cat": {
+              "n": 9457,
+              "adoption_brier": 0.1979,
+              "adoption_auroc": 0.5,
+              "target_shortfall_rate": 0.1215
+            }
+          }
+        },
+        "pooled_aj_baseline_loso": {
+          "n": 19711,
+          "adoption": {
+            "day_28": {
+              "n": 19711,
+              "brier": 0.1969,
+              "auroc": 0.4473,
+              "mean_pred": 0.3562,
+              "observed": 0.2375
+            },
+            "day_56": {
+              "n": 19711,
+              "brier": 0.2136,
+              "auroc": 0.4412,
+              "mean_pred": 0.3701,
+              "observed": 0.2892
+            },
+            "day_84": {
+              "n": 19711,
+              "brier": 0.2187,
+              "auroc": 0.4455,
+              "mean_pred": 0.3721,
+              "observed": 0.3084
+            }
+          },
+          "other_exit_84": {
+            "n": 19711,
+            "brier": 0.2471,
+            "auroc": 0.4173,
+            "mean_pred": 0.6204,
+            "observed": 0.5816
+          },
+          "care_duration_days": {
+            "observed_mean": 18.44,
+            "predicted_mean": 13.89,
+            "mean_abs_error": 18.23,
+            "bias_pred_minus_obs": -4.55
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.687,
+            "coverage_80_interval_q10_q90": 0.8244
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 17.64,
+            "shortfall_rate": 0.273,
+            "mean_shortfall_days": 10.19,
+            "mean_excess_requested_days": 9.4
+          },
+          "by_species": {
+            "Dog": {
+              "n": 10254,
+              "adoption_brier": 0.2285,
+              "adoption_auroc": 0.5,
+              "target_shortfall_rate": 0.2933
+            },
+            "Cat": {
+              "n": 9457,
+              "adoption_brier": 0.2082,
+              "adoption_auroc": 0.5,
+              "target_shortfall_rate": 0.2509
+            }
+          }
+        },
+        "austin_only": {
+          "n": 19711,
+          "adoption": {
+            "day_28": {
+              "n": 19711,
+              "brier": 0.23,
+              "auroc": 0.7546,
+              "mean_pred": 0.0133,
+              "observed": 0.2375
+            },
+            "day_56": {
+              "n": 19711,
+              "brier": 0.2616,
+              "auroc": 0.7153,
+              "mean_pred": 0.0454,
+              "observed": 0.2892
+            },
+            "day_84": {
+              "n": 19711,
+              "brier": 0.2097,
+              "auroc": 0.5894,
+              "mean_pred": 0.27,
+              "observed": 0.3084
+            }
+          },
+          "other_exit_84": {
+            "n": 19711,
+            "brier": 0.2728,
+            "auroc": 0.3925,
+            "mean_pred": 0.6231,
+            "observed": 0.5816
+          },
+          "care_duration_days": {
+            "observed_mean": 18.44,
+            "predicted_mean": 33.92,
+            "mean_abs_error": 30.51,
+            "bias_pred_minus_obs": 15.48
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.884,
+            "coverage_80_interval_q10_q90": 0.9295
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 70.59,
+            "shortfall_rate": 0.1094,
+            "mean_shortfall_days": 4.22,
+            "mean_excess_requested_days": 56.37
+          },
+          "by_species": {
+            "Dog": {
+              "n": 10254,
+              "adoption_brier": 0.2314,
+              "adoption_auroc": 0.5736,
+              "target_shortfall_rate": 0.1522
+            },
+            "Cat": {
+              "n": 9457,
+              "adoption_brier": 0.1862,
+              "adoption_auroc": 0.5873,
+              "target_shortfall_rate": 0.0629
+            }
+          }
+        },
+        "pooled_loso": {
+          "n": 19711,
+          "adoption": {
+            "day_28": {
+              "n": 19711,
+              "brier": 0.2296,
+              "auroc": 0.571,
+              "mean_pred": 0.0157,
+              "observed": 0.2375
+            },
+            "day_56": {
+              "n": 19711,
+              "brier": 0.2705,
+              "auroc": 0.6247,
+              "mean_pred": 0.0295,
+              "observed": 0.2892
+            },
+            "day_84": {
+              "n": 19711,
+              "brier": 0.2829,
+              "auroc": 0.6341,
+              "mean_pred": 0.0375,
+              "observed": 0.3084
+            }
+          },
+          "other_exit_84": {
+            "n": 19711,
+            "brier": 0.3712,
+            "auroc": 0.563,
+            "mean_pred": 0.9423,
+            "observed": 0.5816
+          },
+          "care_duration_days": {
+            "observed_mean": 18.44,
+            "predicted_mean": 14.37,
+            "mean_abs_error": 18.57,
+            "bias_pred_minus_obs": -4.07
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.693,
+            "coverage_80_interval_q10_q90": 0.8103
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 15.79,
+            "shortfall_rate": 0.3018,
+            "mean_shortfall_days": 11.01,
+            "mean_excess_requested_days": 8.36
+          },
+          "by_species": {
+            "Dog": {
+              "n": 10254,
+              "adoption_brier": 0.3273,
+              "adoption_auroc": 0.5848,
+              "target_shortfall_rate": 0.3606
+            },
+            "Cat": {
+              "n": 9457,
+              "adoption_brier": 0.2347,
+              "adoption_auroc": 0.8538,
+              "target_shortfall_rate": 0.2379
+            }
+          }
+        },
+        "pooled_loso_site_calibrated": {
+          "n": 19711,
+          "adoption": {
+            "day_28": {
+              "n": 19711,
+              "brier": 0.2297,
+              "auroc": 0.6935,
+              "mean_pred": 0.0154,
+              "observed": 0.2375
+            },
+            "day_56": {
+              "n": 19711,
+              "brier": 0.2601,
+              "auroc": 0.6648,
+              "mean_pred": 0.0484,
+              "observed": 0.2892
+            },
+            "day_84": {
+              "n": 19711,
+              "brier": 0.2604,
+              "auroc": 0.6251,
+              "mean_pred": 0.078,
+              "observed": 0.3084
+            }
+          },
+          "other_exit_84": {
+            "n": 19711,
+            "brier": 0.252,
+            "auroc": 0.5643,
+            "mean_pred": 0.7041,
+            "observed": 0.5816
+          },
+          "care_duration_days": {
+            "observed_mean": 18.44,
+            "predicted_mean": 36.76,
+            "mean_abs_error": 31.07,
+            "bias_pred_minus_obs": 18.32
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.8187,
+            "coverage_80_interval_q10_q90": 1.0
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 81.22,
+            "shortfall_rate": 0.0031,
+            "mean_shortfall_days": 0.05,
+            "mean_excess_requested_days": 62.83
+          },
+          "by_species": {
+            "Dog": {
+              "n": 10254,
+              "adoption_brier": 0.3018,
+              "adoption_auroc": 0.6245,
+              "target_shortfall_rate": 0.0013
+            },
+            "Cat": {
+              "n": 9457,
+              "adoption_brier": 0.2155,
+              "adoption_auroc": 0.5899,
+              "target_shortfall_rate": 0.0051
+            }
+          }
+        }
+      },
+      "site_calibration": {
+        "alpha": 0.45,
+        "calibration_fit_n": 40620,
+        "calibration_objective": 0.1881
+      }
+    },
+    "dallas": {
+      "n_eval": 45020,
+      "n_train_episodes": 202708,
+      "models": {
+        "shelter_aj_baseline": {
+          "n": 45020,
+          "adoption": {
+            "day_28": {
+              "n": 45020,
+              "brier": 0.2356,
+              "auroc": 0.494,
+              "mean_pred": 0.3663,
+              "observed": 0.3746
+            },
+            "day_56": {
+              "n": 45020,
+              "brier": 0.2404,
+              "auroc": 0.4848,
+              "mean_pred": 0.3822,
+              "observed": 0.394
+            },
+            "day_84": {
+              "n": 45020,
+              "brier": 0.2407,
+              "auroc": 0.4839,
+              "mean_pred": 0.3842,
+              "observed": 0.3958
+            }
+          },
+          "other_exit_84": {
+            "n": 45020,
+            "brier": 0.2417,
+            "auroc": 0.4836,
+            "mean_pred": 0.6086,
+            "observed": 0.5994
+          },
+          "care_duration_days": {
+            "observed_mean": 9.22,
+            "predicted_mean": 14.29,
+            "mean_abs_error": 12.6,
+            "bias_pred_minus_obs": 5.07
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.7838,
+            "coverage_80_interval_q10_q90": 0.9503
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 18.86,
+            "shortfall_rate": 0.1761,
+            "mean_shortfall_days": 2.78,
+            "mean_excess_requested_days": 12.42
+          },
+          "by_species": {
+            "Dog": {
+              "n": 31265,
+              "adoption_brier": 0.2429,
+              "adoption_auroc": 0.5,
+              "target_shortfall_rate": 0.1987
+            },
+            "Cat": {
+              "n": 13755,
+              "adoption_brier": 0.2359,
+              "adoption_auroc": 0.5,
+              "target_shortfall_rate": 0.1247
+            }
+          }
+        },
+        "pooled_aj_baseline_loso": {
+          "n": 45020,
+          "adoption": {
+            "day_28": {
+              "n": 45020,
+              "brier": 0.2753,
+              "auroc": 0.506,
+              "mean_pred": 0.1723,
+              "observed": 0.3746
+            },
+            "day_56": {
+              "n": 45020,
+              "brier": 0.2761,
+              "auroc": 0.5152,
+              "mean_pred": 0.2004,
+              "observed": 0.394
+            },
+            "day_84": {
+              "n": 45020,
+              "brier": 0.2749,
+              "auroc": 0.5161,
+              "mean_pred": 0.2064,
+              "observed": 0.3958
+            }
+          },
+          "other_exit_84": {
+            "n": 45020,
+            "brier": 0.2448,
+            "auroc": 0.5164,
+            "mean_pred": 0.5626,
+            "observed": 0.5994
+          },
+          "care_duration_days": {
+            "observed_mean": 9.22,
+            "predicted_mean": 30.08,
+            "mean_abs_error": 23.09,
+            "bias_pred_minus_obs": 20.86
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.9686,
+            "coverage_80_interval_q10_q90": 1.0
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 66.89,
+            "shortfall_rate": 0.0262,
+            "mean_shortfall_days": 0.3,
+            "mean_excess_requested_days": 57.97
+          },
+          "by_species": {
+            "Dog": {
+              "n": 31265,
+              "adoption_brier": 0.274,
+              "adoption_auroc": 0.5,
+              "target_shortfall_rate": 0.0
+            },
+            "Cat": {
+              "n": 13755,
+              "adoption_brier": 0.2769,
+              "adoption_auroc": 0.5,
+              "target_shortfall_rate": 0.0858
+            }
+          }
+        },
+        "austin_only": {
+          "n": 45020,
+          "adoption": {
+            "day_28": {
+              "n": 45020,
+              "brier": 0.3611,
+              "auroc": 0.5871,
+              "mean_pred": 0.0173,
+              "observed": 0.3746
+            },
+            "day_56": {
+              "n": 45020,
+              "brier": 0.3455,
+              "auroc": 0.5579,
+              "mean_pred": 0.0649,
+              "observed": 0.394
+            },
+            "day_84": {
+              "n": 45020,
+              "brier": 0.2578,
+              "auroc": 0.5226,
+              "mean_pred": 0.3294,
+              "observed": 0.3958
+            }
+          },
+          "other_exit_84": {
+            "n": 45020,
+            "brier": 0.2522,
+            "auroc": 0.5112,
+            "mean_pred": 0.6043,
+            "observed": 0.5994
+          },
+          "care_duration_days": {
+            "observed_mean": 9.22,
+            "predicted_mean": 34.33,
+            "mean_abs_error": 26.54,
+            "bias_pred_minus_obs": 25.11
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.9847,
+            "coverage_80_interval_q10_q90": 0.9956
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 66.73,
+            "shortfall_rate": 0.0079,
+            "mean_shortfall_days": 0.13,
+            "mean_excess_requested_days": 57.64
+          },
+          "by_species": {
+            "Dog": {
+              "n": 31265,
+              "adoption_brier": 0.2627,
+              "adoption_auroc": 0.5204,
+              "target_shortfall_rate": 0.0108
+            },
+            "Cat": {
+              "n": 13755,
+              "adoption_brier": 0.2466,
+              "adoption_auroc": 0.6531,
+              "target_shortfall_rate": 0.0014
+            }
+          }
+        },
+        "pooled_loso": {
+          "n": 45020,
+          "adoption": {
+            "day_28": {
+              "n": 45020,
+              "brier": 0.367,
+              "auroc": 0.5672,
+              "mean_pred": 0.0095,
+              "observed": 0.3746
+            },
+            "day_56": {
+              "n": 45020,
+              "brier": 0.38,
+              "auroc": 0.5716,
+              "mean_pred": 0.0165,
+              "observed": 0.394
+            },
+            "day_84": {
+              "n": 45020,
+              "brier": 0.3774,
+              "auroc": 0.5731,
+              "mean_pred": 0.0215,
+              "observed": 0.3958
+            }
+          },
+          "other_exit_84": {
+            "n": 45020,
+            "brier": 0.356,
+            "auroc": 0.5169,
+            "mean_pred": 0.9125,
+            "observed": 0.5994
+          },
+          "care_duration_days": {
+            "observed_mean": 9.22,
+            "predicted_mean": 18.74,
+            "mean_abs_error": 17.17,
+            "bias_pred_minus_obs": 9.52
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.6933,
+            "coverage_80_interval_q10_q90": 0.8605
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 28.8,
+            "shortfall_rate": 0.1803,
+            "mean_shortfall_days": 3.39,
+            "mean_excess_requested_days": 22.96
+          },
+          "by_species": {
+            "Dog": {
+              "n": 31265,
+              "adoption_brier": 0.3875,
+              "adoption_auroc": 0.5119,
+              "target_shortfall_rate": 0.2153
+            },
+            "Cat": {
+              "n": 13755,
+              "adoption_brier": 0.3545,
+              "adoption_auroc": 0.7319,
+              "target_shortfall_rate": 0.1007
+            }
+          }
+        },
+        "pooled_loso_site_calibrated": {
+          "n": 45020,
+          "adoption": {
+            "day_28": {
+              "n": 45020,
+              "brier": 0.3682,
+              "auroc": 0.5789,
+              "mean_pred": 0.0082,
+              "observed": 0.3746
+            },
+            "day_56": {
+              "n": 45020,
+              "brier": 0.3759,
+              "auroc": 0.5524,
+              "mean_pred": 0.0223,
+              "observed": 0.394
+            },
+            "day_84": {
+              "n": 45020,
+              "brier": 0.3666,
+              "auroc": 0.5494,
+              "mean_pred": 0.0364,
+              "observed": 0.3958
+            }
+          },
+          "other_exit_84": {
+            "n": 45020,
+            "brier": 0.2699,
+            "auroc": 0.5699,
+            "mean_pred": 0.717,
+            "observed": 0.5994
+          },
+          "care_duration_days": {
+            "observed_mean": 9.22,
+            "predicted_mean": 37.35,
+            "mean_abs_error": 30.13,
+            "bias_pred_minus_obs": 28.12
+          },
+          "quantile_coverage": {
+            "coverage_50_interval_q25_q75": 0.7355,
+            "coverage_80_interval_q10_q90": 0.9995
+          },
+          "fundraising_target_q80": {
+            "requested_days_mean": 73.21,
+            "shortfall_rate": 0.0069,
+            "mean_shortfall_days": 0.13,
+            "mean_excess_requested_days": 64.12
+          },
+          "by_species": {
+            "Dog": {
+              "n": 31265,
+              "adoption_brier": 0.3727,
+              "adoption_auroc": 0.5194,
+              "target_shortfall_rate": 0.0067
+            },
+            "Cat": {
+              "n": 13755,
+              "adoption_brier": 0.3526,
+              "adoption_auroc": 0.6595,
+              "target_shortfall_rate": 0.0073
+            }
+          }
+        }
+      },
+      "site_calibration": {
+        "alpha": 0.5,
+        "calibration_fit_n": 139026,
+        "calibration_objective": 0.35972
+      }
+    }
+  },
+  "macro_summary": {
+    "chronological": {
+      "shelter_aj_baseline": {
+        "shelters": [
+          "austin",
+          "sonoma",
+          "long_beach",
+          "louisville",
+          "dallas"
+        ],
+        "adoption_brier_84_macro": 0.2159,
+        "adoption_auroc_84_macro": 0.6146,
+        "adoption_brier_28_macro": 0.1742,
+        "duration_mae_macro": 19.602,
+        "bias_macro": 3.25,
+        "coverage80_macro": 0.9113,
+        "shortfall_rate_macro": 0.1983,
+        "mean_shortfall_days_macro": 4.998,
+        "mean_excess_days_macro": 22.13
+      },
+      "pooled_aj_baseline": {
+        "shelters": [
+          "austin",
+          "sonoma",
+          "long_beach",
+          "louisville",
+          "dallas"
+        ],
+        "adoption_brier_84_macro": 0.2221,
+        "adoption_auroc_84_macro": 0.5851,
+        "adoption_brier_28_macro": 0.182,
+        "duration_mae_macro": 18.77,
+        "bias_macro": 1.2,
+        "coverage80_macro": 0.8878,
+        "shortfall_rate_macro": 0.2171,
+        "mean_shortfall_days_macro": 5.952,
+        "mean_excess_days_macro": 17.312
+      },
+      "austin_only": {
+        "shelters": [
+          "austin",
+          "sonoma",
+          "long_beach",
+          "louisville",
+          "dallas"
+        ],
+        "adoption_brier_84_macro": 0.2083,
+        "adoption_auroc_84_macro": 0.6435,
+        "adoption_brier_28_macro": 0.1963,
+        "duration_mae_macro": 23.356,
+        "bias_macro": 8.216,
+        "coverage80_macro": 0.9076,
+        "shortfall_rate_macro": 0.1768,
+        "mean_shortfall_days_macro": 5.036,
+        "mean_excess_days_macro": 34.516
+      },
+      "pooled": {
+        "shelters": [
+          "austin",
+          "sonoma",
+          "long_beach",
+          "louisville",
+          "dallas"
+        ],
+        "adoption_brier_84_macro": 0.1666,
+        "adoption_auroc_84_macro": 0.8118,
+        "adoption_brier_28_macro": 0.1427,
+        "duration_mae_macro": 16.478,
+        "bias_macro": 2.218,
+        "coverage80_macro": 0.9099,
+        "shortfall_rate_macro": 0.1809,
+        "mean_shortfall_days_macro": 4.19,
+        "mean_excess_days_macro": 16.108
+      },
+      "pooled_site": {
+        "shelters": [
+          "austin",
+          "sonoma",
+          "long_beach",
+          "louisville",
+          "dallas"
+        ],
+        "adoption_brier_84_macro": 0.1617,
+        "adoption_auroc_84_macro": 0.8169,
+        "adoption_brier_28_macro": 0.1403,
+        "duration_mae_macro": 15.914,
+        "bias_macro": 1.752,
+        "coverage80_macro": 0.9,
+        "shortfall_rate_macro": 0.1883,
+        "mean_shortfall_days_macro": 4.272,
+        "mean_excess_days_macro": 15.05
+      }
+    },
+    "loso": {
+      "shelter_aj_baseline": {
+        "shelters": [
+          "austin",
+          "sonoma",
+          "long_beach",
+          "louisville",
+          "dallas"
+        ],
+        "adoption_brier_84_macro": 0.2159,
+        "adoption_auroc_84_macro": 0.6146,
+        "adoption_brier_28_macro": 0.1742,
+        "duration_mae_macro": 19.602,
+        "bias_macro": 3.25,
+        "coverage80_macro": 0.9113,
+        "shortfall_rate_macro": 0.1983,
+        "mean_shortfall_days_macro": 4.998,
+        "mean_excess_days_macro": 22.13
+      },
+      "pooled_aj_baseline_loso": {
+        "shelters": [
+          "austin",
+          "sonoma",
+          "long_beach",
+          "louisville",
+          "dallas"
+        ],
+        "adoption_brier_84_macro": 0.2401,
+        "adoption_auroc_84_macro": 0.5569,
+        "adoption_brier_28_macro": 0.198,
+        "duration_mae_macro": 20.302,
+        "bias_macro": 3.198,
+        "coverage80_macro": 0.8893,
+        "shortfall_rate_macro": 0.2068,
+        "mean_shortfall_days_macro": 6.096,
+        "mean_excess_days_macro": 24.128
+      },
+      "austin_only": {
+        "shelters": [
+          "austin",
+          "sonoma",
+          "long_beach",
+          "louisville",
+          "dallas"
+        ],
+        "adoption_brier_84_macro": 0.2083,
+        "adoption_auroc_84_macro": 0.6435,
+        "adoption_brier_28_macro": 0.1963,
+        "duration_mae_macro": 23.356,
+        "bias_macro": 8.216,
+        "coverage80_macro": 0.9076,
+        "shortfall_rate_macro": 0.1768,
+        "mean_shortfall_days_macro": 5.036,
+        "mean_excess_days_macro": 34.516
+      },
+      "pooled_loso": {
+        "shelters": [
+          "austin",
+          "sonoma",
+          "long_beach",
+          "louisville",
+          "dallas"
+        ],
+        "adoption_brier_84_macro": 0.2746,
+        "adoption_auroc_84_macro": 0.7088,
+        "adoption_brier_28_macro": 0.2215,
+        "duration_mae_macro": 18.966,
+        "bias_macro": 1.134,
+        "coverage80_macro": 0.8475,
+        "shortfall_rate_macro": 0.2497,
+        "mean_shortfall_days_macro": 7.07,
+        "mean_excess_days_macro": 16.606
+      },
+      "pooled_loso_site_calibrated": {
+        "shelters": [
+          "austin",
+          "sonoma",
+          "long_beach",
+          "louisville",
+          "dallas"
+        ],
+        "adoption_brier_84_macro": 0.2677,
+        "adoption_auroc_84_macro": 0.7036,
+        "adoption_brier_28_macro": 0.2266,
+        "duration_mae_macro": 28.914,
+        "bias_macro": 16.308,
+        "coverage80_macro": 0.8983,
+        "shortfall_rate_macro": 0.1243,
+        "mean_shortfall_days_macro": 3.344,
+        "mean_excess_days_macro": 46.706
+      }
+    }
+  },
+  "limitations": [
+    "All sources are US municipal/county shelters; none are Malaysian. Transportability to Malaysian rescues is unvalidated.",
+    "Feature availability differs by shelter: Louisville and Dallas lack age; Dallas lacks sex/neutered; Long Beach lacks breed/mixed; Louisville lacks condition. Missing indicators are used but site missingness may limit cross-site transfer.",
+    "Dallas is an activity-based dataset; FOSTER/TREATMENT outcome rows were dropped as non-terminal and 0.4% rows have missing outcome date. Its episode definition differs from shelter stay tables.",
+    "Outcome definitions and policies differ (e.g., foster, transfer, return-to-field/TNR, community cat programmes); coarse harmonization cannot remove all definitional differences.",
+    "Austin 2021-2022 evaluation was visible to earlier development fits; 2023-2025 Austin holdout excluded. No prospectively untouched external test.",
+    "Site-calibrated alpha is a single scalar hazard multiplier on the held-out shelter fit period; more flexible hierarchical site models were not justified by sample sizes and risk overfitting.",
+    "Evaluation cohorts require complete 84-day follow-up; results do not cover animals with shorter follow-up; care-duration and target metrics are restricted to 84 days.",
+    "Daily care cost is not part of this validation (products use operator-supplied costs); target metrics are expressed in days with the 80th percentile prediction rule."
+  ],
+  "runtime_seconds": 93.3
+}

@@ -1,0 +1,35 @@
+{
+  "generated_at_utc": "2026-12-18T20:54:21.914977+00:00",
+  "note": "Indicative local LightGBM scoring benchmark; production pure-Python scoring will be slower than LightGBM. No paid API; classical model; artifact size estimate from serialized trees.",
+  "model": "pooled multi-shelter weekly competing-risks LightGBM (100 trees, 5 classes)",
+  "n_trees_total": 500,
+  "serialized_tree_json_bytes": 2913091,
+  "serialized_tree_json_mb": 2.91,
+  "inference_2000_profiles_12_weeks_seconds": 0.095,
+  "inference_ms_per_profile_lightgbm": 0.048,
+  "inference_profiles_per_second": 20987.0,
+  "comparison": {
+    "advisory_comparator_artifact_bytes": 266934,
+    "advisory_comparator_ms_p50": 0.038
+  },
+  "deployment_notes": [
+    "No paid runtime API and no GPU required; classical tree model.",
+    "Serialized multiclass tree payload is substantially larger than the advisory comparator; export optimisation (fewer trees / merged classes / pruning) or compressed JSON should be evaluated in Phase 6B before bundling.",
+    "Main product cost is hosting the FastAPI + SQLite/DO workspace, not inference; Phase 6A estimated ~$1.26/mo compute at 1k MAU."
+  ],
+  "public_notebook_reproducibility": {
+    "raw_data_in_public_repo": false,
+    "redistributable_sources": [
+      "Austin Animal Center (public domain)",
+      "Long Beach (CC BY 4.0, attribution)",
+      "Louisville (PDDL)"
+    ],
+    "sources_without_explicit_redistribution_licence": [
+      "Sonoma (Terms of Use; license unset)",
+      "Dallas (no license field; Open Data Policy)"
+    ],
+    "notebook_reproducibility_plan": "Notebook downloads/attaches the public source CSVs directly from official portals (checksums in SOURCE.json) or uses local paths; no raw data or restricted records committed; harmonization and validation scripts are deterministic with fixed seeds; no PetFinder.my restricted data or weights in the notebook/model artifact.",
+    "runtime": "Acquisition ~1\u20132 min; harmonization ~1 min (Austin episode construction dominates); pooled validation ~2\u20133 min locally; LightGBM on CPU, internet only for source downloads."
+  },
+  "runtime_seconds": 5.8
+}
