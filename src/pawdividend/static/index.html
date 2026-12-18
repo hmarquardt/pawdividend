@@ -42,7 +42,7 @@
         <span class="brand-mark" aria-hidden="true">PD</span>
         <div>
           <div class="brand-title">PawDividend</div>
-          <p class="subtitle">Capped sponsor matching for documented care needs · an Elastic Banana project</p>
+          <p class="subtitle">Care, not popularity. · simulated</p>
         </div>
       </div>
 
@@ -91,7 +91,7 @@
       <section class="hero" aria-labelledby="hero-heading">
         <div class="hero-copy">
           <span class="eyebrow">Simulated sponsor-matched pet care</span>
-          <h1 id="hero-heading">Care, not popularity.</h1>
+          <h1 id="hero-heading"><span class="hl-ink">Care, not</span> <span class="hl-marigold">popularity.</span></h1>
           <p class="lede">Some animals wait longer than others — the older, the quieter, the medical cases. PawDividend puts documented care needs first, lets a local sponsor match each gift, and keeps every ringgit and dollar in an open ledger.</p>
           <div class="match-equation" role="group" aria-label="How sponsor matching works">
             <div class="match-term"><span>You give</span>RM 25</div>
@@ -103,8 +103,8 @@
           <p class="match-note">Illustration of a capped 1:1 match: the sponsor adds up to the same amount as your gift, only while that pool lasts. All amounts here are simulated.</p>
         </div>
         <figure class="hero-figure">
-          <img src="/static/hero-cat.png" width="1600" height="1050" alt="Editorial illustration of a black cat with emerald eyes and a marigold collar on an ink-navy field.">
-          <figcaption>Fictional demonstration profile · original illustration, not a photograph of a real animal.</figcaption>
+          <img src="/static/hero-cat.png" width="1536" height="1024" alt="AI-generated editorial photograph of a fictional black cat with emerald eyes and warm rim light on an ink-navy backdrop.">
+          <figcaption><strong>AI-generated image</strong> of a fictional animal — not a photograph of a real pet.</figcaption>
         </figure>
       </section>
 
@@ -117,6 +117,7 @@
           <button id="btn-annual-stmt" class="btn btn-secondary" type="button">View Annual Statement</button>
         </div>
       </div>
+      <p class="demo-note">Every animal profile here is fictional, and every image is AI-generated. No real pets or donors are depicted.</p>
 
       <div id="active-campaigns-strip" class="campaign-strip" aria-label="Active simulated match pools"></div>
 
@@ -124,7 +125,7 @@
         <div id="needs-grid" class="cards-grid" aria-label="Eligible animal funding needs"></div>
 
         <aside id="donor-checkout-aside" class="card sticky-panel" aria-label="Sandbox donation & simulated receipt panel">
-          <h3>Sandbox Contribution &amp; Match Check</h3>
+          <div class="checkout-head"><h3>Sandbox Contribution &amp; Match Check</h3><button id="btn-checkout-close" class="btn btn-secondary checkout-close" type="button" hidden>Close</button></div>
           <p class="muted small">Contributions stay locked to your selected animal/need and are never silently redirected.</p>
           <form id="donate-form" class="form-stack">
             <label for="donate-need-id">Designated Need</label>

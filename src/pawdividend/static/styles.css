@@ -260,3 +260,62 @@ body[data-workspace-state="preview"] #workspace-state-loading { display: none; }
   .match-term { flex: 1; min-width: 0; }
   .panel-header-row { align-items: flex-start; }
 }
+
+/* ==========================================================================
+   Phase 4 revision — light compact header, immersive hero, mobile inline
+   checkout, conventional checkboxes in 44px touch targets.
+   ========================================================================== */
+:root { --marigold-text: #b0700d; }
+
+/* Light, compact header */
+.top-header { background: var(--surface); color: var(--navy); border-bottom: 1px solid var(--rule); overflow: visible; max-width: none; }
+.header-inner { padding: .5rem clamp(1rem, 4vw, 3rem); gap: .4rem 1.4rem; }
+.brand-mark { background: var(--navy); color: var(--paper); padding: .28rem .42rem; font-size: .88rem; }
+.top-header .brand-title { color: var(--navy); font-size: 1.22rem; }
+.top-header .subtitle { margin: .04rem 0 0; font-size: .72rem; color: var(--ink-3); }
+.role-controls { align-items: center; gap: .45rem; }
+.role-controls label { color: var(--ink-3); margin-bottom: 0; font-size: .64rem; }
+.role-controls select { min-height: 44px; height: 44px; padding: .1rem .5rem; font-size: .86rem; width: auto; max-width: 100%; }
+.tab-nav { flex-wrap: wrap; overflow-x: visible; padding-bottom: 0; gap: 0 .1rem; }
+.tab-btn { color: var(--ink-2); padding: .45rem .68rem; min-height: 44px; font-size: .86rem; }
+.tab-btn:hover { color: var(--navy); }
+.tab-btn.active { color: var(--navy); border-bottom-color: var(--marigold); }
+.top-header :focus-visible { outline-color: var(--emerald); }
+
+/* Immersive full-bleed hero (not a boxed image) */
+.hero { width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); grid-template-columns: minmax(0, 44%) minmax(0, 56%); gap: 0; align-items: stretch; margin-top: 0; margin-bottom: clamp(1.3rem, 2.6vw, 2.2rem); }
+.hero-copy { background: var(--paper); padding: clamp(1.3rem, 3vw, 2.8rem) clamp(1rem, 2.6vw, 2.2rem) clamp(1.3rem, 3vw, 2.4rem) max(1rem, calc((100vw - 1320px) / 2 + 1rem)); display: flex; flex-direction: column; justify-content: center; }
+.hero-copy .eyebrow { border-top-color: var(--marigold); margin-bottom: .7rem; }
+.hero-copy h1 { font-size: clamp(2.2rem, 5.2vw, 5rem); line-height: .98; letter-spacing: -0.035em; margin: 0 0 .5rem; color: var(--navy); }
+.hero-copy .hl-ink { color: var(--navy); }
+.hero-copy .hl-marigold { color: var(--marigold-text); }
+.hero-copy .lede { max-width: 44ch; }
+.hero-figure { position: relative; margin: 0; border: 0; background: var(--navy-deep); min-height: 500px; display: flex; overflow: hidden; }
+.hero-figure img { width: 100%; height: 100%; min-height: 500px; aspect-ratio: auto; object-fit: cover; object-position: 72% 42%; }
+.hero-figure figcaption { position: absolute; left: .9rem; bottom: .9rem; background: rgba(245, 242, 234, 0.95); color: var(--navy); border: 0; font-size: .74rem; padding: .32rem .55rem; max-width: 82%; }
+.demo-note { margin: -.2rem 0 1rem; font-size: .82rem; color: var(--ink-3); }
+
+/* Conventional checkbox drawn inside a 44px accessible touch target */
+input[type="checkbox"] { appearance: none; -webkit-appearance: none; width: 44px; height: 44px; min-height: 44px; background: transparent; border: 0; position: relative; cursor: pointer; flex: 0 0 auto; margin: 0; }
+input[type="checkbox"]::before { content: ""; position: absolute; inset: 12px; border: 2px solid var(--navy); background: var(--surface); }
+input[type="checkbox"]:checked::before { background: var(--emerald); border-color: var(--emerald-deep); }
+input[type="checkbox"]:checked::after { content: ""; position: absolute; left: 17px; top: 19px; width: 11px; height: 5px; border-left: 3px solid #fff; border-bottom: 3px solid #fff; transform: rotate(-45deg); }
+
+/* Checkout header + mobile inline checkout placed under the chosen card */
+.checkout-head { display: flex; justify-content: space-between; align-items: center; gap: .5rem; border-bottom: 2px solid var(--navy); padding-bottom: .45rem; margin-bottom: .8rem; }
+.checkout-head h3 { border: 0; padding: 0; margin: 0; }
+.checkout-close { display: none; min-height: 44px; padding: .3rem .7rem; font-size: .82rem; }
+.cards-grid > #donor-checkout-aside { grid-column: 1 / -1; }
+.portrait-wrap { position: relative; }
+.portrait-wrap .ai-tag { position: absolute; left: .45rem; top: .45rem; background: rgba(245, 242, 234, 0.94); color: var(--navy); font-size: .64rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: .16rem .38rem; }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .hero-figure { order: -1; min-height: 0; flex-direction: column; }
+  .hero-figure img { min-height: 0; height: auto; aspect-ratio: 3 / 2; object-position: 74% 40%; }
+  .hero-copy { padding: 1.15rem clamp(1rem, 4vw, 3rem) 1.3rem; }
+  .hero-figure figcaption { position: static; max-width: none; background: var(--navy-deep); color: #c4ccd8; padding: .45rem .75rem; }
+  .checkout-close { display: inline-flex; }
+  #donor-checkout-aside { border: 2px solid var(--navy); }
+  .tab-nav { padding-left: .5rem; padding-right: .5rem; }
+}

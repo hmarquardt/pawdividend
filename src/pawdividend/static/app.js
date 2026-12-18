@@ -166,7 +166,18 @@ function bestMatchFor(need) {
   return best;
 }
 
+function resetCheckoutPlacement() {
+  const aside = document.getElementById("donor-checkout-aside");
+  const home = window.__pawAsideHome;
+  if (aside && home && aside.parentElement !== home.parent) {
+    home.parent.insertBefore(aside, home.next);
+    const closeBtn = document.getElementById("btn-checkout-close");
+    if (closeBtn) closeBtn.hidden = true;
+  }
+}
+
 function renderDonorNeeds() {
+  resetCheckoutPlacement();
   const grid = document.getElementById("needs-grid");
   clear(grid);
   const approvedNeeds = state.bootstrap.needs.filter((n) => n.eligibility_status === "approved" && n.route_id)
@@ -180,9 +191,10 @@ function renderDonorNeeds() {
     if (portraitFile) {
       const img = document.createElement("img");
       img.src = `/static/demo_images/${encodeURIComponent(portraitFile)}`;
-      img.alt = `Illustration of ${n.animal_name || n.title} — fictional demonstration profile`;
+      img.alt = `AI-generated image of ${n.animal_name || n.title} — fictional demonstration profile`;
       img.loading = "lazy";
       media.appendChild(img);
+      media.appendChild(el("span", "ai-tag", "AI-generated · fictional"));
     } else {
       media.appendChild(el("span", "portrait-placeholder", "Fictional profile · no illustration supplied — still ranked on documented care"));
     }
@@ -222,7 +234,16 @@ function renderDonorNeeds() {
       renderDonationCampaigns();
       document.getElementById("donate-amount").value = (Math.min(5000, n.remaining_cents) / 100).toFixed(2);
       updateGiftPreview();
-      document.getElementById("donor-checkout-aside").scrollIntoView({ behavior: "smooth" });
+      const aside = document.getElementById("donor-checkout-aside");
+      if (window.matchMedia("(max-width: 860px)").matches) {
+        // Mobile: open the checkout directly under the chosen animal card.
+        card.insertAdjacentElement("afterend", aside);
+        const closeBtn = document.getElementById("btn-checkout-close");
+        if (closeBtn) closeBtn.hidden = false;
+        aside.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        aside.scrollIntoView({ behavior: "smooth" });
+      }
     });
     body.appendChild(selectBtn);
     card.appendChild(body);
@@ -901,6 +922,13 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("role-select").value = state.userId;
   const initialTab = Object.keys(roleForTab).find(tab => roleForTab[tab] === state.userId) || "donor";
   switchTab(initialTab);
+
+  const asideNode = document.getElementById("donor-checkout-aside");
+  window.__pawAsideHome = { parent: asideNode.parentElement, next: asideNode.nextElementSibling };
+  document.getElementById("btn-checkout-close").addEventListener("click", () => {
+    resetCheckoutPlacement();
+    asideNode.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
 
   document.getElementById("btn-retry-boot").addEventListener("click", () => bootWorkspace());
   document.getElementById("btn-open-session-inline").addEventListener("click", async () => {

@@ -56,6 +56,12 @@ def main() -> None:
                     page.click(f"#tab-btn-{tab}")
                     page.wait_for_timeout(600)
                     page.screenshot(path=str(OUT / f"{width}-0{index}-{tab}.png"), full_page=True)
+                if width == 390:
+                    page.click("#tab-btn-donor")
+                    page.wait_for_timeout(300)
+                    page.locator(".animal-card button").first.click()
+                    page.wait_for_timeout(600)
+                    page.screenshot(path=str(OUT / "390-11-mobile-inline-checkout.png"))
                 metrics = page.evaluate(
                     """() => ({ overflow: document.documentElement.scrollWidth > window.innerWidth,
                         scrollWidth: document.documentElement.scrollWidth, innerWidth: window.innerWidth,

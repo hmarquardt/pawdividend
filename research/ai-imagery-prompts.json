@@ -1,0 +1,109 @@
+{
+ "model": "gpt-image-2",
+ "generated_at": "2026-12-18T14:23:10.052689+00:00",
+ "note": "AI-generated fictional animals. No real pets are depicted. Used as demonstration imagery only.",
+ "images": [
+  {
+   "file": "src/pawdividend/static/hero-cat.png",
+   "role": "hero",
+   "prompt": "Editorial documentary photograph of a sleek black cat sitting on the right third of the frame, luminous emerald-green eyes, warm marigold rim light outlining the fur, deep ink-navy seamless backdrop, large dark negative space on the left, looking directly at camera, shallow depth of field, fine grain, hyperreal fur detail, no text, no watermark.",
+   "sha256": "f99a169032564edf3eab28d8834f05e63bdc957d9bd58afb1e3eb956c62ed787"
+  },
+  {
+   "file": "src/pawdividend/static/demo_images/pet_01_bintang.png",
+   "role": "profile portrait",
+   "prompt": "Gentle senior tan-brown Malaysian kampung mixed-breed dog with greying muzzle and soft eyes, warm cream backdrop. Documentary-style studio portrait photograph of a fictional animal, calm dignified expression, looking at camera, soft directional light, shallow depth of field, crisp fur detail, seamless solid-colour backdrop, centred composition, no text, no watermark, no people, no collar tags.",
+   "sha256": "4500cad6e3f7a090d8eeaedbbadce6f58601a7ebb9cb94b240d7dc8ee9fdcc36"
+  },
+  {
+   "file": "src/pawdividend/static/demo_images/pet_02_mochi.png",
+   "role": "profile portrait",
+   "prompt": "Playful cream tabby kitten with bright eyes, soft deep emerald backdrop. Documentary-style studio portrait photograph of a fictional animal, calm dignified expression, looking at camera, soft directional light, shallow depth of field, crisp fur detail, seamless solid-colour backdrop, centred composition, no text, no watermark, no people, no collar tags.",
+   "sha256": "d1a915aa95c4a9fe1ede3afc3f7701910c5c3aedcb1070f50da842ffc21e3830"
+  },
+  {
+   "file": "src/pawdividend/static/demo_images/pet_03_kopi.png",
+   "role": "profile portrait",
+   "prompt": "Calm tan medium-sized mixed-breed community dog, warm grey backdrop. Documentary-style studio portrait photograph of a fictional animal, calm dignified expression, looking at camera, soft directional light, shallow depth of field, crisp fur detail, seamless solid-colour backdrop, centred composition, no text, no watermark, no people, no collar tags.",
+   "sha256": "2b2b3402a484ce3529c783df2bae8c03bfeda824a048b9e98d0545d55f4f561a"
+  },
+  {
+   "file": "src/pawdividend/static/demo_images/pet_04_kuih.png",
+   "role": "profile portrait",
+   "prompt": "Adult domestic shorthair tabby cat with amber eyes, warm marigold backdrop. Documentary-style studio portrait photograph of a fictional animal, calm dignified expression, looking at camera, soft directional light, shallow depth of field, crisp fur detail, seamless solid-colour backdrop, centred composition, no text, no watermark, no people, no collar tags.",
+   "sha256": "36d778a5cd1a92ea09f0435e877b4a308f0364a9ccd0f77206f5210257de63cb"
+  },
+  {
+   "file": "src/pawdividend/static/demo_images/pet_05_durian.png",
+   "role": "profile portrait",
+   "prompt": "Older black-and-tan hound dog with soulful eyes, deep navy backdrop. Documentary-style studio portrait photograph of a fictional animal, calm dignified expression, looking at camera, soft directional light, shallow depth of field, crisp fur detail, seamless solid-colour backdrop, centred composition, no text, no watermark, no people, no collar tags.",
+   "sha256": "2c0daea7e102b3818a229971de7dec97e5ce60ed4b53999cffcf544070a90caf"
+  },
+  {
+   "file": "src/pawdividend/static/demo_images/pet_06_santan.png",
+   "role": "profile portrait",
+   "prompt": "Small white domestic kitten with pale blue eyes, pale blue-grey backdrop. Documentary-style studio portrait photograph of a fictional animal, calm dignified expression, looking at camera, soft directional light, shallow depth of field, crisp fur detail, seamless solid-colour backdrop, centred composition, no text, no watermark, no people, no collar tags.",
+   "sha256": "15e978c2025fbd32010a4e8d4ac27e0c1819193ba23fa0ab3bfdb55f875c8915"
+  },
+  {
+   "file": "src/pawdividend/static/demo_images/pet_07_ciku.png",
+   "role": "profile portrait",
+   "prompt": "Young adult brown mixed-breed dog with one healed ear, neutral beige backdrop. Documentary-style studio portrait photograph of a fictional animal, calm dignified expression, looking at camera, soft directional light, shallow depth of field, crisp fur detail, seamless solid-colour backdrop, centred composition, no text, no watermark, no people, no collar tags.",
+   "sha256": "9ed28903a1ada3f68138a489a556d1c38eb63b53e6dbe67fae8dacb6afeec5ab"
+  },
+  {
+   "file": "src/pawdividend/static/demo_images/pet_08_laksa.png",
+   "role": "profile portrait",
+   "prompt": "Adult black domestic shorthair cat with round yellow-green eyes, deep marigold backdrop. Documentary-style studio portrait photograph of a fictional animal, calm dignified expression, looking at camera, soft directional light, shallow depth of field, crisp fur detail, seamless solid-colour backdrop, centred composition, no text, no watermark, no people, no collar tags.",
+   "sha256": "502cee9ebd7fb143b2c3914ca9a7b1e581c91b9732b7b86cac0866f3c89386cf"
+  },
+  {
+   "file": "src/pawdividend/static/demo_images/pet_09_teko.png",
+   "role": "profile portrait",
+   "prompt": "Senior cream-and-brown camp dog with grey muzzle, soft sage-green backdrop. Documentary-style studio portrait photograph of a fictional animal, calm dignified expression, looking at camera, soft directional light, shallow depth of field, crisp fur detail, seamless solid-colour backdrop, centred composition, no text, no watermark, no people, no collar tags.",
+   "sha256": "382b818081a42c55f6997ce9e0937c09b3b23df5d3478e1e54341cfab3843c7d"
+  },
+  {
+   "file": "src/pawdividend/static/demo_images/pet_10_pandan.png",
+   "role": "profile portrait",
+   "prompt": "Shy brown mackerel tabby cat looking slightly sideways, muted sage backdrop. Documentary-style studio portrait photograph of a fictional animal, calm dignified expression, looking at camera, soft directional light, shallow depth of field, crisp fur detail, seamless solid-colour backdrop, centred composition, no text, no watermark, no people, no collar tags.",
+   "sha256": "df0b3f0c9225bbf093c3c5eeaac06a3882d07f49a93b9ab0ba92e0e793650567"
+  },
+  {
+   "file": "src/pawdividend/static/demo_images/pet_11_milo.png",
+   "role": "profile portrait",
+   "prompt": "Small tan kampung puppy with floppy ears, warm cream backdrop. Documentary-style studio portrait photograph of a fictional animal, calm dignified expression, looking at camera, soft directional light, shallow depth of field, crisp fur detail, seamless solid-colour backdrop, centred composition, no text, no watermark, no people, no collar tags.",
+   "sha256": "365faf80746d1fcbce1cefdda9dea8ad7931275fe3b334efeaf45d2d8f917501"
+  },
+  {
+   "file": "src/pawdividend/static/demo_images/pet_12_kaya.png",
+   "role": "profile portrait",
+   "prompt": "Adult ginger tabby cat with green eyes, deep navy backdrop. Documentary-style studio portrait photograph of a fictional animal, calm dignified expression, looking at camera, soft directional light, shallow depth of field, crisp fur detail, seamless solid-colour backdrop, centred composition, no text, no watermark, no people, no collar tags.",
+   "sha256": "ca75d6282517421efcd8dbbd497f3960ad7bba1f0e2a862d13a9db305b5b9220"
+  },
+  {
+   "file": "src/pawdividend/static/demo_images/pet_13_serai.png",
+   "role": "profile portrait",
+   "prompt": "Three-legged tricolour mixed terrier dog sitting steadily, soft grey backdrop. Documentary-style studio portrait photograph of a fictional animal, calm dignified expression, looking at camera, soft directional light, shallow depth of field, crisp fur detail, seamless solid-colour backdrop, centred composition, no text, no watermark, no people, no collar tags.",
+   "sha256": "f76df0d3b3dafaaeeb102bcce267c90a62f48d6a23552386dcd467e1be72d2b0"
+  },
+  {
+   "file": "src/pawdividend/static/demo_images/pet_14_halia.png",
+   "role": "profile portrait",
+   "prompt": "Energetic young ginger cat with bright eyes, warm marigold backdrop. Documentary-style studio portrait photograph of a fictional animal, calm dignified expression, looking at camera, soft directional light, shallow depth of field, crisp fur detail, seamless solid-colour backdrop, centred composition, no text, no watermark, no people, no collar tags.",
+   "sha256": "9588dd3e01344edfa4055da180cb8c095322dcf652fac7484d0b8149e747d343"
+  },
+  {
+   "file": "src/pawdividend/static/demo_images/pet_15_rotiboy.png",
+   "role": "profile portrait",
+   "prompt": "Shy dark chocolate-brown adult dog with gentle eyes, warm cream backdrop. Documentary-style studio portrait photograph of a fictional animal, calm dignified expression, looking at camera, soft directional light, shallow depth of field, crisp fur detail, seamless solid-colour backdrop, centred composition, no text, no watermark, no people, no collar tags.",
+   "sha256": "fd78e5b5f948e4074435e0146fd47a37b98fecb358ce530e6ce005004b131ba7"
+  },
+  {
+   "file": "src/pawdividend/static/demo_images/pet_16_kelapa.png",
+   "role": "profile portrait",
+   "prompt": "Adult blue-grey domestic shorthair cat with copper eyes, deep navy backdrop. Documentary-style studio portrait photograph of a fictional animal, calm dignified expression, looking at camera, soft directional light, shallow depth of field, crisp fur detail, seamless solid-colour backdrop, centred composition, no text, no watermark, no people, no collar tags.",
+   "sha256": "876c9b9b1dd8418173f4208464474daf4a9f2ca87340dd6a19a994096ff39884"
+  }
+ ]
+}

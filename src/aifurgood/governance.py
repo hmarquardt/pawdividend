@@ -31,7 +31,7 @@ VALID_PUBLISHABILITY: frozenset[str] = frozenset({"public_aggregate", "private_l
 
 EMAIL_RE = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
 PHONE_RE = re.compile(
-    r"(?<!\d)(?:\+?60[-.\s]?1[0-9][-.\s]?\d{3,4}[-.\s]?\d{4}|01[0-9][-.\s]?\d{7,8})(?!\d)"
+    r"(?<![0-9A-Za-z])(?:\+?60[-.\s]?1[0-9][-.\s]?\d{3,4}[-.\s]?\d{4}|01[0-9][-.\s]?\d{7,8})(?![0-9A-Za-z])"
 )
 
 

@@ -148,8 +148,8 @@
   {
    "path": "src/pawdividend/static/app.js",
    "role": "static",
-   "sha256": "cea019471a8f092ddb82d2549fa5964cb8a4d9adbef73d89ba00cc394b3ed694",
-   "bytes": "41434"
+   "sha256": "2140a7f1c415fef16fd0334faec6ebd504dfd534a0f27e9df61f182c14bcfa62",
+   "bytes": "42701"
   },
   {
    "path": "src/pawdividend/static/analytics.js",
@@ -160,14 +160,14 @@
   {
    "path": "src/pawdividend/static/index.html",
    "role": "static",
-   "sha256": "f2ca0208e635d4106c3e5cc2e919e88e7608f16b9152cfad50e977a6ed948714",
-   "bytes": "24716"
+   "sha256": "4a161600a6e23817607f74aa7b36f8cd9785df080dca546700b3ca8d81a3df0f",
+   "bytes": "25037"
   },
   {
    "path": "src/pawdividend/static/styles.css",
    "role": "static",
-   "sha256": "bada1b291c9dce7f4a73d38246cda70e0f324086beee2eaa2d6648310c4c9ce3",
-   "bytes": "18074"
+   "sha256": "5a8472363db5ee83837e7197c1d03588dc0186556857ddeda372561aee8bc77c",
+   "bytes": "23083"
   },
   {
    "path": "src/pawdividend/static/sw.js",
@@ -184,122 +184,122 @@
   {
    "path": "src/pawdividend/static/hero-cat.png",
    "role": "static",
-   "sha256": "6bf6455a10094be0492858830b6ececc70ded144ccd6db36d35f6e71b5809063",
-   "bytes": "13473"
+   "sha256": "f99a169032564edf3eab28d8834f05e63bdc957d9bd58afb1e3eb956c62ed787",
+   "bytes": "1359010"
   },
   {
    "path": "src/pawdividend/static/social-card.png",
    "role": "static",
-   "sha256": "88e07242f06b95345ec29f9a05fa3feaee2d3fdc1c522523ef680e75796a8c35",
-   "bytes": "34294"
+   "sha256": "331ea47c2d5eb150da49b8057ed6ea8ad438f93acefe9f09c09b9dca0e1541dd",
+   "bytes": "505297"
   },
   {
    "path": "src/pawdividend/static/icon-192.png",
    "role": "static",
-   "sha256": "c542050951082bcacdf871fa78b7e1bd01470a696d26eb3d33c303a00fa340e9",
-   "bytes": "1244"
+   "sha256": "b77221fa8ae4b3a3a7835f9e809b706154218aa79816467439e1a8bc576f526f",
+   "bytes": "46765"
   },
   {
    "path": "src/pawdividend/static/icon-512.png",
    "role": "static",
-   "sha256": "6abc95ccd7f414dfa352e6b32ac1d907ebbbe1abe53132cfaee024b1f98fb313",
-   "bytes": "3620"
+   "sha256": "109cb3d9e91380d8ad1a54d73413af5bb027c971bd38faefdf8ab37c7d145d6d",
+   "bytes": "289342"
   },
   {
    "path": "src/pawdividend/static/demo_images/pet_01_bintang.png",
    "role": "fixture-image",
-   "sha256": "cc2df42d97db3a102c28d3fc13c7d8cf7626f1e615be4d365a854814cc64d507",
-   "bytes": "3212"
+   "sha256": "4500cad6e3f7a090d8eeaedbbadce6f58601a7ebb9cb94b240d7dc8ee9fdcc36",
+   "bytes": "644590"
   },
   {
    "path": "src/pawdividend/static/demo_images/pet_02_mochi.png",
    "role": "fixture-image",
-   "sha256": "9d67d74a05919d23facb57d8d50897dc3427003c603d4b2885fd81eaeefc6b5f",
-   "bytes": "3381"
+   "sha256": "d1a915aa95c4a9fe1ede3afc3f7701910c5c3aedcb1070f50da842ffc21e3830",
+   "bytes": "625836"
   },
   {
    "path": "src/pawdividend/static/demo_images/pet_03_kopi.png",
    "role": "fixture-image",
-   "sha256": "340ddca006c08c41665adb7ebcd32969a52f5b2b1a255757cda725c66048fd76",
-   "bytes": "3141"
+   "sha256": "2b2b3402a484ce3529c783df2bae8c03bfeda824a048b9e98d0545d55f4f561a",
+   "bytes": "594187"
   },
   {
    "path": "src/pawdividend/static/demo_images/pet_04_kuih.png",
    "role": "fixture-image",
-   "sha256": "2a3faaabee8f24e7f34c0219f60ffd58e1f695a5f4a15fa090d644dea95ee342",
-   "bytes": "3246"
+   "sha256": "36d778a5cd1a92ea09f0435e877b4a308f0364a9ccd0f77206f5210257de63cb",
+   "bytes": "699663"
   },
   {
    "path": "src/pawdividend/static/demo_images/pet_05_durian.png",
    "role": "fixture-image",
-   "sha256": "76b4b8d1ce421e611ed75b02113aaf2292d32cb1906cc437ea080f2c80293f7f",
-   "bytes": "3209"
+   "sha256": "2c0daea7e102b3818a229971de7dec97e5ce60ed4b53999cffcf544070a90caf",
+   "bytes": "643502"
   },
   {
    "path": "src/pawdividend/static/demo_images/pet_06_santan.png",
    "role": "fixture-image",
-   "sha256": "69711f53330382d65d7922e437621f670fc09d82ecb94cbdabda485c1625750a",
-   "bytes": "3338"
+   "sha256": "15e978c2025fbd32010a4e8d4ac27e0c1819193ba23fa0ab3bfdb55f875c8915",
+   "bytes": "536697"
   },
   {
    "path": "src/pawdividend/static/demo_images/pet_07_ciku.png",
    "role": "fixture-image",
-   "sha256": "cc2df42d97db3a102c28d3fc13c7d8cf7626f1e615be4d365a854814cc64d507",
-   "bytes": "3212"
+   "sha256": "9ed28903a1ada3f68138a489a556d1c38eb63b53e6dbe67fae8dacb6afeec5ab",
+   "bytes": "664489"
   },
   {
    "path": "src/pawdividend/static/demo_images/pet_08_laksa.png",
    "role": "fixture-image",
-   "sha256": "9d67d74a05919d23facb57d8d50897dc3427003c603d4b2885fd81eaeefc6b5f",
-   "bytes": "3381"
+   "sha256": "502cee9ebd7fb143b2c3914ca9a7b1e581c91b9732b7b86cac0866f3c89386cf",
+   "bytes": "615710"
   },
   {
    "path": "src/pawdividend/static/demo_images/pet_09_teko.png",
    "role": "fixture-image",
-   "sha256": "340ddca006c08c41665adb7ebcd32969a52f5b2b1a255757cda725c66048fd76",
-   "bytes": "3141"
+   "sha256": "382b818081a42c55f6997ce9e0937c09b3b23df5d3478e1e54341cfab3843c7d",
+   "bytes": "697623"
   },
   {
    "path": "src/pawdividend/static/demo_images/pet_10_pandan.png",
    "role": "fixture-image",
-   "sha256": "2a3faaabee8f24e7f34c0219f60ffd58e1f695a5f4a15fa090d644dea95ee342",
-   "bytes": "3246"
+   "sha256": "df0b3f0c9225bbf093c3c5eeaac06a3882d07f49a93b9ab0ba92e0e793650567",
+   "bytes": "694776"
   },
   {
    "path": "src/pawdividend/static/demo_images/pet_11_milo.png",
    "role": "fixture-image",
-   "sha256": "76b4b8d1ce421e611ed75b02113aaf2292d32cb1906cc437ea080f2c80293f7f",
-   "bytes": "3209"
+   "sha256": "365faf80746d1fcbce1cefdda9dea8ad7931275fe3b334efeaf45d2d8f917501",
+   "bytes": "639028"
   },
   {
    "path": "src/pawdividend/static/demo_images/pet_12_kaya.png",
    "role": "fixture-image",
-   "sha256": "69711f53330382d65d7922e437621f670fc09d82ecb94cbdabda485c1625750a",
-   "bytes": "3338"
+   "sha256": "ca75d6282517421efcd8dbbd497f3960ad7bba1f0e2a862d13a9db305b5b9220",
+   "bytes": "714356"
   },
   {
    "path": "src/pawdividend/static/demo_images/pet_13_serai.png",
    "role": "fixture-image",
-   "sha256": "cc2df42d97db3a102c28d3fc13c7d8cf7626f1e615be4d365a854814cc64d507",
-   "bytes": "3212"
+   "sha256": "f76df0d3b3dafaaeeb102bcce267c90a62f48d6a23552386dcd467e1be72d2b0",
+   "bytes": "606161"
   },
   {
    "path": "src/pawdividend/static/demo_images/pet_14_halia.png",
    "role": "fixture-image",
-   "sha256": "9d67d74a05919d23facb57d8d50897dc3427003c603d4b2885fd81eaeefc6b5f",
-   "bytes": "3381"
+   "sha256": "9588dd3e01344edfa4055da180cb8c095322dcf652fac7484d0b8149e747d343",
+   "bytes": "623339"
   },
   {
    "path": "src/pawdividend/static/demo_images/pet_15_rotiboy.png",
    "role": "fixture-image",
-   "sha256": "340ddca006c08c41665adb7ebcd32969a52f5b2b1a255757cda725c66048fd76",
-   "bytes": "3141"
+   "sha256": "fd78e5b5f948e4074435e0146fd47a37b98fecb358ce530e6ce005004b131ba7",
+   "bytes": "655091"
   },
   {
    "path": "src/pawdividend/static/demo_images/pet_16_kelapa.png",
    "role": "fixture-image",
-   "sha256": "2a3faaabee8f24e7f34c0219f60ffd58e1f695a5f4a15fa090d644dea95ee342",
-   "bytes": "3246"
+   "sha256": "876c9b9b1dd8418173f4208464474daf4a9f2ca87340dd6a19a994096ff39884",
+   "bytes": "705834"
   },
   {
    "path": "src/pawdividend/models/austin_advisory_adoption_30d.json",
@@ -332,34 +332,34 @@
   "files": {
    "404.html": "f533b1935e1a601e69adfac45d55a0ff8bdd6f959c4b526dbca945991a7fc760",
    "LICENSE": "739b13e311a84bac4a03cd43d03ff2580b8d5e733920afa846124dd5c633ce90",
-   "index.html": "f630306e5f9068f9584aa6cad49bf48870f5302c5f7d2e21cc4eefdadfc42927",
+   "index.html": "8fce8dd91c88ffe4b521c69d972d7ffaa0bc69808804c9acfd97ebbdd02e582f",
    "manifest.json": "a993cd6f78448a57e13a1160efd79dffe10723853a7bf91360198689044ccc38",
    "robots.txt": "a00a33a8b7c759d9498fe14bb649ef7f8e89def76106484751e6478a17df9ac5",
    "sitemap.xml": "13ca75d559656cec8adc5d05bafca6f5959c4d011f60d1454cda328a364631d0",
    "static/analytics.js": "8ac8928ca034c2be9a666bf565acef6fef3efedb0683dbb5c4553a6032f9e9b8",
-   "static/app.js": "cea019471a8f092ddb82d2549fa5964cb8a4d9adbef73d89ba00cc394b3ed694",
-   "static/demo_images/pet_01_bintang.png": "cc2df42d97db3a102c28d3fc13c7d8cf7626f1e615be4d365a854814cc64d507",
-   "static/demo_images/pet_02_mochi.png": "9d67d74a05919d23facb57d8d50897dc3427003c603d4b2885fd81eaeefc6b5f",
-   "static/demo_images/pet_03_kopi.png": "340ddca006c08c41665adb7ebcd32969a52f5b2b1a255757cda725c66048fd76",
-   "static/demo_images/pet_04_kuih.png": "2a3faaabee8f24e7f34c0219f60ffd58e1f695a5f4a15fa090d644dea95ee342",
-   "static/demo_images/pet_05_durian.png": "76b4b8d1ce421e611ed75b02113aaf2292d32cb1906cc437ea080f2c80293f7f",
-   "static/demo_images/pet_06_santan.png": "69711f53330382d65d7922e437621f670fc09d82ecb94cbdabda485c1625750a",
-   "static/demo_images/pet_07_ciku.png": "cc2df42d97db3a102c28d3fc13c7d8cf7626f1e615be4d365a854814cc64d507",
-   "static/demo_images/pet_08_laksa.png": "9d67d74a05919d23facb57d8d50897dc3427003c603d4b2885fd81eaeefc6b5f",
-   "static/demo_images/pet_09_teko.png": "340ddca006c08c41665adb7ebcd32969a52f5b2b1a255757cda725c66048fd76",
-   "static/demo_images/pet_10_pandan.png": "2a3faaabee8f24e7f34c0219f60ffd58e1f695a5f4a15fa090d644dea95ee342",
-   "static/demo_images/pet_11_milo.png": "76b4b8d1ce421e611ed75b02113aaf2292d32cb1906cc437ea080f2c80293f7f",
-   "static/demo_images/pet_12_kaya.png": "69711f53330382d65d7922e437621f670fc09d82ecb94cbdabda485c1625750a",
-   "static/demo_images/pet_13_serai.png": "cc2df42d97db3a102c28d3fc13c7d8cf7626f1e615be4d365a854814cc64d507",
-   "static/demo_images/pet_14_halia.png": "9d67d74a05919d23facb57d8d50897dc3427003c603d4b2885fd81eaeefc6b5f",
-   "static/demo_images/pet_15_rotiboy.png": "340ddca006c08c41665adb7ebcd32969a52f5b2b1a255757cda725c66048fd76",
-   "static/demo_images/pet_16_kelapa.png": "2a3faaabee8f24e7f34c0219f60ffd58e1f695a5f4a15fa090d644dea95ee342",
-   "static/hero-cat.png": "6bf6455a10094be0492858830b6ececc70ded144ccd6db36d35f6e71b5809063",
-   "static/icon-192.png": "c542050951082bcacdf871fa78b7e1bd01470a696d26eb3d33c303a00fa340e9",
-   "static/icon-512.png": "6abc95ccd7f414dfa352e6b32ac1d907ebbbe1abe53132cfaee024b1f98fb313",
+   "static/app.js": "2140a7f1c415fef16fd0334faec6ebd504dfd534a0f27e9df61f182c14bcfa62",
+   "static/demo_images/pet_01_bintang.png": "4500cad6e3f7a090d8eeaedbbadce6f58601a7ebb9cb94b240d7dc8ee9fdcc36",
+   "static/demo_images/pet_02_mochi.png": "d1a915aa95c4a9fe1ede3afc3f7701910c5c3aedcb1070f50da842ffc21e3830",
+   "static/demo_images/pet_03_kopi.png": "2b2b3402a484ce3529c783df2bae8c03bfeda824a048b9e98d0545d55f4f561a",
+   "static/demo_images/pet_04_kuih.png": "36d778a5cd1a92ea09f0435e877b4a308f0364a9ccd0f77206f5210257de63cb",
+   "static/demo_images/pet_05_durian.png": "2c0daea7e102b3818a229971de7dec97e5ce60ed4b53999cffcf544070a90caf",
+   "static/demo_images/pet_06_santan.png": "15e978c2025fbd32010a4e8d4ac27e0c1819193ba23fa0ab3bfdb55f875c8915",
+   "static/demo_images/pet_07_ciku.png": "9ed28903a1ada3f68138a489a556d1c38eb63b53e6dbe67fae8dacb6afeec5ab",
+   "static/demo_images/pet_08_laksa.png": "502cee9ebd7fb143b2c3914ca9a7b1e581c91b9732b7b86cac0866f3c89386cf",
+   "static/demo_images/pet_09_teko.png": "382b818081a42c55f6997ce9e0937c09b3b23df5d3478e1e54341cfab3843c7d",
+   "static/demo_images/pet_10_pandan.png": "df0b3f0c9225bbf093c3c5eeaac06a3882d07f49a93b9ab0ba92e0e793650567",
+   "static/demo_images/pet_11_milo.png": "365faf80746d1fcbce1cefdda9dea8ad7931275fe3b334efeaf45d2d8f917501",
+   "static/demo_images/pet_12_kaya.png": "ca75d6282517421efcd8dbbd497f3960ad7bba1f0e2a862d13a9db305b5b9220",
+   "static/demo_images/pet_13_serai.png": "f76df0d3b3dafaaeeb102bcce267c90a62f48d6a23552386dcd467e1be72d2b0",
+   "static/demo_images/pet_14_halia.png": "9588dd3e01344edfa4055da180cb8c095322dcf652fac7484d0b8149e747d343",
+   "static/demo_images/pet_15_rotiboy.png": "fd78e5b5f948e4074435e0146fd47a37b98fecb358ce530e6ce005004b131ba7",
+   "static/demo_images/pet_16_kelapa.png": "876c9b9b1dd8418173f4208464474daf4a9f2ca87340dd6a19a994096ff39884",
+   "static/hero-cat.png": "f99a169032564edf3eab28d8834f05e63bdc957d9bd58afb1e3eb956c62ed787",
+   "static/icon-192.png": "b77221fa8ae4b3a3a7835f9e809b706154218aa79816467439e1a8bc576f526f",
+   "static/icon-512.png": "109cb3d9e91380d8ad1a54d73413af5bb027c971bd38faefdf8ab37c7d145d6d",
    "static/manifest.json": "a993cd6f78448a57e13a1160efd79dffe10723853a7bf91360198689044ccc38",
-   "static/social-card.png": "88e07242f06b95345ec29f9a05fa3feaee2d3fdc1c522523ef680e75796a8c35",
-   "static/styles.css": "bada1b291c9dce7f4a73d38246cda70e0f324086beee2eaa2d6648310c4c9ce3",
+   "static/social-card.png": "331ea47c2d5eb150da49b8057ed6ea8ad438f93acefe9f09c09b9dca0e1541dd",
+   "static/styles.css": "5a8472363db5ee83837e7197c1d03588dc0186556857ddeda372561aee8bc77c",
    "static/sw.js": "1bc2d72ac02a50be4044cbdf27137174f9ddf06e095577bf4fabc6663f737433",
    "sw.js": "1bc2d72ac02a50be4044cbdf27137174f9ddf06e095577bf4fabc6663f737433",
    "version.json": "ab2e52e80456db7b960f9a366dde7a7da4f6b389d3662ae94bec6df9ff8815fa"
