@@ -1,12 +1,12 @@
 # PawDividend — care, not popularity.
 
-> **DRAFT for owner review (Phase 6C final implementation revision, 2026-12-18).** This is the proposed root README when the repository becomes public at submission. It is not installed as the root `README.md` yet; the developer README remains in place until the owner approves the public release.
+> **DRAFT for owner review (Phase 6D final notebook revision, 2026-12-18).** This is the proposed root README when the repository becomes public at submission. It is not installed as the root `README.md` yet; the developer README remains in place until the owner approves the public release.
 
 **Open-source, simulation-only sponsor-matched fundraising software for animal welfare organizations.** Built for PetFinder.my *AI Fur Good* by Elastic Banana. PawDividend is not a fundraising operator, fiscal sponsor or payment processor, and it does not handle real money.
 
 **Live simulation demo: https://pawdividend.elasticbanana.com/** · `/api/health` → `live_fundraising_enabled: false`
 
-**The 60-second version:** open the live demo → give RM 50 to **Kopi (Fictional)** → read the receipt → switch to **Operator** and see **Reconciliation PASS** → open the **Rescuer** tab, create a fictional animal with a synthetic portrait, and use the **Care Runway Planner** to turn 14 days × your own RM 25.00/day into a RM 350.00 suggested target you can edit → open `notebooks/phase_5a_competition_notebook.ipynb` (Parts 1–4): research-only findings, advisory comparator, actual funding rules, and the shipped Care Runway Planner.
+**The 60-second version:** open the live demo → give RM 50 to **Kopi (Fictional)** → read the receipt → switch to **Operator** and see **Reconciliation PASS** → open the **Rescuer** tab, create a fictional animal with a synthetic portrait, and use the **Care Runway Planner** to turn 14 days × your own RM 25.00/day into a RM 350.00 suggested target you can edit → open the final competition notebook `notebooks/pawdividend_competition_notebook.ipynb`: it retrains the Care Runway Planner from checksum-verified public data, validates it against baselines, and reproduces the shipped model exactly (36 cells, 8 figures, CPU-only).
 
 ## Why this exists
 
@@ -42,12 +42,12 @@ PawDividend makes one documented care need visible, lets a local sponsor match i
 | Production browser acceptance (public URL, Chromium) | **64/64** — fresh and returning desktop and mobile; corrected planner (target, sensitivity abstention, manual budgeting, stale invalidation), portrait intake, adoption label, target acceptance/editing, operator approval, sponsor-backed contribution and reconciliation PASS |
 | Live API acceptance on the deployed Worker | **43/43** — arithmetic parity with the local scorer, complete/partial/missing-input/horizon-limited cases, manual budgeting, portrait path, adoption label, currency and workspace isolation, reconciliation, live-payment refusal (422), tax-toggle refusal (400) |
 | Workerd runtime validation (local pywrangler + production) | **30/30 local** (incl. Durable Object SQLite export/restore) and **25/25 live** — personas, accounting, reconciliation, exports, isolation, 5 concurrent users |
-| Repository test suite | **153 passed** (includes Playwright mobile/desktop E2E, release verifier, web-standards checks) |
+| Repository test suite | **158 passed** (includes Playwright mobile/desktop E2E, release verifier, web-standards checks) |
 | Atomic financial integrity | **12 fault-injection tests** prove a failure at any write point leaves no partial postings |
-| Reproducible public notebook | `notebooks/phase_5a_competition_notebook.ipynb` — 30 cells, 6 figures, 0 errors locally: hash-checked public-domain CSVs, baselines, calibration/error review, funding rules, and the Care Runway Planner reproduction; **AUROC 0.7372 / Brier 0.2050** (advisory comparator, unseen) |
+| Final competition notebook | `notebooks/pawdividend_competition_notebook.ipynb` — 36 cells, 8 figures, 0 errors locally (20.6 s CPU): trains the Care Runway release model from the checksum-verified snapshot `hmarquardt/pawdividend-care-runway-data` v1.0.0, validates against Aalen–Johansen baselines, exports compact trees and reproduces the deployed artifact exactly (max discrepancy 0.0); advisory comparator AUROC 0.7372 / Brier 0.2050; **Kaggle-hosted execution pending owner authorisation** ([sync guide](doc/kaggle-sync-and-reproducibility-guide.md)) |
 | Adoption toolkit | Nine-part operator toolkit + printable PDF in `doc/adoption-toolkit/` |
 
-**Starting points in the repository:** [final write-up](reports/phase-5a-final-writeup.md) · [hypothesis register](research/hypothesis-register.md) · [care-runway model card](doc/care-runway-model-card.md) · [advisory model card](doc/advisory-model-card.md) · [Adoption Toolkit](doc/adoption-toolkit/README.md) · [review gate](reports/phase-5a-review-gate.md)
+**Starting points in the repository:** [final write-up](reports/phase-5a-final-writeup.md) · [final competition notebook](notebooks/pawdividend_competition_notebook.ipynb) · [Kaggle sync guide](doc/kaggle-sync-and-reproducibility-guide.md) · [dataset provenance](research/phase6d-dataset-provenance.md) · [hypothesis register](research/hypothesis-register.md) · [care-runway model card](doc/care-runway-model-card.md) · [advisory model card](doc/advisory-model-card.md) · [Adoption Toolkit](doc/adoption-toolkit/README.md) · [review gate](reports/phase-5a-review-gate.md)
 
 ## Take it and adapt it
 

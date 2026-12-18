@@ -57,6 +57,10 @@ An **operator planning estimate** inside the need-submission flow. The operator 
 - Missing or corrupt artifact degrades to a documented rules-based fallback message rather than an error.
 - UI labels the estimate as US-shelter-based, not a Malaysian prediction, not a guarantee of fundraising coverage, and shows an input-completeness warning when optional inputs are unknown.
 
+## Phase 6D — reproducible competition notebook (2026-12-18)
+
+The final notebook `notebooks/pawdividend_competition_notebook.ipynb` retrains this release model from the versioned Kaggle snapshot `hmarquardt/pawdividend-care-runway-data` `v1.0.0` (Austin + Long Beach + Louisville only; checksum-verified), reproduces the internal chronological metrics exactly (max discrepancy 0.0), reproduces this deployed artifact to 0.0 max |Δ probability| and shows the same planner decisions; see `artifacts/public/phase6d_notebook_execution.json`, `doc/kaggle-sync-and-reproducibility-guide.md` and `reports/phase-6d-findings.md`. Kaggle-hosted execution is the definitive run and is pending owner authorisation.
+
 ## Phase 6C — shipped uncertainty handling and verification (2026-12-18)
 
 **Deployed:** commit `06cb9ab6c484a8d4030ed6ca9aebc3491c77f227` (Cloudflare Worker version `46c42184-68da-4a84-a653-13061a4f4e60`), live at https://pawdividend.elasticbanana.com/.

@@ -1,0 +1,48 @@
+{
+  "phase": "6D",
+  "generated_at_utc": "2026-12-18T22:09:24.715486+00:00",
+  "notebook": "notebooks/pawdividend_competition_notebook.ipynb",
+  "notebook_sha256": "ea3e8071389e0e0d60759c849aa73ea847dad853ecbe4f103489a421b076188c",
+  "execution_context": "local clean kernel (nbconvert --execute) against the staged Kaggle dataset snapshot v1.0.0; Kaggle-hosted execution is the definitive run and requires owner authorization",
+  "cells": 36,
+  "code_cells": 18,
+  "markdown_cells": 18,
+  "figure_outputs": 8,
+  "cell_errors": [],
+  "environment": {
+    "python": "3.12.13",
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0",
+    "lightgbm": "4.7.0",
+    "matplotlib": "3.11.2",
+    "seed": "42"
+  },
+  "reproduced": {
+    "adoption_brier_84": "0.1735",
+    "adoption_auroc_84": "0.8154",
+    "duration_mae_days": "16.8867",
+    "max_metric_discrepancy_vs_recorded_phase6b": "0.0",
+    "pure_python_vs_lightgbm_max_abs_probability_difference": "2.67e-08",
+    "retrained_vs_deployed_artifact_max_abs_probability_difference": "0.0",
+    "pure_python_ms_per_profile": "2.21",
+    "training_seconds": "3.0",
+    "missingness_rule_accuracy": "1.0",
+    "planner_agreement": "5/5",
+    "wall_clock_seconds": "20.6",
+    "peak_process_rss_mb": "727.3"
+  },
+  "checks": {
+    "zero_cell_errors": true,
+    "figures_rendered": true,
+    "reproduced_metrics_match_deployed": true,
+    "compact_parity_within_1e-6": true,
+    "retrained_equals_deployed_artifact": true,
+    "no_local_absolute_paths": true,
+    "no_credentials": true,
+    "sections_present": true
+  },
+  "checks_passed": 8,
+  "checks_total": 8
+}

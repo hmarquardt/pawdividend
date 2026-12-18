@@ -74,3 +74,6 @@ deploy/cloudflare/pylock.toml
 deploy/cloudflare/uv.lock
 deploy/cloudflare/advisory_artifact.py
 deploy/cloudflare/care_runway_artifact.py
+
+# Phase 6D Kaggle staging (datasets, notebook build, collected outputs)
+build/

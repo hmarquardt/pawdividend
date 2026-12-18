@@ -1,74 +1,82 @@
 # Notebook verification procedure (restart-and-run, Kaggle or local)
 
-Purpose: prove that the public notebook reproduces the advisory comparator's reported numbers from a clean kernel. The competition asks for a public notebook that runs end to end; this procedure is how the owner confirms it before publishing. **Local validation (Phase 6C, 2026-12-18): the refreshed notebook executed end to end with 0 errors (30 cells, 6 figures), reproduced the Phase 5A advisory metrics, and reproduced the shipped Care Runway Planner outputs (`artifacts/public/phase6c_notebook_validation.json`; original Phase 5A record remains at `artifacts/public/phase5a_notebook_validation.json`).** **Not yet executed on Kaggle** — a Kaggle run from the owner is still the final check.
+Purpose: prove that the competition notebook runs cleanly from a clean kernel, reproduces the reported metrics and figures, and retrains the shipped Care Runway model from checksum-verified public data. **Phase 6D status:** the final notebook `notebooks/pawdividend_competition_notebook.ipynb` executed locally end to end with **0 errors, 36 cells, 8 figures, 20.6 s wall-clock, 727 MB peak RSS**, reproducing the deployed metrics exactly (max discrepancy **0.0**, retrained compact model vs deployed artifact **0.0**, pure-Python vs LightGBM **2.67e-08**) — evidence in `artifacts/public/phase6d_notebook_execution.json`. **Kaggle-hosted execution is the definitive run and is pending owner authorisation** (no Kaggle credentials on the build host; exact steps in `doc/kaggle-sync-and-reproducibility-guide.md`).
 
 ## Which notebook
 
 | File | Role |
 |---|---|
-| `notebooks/phase_5a_competition_notebook.ipynb` | **The Phase 5A submission notebook.** Three clearly separated layers (research-only snapshots, advisory comparator, funding rules), Austin 30-day non-adoption reproduction with baselines + logistic regression + LightGBM, calibration/error review, five figures, and a funding-allocation separation check. |
-| `notebooks/phase_2b_austin_reproducible.ipynb` | Backing study / previous candidate (same protocol, no figures). Keep for provenance; do not submit unless the owner prefers it. |
-| `notebooks/phase_1_kaggle_reproducible.ipynb` | Historical, marked **SUPERSEDED**; do not submit. |
+| `notebooks/pawdividend_competition_notebook.ipynb` | **Final competition notebook (Phase 6D).** 36 cells, 8 figures. Full research narrative: problem and hypotheses; PetFinder.my aggregate exploration; Karlan–List donor-matching experiment (re-executed from CC0 microdata + previously computed frozen-holdout evidence); external shelter acquisition/harmonisation verification; **actual training of the Care Runway release model** (Austin + Long Beach + Louisville); chronological validation vs Aalen–Johansen baselines; external-domain limits, calibration failure, missingness sensitivity and forced-missing robustness; compact export + numerical parity; planner targets, abstention and manual budgeting; funding-rule separation; limitations; reproducibility appendix. |
+| `notebooks/phase_5a_competition_notebook.ipynb` | Previous Phase 5A/5B/6C draft (30 cells, advisory comparator + funding rules + planner from artifact). Kept for provenance; **superseded** by the Phase 6D notebook for submission. |
+| `notebooks/phase_2b_austin_reproducible.ipynb` | Backing study (same protocol, no figures). Historical. |
+| `notebooks/phase_1_kaggle_reproducible.ipynb` | Historical, marked **SUPERSEDED**. |
 | `notebooks/phase_0a_eda.ipynb`, `phase_0b_analysis.ipynb` | Research record; not submission artifacts. |
 
-## Inputs
+## Inputs (final notebook)
 
-Two frozen public CSVs (City of Austin Animal Center intake and outcome records, public domain):
+The final notebook consumes the **versioned Kaggle dataset snapshot** `hmarquardt/pawdividend-care-runway-data` `v1.0.0` (built by `scripts/64_phase6d_build_dataset.py`; 16 flat files, 98 MB; provenance `research/phase6d-dataset-provenance.md`, manifest `artifacts/public/phase6d_dataset_manifest.json`):
 
-| File | SHA-256 (the notebook refuses any other file) |
-|---|---|
-| `aac_intakes_2013_2025.csv` | `51c698410c2f8d45dc1e137d1349178c458064d05495f83fb4faa0d19f31a879` |
-| `aac_outcomes_2013_2025.csv` | `6c4d797df937e0aa51e0857589f5b64fa1fae645f31e3a662e10d2ee644a6c6e` |
+- Raw redistributable sources: Austin intakes/outcomes (public domain), Long Beach intakes/outcomes (CC BY 4.0), Louisville intake/outcome (PDDL 1.0), Karlan & List (2007) `AER merged.dta` (CC0).
+- Derived: `pawdividend_shelter_episodes_three_shelters.parquet` (249,262 harmonised episodes from the three training shelters only).
+- Public aggregate evidence JSON (`pawpularity`/`adoption`/`causal`/Phase 6B validation/ablation/Phase 6A.1 aggregates) and the deployed compact model artifact.
+- Optional: PetFinder.my competition `train.csv` via Kaggle's authorised competition source (`competition_sources`), used only for aggregate counts. Restricted records are never redistributed; Sonoma and Dallas raw records are not included.
 
-Locally they live in `data/external/austin_animal_center/` (not in git). The notebook checks `PAWDIVIDEND_AUSTIN_DATA` first, then searches `/kaggle/input` recursively for a file with the matching name and hash.
+Every file's SHA-256 is embedded in the notebook at build time; the notebook **fails closed** on any mismatch. Locally point at the staged dataset with `PAWDIVIDEND_KAGGLE_DATA`; on Kaggle it is found under `/kaggle/input/`.
 
-**Part 4 (shipped Care Runway Planner) additional inputs** — attach these three public JSON artifacts or set `PAWDIVIDEND_CARE_MODEL` and `PAWDIVIDEND_CARE_ARTIFACTS_DIR`: `src/pawdividend/models/care_runway_release_v1.json`, `artifacts/public/phase6b_release_candidate.json`, `artifacts/public/phase6b_ablation_and_temporal.json`. Part 4 checks the planner arithmetic (e.g. complete Dog 24 mo → 21-day p80 × 2,500 cents = 52,500 cents; horizon-limited profile → p90 `days: None`, `reached_within_horizon: False`), the sensitivity screen (conservative range 87,500–122,500; span 0.333) and the recorded validation metrics; it raises `FileNotFoundError` if the artifacts are missing rather than skipping silently.
-
-## A. Local run
+## A. Local run (clean kernel)
 
 ```bash
 cd ~/aifurgood
-PAWDIVIDEND_AUSTIN_DATA="$PWD/data/external/austin_animal_center" \
+python scripts/64_phase6d_build_dataset.py --kaggle-username hmarquardt   # if staging is absent
+python scripts/63_build_phase6d_notebook.py --kaggle-username hmarquardt  # clean notebook + kernel metadata
+PAWDIVIDEND_KAGGLE_DATA="$PWD/build/kaggle/pawdividend-care-runway-data" \
   .venv/bin/python -m jupyter nbconvert --to notebook --execute \
-  notebooks/phase_5a_competition_notebook.ipynb \
-  --output /tmp/phase5a_notebook_check.ipynb --ExecutePreprocessor.timeout=900
+  notebooks/pawdividend_competition_notebook.ipynb \
+  --output /tmp/phase6d_executed.ipynb --ExecutePreprocessor.timeout=1800
+cp /tmp/phase6d_executed.ipynb notebooks/pawdividend_competition_notebook.ipynb
+.venv/bin/python scripts/66_validate_phase6d_notebook.py
 ```
 
-Or open in Jupyter/VS Code with the project virtualenv, set `PAWDIVIDEND_AUSTIN_DATA` to `data/external/austin_animal_center`, and choose **Restart Kernel and Run All Cells**.
+Or open in Jupyter/VS Code with the project virtualenv, set `PAWDIVIDEND_KAGGLE_DATA`, and choose **Restart Kernel and Run All Cells**. Expected runtime is a few minutes on CPU; no GPU, no internet, no paid API, no production API.
 
-## B. Kaggle run (before publishing)
+## B. Kaggle run (definitive; private during verification)
 
-1. Kaggle → *Datasets* → create a **Private** dataset (e.g. `pawdividend-austin-aac-2013-2025`); upload both CSVs; do not attach PetFinder.my files.
-2. Kaggle → *Code* → *New Notebook* → **File → Import Notebook** → upload `phase_5a_competition_notebook.ipynb`.
-3. In the notebook settings: **Internet off**, accelerator **None**, attach the dataset above.
-4. Confirm the runtime matches `requirements-serving.txt` expectations: `pandas`, `numpy`, `scikit-learn`, `lightgbm` are preinstalled on Kaggle; if a version differs, record it.
-5. **Run → Restart & Run All.** Watch for the hash check in cell 2 — a mismatch means the wrong file was attached.
-6. Record wall-clock time (expected a few minutes on Kaggle's CPU) and confirm no cell raises.
-7. Save a version; note the version number in the write-up or submission notes.
-8. Set the notebook to **Public** only at submission time (owner action).
+Use the repeatable CLI path in `doc/kaggle-sync-and-reproducibility-guide.md`:
+
+1. Authenticate (`kaggle auth login` or `KAGGLE_API_TOKEN`).
+2. Upload dataset snapshot (`scripts/65_kaggle_sync.py --push-dataset`) — creates or versions `hmarquardt/pawdividend-care-runway-data`.
+3. Push the private notebook (`--push-kernel --timeout 10800`): CPU, internet off, accelerator none, dataset attached, `is_private: true`.
+4. Wait/collect (`--wait --status --collect`) and record the private URL, executed version identifier and environment with `--record-*`.
+5. Optional: attach the PetFinder.my competition dataset in the Kaggle UI (requires owner rule acceptance) for live aggregate counts.
+6. Keep the notebook and dataset private until the owner accepts the final competition evidence gate. Making them public and submitting are separate, owner-only steps.
 
 ## C. What a correct run prints
 
-Compare against `artifacts/public/phase2c_advisory_model_benchmark.json`:
-
-| Quantity | Expected |
+| Quantity | Expected (release candidate) |
 |---|---|
-| Forward-window AUROC (30-day non-adoption) | **0.7372** |
-| Forward-window Brier | **0.2042** |
-| Unseen 2023–2025 AUROC | **0.7372** |
-| Unseen 2023–2025 Brier | **0.2050** |
-| Baselines | Prevalence baseline and a transparent intake score, both lower than the tree model |
+| Training rows | 180,371 episodes → 576,667 weekly person-period rows; 500 trees |
+| Internal chronological adoption Brier 84 d | **0.1735** |
+| Internal chronological adoption AUROC 84 d | **0.8154** |
+| Care-duration MAE | **16.89 days** |
+| Central-80 coverage / target-80 coverage | **0.9121 / 0.8206** |
+| Pinball loss q80 | **6.9686** |
+| Baselines (macro) | Pooled 3-shelter AJ: 0.2316 / 0.5757 / 21.75 d / 9.47; domain-local AJ: 0.2283 / 0.5967 / 21.77 d / 9.59 |
+| Max discrepancy vs recorded Phase 6B evidence | **0.0** |
+| Retrained compact model vs deployed artifact max |Δ probability| | **0.0** |
+| Pure-Python vs LightGBM max |Δ probability| | **< 1e-6** (observed 2.67e-08) |
+| Planner decisions agreement (retrained vs deployed) | **5/5** representative profiles |
+| Advisory comparator (secondary, Part 2) | AUROC **0.7372**, Brier **0.2050** unseen 2021–2022 (forward 0.7372 / 0.2042) |
+| Missingness rule accuracy | **1.0** |
+| External Sonoma / Dallas (previously computed aggregate) | Sonoma 0.1225 / 0.8630; **Dallas 0.3610 / 0.6263 (adoption 4.1% pred vs 39.6% obs, bias +18.5 d)** |
 
-Small differences in the third decimal place can come from library versions (LightGBM/sklearn). If a metric moves by more than 0.002, stop: record versions and do not publish until explained.
+Library-version differences on Kaggle (LightGBM/sklearn) may move the third decimal; the notebook asserts metric discrepancy `< 0.002` against the recorded evidence and would need investigation/a recorded explanation before acceptance. Figures rendered: 8 (PetFinder aggregate, Karlan arms, feature importance, validation 4-panel, coverage comparison, missingness, robustness, planner cumulative incidence).
 
-The notebook also prints per-species calibration and competing-exit counts, and ends with a fictional rules walkthrough showing that **the funding policy uses no fitted adoption model**.
+## D. Consistency with the deployed product
 
-## D. Consistency with the deployed app
-
-The notebook trains a LightGBM model. The app does **not** run LightGBM: `scripts/26_train_advisory_adoption_model.py` exports the fitted trees to JSON and `src/pawdividend/advisory.py` evaluates them in pure Python. Parity was measured at max |difference| 1.3e-15 (`artifacts/public/phase2c_advisory_model_benchmark.json`). If the notebook is re-run and the exported artifact is regenerated, re-run `scripts/27_benchmark_advisory_model.py` and commit the updated JSON — never edit the numbers by hand.
+The notebook retrains in LightGBM and exports compact JSON trees scored in pure Python — the same representation the deployed Phase 6C worker uses (`src/pawdividend/models/care_runway_release_v1.json`, 335,747 bytes). It compares retrained probabilities against that artifact (0.0 difference locally) and reproduces the recorded validation metrics. The deployed application is frozen in Phase 6D; no application code or configuration was changed. The notebook does not call the production API.
 
 ## E. Failure log
 
 | Date | Where | What happened | Resolution |
 |---|---|---|---|
-| — | — | Not yet run on Kaggle | Owner action N2 |
+| 2026-12-18 | Build host | Kaggle CLI reports `Authentication required` (no OAuth session/token present) | Owner authorisation required per sync guide; prepared commands and helper ready |

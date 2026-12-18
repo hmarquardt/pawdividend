@@ -1,0 +1,146 @@
+{
+  "phase": "6D",
+  "generated_at_utc": "2026-12-18T22:08:38.080477+00:00",
+  "snapshot_version": "v1.0.0",
+  "kaggle_dataset_id": "hmarquardt/pawdividend-care-runway-data",
+  "local_staging_directory": "build/kaggle/pawdividend-care-runway-data (gitignored; rebuilt by scripts/64_phase6d_build_dataset.py)",
+  "kaggle_dataset_licence_field": "other (mixed per-file licences documented in description and DATASET_README.md)",
+  "files": {
+    "pawdividend_austin_intakes_2013_2025.csv": {
+      "bytes": 32329902,
+      "sha256": "51c698410c2f8d45dc1e137d1349178c458064d05495f83fb4faa0d19f31a879",
+      "licence": "Public domain (City of Austin Open Data, licenseId PUBLIC_DOMAIN)",
+      "attribution": "City of Austin, Texas \u2014 data.austintexas.gov",
+      "source": "https://data.austintexas.gov/Health-and-Community-Services/Austin-Animal-Center-Intakes-10-01-2013-to-05-05-2/wter-evkm"
+    },
+    "pawdividend_austin_outcomes_2013_2025.csv": {
+      "bytes": 25221481,
+      "sha256": "6c4d797df937e0aa51e0857589f5b64fa1fae645f31e3a662e10d2ee644a6c6e",
+      "licence": "Public domain (City of Austin Open Data, licenseId PUBLIC_DOMAIN)",
+      "attribution": "City of Austin, Texas \u2014 data.austintexas.gov",
+      "source": "https://data.austintexas.gov/Health-and-Community-Services/Austin-Animal-Center-Outcomes-10-01-2013-to-05-05-2/9t4d-g238"
+    },
+    "pawdividend_long_beach_intakes_outcomes.csv": {
+      "bytes": 16289594,
+      "sha256": "64a151bb15d3ac28ef3f2b03441352174c4da2a7c01cafaeb809cc15a59d8726",
+      "licence": "CC BY 4.0",
+      "attribution": "City of Long Beach Animal Care Services (data.longbeach.gov)",
+      "source": "https://data.longbeach.gov/explore/dataset/animal-shelter-intakes-and-outcomes/"
+    },
+    "pawdividend_louisville_intake_outcome.csv": {
+      "bytes": 8758226,
+      "sha256": "08bf4519a188fc3c9e266b8ccd83029a2b4d77a8900d5806d3201cf640a3fad8",
+      "licence": "PDDL 1.0 (Open Data Commons Public Domain Dedication and License)",
+      "attribution": "Louisville Metro Government Open Data (attribution optional)",
+      "source": "https://louisville-metro-opendata-lojic.hub.arcgis.com/datasets/LOJIC::louisville-metro-ky-animal-service-intake-and-outcome/about"
+    },
+    "pawdividend_karlan_list_AER_merged.dta": {
+      "bytes": 5367918,
+      "sha256": "7d13b9c4394c567a663c9eed27e1212204b65fe284f64edc772d7f61bdb330b5",
+      "licence": "CC0 1.0 Universal",
+      "attribution": "Karlan & List (2007), AER 97(5):1774\u20131793; Harvard Dataverse doi:10.7910/DVN/27853",
+      "source": "https://doi.org/10.7910/DVN/27853"
+    },
+    "pawdividend_shelter_episodes_three_shelters.parquet": {
+      "bytes": 9379333,
+      "sha256": "0859fd5559c06de3185a378fb605b7e24bc070b65c577b17ba63d2099c5b5993",
+      "licence": "Derived only from Austin (public domain), Long Beach (CC BY 4.0) and Louisville (PDDL) records",
+      "attribution": "PawDividend harmonisation (scripts/53_phase6a1_harmonize_shelters.py)",
+      "source": "Harmonised from the raw files in this dataset"
+    },
+    "pawdividend_agg_phase6b_release_candidate.json": {
+      "bytes": 66729,
+      "sha256": "914dca36f2bde6a4b7792fbc637a55ee095a574039275744fb0be2642c7529cf",
+      "licence": "MIT / CC BY 4.0 project aggregate evidence (no row-level restricted records)",
+      "source": "artifacts/public/phase6b_release_candidate.json"
+    },
+    "pawdividend_agg_phase6b_ablation_and_temporal.json": {
+      "bytes": 25591,
+      "sha256": "9eb20ca3f7dd72e436cfe96b56ec3d12413d254cfa7eee86b4571bae54cf7fe8",
+      "licence": "MIT / CC BY 4.0 project aggregate evidence (no row-level restricted records)",
+      "source": "artifacts/public/phase6b_ablation_and_temporal.json"
+    },
+    "pawdividend_agg_phase6b_planner_examples.json": {
+      "bytes": 5311,
+      "sha256": "5542fa3309e9f3f0de4f86d28806bfe06cffd705a652ff400aad4fa3bd334902",
+      "licence": "MIT / CC BY 4.0 project aggregate evidence (no row-level restricted records)",
+      "source": "artifacts/public/phase6b_planner_examples.json"
+    },
+    "pawdividend_agg_phase6a1_multi_shelter_validation.json": {
+      "bytes": 103292,
+      "sha256": "a52a38c1b7b9338a83c2b4652e5a7b5f67cc4fa137270d4bf91a971b8738b790",
+      "licence": "MIT / CC BY 4.0 project aggregate evidence (no row-level restricted records)",
+      "source": "artifacts/public/phase6a1_multi_shelter_validation.json"
+    },
+    "pawdividend_agg_phase6a1_dataset_inventory.json": {
+      "bytes": 23950,
+      "sha256": "5f5dbcb2d54fd29db81ae30e9a7ad5f3e2edb9ec8e4643803efb38f5f4d25e61",
+      "licence": "MIT / CC BY 4.0 project aggregate evidence (no row-level restricted records)",
+      "source": "artifacts/public/phase6a1_dataset_inventory.json"
+    },
+    "pawdividend_agg_phase6a1_harmonization_audit.json": {
+      "bytes": 6373,
+      "sha256": "1d013593fe9abe8f341b43668a5627f1b90ab6149563cb028c75c5f185cd5479",
+      "licence": "MIT / CC BY 4.0 project aggregate evidence (no row-level restricted records)",
+      "source": "artifacts/public/phase6a1_harmonization_audit.json"
+    },
+    "pawdividend_agg_adoption_experiments.json": {
+      "bytes": 35185,
+      "sha256": "5d9d94ec87e58e4355db95cefd2aff78ca54644c212b07586a31e7b37f94ddc0",
+      "licence": "MIT / CC BY 4.0 project aggregate evidence (no row-level restricted records)",
+      "source": "artifacts/public/adoption_experiments.json"
+    },
+    "pawdividend_agg_pawpularity_experiments.json": {
+      "bytes": 12597,
+      "sha256": "83b050bbb7218b77c3b97a3cc26f9a1b4546a0f81c5b73a89785ad9fa3a81786",
+      "licence": "MIT / CC BY 4.0 project aggregate evidence (no row-level restricted records)",
+      "source": "artifacts/public/pawpularity_experiments.json"
+    },
+    "pawdividend_agg_causal_fundraising.json": {
+      "bytes": 23329,
+      "sha256": "7e6655b2f1209584145cf5927ed320667676d5d967cf272e22744e84ef139ce7",
+      "licence": "MIT / CC BY 4.0 project aggregate evidence (no row-level restricted records)",
+      "source": "artifacts/public/causal_fundraising.json"
+    },
+    "pawdividend_model_care_runway_release_v1.json": {
+      "bytes": 335747,
+      "sha256": "d3bb045c0402031d8df3a017ef11b6cdd2f29cfac91f84b9efd85d00169f06ed",
+      "licence": "MIT code; trained only on public domain / CC BY 4.0 / PDDL shelter data",
+      "source": "src/pawdividend/models/care_runway_release_v1.json"
+    }
+  },
+  "file_count": 16,
+  "total_bytes": 97984558,
+  "exclusions": [
+    "Sonoma County raw records \u2014 County Terms of Use, no explicit open redistribution licence; aggregate external-evaluation metrics only",
+    "Dallas Animal Services raw records \u2014 no licence field; aggregate external-evaluation metrics only",
+    "PetFinder.my competition records, images, identifiers and restricted derivative weights \u2014 authorised Kaggle competition access only",
+    "No row-level restricted data, no private GitHub credentials, no production API dependency"
+  ],
+  "retrain_verification": {
+    "episodes": 249262,
+    "fit_episodes": 180371,
+    "eval_episodes": 51589,
+    "max_abs_metric_difference": 0.0,
+    "per_shelter_abs_diff": {
+      "austin": {
+        "brier_84_abs_diff": 0.0,
+        "auroc_84_abs_diff": 0.0,
+        "duration_mae_abs_diff": 0.0
+      },
+      "long_beach": {
+        "brier_84_abs_diff": 0.0,
+        "auroc_84_abs_diff": 0.0,
+        "duration_mae_abs_diff": 0.0
+      },
+      "louisville": {
+        "brier_84_abs_diff": 0.0,
+        "auroc_84_abs_diff": 0.0,
+        "duration_mae_abs_diff": 0.0
+      }
+    },
+    "reproduced_within_1e-6": true,
+    "note": "Snapshot retrains the Phase 6B/6C release candidate (Austin + Long Beach + Louisville fit periods; equal shelter weights; frozen hyperparameters)."
+  },
+  "runtime_seconds": 6.41
+}

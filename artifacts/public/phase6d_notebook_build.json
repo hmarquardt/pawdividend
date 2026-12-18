@@ -1,0 +1,37 @@
+{
+  "phase": "6D",
+  "generated_at_utc": "2026-12-18T22:08:44.303534+00:00",
+  "notebook": "notebooks/pawdividend_competition_notebook.ipynb",
+  "notebook_sha256": "6957febb0d0c1be2914b4b1540375d02a4bc3dc979524b06197ffc52bdcbe925",
+  "build_commit": "6e8fbd67b16d3c07b7dd20df39c1b7f6a922dd25",
+  "snapshot_version": "v1.0.0",
+  "kaggle_dataset_id": "hmarquardt/pawdividend-care-runway-data",
+  "expected_snapshot_files_verified_in_notebook": 16,
+  "cells": 36,
+  "code_cells": 18,
+  "markdown_cells": 18,
+  "kernel_staging_directory": "build/kaggle/pawdividend-competition-notebook (gitignored)",
+  "kernel_metadata": {
+    "id": "hmarquardt/pawdividend-competition-notebook",
+    "title": "PawDividend competition notebook",
+    "code_file": "pawdividend_competition_notebook.ipynb",
+    "language": "python",
+    "kernel_type": "notebook",
+    "is_private": true,
+    "enable_gpu": false,
+    "enable_internet": false,
+    "dataset_sources": [
+      "hmarquardt/pawdividend-care-runway-data"
+    ],
+    "competition_sources": [],
+    "kernel_sources": [],
+    "model_sources": []
+  },
+  "figures_expected": 8,
+  "notes": [
+    "Notebook is generated from scripts/63_build_phase6d_notebook.py and must be executed cleanly before Kaggle publication.",
+    "The embedded EXPECTED_SHA256 map fails closed on any dataset checksum mismatch.",
+    "PetFinder competition data is optional; restricted records are never redistributed.",
+    "Sonoma/Dallas raw records are not redistributed; external evidence is previously computed aggregate evidence."
+  ]
+}
