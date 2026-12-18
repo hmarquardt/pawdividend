@@ -1,0 +1,45 @@
+{
+  "phase": "6C (competition notebook refreshed for the shipped Care Runway Planner)",
+  "generated_at": "2026-12-18T21:41:08.287061+00:00",
+  "notebook": "notebooks/phase_5a_competition_notebook.ipynb",
+  "execution": "nbconvert --execute (local, PAWDIVIDEND_AUSTIN_DATA set); exit 0; 0 cell errors",
+  "cells": 30,
+  "figure_outputs_embedded": 6,
+  "cell_errors": [],
+  "new_part_4_checks": {
+    "complete_profile_expected_days": 16.45,
+    "complete_profile_suggested_target_cents": 52500,
+    "partial_material_conservative_target_range_cents": [
+      87500,
+      122500
+    ],
+    "sensitivity_relative_span": 0.333,
+    "low_information_partial_abstains": "product abstains from model target; manual budgeting offered (tested in test suite and live acceptance)",
+    "horizon_limited_p90_reached": false,
+    "horizon_limited_p90_days": null,
+    "release_candidate_internal_macro": {
+      "adoption_brier_84": 0.1735,
+      "adoption_auroc_84": 0.8154,
+      "duration_mae_days": 16.8867,
+      "target_80_coverage": 0.8206,
+      "pinball_loss_q80": 6.9686
+    },
+    "external_macro": {
+      "adoption_brier_84": 0.2417,
+      "adoption_auroc_84": 0.7447,
+      "duration_mae_days": 22.795,
+      "target_80_coverage": 0.7716
+    },
+    "dallas_adoption_pred_vs_obs": {
+      "mean_pred": 0.0407,
+      "observed": 0.3958
+    },
+    "missingness_shelter_identity_rule_accuracy": 1.0
+  },
+  "artifacts_used": [
+    "src/pawdividend/models/care_runway_release_v1.json",
+    "artifacts/public/phase6b_release_candidate.json",
+    "artifacts/public/phase6b_ablation_and_temporal.json"
+  ],
+  "note": "On Kaggle, attach the three JSON artifacts or set PAWDIVIDEND_CARE_MODEL and PAWDIVIDEND_CARE_ARTIFACTS_DIR; the two Austin CSVs remain required for Parts 2-3 exactly as before."
+}

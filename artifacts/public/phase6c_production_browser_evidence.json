@@ -1,0 +1,375 @@
+{
+ "phase": "6C",
+ "schema": "pawdividend.production_browser_acceptance.v1",
+ "base_url": "https://pawdividend.elasticbanana.com",
+ "version": {
+  "project": "pawdividend",
+  "parent_brand": "Elastic Banana",
+  "commit": "06cb9ab6c484a8d4030ed6ca9aebc3491c77f227",
+  "mode": "sandbox_simulated_only"
+ },
+ "health": {
+  "status": "ok",
+  "mode": "sandbox_simulated_only",
+  "live_fundraising_enabled": false
+ },
+ "executed_at": "2026-12-18T21:40:53.184108+00:00",
+ "browser": "chromium (playwright, real browser, public URL)",
+ "console_error_filter": "Cloudflare edge-injected RUM beacon (static.cloudflareinsights.com) blocked by CSP script-src self; third-party, not application code",
+ "contexts": [
+  "fresh-desktop-1280",
+  "returning-desktop-1280",
+  "fresh-mobile-390",
+  "returning-mobile-390"
+ ],
+ "passed": 64,
+ "total": 64,
+ "all_passed": true,
+ "duration_seconds": 24.9,
+ "checks": [
+  {
+   "name": "deployment: version.json is sandbox_simulated_only",
+   "passed": true,
+   "detail": "sandbox_simulated_only"
+  },
+  {
+   "name": "deployment: live_fundraising_enabled is false",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-desktop: workspace booted (animal cards rendered)",
+   "passed": true,
+   "detail": "cards=19"
+  },
+  {
+   "name": "fresh-desktop: served page is the interactive build (no static-preview marker)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-desktop: hero heading visible",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-desktop: hero photograph rendered",
+   "passed": true,
+   "detail": "{'complete': True, 'w': 1536}"
+  },
+  {
+   "name": "fresh-desktop: navigation -> donor",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-desktop: navigation -> sponsor",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-desktop: navigation -> rescuer",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-desktop: navigation -> operator",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-desktop: navigation -> research",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-desktop: planner panel visible with operator-supplied daily cost in currency units",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-desktop: portrait-based intake succeeded and preview rendered",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-desktop: corrected adoption label (24% adopted within 30 days)",
+   "passed": true,
+   "detail": "ired.\nAdvisory comparator (Austin, TX comparison data): Typical non-adoption range (Austin comparator) \u2014 about 24% adopted within 30 days. Research comparison only: it never sets eligibility, priority or funding.\nReference: anm_2088da33d76449b99dae36d20fa5f026"
+  },
+  {
+   "name": "fresh-desktop: complete profile recommends a target with a visible formula",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-desktop: horizon wording shown (84-day horizon, intake not remaining care)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-desktop: explicit suggested-target acceptance button present",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-desktop: accepted suggested target fills the need target (35000 cents)",
+   "passed": true,
+   "detail": "35000"
+  },
+  {
+   "name": "fresh-desktop: target remains operator-editable after acceptance",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-desktop: partial material sensitivity abstains from a model target",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-desktop: manual budgeting formula shown in currency units",
+   "passed": true,
+   "detail": "30 days \u00d7 RM 25.00/day = RM 750.00"
+  },
+  {
+   "name": "fresh-desktop: manual budget applies 75000 cents to the need target",
+   "passed": true,
+   "detail": "75000"
+  },
+  {
+   "name": "fresh-desktop: changing daily cost invalidates the stale recommendation",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-desktop: manual formula updates with the new daily cost",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-desktop: need submitted for operator approval",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-desktop: operator approved the planner-priced need",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-desktop: donor preview shows sponsor match available",
+   "passed": true,
+   "detail": "Personal gift RM 10.00. Estimated separate sponsor match RM 10.00. Availability is checked when you submit."
+  },
+  {
+   "name": "fresh-desktop: sponsor-backed contribution produced a simulated receipt with separate match",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-desktop: receipt claims no official tax receipt",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-desktop: operator reconciliation PASS with MYR + USD groups after sponsor-backed gift",
+   "passed": true,
+   "detail": "RECONCILIATION | PASS | MYR | LEDGER BALANCES | Restricted charitable balance | RM 1150.00 | Operating allowance (separate) | RM 92.50 | USD | LEDGER BALANCES | Restricted charitable balance | US$ 200"
+  },
+  {
+   "name": "fresh-desktop: no console/page errors",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "returning-desktop: workspace booted (animal cards rendered)",
+   "passed": true,
+   "detail": "cards=20"
+  },
+  {
+   "name": "returning-desktop: served page is the interactive build (no static-preview marker)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "returning-desktop: hero heading visible",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "returning-desktop: hero photograph rendered",
+   "passed": true,
+   "detail": "{'complete': True, 'w': 1536}"
+  },
+  {
+   "name": "returning-desktop: navigation -> donor",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "returning-desktop: navigation -> sponsor",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "returning-desktop: navigation -> rescuer",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "returning-desktop: navigation -> operator",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "returning-desktop: navigation -> research",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "returning-desktop: planner panel present with currency-unit daily cost",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "returning-desktop: no console/page errors",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-mobile: workspace booted (animal cards rendered)",
+   "passed": true,
+   "detail": "cards=19"
+  },
+  {
+   "name": "fresh-mobile: served page is the interactive build (no static-preview marker)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-mobile: hero heading visible",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-mobile: hero photograph rendered",
+   "passed": true,
+   "detail": "{'complete': True, 'w': 1536}"
+  },
+  {
+   "name": "fresh-mobile: no horizontal overflow on boot",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-mobile: planner panel visible with operator-supplied daily cost in currency units",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-mobile: portrait-based intake succeeded and preview rendered",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-mobile: corrected adoption label (24% adopted within 30 days)",
+   "passed": true,
+   "detail": "ired.\nAdvisory comparator (Austin, TX comparison data): Typical non-adoption range (Austin comparator) \u2014 about 24% adopted within 30 days. Research comparison only: it never sets eligibility, priority or funding.\nReference: anm_c24a0597bfba44e28147182190e96af1"
+  },
+  {
+   "name": "fresh-mobile: complete profile recommends a target with a visible formula",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-mobile: horizon wording shown (84-day horizon, intake not remaining care)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-mobile: explicit suggested-target acceptance button present",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-mobile: accepted suggested target fills the need target (35000 cents)",
+   "passed": true,
+   "detail": "35000"
+  },
+  {
+   "name": "fresh-mobile: target remains operator-editable after acceptance",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-mobile: no horizontal overflow after planner output",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh-mobile: no console/page errors",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "returning-mobile: workspace booted (animal cards rendered)",
+   "passed": true,
+   "detail": "cards=19"
+  },
+  {
+   "name": "returning-mobile: served page is the interactive build (no static-preview marker)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "returning-mobile: hero heading visible",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "returning-mobile: hero photograph rendered",
+   "passed": true,
+   "detail": "{'complete': True, 'w': 1536}"
+  },
+  {
+   "name": "returning-mobile: no horizontal overflow",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "returning-mobile: planner panel present",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "returning-mobile: no console/page errors",
+   "passed": true,
+   "detail": ""
+  }
+ ],
+ "screenshots": [
+  "artifacts/public/phase6c_production_screenshots/1280-01-donor-hero.png",
+  "artifacts/public/phase6c_production_screenshots/1280-02-donor-cards.png",
+  "artifacts/public/phase6c_production_screenshots/1280-80-returning-context.png",
+  "artifacts/public/phase6c_production_screenshots/1280-manual-budget.png",
+  "artifacts/public/phase6c_production_screenshots/1280-need-submitted.png",
+  "artifacts/public/phase6c_production_screenshots/1280-operator-approved.png",
+  "artifacts/public/phase6c_production_screenshots/1280-operator-reconcile.png",
+  "artifacts/public/phase6c_production_screenshots/1280-operator.png",
+  "artifacts/public/phase6c_production_screenshots/1280-planner-abstain.png",
+  "artifacts/public/phase6c_production_screenshots/1280-planner-complete.png",
+  "artifacts/public/phase6c_production_screenshots/1280-planner-stale.png",
+  "artifacts/public/phase6c_production_screenshots/1280-portrait-intake.png",
+  "artifacts/public/phase6c_production_screenshots/1280-research.png",
+  "artifacts/public/phase6c_production_screenshots/1280-sponsor-backed-receipt.png",
+  "artifacts/public/phase6c_production_screenshots/1280-sponsor.png",
+  "artifacts/public/phase6c_production_screenshots/1280-target-accepted-edited.png",
+  "artifacts/public/phase6c_production_screenshots/390-01-donor-hero.png",
+  "artifacts/public/phase6c_production_screenshots/390-20-planner-mobile.png",
+  "artifacts/public/phase6c_production_screenshots/390-80-returning-mobile.png",
+  "artifacts/public/phase6c_production_screenshots/390-planner-complete.png",
+  "artifacts/public/phase6c_production_screenshots/390-portrait-intake.png",
+  "artifacts/public/phase6c_production_screenshots/390-target-accepted-edited.png"
+ ]
+}

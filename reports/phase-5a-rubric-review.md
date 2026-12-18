@@ -161,3 +161,50 @@ These are the questions an adversarial judge is most likely to ask, with answers
 | What have you not proven? | Real fundraising uplift; Malaysian adoption prediction; adoption or welfare outcomes; real operating invoices; external usability; Phase 0B clean rerun. Each is stated in the write-up, notebook and model card | `reports/phase-5a-rubric-review.md` §5 |
 
 **Discipline for answers:** cite the artifact, name the evidence tag (`observed` / `derived` / `estimated` / `synthetic`), and end on the limit. Never claim measured fundraising, adoption or welfare improvement.
+
+## 8. Phase 6C refresh — assessment against the final shipped implementation
+
+**Date:** 2026-12-18 · **Authoritative rubric:** the organizer's PetFinder.my page was retrieved in Phase 6A (`research/competition-official/authoritative-rubric-2026-12-18.{html,md}`); weights and the “no data science or ML behind them → not eligible” rule and “ML solves a real part of the product rather than being bolted on” wording are now taken from that page, not from secondary trackers.
+
+### 8.1 What changed since Phase 5A
+
+| Phase | Contribution now visible to judges |
+|---|---|
+| 6A | Mechanism selection: sponsor planning vs care runway; authoritative rubric; both defect investigations; recommended care runway |
+| 6A.1 | Multi-shelter dataset acquisition (Austin, Long Beach, Louisville, Sonoma, Dallas), 472,443 harmonised episodes; comparative validation; LOSO; **recommended pooled multi-shelter competing-risks model** |
+| 6B | Release candidate trained only on redistributable sources (Austin public domain, Long Beach CC BY 4.0, Louisville PDDL; 180,371 episodes); compact 336 KB pure-Python artifact (parity 2.1 × 10⁻⁸, 2.38 ms/profile); comparative validation and missingness/temporal-alignment ablations |
+| 6C | Uncertainty handling (abstention, sensitivity screening, manual budgeting, unreached-quantile semantics, horizon and exit clarification), currency-unit usability pass, real workerd + production verification, deployment (commit `06cb9ab6`), notebook/write-up/README refresh |
+
+### 8.2 Rubric assessment (final implementation)
+
+**Data Science & Modeling — 30% (strongest improvement).** The shipped ML is now the Care Runway Planner, not only an advisory comparator:
+
+- Multi-shelter weekly discrete-time competing-risks model (12 weekly bins, 84-day horizon) trained on **180,371** harmonised episodes from three US public shelters with established redistribution rights. Sonoma and Dallas were **external evaluation domains only** and are disclosed as previously examined (not untouched holdouts).
+- Internal chronological macro: adoption 84 d **Brier 0.1735 / AUROC 0.8154**, duration MAE **16.9 days**, target-80 coverage **0.821**, pinball q80 **6.97** vs the species × age Aalen–Johansen baseline at 0.232 / 0.576 / 21.7 days / 9.47 — a large, consistent gain over a sensible statistical baseline.
+- External limits are owned explicitly: Sonoma 0.1225 / 0.863; **Dallas 0.3610 / 0.6263 with adoption 4.1% predicted vs 39.6% observed and +18.5 day duration bias**. Base-rate calibration does not transfer to a very different, activity-based shelter.
+- Honest error analysis beyond accuracy: quantile (pinball) loss, central-80 interval coverage vs 80th-percentile target coverage reported as distinct statistics, subgroup calibration by species and shelter, missingness-as-shelter-identifier (rule accuracy 1.0), forced-missing robustness, reduced common-feature model, and a temporally aligned LOSO re-run (Phase 6A.1 LOSO corrected — not portrayed as prospective).
+- Responsible productisation: low-information profiles abstain from an actionable model target and offer manual budgeting; partially complete profiles require manual selection when plausible alternatives move the typical/conservative target by more than 20% or a quantile is unreached; unreached quantiles are never presented as day-84 exits; expected days are horizon-restricted; transfer-exit and intake-vs-remaining-time semantics are stated; operator-supplied cost is visibly separated from the model estimate; stale recommendations are invalidated on input change.
+- Notebook now reproduces the planner (Part 4) alongside the advisory comparator (Part 2) and asserts the funding rules ignore model scores (Part 3): 30 cells, 6 figures, 0 errors locally.
+- Compact inference: 336 KB artifact, pure-Python library only, ~2.4 ms/profile, no GPU, no paid API, no new infrastructure.
+
+**Impact & Viability — 30%.** The planner changes a concrete operator decision: it proposes a defensible starting fundraising target (e.g. `14 days × RM 25.00/day = RM 350.00`) that the operator accepts, edits or ignores; the need target is stored verbatim. It never sets eligibility, priority, ranking, matching or funding. The cap/consent/reversion economics and separation from restricted gifts are unchanged.
+
+**Functionality & UX — 20%.** Production browser acceptance **64/64** across fresh and returning desktop and mobile sessions covers the corrected planner, portrait intake, corrected adoption label, target acceptance/editing, operator approval, sponsor-backed contribution and reconciliation PASS. Currency-unit daily cost inputs, visible arithmetic, manual budgeting and stale invalidation make the feature understandable without statistical training; methodology and limits live in the Impact & Economics section and the model card rather than the intake workflow.
+
+**Operating Cost & Margin — 10%.** Planner inference adds ~2.4 ms per profile in pure Python; negligible hosting impact; no paid model API, no GPU, no new subscriptions. The 1,000-MAU estimate is unchanged.
+
+**Write-up & Video — 10%.** Write-up, judge README, model cards and notebook now reflect the shipped planner. Video storyboard amendment (`reports/phase-6c-video-storyboard-amendment.md`) puts the planner at the centre of the product demonstration while retaining the established “Care, not popularity.” identity; video production remains at the readiness gate (nothing rendered).
+
+### 8.3 Strongest differentiating evidence (ranked, final)
+
+1. A **validated multi-shelter care-duration ML model** materially beating a statistical baseline (Brier 0.173 vs 0.232; AUROC 0.815 vs 0.576) and wired into a real operator decision (fundraising target), with documented external calibration failure (Dallas) rather than a hidden weakness.
+2. **Research-driven refusal to deploy unsupported ML**: donor-targeting ML removed after a null holdout result; no “cuteness” ranking; no model input to eligibility, ranking or allocation.
+3. **Responsible abstention and operator control**: low-information abstention, >20% sensitivity screening, unreached-quantile semantics, manual budgeting, operator-supplied costs, editable targets, stale invalidation.
+4. **Financial accountability**: restricted double-entry ledger, capped 1:1 matching, consent-only reversion, reconciliation PASS across MYR/USD, simulation-only prohibitions verified live (422 live payment, 400 tax toggle).
+5. **Compact self-contained inference** (336 KB, 2.4 ms/profile, pure Python) and a reproducible notebook.
+
+### 8.4 Residual weaknesses a skeptical judge should still press
+
+- US shelter data only; no Malaysian validation; Dallas shows calibration failure; missingness is a shelter fingerprint; 84-day horizon truncation; no prospective untouched external holdout.
+- No measured real donation, adoption or welfare uplift; costs are operator-supplied illustrations; no local cost data.
+- Video not yet produced; official Kaggle-page saved-files verification remains an owner-assisted submission gate.

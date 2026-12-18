@@ -1,0 +1,1468 @@
+{
+ "generated_at": "2026-12-18T21:37:32.146054+00:00",
+ "phase": "6C",
+ "base_url": "http://127.0.0.1:8787",
+ "version": {
+  "project": "pawdividend",
+  "parent_brand": "Elastic Banana",
+  "commit": "06cb9ab6c484a8d4030ed6ca9aebc3491c77f227",
+  "mode": "sandbox_simulated_only"
+ },
+ "expected_commit": "06cb9ab6c484a8d4030ed6ca9aebc3491c77f227",
+ "checks_passed": 43,
+ "checks_total": 43,
+ "checks": [
+  {
+   "check": "health: sandbox_simulated_only and live fundraising disabled",
+   "passed": true,
+   "detail": {
+    "status": 200
+   }
+  },
+  {
+   "check": "version.json: sandbox_simulated_only",
+   "passed": true,
+   "detail": {
+    "project": "pawdividend",
+    "parent_brand": "Elastic Banana",
+    "commit": "06cb9ab6c484a8d4030ed6ca9aebc3491c77f227",
+    "mode": "sandbox_simulated_only"
+   }
+  },
+  {
+   "check": "version.json: deployed commit equals expected",
+   "passed": true,
+   "detail": {
+    "expected": "06cb9ab6c484a8d4030ed6ca9aebc3491c77f227",
+    "served": "06cb9ab6c484a8d4030ed6ca9aebc3491c77f227"
+   }
+  },
+  {
+   "check": "index: interactive artifact with planner panel (no static-preview marker)",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "app.js: currency units, invalidation, manual budgeting and adoption label wiring",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "static portrait asset served (Worker ASSETS architecture)",
+   "passed": true,
+   "detail": {
+    "bytes": 644590
+   }
+  },
+  {
+   "check": "workspace session issued",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "planner[complete]: HTTP 200 and planning_available",
+   "passed": true,
+   "detail": {
+    "status": 200
+   }
+  },
+  {
+   "check": "planner[complete]: Worker parity with local pure-Python scorer",
+   "passed": true,
+   "detail": {
+    "diffs": [],
+    "flags_match": true
+   }
+  },
+  {
+   "check": "planner[partial_mild]: HTTP 200 and planning_available",
+   "passed": true,
+   "detail": {
+    "status": 200
+   }
+  },
+  {
+   "check": "planner[partial_mild]: Worker parity with local pure-Python scorer",
+   "passed": true,
+   "detail": {
+    "diffs": [],
+    "flags_match": true
+   }
+  },
+  {
+   "check": "planner[partial_material]: HTTP 200 and planning_available",
+   "passed": true,
+   "detail": {
+    "status": 200
+   }
+  },
+  {
+   "check": "planner[partial_material]: Worker parity with local pure-Python scorer",
+   "passed": true,
+   "detail": {
+    "diffs": [],
+    "flags_match": true
+   }
+  },
+  {
+   "check": "planner[missing_inputs]: HTTP 200 and planning_available",
+   "passed": true,
+   "detail": {
+    "status": 200
+   }
+  },
+  {
+   "check": "planner[missing_inputs]: Worker parity with local pure-Python scorer",
+   "passed": true,
+   "detail": {
+    "diffs": [],
+    "flags_match": true
+   }
+  },
+  {
+   "check": "planner[horizon_limited_typical]: HTTP 200 and planning_available",
+   "passed": true,
+   "detail": {
+    "status": 200
+   }
+  },
+  {
+   "check": "planner[horizon_limited_typical]: Worker parity with local pure-Python scorer",
+   "passed": true,
+   "detail": {
+    "diffs": [],
+    "flags_match": true
+   }
+  },
+  {
+   "check": "planner[horizon_limited_conservative]: HTTP 200 and planning_available",
+   "passed": true,
+   "detail": {
+    "status": 200
+   }
+  },
+  {
+   "check": "planner[horizon_limited_conservative]: Worker parity with local pure-Python scorer",
+   "passed": true,
+   "detail": {
+    "diffs": [],
+    "flags_match": true
+   }
+  },
+  {
+   "check": "planner[manual_budget_fallback]: HTTP 200 and planning_available",
+   "passed": true,
+   "detail": {
+    "status": 200
+   }
+  },
+  {
+   "check": "planner[manual_budget_fallback]: Worker parity with local pure-Python scorer",
+   "passed": true,
+   "detail": {
+    "diffs": [],
+    "flags_match": true
+   }
+  },
+  {
+   "check": "complete profile: recommended target = p80 days x operator daily cost",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "complete profile: interpretation notes cover transfer exit and intake-only duration",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "partial mild: suggestion kept with non-material sensitivity range",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "partial material: abstains from model target and requires manual selection",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "missing inputs: low-information profile abstains from model target",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "horizon-limited: unreached p90 is null/not reached, never a day-84 exit",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "horizon-limited: conservative scenario abstains with not-reached reason",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "manual budgeting fallback: operator-selected 30 days x 2500 cents = 75000",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "accept suggested/manual target: need stores 75000 cents verbatim",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "edit target: need stores edited 90000 cents verbatim",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "accept model suggested target: need stores 52500 cents verbatim",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "portrait selection: bundled synthetic portrait accepted on this runtime",
+   "passed": true,
+   "detail": {
+    "status": 200,
+    "detail": "{\"simulated_only\":true,\"animal\":{\"id\":\"anm_16ef803899ff41e293afa07c607bf540\",\"organization_id\":\"org_kl_paws\",\"created_by_user_id\":\"usr_rescuer_1\",\"fictional_name\":\"Bintang Phase 6C (Fictional)\",\"speci"
+   }
+  },
+  {
+   "check": "portrait selection: invalid filename rejected (400)",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "adoption label: exposed complement equals 1 - P(no adoption), band says non-adoption",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "adoption label: intake response carries explicit adoption probability",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "planner writes nothing: reconciliation identical before/after planner calls",
+   "passed": true,
+   "detail": {
+    "before": true,
+    "after": true
+   }
+  },
+  {
+   "check": "reconciliation PASS on this workspace",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "currency isolation: cross-currency gift rejected",
+   "passed": true,
+   "detail": {
+    "status": 409,
+    "detail": "{\"detail\":\"Gift, campaign, and designated need must use the same currency.\"}"
+   }
+  },
+  {
+   "check": "live payment outcome refused (422)",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "failed payment issues no receipt and no match",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "official tax receipt toggle refused (400)",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "workspace isolation: needs created in workspace A are absent in workspace B",
+   "passed": true,
+   "detail": {
+    "other_needs": 20
+   }
+  }
+ ],
+ "planner_cases": {
+  "complete": {
+   "simulated_only": true,
+   "planning_available": true,
+   "abstained": false,
+   "artifact_id": "pawdividend_care_runway_release_v1",
+   "model_family": "Discrete-time weekly multiclass competing-risks gradient-boosted trees (release candidate: Austin + Long Beach + Louisville; 12 weekly bins; 4 competing causes)",
+   "evidence_type": "estimated",
+   "planning_estimate": true,
+   "artifact_schema": "pawdividend.care_runway.v1",
+   "input_completeness": "complete",
+   "input_quality_note": null,
+   "target_decision": "recommended",
+   "abstained_from_target": false,
+   "abstention_reason": null,
+   "sensitivity": null,
+   "adoption_by_day": {
+    "day_7": 0.1456,
+    "day_28": 0.2783,
+    "day_56": 0.3255,
+    "day_84": 0.3461
+   },
+   "other_exit_by_84": 0.6141,
+   "transfer_other_by_84": 0.1379,
+   "return_to_owner_by_84": 0.4659,
+   "euthanasia_died_by_84": 0.0103,
+   "still_in_care_by_84": 0.0398,
+   "expected_days": 16.45,
+   "expected_days_horizon_days": 84,
+   "expected_days_restricted_to_horizon": true,
+   "expected_days_note": "Expected days in care within the 84-day horizon (restricted mean survival time); durations beyond day 84 are right-censored and not estimated.",
+   "quantiles": {
+    "p10": {
+     "days": 7,
+     "reached_within_horizon": true
+    },
+    "p25": {
+     "days": 7,
+     "reached_within_horizon": true
+    },
+    "p50": {
+     "days": 7,
+     "reached_within_horizon": true
+    },
+    "p75": {
+     "days": 14,
+     "reached_within_horizon": true
+    },
+    "p80": {
+     "days": 21,
+     "reached_within_horizon": true
+    },
+    "p90": {
+     "days": 42,
+     "reached_within_horizon": true
+    }
+   },
+   "median_days": 7,
+   "p10_days": 7,
+   "p25_days": 7,
+   "p75_days": 14,
+   "p80_days": 21,
+   "p90_days": 42,
+   "central_interval_80": {
+    "lower_days": 7,
+    "lower_reached_within_horizon": true,
+    "upper_days": 42,
+    "upper_reached_within_horizon": true,
+    "label": "10th-to-90th percentile predicted days to exit (central 80% interval; restricted to the 84-day horizon)"
+   },
+   "daily_cost_cents": 2500,
+   "currency": "MYR",
+   "daily_cost_is_operator_supplied": true,
+   "expected_cost_cents": 41121,
+   "expected_cost_is_model_days_times_operator_cost": true,
+   "typical_target_cents": 52500,
+   "conservative_target_cents": 105000,
+   "suggested_days": 21,
+   "suggested_target_cents": 52500,
+   "scenario": "typical",
+   "scenario_label": "Typical planning buffer \u2014 80th-percentile days to exit",
+   "target_is_suggestion_only": true,
+   "operator_override_allowed": true,
+   "funding_coupling": "none",
+   "manual_budgeting": {
+    "description": "Manual budgeting alternative: multiply an operator-selected care period by the operator-supplied daily cost. No model estimate is used.",
+    "daily_cost_cents": 2500,
+    "currency": "MYR",
+    "operator_selected_days": null,
+    "target_cents": null,
+    "formula": "operator-selected care days x daily cost"
+   },
+   "interpretation_notes": [
+    "Expected days in care are restricted to the modelled 84-day horizon; durations beyond day 84 are right-censored and not estimated.",
+    "Quantile day estimates are upper weekly boundaries. A quantile not reached within 84 days is reported as not reached, not as an exit at day 84.",
+    "Shelter exit is not the same as the end of all care obligations: a transfer may continue care at another organisation.",
+    "The model estimates duration from intake. It is not remaining care time for an animal already in care, because that has not been modelled or validated.",
+    "Unknown inputs are not silently imputed: missingness is encoded explicitly. The sensitivity check is a robustness test over plausible values, not an imputation."
+   ],
+   "inputs_used": {
+    "species": "Dog",
+    "age_months": 24.0,
+    "is_mixed_breed": true,
+    "is_neutered": true,
+    "intake_type": "Stray",
+    "intake_condition": "Normal",
+    "daily_cost_cents": 2500,
+    "currency": "MYR",
+    "scenario": "typical",
+    "manual_care_days": null
+   },
+   "unknown_inputs": [],
+   "limitations": [
+    "Trained only on US municipal/county shelters (Austin TX public domain, Long Beach CA CC BY 4.0, Louisville KY PDDL); no Malaysian or Southeast Asian shelter data.",
+    "External evaluation domains Sonoma and Dallas were already examined in Phase 6A.1 and Phase 6B; they are not prospectively untouched holdouts. Dallas is activity-based and lacks age/sex fields.",
+    "Feature availability differs by shelter; missingness patterns (age missing, breed missing, condition unknown) can act as unintended shelter identifiers.",
+    "Adoption and care-duration levels are only moderately calibrated; US shelter base rates are not Malaysian base rates.",
+    "Predictions are restricted to an 84-day horizon; durations beyond day 84 are right-censored.",
+    "The suggested target is a planning estimate only: it is not a guarantee of fundraising coverage and never sets eligibility, priority, ranking or funding.",
+    "Daily care cost is operator-supplied; cost is not modelled or validated."
+   ],
+   "name": "Care runway & fundraising target planner (US multi-shelter planning estimate)",
+   "source_population": "US public shelter intake and outcome records from Austin (TX), Long Beach (CA) and Louisville (KY); operators supply daily care cost.",
+   "external_evaluation_domains": [
+    "Sonoma County (CA)",
+    "Dallas (TX)"
+   ],
+   "external_evaluation_note": "External evaluation domains were examined in Phase 6A.1 and Phase 6B; they are previously examined external domains, not prospectively untouched holdouts.",
+   "horizon_days": 84,
+   "horizon_note": "The model horizon is 84 days. Expected days and quantile day estimates describe the modelled 84-day window only; durations beyond day 84 are right-censored.",
+   "target": "weekly competing-risks probabilities of adoption, transfer/other exit, return to owner and euthanasia/died, over an 84-day horizon from intake",
+   "probability_semantics": "The central 80% interval is the 10th-to-90th percentile range of predicted days to exit (its coverage is the share of observed durations inside it). The 80th-percentile fundraising buffer is a different statistic: the share of observed durations at or below the 80th-percentile day estimate. Neither is a guarantee of fundraising coverage. In validation, observed durations were right-censored at day 84 and unreached quantiles were counted at the horizon cap, so quantile coverage and pinball loss describe the restricted 0-84 day horizon only.",
+   "uncertainty_handling": "Low-information profiles abstain from recommending an ML-generated target and offer manual budgeting (operator-selected care days x daily cost). Partially complete profiles are screened for material sensitivity to missing inputs; when plausible alternatives change the typical or conservative target by more than 20% (or an alternative quantile is not reached within 84 days), manual target selection is required.",
+   "not_for": [
+    "eligibility, approval, prioritisation or ranking decisions",
+    "funding, matching or reversion allocation",
+    "a Malaysian adoption, care-cost or fundraising prediction",
+    "a guarantee of fundraising coverage or of future care duration",
+    "individual animal welfare judgements"
+   ],
+   "operator_override": "Any suggested target is a starting planning estimate only. Operators can edit, replace or ignore it before submitting a funding need.",
+   "cross_jurisdiction": "For new jurisdictions (including Malaysia) this is an explicitly labelled planning estimate from US shelter data: supply inputs, or use manual budgeting / an operator override; no local calibration is claimed.",
+   "disclaimer": "Planning estimate trained on US public shelter data. It is not a Malaysian prediction, not a guarantee of fundraising coverage, and it never sets eligibility, priority, ranking or funding.",
+   "canonical_origin": "https://pawdividend.elasticbanana.com",
+   "parent_brand": "Elastic Banana"
+  },
+  "partial_mild": {
+   "simulated_only": true,
+   "planning_available": true,
+   "abstained": false,
+   "artifact_id": "pawdividend_care_runway_release_v1",
+   "model_family": "Discrete-time weekly multiclass competing-risks gradient-boosted trees (release candidate: Austin + Long Beach + Louisville; 12 weekly bins; 4 competing causes)",
+   "evidence_type": "estimated",
+   "planning_estimate": true,
+   "artifact_schema": "pawdividend.care_runway.v1",
+   "input_completeness": "partial",
+   "input_quality_note": "Some optional inputs are unknown. The planner checks sensitivity to plausible alternative values; if that changes the recommendation materially, manual target selection is required. Unknown inputs are not silently imputed.",
+   "target_decision": "recommended",
+   "abstained_from_target": false,
+   "abstention_reason": null,
+   "sensitivity": {
+    "missing_inputs": [
+     "is_neutered"
+    ],
+    "scenarios_considered": 3,
+    "alternatives": [
+     {
+      "alternative_values": {
+       "is_neutered": null
+      },
+      "p80_days": 21,
+      "p80_reached_within_horizon": true,
+      "p90_days": 49,
+      "p90_reached_within_horizon": true,
+      "typical_target_cents": 52500,
+      "conservative_target_cents": 122500
+     },
+     {
+      "alternative_values": {
+       "is_neutered": true
+      },
+      "p80_days": 21,
+      "p80_reached_within_horizon": true,
+      "p90_days": 42,
+      "p90_reached_within_horizon": true,
+      "typical_target_cents": 52500,
+      "conservative_target_cents": 105000
+     },
+     {
+      "alternative_values": {
+       "is_neutered": false
+      },
+      "p80_days": 21,
+      "p80_reached_within_horizon": true,
+      "p90_days": 49,
+      "p90_reached_within_horizon": true,
+      "typical_target_cents": 52500,
+      "conservative_target_cents": 122500
+     }
+    ],
+    "typical_target_cents": {
+     "min": 52500,
+     "max": 52500,
+     "midpoint": 52500,
+     "relative_span": 0.0,
+     "unreached_alternatives": false
+    },
+    "conservative_target_cents": {
+     "min": 105000,
+     "max": 122500,
+     "midpoint": 113750,
+     "relative_span": 0.154,
+     "unreached_alternatives": false
+    },
+    "any_quantile_unreached": false,
+    "relative_span_threshold": 0.2,
+    "material": false,
+    "method": "Plausible alternative values are enumerated for the missing inputs, alongside the as-reported unknown encoding. This is a sensitivity/robustness check, not an imputation, and the alternative values are not stored or used as the animal's characteristics."
+   },
+   "adoption_by_day": {
+    "day_7": 0.1918,
+    "day_28": 0.3522,
+    "day_56": 0.4073,
+    "day_84": 0.4316
+   },
+   "other_exit_by_84": 0.5208,
+   "transfer_other_by_84": 0.2409,
+   "return_to_owner_by_84": 0.2638,
+   "euthanasia_died_by_84": 0.0161,
+   "still_in_care_by_84": 0.0476,
+   "expected_days": 18.36,
+   "expected_days_horizon_days": 84,
+   "expected_days_restricted_to_horizon": true,
+   "expected_days_note": "Expected days in care within the 84-day horizon (restricted mean survival time); durations beyond day 84 are right-censored and not estimated.",
+   "quantiles": {
+    "p10": {
+     "days": 7,
+     "reached_within_horizon": true
+    },
+    "p25": {
+     "days": 7,
+     "reached_within_horizon": true
+    },
+    "p50": {
+     "days": 7,
+     "reached_within_horizon": true
+    },
+    "p75": {
+     "days": 21,
+     "reached_within_horizon": true
+    },
+    "p80": {
+     "days": 21,
+     "reached_within_horizon": true
+    },
+    "p90": {
+     "days": 49,
+     "reached_within_horizon": true
+    }
+   },
+   "median_days": 7,
+   "p10_days": 7,
+   "p25_days": 7,
+   "p75_days": 21,
+   "p80_days": 21,
+   "p90_days": 49,
+   "central_interval_80": {
+    "lower_days": 7,
+    "lower_reached_within_horizon": true,
+    "upper_days": 49,
+    "upper_reached_within_horizon": true,
+    "label": "10th-to-90th percentile predicted days to exit (central 80% interval; restricted to the 84-day horizon)"
+   },
+   "daily_cost_cents": 2500,
+   "currency": "MYR",
+   "daily_cost_is_operator_supplied": true,
+   "expected_cost_cents": 45888,
+   "expected_cost_is_model_days_times_operator_cost": true,
+   "typical_target_cents": 52500,
+   "conservative_target_cents": 122500,
+   "suggested_days": 21,
+   "suggested_target_cents": 52500,
+   "scenario": "typical",
+   "scenario_label": "Typical planning buffer \u2014 80th-percentile days to exit",
+   "target_is_suggestion_only": true,
+   "operator_override_allowed": true,
+   "funding_coupling": "none",
+   "manual_budgeting": {
+    "description": "Manual budgeting alternative: multiply an operator-selected care period by the operator-supplied daily cost. No model estimate is used.",
+    "daily_cost_cents": 2500,
+    "currency": "MYR",
+    "operator_selected_days": null,
+    "target_cents": null,
+    "formula": "operator-selected care days x daily cost"
+   },
+   "interpretation_notes": [
+    "Expected days in care are restricted to the modelled 84-day horizon; durations beyond day 84 are right-censored and not estimated.",
+    "Quantile day estimates are upper weekly boundaries. A quantile not reached within 84 days is reported as not reached, not as an exit at day 84.",
+    "Shelter exit is not the same as the end of all care obligations: a transfer may continue care at another organisation.",
+    "The model estimates duration from intake. It is not remaining care time for an animal already in care, because that has not been modelled or validated.",
+    "Unknown inputs are not silently imputed: missingness is encoded explicitly. The sensitivity check is a robustness test over plausible values, not an imputation."
+   ],
+   "inputs_used": {
+    "species": "Dog",
+    "age_months": 24.0,
+    "is_mixed_breed": true,
+    "is_neutered": null,
+    "intake_type": "Stray",
+    "intake_condition": "Normal",
+    "daily_cost_cents": 2500,
+    "currency": "MYR",
+    "scenario": "typical",
+    "manual_care_days": null
+   },
+   "unknown_inputs": [
+    "is_neutered"
+   ],
+   "limitations": [
+    "Trained only on US municipal/county shelters (Austin TX public domain, Long Beach CA CC BY 4.0, Louisville KY PDDL); no Malaysian or Southeast Asian shelter data.",
+    "External evaluation domains Sonoma and Dallas were already examined in Phase 6A.1 and Phase 6B; they are not prospectively untouched holdouts. Dallas is activity-based and lacks age/sex fields.",
+    "Feature availability differs by shelter; missingness patterns (age missing, breed missing, condition unknown) can act as unintended shelter identifiers.",
+    "Adoption and care-duration levels are only moderately calibrated; US shelter base rates are not Malaysian base rates.",
+    "Predictions are restricted to an 84-day horizon; durations beyond day 84 are right-censored.",
+    "The suggested target is a planning estimate only: it is not a guarantee of fundraising coverage and never sets eligibility, priority, ranking or funding.",
+    "Daily care cost is operator-supplied; cost is not modelled or validated."
+   ],
+   "name": "Care runway & fundraising target planner (US multi-shelter planning estimate)",
+   "source_population": "US public shelter intake and outcome records from Austin (TX), Long Beach (CA) and Louisville (KY); operators supply daily care cost.",
+   "external_evaluation_domains": [
+    "Sonoma County (CA)",
+    "Dallas (TX)"
+   ],
+   "external_evaluation_note": "External evaluation domains were examined in Phase 6A.1 and Phase 6B; they are previously examined external domains, not prospectively untouched holdouts.",
+   "horizon_days": 84,
+   "horizon_note": "The model horizon is 84 days. Expected days and quantile day estimates describe the modelled 84-day window only; durations beyond day 84 are right-censored.",
+   "target": "weekly competing-risks probabilities of adoption, transfer/other exit, return to owner and euthanasia/died, over an 84-day horizon from intake",
+   "probability_semantics": "The central 80% interval is the 10th-to-90th percentile range of predicted days to exit (its coverage is the share of observed durations inside it). The 80th-percentile fundraising buffer is a different statistic: the share of observed durations at or below the 80th-percentile day estimate. Neither is a guarantee of fundraising coverage. In validation, observed durations were right-censored at day 84 and unreached quantiles were counted at the horizon cap, so quantile coverage and pinball loss describe the restricted 0-84 day horizon only.",
+   "uncertainty_handling": "Low-information profiles abstain from recommending an ML-generated target and offer manual budgeting (operator-selected care days x daily cost). Partially complete profiles are screened for material sensitivity to missing inputs; when plausible alternatives change the typical or conservative target by more than 20% (or an alternative quantile is not reached within 84 days), manual target selection is required.",
+   "not_for": [
+    "eligibility, approval, prioritisation or ranking decisions",
+    "funding, matching or reversion allocation",
+    "a Malaysian adoption, care-cost or fundraising prediction",
+    "a guarantee of fundraising coverage or of future care duration",
+    "individual animal welfare judgements"
+   ],
+   "operator_override": "Any suggested target is a starting planning estimate only. Operators can edit, replace or ignore it before submitting a funding need.",
+   "cross_jurisdiction": "For new jurisdictions (including Malaysia) this is an explicitly labelled planning estimate from US shelter data: supply inputs, or use manual budgeting / an operator override; no local calibration is claimed.",
+   "disclaimer": "Planning estimate trained on US public shelter data. It is not a Malaysian prediction, not a guarantee of fundraising coverage, and it never sets eligibility, priority, ranking or funding.",
+   "canonical_origin": "https://pawdividend.elasticbanana.com",
+   "parent_brand": "Elastic Banana"
+  },
+  "partial_material": {
+   "simulated_only": true,
+   "planning_available": true,
+   "abstained": false,
+   "artifact_id": "pawdividend_care_runway_release_v1",
+   "model_family": "Discrete-time weekly multiclass competing-risks gradient-boosted trees (release candidate: Austin + Long Beach + Louisville; 12 weekly bins; 4 competing causes)",
+   "evidence_type": "estimated",
+   "planning_estimate": true,
+   "artifact_schema": "pawdividend.care_runway.v1",
+   "input_completeness": "partial",
+   "input_quality_note": "Some optional inputs are unknown. The planner checks sensitivity to plausible alternative values; if that changes the recommendation materially, manual target selection is required. Unknown inputs are not silently imputed.",
+   "target_decision": "manual_required",
+   "abstained_from_target": true,
+   "abstention_reason": "Sensitivity to missing inputs is material: plausible alternative values change the typical or conservative target by more than 20% (or an alternative quantile is not reached within 84 days). Supply the missing inputs or select a target manually with the manual budgeting alternative.",
+   "sensitivity": {
+    "missing_inputs": [
+     "is_mixed_breed",
+     "is_neutered"
+    ],
+    "scenarios_considered": 5,
+    "alternatives": [
+     {
+      "alternative_values": {
+       "is_mixed_breed": null,
+       "is_neutered": null
+      },
+      "p80_days": 21,
+      "p80_reached_within_horizon": true,
+      "p90_days": 35,
+      "p90_reached_within_horizon": true,
+      "typical_target_cents": 52500,
+      "conservative_target_cents": 87500
+     },
+     {
+      "alternative_values": {
+       "is_mixed_breed": true,
+       "is_neutered": true
+      },
+      "p80_days": 21,
+      "p80_reached_within_horizon": true,
+      "p90_days": 42,
+      "p90_reached_within_horizon": true,
+      "typical_target_cents": 52500,
+      "conservative_target_cents": 105000
+     },
+     {
+      "alternative_values": {
+       "is_mixed_breed": true,
+       "is_neutered": false
+      },
+      "p80_days": 21,
+      "p80_reached_within_horizon": true,
+      "p90_days": 49,
+      "p90_reached_within_horizon": true,
+      "typical_target_cents": 52500,
+      "conservative_target_cents": 122500
+     },
+     {
+      "alternative_values": {
+       "is_mixed_breed": false,
+       "is_neutered": true
+      },
+      "p80_days": 21,
+      "p80_reached_within_horizon": true,
+      "p90_days": 42,
+      "p90_reached_within_horizon": true,
+      "typical_target_cents": 52500,
+      "conservative_target_cents": 105000
+     },
+     {
+      "alternative_values": {
+       "is_mixed_breed": false,
+       "is_neutered": false
+      },
+      "p80_days": 21,
+      "p80_reached_within_horizon": true,
+      "p90_days": 35,
+      "p90_reached_within_horizon": true,
+      "typical_target_cents": 52500,
+      "conservative_target_cents": 87500
+     }
+    ],
+    "typical_target_cents": {
+     "min": 52500,
+     "max": 52500,
+     "midpoint": 52500,
+     "relative_span": 0.0,
+     "unreached_alternatives": false
+    },
+    "conservative_target_cents": {
+     "min": 87500,
+     "max": 122500,
+     "midpoint": 105000,
+     "relative_span": 0.333,
+     "unreached_alternatives": false
+    },
+    "any_quantile_unreached": false,
+    "relative_span_threshold": 0.2,
+    "material": true,
+    "method": "Plausible alternative values are enumerated for the missing inputs, alongside the as-reported unknown encoding. This is a sensitivity/robustness check, not an imputation, and the alternative values are not stored or used as the animal's characteristics."
+   },
+   "adoption_by_day": {
+    "day_7": 0.0326,
+    "day_28": 0.0989,
+    "day_56": 0.1196,
+    "day_84": 0.1283
+   },
+   "other_exit_by_84": 0.8415,
+   "transfer_other_by_84": 0.5253,
+   "return_to_owner_by_84": 0.2829,
+   "euthanasia_died_by_84": 0.0333,
+   "still_in_care_by_84": 0.0303,
+   "expected_days": 15.81,
+   "expected_days_horizon_days": 84,
+   "expected_days_restricted_to_horizon": true,
+   "expected_days_note": "Expected days in care within the 84-day horizon (restricted mean survival time); durations beyond day 84 are right-censored and not estimated.",
+   "quantiles": {
+    "p10": {
+     "days": 7,
+     "reached_within_horizon": true
+    },
+    "p25": {
+     "days": 7,
+     "reached_within_horizon": true
+    },
+    "p50": {
+     "days": 7,
+     "reached_within_horizon": true
+    },
+    "p75": {
+     "days": 14,
+     "reached_within_horizon": true
+    },
+    "p80": {
+     "days": 21,
+     "reached_within_horizon": true
+    },
+    "p90": {
+     "days": 35,
+     "reached_within_horizon": true
+    }
+   },
+   "median_days": 7,
+   "p10_days": 7,
+   "p25_days": 7,
+   "p75_days": 14,
+   "p80_days": 21,
+   "p90_days": 35,
+   "central_interval_80": {
+    "lower_days": 7,
+    "lower_reached_within_horizon": true,
+    "upper_days": 35,
+    "upper_reached_within_horizon": true,
+    "label": "10th-to-90th percentile predicted days to exit (central 80% interval; restricted to the 84-day horizon)"
+   },
+   "daily_cost_cents": 2500,
+   "currency": "MYR",
+   "daily_cost_is_operator_supplied": true,
+   "expected_cost_cents": 39519,
+   "expected_cost_is_model_days_times_operator_cost": true,
+   "typical_target_cents": null,
+   "conservative_target_cents": null,
+   "suggested_days": null,
+   "suggested_target_cents": null,
+   "scenario": "typical",
+   "scenario_label": "Typical planning buffer \u2014 80th-percentile days to exit",
+   "target_is_suggestion_only": true,
+   "operator_override_allowed": true,
+   "funding_coupling": "none",
+   "manual_budgeting": {
+    "description": "Manual budgeting alternative: multiply an operator-selected care period by the operator-supplied daily cost. No model estimate is used.",
+    "daily_cost_cents": 2500,
+    "currency": "MYR",
+    "operator_selected_days": null,
+    "target_cents": null,
+    "formula": "operator-selected care days x daily cost"
+   },
+   "interpretation_notes": [
+    "Expected days in care are restricted to the modelled 84-day horizon; durations beyond day 84 are right-censored and not estimated.",
+    "Quantile day estimates are upper weekly boundaries. A quantile not reached within 84 days is reported as not reached, not as an exit at day 84.",
+    "Shelter exit is not the same as the end of all care obligations: a transfer may continue care at another organisation.",
+    "The model estimates duration from intake. It is not remaining care time for an animal already in care, because that has not been modelled or validated.",
+    "Unknown inputs are not silently imputed: missingness is encoded explicitly. The sensitivity check is a robustness test over plausible values, not an imputation."
+   ],
+   "inputs_used": {
+    "species": "Dog",
+    "age_months": 24.0,
+    "is_mixed_breed": null,
+    "is_neutered": null,
+    "intake_type": "Stray",
+    "intake_condition": "Normal",
+    "daily_cost_cents": 2500,
+    "currency": "MYR",
+    "scenario": "typical",
+    "manual_care_days": null
+   },
+   "unknown_inputs": [
+    "is_mixed_breed",
+    "is_neutered"
+   ],
+   "limitations": [
+    "Trained only on US municipal/county shelters (Austin TX public domain, Long Beach CA CC BY 4.0, Louisville KY PDDL); no Malaysian or Southeast Asian shelter data.",
+    "External evaluation domains Sonoma and Dallas were already examined in Phase 6A.1 and Phase 6B; they are not prospectively untouched holdouts. Dallas is activity-based and lacks age/sex fields.",
+    "Feature availability differs by shelter; missingness patterns (age missing, breed missing, condition unknown) can act as unintended shelter identifiers.",
+    "Adoption and care-duration levels are only moderately calibrated; US shelter base rates are not Malaysian base rates.",
+    "Predictions are restricted to an 84-day horizon; durations beyond day 84 are right-censored.",
+    "The suggested target is a planning estimate only: it is not a guarantee of fundraising coverage and never sets eligibility, priority, ranking or funding.",
+    "Daily care cost is operator-supplied; cost is not modelled or validated."
+   ],
+   "name": "Care runway & fundraising target planner (US multi-shelter planning estimate)",
+   "source_population": "US public shelter intake and outcome records from Austin (TX), Long Beach (CA) and Louisville (KY); operators supply daily care cost.",
+   "external_evaluation_domains": [
+    "Sonoma County (CA)",
+    "Dallas (TX)"
+   ],
+   "external_evaluation_note": "External evaluation domains were examined in Phase 6A.1 and Phase 6B; they are previously examined external domains, not prospectively untouched holdouts.",
+   "horizon_days": 84,
+   "horizon_note": "The model horizon is 84 days. Expected days and quantile day estimates describe the modelled 84-day window only; durations beyond day 84 are right-censored.",
+   "target": "weekly competing-risks probabilities of adoption, transfer/other exit, return to owner and euthanasia/died, over an 84-day horizon from intake",
+   "probability_semantics": "The central 80% interval is the 10th-to-90th percentile range of predicted days to exit (its coverage is the share of observed durations inside it). The 80th-percentile fundraising buffer is a different statistic: the share of observed durations at or below the 80th-percentile day estimate. Neither is a guarantee of fundraising coverage. In validation, observed durations were right-censored at day 84 and unreached quantiles were counted at the horizon cap, so quantile coverage and pinball loss describe the restricted 0-84 day horizon only.",
+   "uncertainty_handling": "Low-information profiles abstain from recommending an ML-generated target and offer manual budgeting (operator-selected care days x daily cost). Partially complete profiles are screened for material sensitivity to missing inputs; when plausible alternatives change the typical or conservative target by more than 20% (or an alternative quantile is not reached within 84 days), manual target selection is required.",
+   "not_for": [
+    "eligibility, approval, prioritisation or ranking decisions",
+    "funding, matching or reversion allocation",
+    "a Malaysian adoption, care-cost or fundraising prediction",
+    "a guarantee of fundraising coverage or of future care duration",
+    "individual animal welfare judgements"
+   ],
+   "operator_override": "Any suggested target is a starting planning estimate only. Operators can edit, replace or ignore it before submitting a funding need.",
+   "cross_jurisdiction": "For new jurisdictions (including Malaysia) this is an explicitly labelled planning estimate from US shelter data: supply inputs, or use manual budgeting / an operator override; no local calibration is claimed.",
+   "disclaimer": "Planning estimate trained on US public shelter data. It is not a Malaysian prediction, not a guarantee of fundraising coverage, and it never sets eligibility, priority, ranking or funding.",
+   "canonical_origin": "https://pawdividend.elasticbanana.com",
+   "parent_brand": "Elastic Banana"
+  },
+  "missing_inputs": {
+   "simulated_only": true,
+   "planning_available": true,
+   "abstained": false,
+   "artifact_id": "pawdividend_care_runway_release_v1",
+   "model_family": "Discrete-time weekly multiclass competing-risks gradient-boosted trees (release candidate: Austin + Long Beach + Louisville; 12 weekly bins; 4 competing causes)",
+   "evidence_type": "estimated",
+   "planning_estimate": true,
+   "artifact_schema": "pawdividend.care_runway.v1",
+   "input_completeness": "low_information",
+   "input_quality_note": "Most optional inputs are unknown. The planner abstains from recommending an ML-generated fundraising target for this profile; use the manual budgeting alternative (operator-selected care days x daily cost) or supply more inputs.",
+   "target_decision": "manual_required",
+   "abstained_from_target": true,
+   "abstention_reason": "Low-information profile: too many optional inputs are unknown for an actionable ML-generated fundraising target. Use the manual budgeting alternative (operator-selected care days x daily cost) or supply more inputs.",
+   "sensitivity": null,
+   "adoption_by_day": {
+    "day_7": 0.0061,
+    "day_28": 0.0182,
+    "day_56": 0.0231,
+    "day_84": 0.0242
+   },
+   "other_exit_by_84": 0.9462,
+   "transfer_other_by_84": 0.5729,
+   "return_to_owner_by_84": 0.0874,
+   "euthanasia_died_by_84": 0.2858,
+   "still_in_care_by_84": 0.0296,
+   "expected_days": 16.08,
+   "expected_days_horizon_days": 84,
+   "expected_days_restricted_to_horizon": true,
+   "expected_days_note": "Expected days in care within the 84-day horizon (restricted mean survival time); durations beyond day 84 are right-censored and not estimated.",
+   "quantiles": {
+    "p10": {
+     "days": 7,
+     "reached_within_horizon": true
+    },
+    "p25": {
+     "days": 7,
+     "reached_within_horizon": true
+    },
+    "p50": {
+     "days": 7,
+     "reached_within_horizon": true
+    },
+    "p75": {
+     "days": 14,
+     "reached_within_horizon": true
+    },
+    "p80": {
+     "days": 21,
+     "reached_within_horizon": true
+    },
+    "p90": {
+     "days": 35,
+     "reached_within_horizon": true
+    }
+   },
+   "median_days": 7,
+   "p10_days": 7,
+   "p25_days": 7,
+   "p75_days": 14,
+   "p80_days": 21,
+   "p90_days": 35,
+   "central_interval_80": {
+    "lower_days": 7,
+    "lower_reached_within_horizon": true,
+    "upper_days": 35,
+    "upper_reached_within_horizon": true,
+    "label": "10th-to-90th percentile predicted days to exit (central 80% interval; restricted to the 84-day horizon)"
+   },
+   "daily_cost_cents": 2500,
+   "currency": "MYR",
+   "daily_cost_is_operator_supplied": true,
+   "expected_cost_cents": 40211,
+   "expected_cost_is_model_days_times_operator_cost": true,
+   "typical_target_cents": null,
+   "conservative_target_cents": null,
+   "suggested_days": null,
+   "suggested_target_cents": null,
+   "scenario": "typical",
+   "scenario_label": "Typical planning buffer \u2014 80th-percentile days to exit",
+   "target_is_suggestion_only": true,
+   "operator_override_allowed": true,
+   "funding_coupling": "none",
+   "manual_budgeting": {
+    "description": "Manual budgeting alternative: multiply an operator-selected care period by the operator-supplied daily cost. No model estimate is used.",
+    "daily_cost_cents": 2500,
+    "currency": "MYR",
+    "operator_selected_days": null,
+    "target_cents": null,
+    "formula": "operator-selected care days x daily cost"
+   },
+   "interpretation_notes": [
+    "Expected days in care are restricted to the modelled 84-day horizon; durations beyond day 84 are right-censored and not estimated.",
+    "Quantile day estimates are upper weekly boundaries. A quantile not reached within 84 days is reported as not reached, not as an exit at day 84.",
+    "Shelter exit is not the same as the end of all care obligations: a transfer may continue care at another organisation.",
+    "The model estimates duration from intake. It is not remaining care time for an animal already in care, because that has not been modelled or validated.",
+    "Unknown inputs are not silently imputed: missingness is encoded explicitly. The sensitivity check is a robustness test over plausible values, not an imputation."
+   ],
+   "inputs_used": {
+    "species": "Dog",
+    "age_months": null,
+    "is_mixed_breed": null,
+    "is_neutered": null,
+    "intake_type": null,
+    "intake_condition": null,
+    "daily_cost_cents": 2500,
+    "currency": "MYR",
+    "scenario": "typical",
+    "manual_care_days": null
+   },
+   "unknown_inputs": [
+    "age_months",
+    "is_mixed_breed",
+    "is_neutered",
+    "intake_type",
+    "intake_condition"
+   ],
+   "limitations": [
+    "Trained only on US municipal/county shelters (Austin TX public domain, Long Beach CA CC BY 4.0, Louisville KY PDDL); no Malaysian or Southeast Asian shelter data.",
+    "External evaluation domains Sonoma and Dallas were already examined in Phase 6A.1 and Phase 6B; they are not prospectively untouched holdouts. Dallas is activity-based and lacks age/sex fields.",
+    "Feature availability differs by shelter; missingness patterns (age missing, breed missing, condition unknown) can act as unintended shelter identifiers.",
+    "Adoption and care-duration levels are only moderately calibrated; US shelter base rates are not Malaysian base rates.",
+    "Predictions are restricted to an 84-day horizon; durations beyond day 84 are right-censored.",
+    "The suggested target is a planning estimate only: it is not a guarantee of fundraising coverage and never sets eligibility, priority, ranking or funding.",
+    "Daily care cost is operator-supplied; cost is not modelled or validated."
+   ],
+   "name": "Care runway & fundraising target planner (US multi-shelter planning estimate)",
+   "source_population": "US public shelter intake and outcome records from Austin (TX), Long Beach (CA) and Louisville (KY); operators supply daily care cost.",
+   "external_evaluation_domains": [
+    "Sonoma County (CA)",
+    "Dallas (TX)"
+   ],
+   "external_evaluation_note": "External evaluation domains were examined in Phase 6A.1 and Phase 6B; they are previously examined external domains, not prospectively untouched holdouts.",
+   "horizon_days": 84,
+   "horizon_note": "The model horizon is 84 days. Expected days and quantile day estimates describe the modelled 84-day window only; durations beyond day 84 are right-censored.",
+   "target": "weekly competing-risks probabilities of adoption, transfer/other exit, return to owner and euthanasia/died, over an 84-day horizon from intake",
+   "probability_semantics": "The central 80% interval is the 10th-to-90th percentile range of predicted days to exit (its coverage is the share of observed durations inside it). The 80th-percentile fundraising buffer is a different statistic: the share of observed durations at or below the 80th-percentile day estimate. Neither is a guarantee of fundraising coverage. In validation, observed durations were right-censored at day 84 and unreached quantiles were counted at the horizon cap, so quantile coverage and pinball loss describe the restricted 0-84 day horizon only.",
+   "uncertainty_handling": "Low-information profiles abstain from recommending an ML-generated target and offer manual budgeting (operator-selected care days x daily cost). Partially complete profiles are screened for material sensitivity to missing inputs; when plausible alternatives change the typical or conservative target by more than 20% (or an alternative quantile is not reached within 84 days), manual target selection is required.",
+   "not_for": [
+    "eligibility, approval, prioritisation or ranking decisions",
+    "funding, matching or reversion allocation",
+    "a Malaysian adoption, care-cost or fundraising prediction",
+    "a guarantee of fundraising coverage or of future care duration",
+    "individual animal welfare judgements"
+   ],
+   "operator_override": "Any suggested target is a starting planning estimate only. Operators can edit, replace or ignore it before submitting a funding need.",
+   "cross_jurisdiction": "For new jurisdictions (including Malaysia) this is an explicitly labelled planning estimate from US shelter data: supply inputs, or use manual budgeting / an operator override; no local calibration is claimed.",
+   "disclaimer": "Planning estimate trained on US public shelter data. It is not a Malaysian prediction, not a guarantee of fundraising coverage, and it never sets eligibility, priority, ranking or funding.",
+   "canonical_origin": "https://pawdividend.elasticbanana.com",
+   "parent_brand": "Elastic Banana"
+  },
+  "horizon_limited_typical": {
+   "simulated_only": true,
+   "planning_available": true,
+   "abstained": false,
+   "artifact_id": "pawdividend_care_runway_release_v1",
+   "model_family": "Discrete-time weekly multiclass competing-risks gradient-boosted trees (release candidate: Austin + Long Beach + Louisville; 12 weekly bins; 4 competing causes)",
+   "evidence_type": "estimated",
+   "planning_estimate": true,
+   "artifact_schema": "pawdividend.care_runway.v1",
+   "input_completeness": "complete",
+   "input_quality_note": null,
+   "target_decision": "recommended",
+   "abstained_from_target": false,
+   "abstention_reason": null,
+   "sensitivity": null,
+   "adoption_by_day": {
+    "day_7": 0.0199,
+    "day_28": 0.1649,
+    "day_56": 0.367,
+    "day_84": 0.5125
+   },
+   "other_exit_by_84": 0.3592,
+   "transfer_other_by_84": 0.2831,
+   "return_to_owner_by_84": 0.0516,
+   "euthanasia_died_by_84": 0.0246,
+   "still_in_care_by_84": 0.1283,
+   "expected_days": 41.76,
+   "expected_days_horizon_days": 84,
+   "expected_days_restricted_to_horizon": true,
+   "expected_days_note": "Expected days in care within the 84-day horizon (restricted mean survival time); durations beyond day 84 are right-censored and not estimated.",
+   "quantiles": {
+    "p10": {
+     "days": 7,
+     "reached_within_horizon": true
+    },
+    "p25": {
+     "days": 14,
+     "reached_within_horizon": true
+    },
+    "p50": {
+     "days": 42,
+     "reached_within_horizon": true
+    },
+    "p75": {
+     "days": 63,
+     "reached_within_horizon": true
+    },
+    "p80": {
+     "days": 77,
+     "reached_within_horizon": true
+    },
+    "p90": {
+     "days": null,
+     "reached_within_horizon": false
+    }
+   },
+   "median_days": 42,
+   "p10_days": 7,
+   "p25_days": 14,
+   "p75_days": 63,
+   "p80_days": 77,
+   "p90_days": null,
+   "central_interval_80": {
+    "lower_days": 7,
+    "lower_reached_within_horizon": true,
+    "upper_days": null,
+    "upper_reached_within_horizon": false,
+    "label": "10th-to-90th percentile predicted days to exit (central 80% interval; restricted to the 84-day horizon)"
+   },
+   "daily_cost_cents": 2500,
+   "currency": "MYR",
+   "daily_cost_is_operator_supplied": true,
+   "expected_cost_cents": 104403,
+   "expected_cost_is_model_days_times_operator_cost": true,
+   "typical_target_cents": 192500,
+   "conservative_target_cents": null,
+   "suggested_days": 77,
+   "suggested_target_cents": 192500,
+   "scenario": "typical",
+   "scenario_label": "Typical planning buffer \u2014 80th-percentile days to exit",
+   "target_is_suggestion_only": true,
+   "operator_override_allowed": true,
+   "funding_coupling": "none",
+   "manual_budgeting": {
+    "description": "Manual budgeting alternative: multiply an operator-selected care period by the operator-supplied daily cost. No model estimate is used.",
+    "daily_cost_cents": 2500,
+    "currency": "MYR",
+    "operator_selected_days": null,
+    "target_cents": null,
+    "formula": "operator-selected care days x daily cost"
+   },
+   "interpretation_notes": [
+    "Expected days in care are restricted to the modelled 84-day horizon; durations beyond day 84 are right-censored and not estimated.",
+    "Quantile day estimates are upper weekly boundaries. A quantile not reached within 84 days is reported as not reached, not as an exit at day 84.",
+    "Shelter exit is not the same as the end of all care obligations: a transfer may continue care at another organisation.",
+    "The model estimates duration from intake. It is not remaining care time for an animal already in care, because that has not been modelled or validated.",
+    "Unknown inputs are not silently imputed: missingness is encoded explicitly. The sensitivity check is a robustness test over plausible values, not an imputation."
+   ],
+   "inputs_used": {
+    "species": "Dog",
+    "age_months": 0.0,
+    "is_mixed_breed": true,
+    "is_neutered": true,
+    "intake_type": "Stray",
+    "intake_condition": "Other",
+    "daily_cost_cents": 2500,
+    "currency": "MYR",
+    "scenario": "typical",
+    "manual_care_days": null
+   },
+   "unknown_inputs": [],
+   "limitations": [
+    "Trained only on US municipal/county shelters (Austin TX public domain, Long Beach CA CC BY 4.0, Louisville KY PDDL); no Malaysian or Southeast Asian shelter data.",
+    "External evaluation domains Sonoma and Dallas were already examined in Phase 6A.1 and Phase 6B; they are not prospectively untouched holdouts. Dallas is activity-based and lacks age/sex fields.",
+    "Feature availability differs by shelter; missingness patterns (age missing, breed missing, condition unknown) can act as unintended shelter identifiers.",
+    "Adoption and care-duration levels are only moderately calibrated; US shelter base rates are not Malaysian base rates.",
+    "Predictions are restricted to an 84-day horizon; durations beyond day 84 are right-censored.",
+    "The suggested target is a planning estimate only: it is not a guarantee of fundraising coverage and never sets eligibility, priority, ranking or funding.",
+    "Daily care cost is operator-supplied; cost is not modelled or validated."
+   ],
+   "name": "Care runway & fundraising target planner (US multi-shelter planning estimate)",
+   "source_population": "US public shelter intake and outcome records from Austin (TX), Long Beach (CA) and Louisville (KY); operators supply daily care cost.",
+   "external_evaluation_domains": [
+    "Sonoma County (CA)",
+    "Dallas (TX)"
+   ],
+   "external_evaluation_note": "External evaluation domains were examined in Phase 6A.1 and Phase 6B; they are previously examined external domains, not prospectively untouched holdouts.",
+   "horizon_days": 84,
+   "horizon_note": "The model horizon is 84 days. Expected days and quantile day estimates describe the modelled 84-day window only; durations beyond day 84 are right-censored.",
+   "target": "weekly competing-risks probabilities of adoption, transfer/other exit, return to owner and euthanasia/died, over an 84-day horizon from intake",
+   "probability_semantics": "The central 80% interval is the 10th-to-90th percentile range of predicted days to exit (its coverage is the share of observed durations inside it). The 80th-percentile fundraising buffer is a different statistic: the share of observed durations at or below the 80th-percentile day estimate. Neither is a guarantee of fundraising coverage. In validation, observed durations were right-censored at day 84 and unreached quantiles were counted at the horizon cap, so quantile coverage and pinball loss describe the restricted 0-84 day horizon only.",
+   "uncertainty_handling": "Low-information profiles abstain from recommending an ML-generated target and offer manual budgeting (operator-selected care days x daily cost). Partially complete profiles are screened for material sensitivity to missing inputs; when plausible alternatives change the typical or conservative target by more than 20% (or an alternative quantile is not reached within 84 days), manual target selection is required.",
+   "not_for": [
+    "eligibility, approval, prioritisation or ranking decisions",
+    "funding, matching or reversion allocation",
+    "a Malaysian adoption, care-cost or fundraising prediction",
+    "a guarantee of fundraising coverage or of future care duration",
+    "individual animal welfare judgements"
+   ],
+   "operator_override": "Any suggested target is a starting planning estimate only. Operators can edit, replace or ignore it before submitting a funding need.",
+   "cross_jurisdiction": "For new jurisdictions (including Malaysia) this is an explicitly labelled planning estimate from US shelter data: supply inputs, or use manual budgeting / an operator override; no local calibration is claimed.",
+   "disclaimer": "Planning estimate trained on US public shelter data. It is not a Malaysian prediction, not a guarantee of fundraising coverage, and it never sets eligibility, priority, ranking or funding.",
+   "canonical_origin": "https://pawdividend.elasticbanana.com",
+   "parent_brand": "Elastic Banana"
+  },
+  "horizon_limited_conservative": {
+   "simulated_only": true,
+   "planning_available": true,
+   "abstained": false,
+   "artifact_id": "pawdividend_care_runway_release_v1",
+   "model_family": "Discrete-time weekly multiclass competing-risks gradient-boosted trees (release candidate: Austin + Long Beach + Louisville; 12 weekly bins; 4 competing causes)",
+   "evidence_type": "estimated",
+   "planning_estimate": true,
+   "artifact_schema": "pawdividend.care_runway.v1",
+   "input_completeness": "complete",
+   "input_quality_note": null,
+   "target_decision": "manual_required",
+   "abstained_from_target": true,
+   "abstention_reason": "The selected planning quantile is not reached within the modelled 84-day horizon. No day-84 exit estimate is reported; select a target manually or switch scenario if the other quantile is reached.",
+   "sensitivity": null,
+   "adoption_by_day": {
+    "day_7": 0.0199,
+    "day_28": 0.1649,
+    "day_56": 0.367,
+    "day_84": 0.5125
+   },
+   "other_exit_by_84": 0.3592,
+   "transfer_other_by_84": 0.2831,
+   "return_to_owner_by_84": 0.0516,
+   "euthanasia_died_by_84": 0.0246,
+   "still_in_care_by_84": 0.1283,
+   "expected_days": 41.76,
+   "expected_days_horizon_days": 84,
+   "expected_days_restricted_to_horizon": true,
+   "expected_days_note": "Expected days in care within the 84-day horizon (restricted mean survival time); durations beyond day 84 are right-censored and not estimated.",
+   "quantiles": {
+    "p10": {
+     "days": 7,
+     "reached_within_horizon": true
+    },
+    "p25": {
+     "days": 14,
+     "reached_within_horizon": true
+    },
+    "p50": {
+     "days": 42,
+     "reached_within_horizon": true
+    },
+    "p75": {
+     "days": 63,
+     "reached_within_horizon": true
+    },
+    "p80": {
+     "days": 77,
+     "reached_within_horizon": true
+    },
+    "p90": {
+     "days": null,
+     "reached_within_horizon": false
+    }
+   },
+   "median_days": 42,
+   "p10_days": 7,
+   "p25_days": 14,
+   "p75_days": 63,
+   "p80_days": 77,
+   "p90_days": null,
+   "central_interval_80": {
+    "lower_days": 7,
+    "lower_reached_within_horizon": true,
+    "upper_days": null,
+    "upper_reached_within_horizon": false,
+    "label": "10th-to-90th percentile predicted days to exit (central 80% interval; restricted to the 84-day horizon)"
+   },
+   "daily_cost_cents": 2500,
+   "currency": "MYR",
+   "daily_cost_is_operator_supplied": true,
+   "expected_cost_cents": 104403,
+   "expected_cost_is_model_days_times_operator_cost": true,
+   "typical_target_cents": null,
+   "conservative_target_cents": null,
+   "suggested_days": null,
+   "suggested_target_cents": null,
+   "scenario": "conservative",
+   "scenario_label": "Conservative planning buffer \u2014 90th-percentile days to exit",
+   "target_is_suggestion_only": true,
+   "operator_override_allowed": true,
+   "funding_coupling": "none",
+   "manual_budgeting": {
+    "description": "Manual budgeting alternative: multiply an operator-selected care period by the operator-supplied daily cost. No model estimate is used.",
+    "daily_cost_cents": 2500,
+    "currency": "MYR",
+    "operator_selected_days": null,
+    "target_cents": null,
+    "formula": "operator-selected care days x daily cost"
+   },
+   "interpretation_notes": [
+    "Expected days in care are restricted to the modelled 84-day horizon; durations beyond day 84 are right-censored and not estimated.",
+    "Quantile day estimates are upper weekly boundaries. A quantile not reached within 84 days is reported as not reached, not as an exit at day 84.",
+    "Shelter exit is not the same as the end of all care obligations: a transfer may continue care at another organisation.",
+    "The model estimates duration from intake. It is not remaining care time for an animal already in care, because that has not been modelled or validated.",
+    "Unknown inputs are not silently imputed: missingness is encoded explicitly. The sensitivity check is a robustness test over plausible values, not an imputation."
+   ],
+   "inputs_used": {
+    "species": "Dog",
+    "age_months": 0.0,
+    "is_mixed_breed": true,
+    "is_neutered": true,
+    "intake_type": "Stray",
+    "intake_condition": "Other",
+    "daily_cost_cents": 2500,
+    "currency": "MYR",
+    "scenario": "conservative",
+    "manual_care_days": null
+   },
+   "unknown_inputs": [],
+   "limitations": [
+    "Trained only on US municipal/county shelters (Austin TX public domain, Long Beach CA CC BY 4.0, Louisville KY PDDL); no Malaysian or Southeast Asian shelter data.",
+    "External evaluation domains Sonoma and Dallas were already examined in Phase 6A.1 and Phase 6B; they are not prospectively untouched holdouts. Dallas is activity-based and lacks age/sex fields.",
+    "Feature availability differs by shelter; missingness patterns (age missing, breed missing, condition unknown) can act as unintended shelter identifiers.",
+    "Adoption and care-duration levels are only moderately calibrated; US shelter base rates are not Malaysian base rates.",
+    "Predictions are restricted to an 84-day horizon; durations beyond day 84 are right-censored.",
+    "The suggested target is a planning estimate only: it is not a guarantee of fundraising coverage and never sets eligibility, priority, ranking or funding.",
+    "Daily care cost is operator-supplied; cost is not modelled or validated."
+   ],
+   "name": "Care runway & fundraising target planner (US multi-shelter planning estimate)",
+   "source_population": "US public shelter intake and outcome records from Austin (TX), Long Beach (CA) and Louisville (KY); operators supply daily care cost.",
+   "external_evaluation_domains": [
+    "Sonoma County (CA)",
+    "Dallas (TX)"
+   ],
+   "external_evaluation_note": "External evaluation domains were examined in Phase 6A.1 and Phase 6B; they are previously examined external domains, not prospectively untouched holdouts.",
+   "horizon_days": 84,
+   "horizon_note": "The model horizon is 84 days. Expected days and quantile day estimates describe the modelled 84-day window only; durations beyond day 84 are right-censored.",
+   "target": "weekly competing-risks probabilities of adoption, transfer/other exit, return to owner and euthanasia/died, over an 84-day horizon from intake",
+   "probability_semantics": "The central 80% interval is the 10th-to-90th percentile range of predicted days to exit (its coverage is the share of observed durations inside it). The 80th-percentile fundraising buffer is a different statistic: the share of observed durations at or below the 80th-percentile day estimate. Neither is a guarantee of fundraising coverage. In validation, observed durations were right-censored at day 84 and unreached quantiles were counted at the horizon cap, so quantile coverage and pinball loss describe the restricted 0-84 day horizon only.",
+   "uncertainty_handling": "Low-information profiles abstain from recommending an ML-generated target and offer manual budgeting (operator-selected care days x daily cost). Partially complete profiles are screened for material sensitivity to missing inputs; when plausible alternatives change the typical or conservative target by more than 20% (or an alternative quantile is not reached within 84 days), manual target selection is required.",
+   "not_for": [
+    "eligibility, approval, prioritisation or ranking decisions",
+    "funding, matching or reversion allocation",
+    "a Malaysian adoption, care-cost or fundraising prediction",
+    "a guarantee of fundraising coverage or of future care duration",
+    "individual animal welfare judgements"
+   ],
+   "operator_override": "Any suggested target is a starting planning estimate only. Operators can edit, replace or ignore it before submitting a funding need.",
+   "cross_jurisdiction": "For new jurisdictions (including Malaysia) this is an explicitly labelled planning estimate from US shelter data: supply inputs, or use manual budgeting / an operator override; no local calibration is claimed.",
+   "disclaimer": "Planning estimate trained on US public shelter data. It is not a Malaysian prediction, not a guarantee of fundraising coverage, and it never sets eligibility, priority, ranking or funding.",
+   "canonical_origin": "https://pawdividend.elasticbanana.com",
+   "parent_brand": "Elastic Banana"
+  },
+  "manual_budget_fallback": {
+   "simulated_only": true,
+   "planning_available": true,
+   "abstained": false,
+   "artifact_id": "pawdividend_care_runway_release_v1",
+   "model_family": "Discrete-time weekly multiclass competing-risks gradient-boosted trees (release candidate: Austin + Long Beach + Louisville; 12 weekly bins; 4 competing causes)",
+   "evidence_type": "estimated",
+   "planning_estimate": true,
+   "artifact_schema": "pawdividend.care_runway.v1",
+   "input_completeness": "low_information",
+   "input_quality_note": "Most optional inputs are unknown. The planner abstains from recommending an ML-generated fundraising target for this profile; use the manual budgeting alternative (operator-selected care days x daily cost) or supply more inputs.",
+   "target_decision": "manual_required",
+   "abstained_from_target": true,
+   "abstention_reason": "Low-information profile: too many optional inputs are unknown for an actionable ML-generated fundraising target. Use the manual budgeting alternative (operator-selected care days x daily cost) or supply more inputs.",
+   "sensitivity": null,
+   "adoption_by_day": {
+    "day_7": 0.0061,
+    "day_28": 0.0182,
+    "day_56": 0.0231,
+    "day_84": 0.0242
+   },
+   "other_exit_by_84": 0.9462,
+   "transfer_other_by_84": 0.5729,
+   "return_to_owner_by_84": 0.0874,
+   "euthanasia_died_by_84": 0.2858,
+   "still_in_care_by_84": 0.0296,
+   "expected_days": 16.08,
+   "expected_days_horizon_days": 84,
+   "expected_days_restricted_to_horizon": true,
+   "expected_days_note": "Expected days in care within the 84-day horizon (restricted mean survival time); durations beyond day 84 are right-censored and not estimated.",
+   "quantiles": {
+    "p10": {
+     "days": 7,
+     "reached_within_horizon": true
+    },
+    "p25": {
+     "days": 7,
+     "reached_within_horizon": true
+    },
+    "p50": {
+     "days": 7,
+     "reached_within_horizon": true
+    },
+    "p75": {
+     "days": 14,
+     "reached_within_horizon": true
+    },
+    "p80": {
+     "days": 21,
+     "reached_within_horizon": true
+    },
+    "p90": {
+     "days": 35,
+     "reached_within_horizon": true
+    }
+   },
+   "median_days": 7,
+   "p10_days": 7,
+   "p25_days": 7,
+   "p75_days": 14,
+   "p80_days": 21,
+   "p90_days": 35,
+   "central_interval_80": {
+    "lower_days": 7,
+    "lower_reached_within_horizon": true,
+    "upper_days": 35,
+    "upper_reached_within_horizon": true,
+    "label": "10th-to-90th percentile predicted days to exit (central 80% interval; restricted to the 84-day horizon)"
+   },
+   "daily_cost_cents": 2500,
+   "currency": "MYR",
+   "daily_cost_is_operator_supplied": true,
+   "expected_cost_cents": 40211,
+   "expected_cost_is_model_days_times_operator_cost": true,
+   "typical_target_cents": null,
+   "conservative_target_cents": null,
+   "suggested_days": null,
+   "suggested_target_cents": null,
+   "scenario": "typical",
+   "scenario_label": "Typical planning buffer \u2014 80th-percentile days to exit",
+   "target_is_suggestion_only": true,
+   "operator_override_allowed": true,
+   "funding_coupling": "none",
+   "manual_budgeting": {
+    "description": "Manual budgeting alternative: multiply an operator-selected care period by the operator-supplied daily cost. No model estimate is used.",
+    "daily_cost_cents": 2500,
+    "currency": "MYR",
+    "operator_selected_days": 30,
+    "target_cents": 75000,
+    "formula": "operator-selected care days x daily cost"
+   },
+   "interpretation_notes": [
+    "Expected days in care are restricted to the modelled 84-day horizon; durations beyond day 84 are right-censored and not estimated.",
+    "Quantile day estimates are upper weekly boundaries. A quantile not reached within 84 days is reported as not reached, not as an exit at day 84.",
+    "Shelter exit is not the same as the end of all care obligations: a transfer may continue care at another organisation.",
+    "The model estimates duration from intake. It is not remaining care time for an animal already in care, because that has not been modelled or validated.",
+    "Unknown inputs are not silently imputed: missingness is encoded explicitly. The sensitivity check is a robustness test over plausible values, not an imputation."
+   ],
+   "inputs_used": {
+    "species": "Dog",
+    "age_months": null,
+    "is_mixed_breed": null,
+    "is_neutered": null,
+    "intake_type": null,
+    "intake_condition": null,
+    "daily_cost_cents": 2500,
+    "currency": "MYR",
+    "scenario": "typical",
+    "manual_care_days": 30
+   },
+   "unknown_inputs": [
+    "age_months",
+    "is_mixed_breed",
+    "is_neutered",
+    "intake_type",
+    "intake_condition"
+   ],
+   "limitations": [
+    "Trained only on US municipal/county shelters (Austin TX public domain, Long Beach CA CC BY 4.0, Louisville KY PDDL); no Malaysian or Southeast Asian shelter data.",
+    "External evaluation domains Sonoma and Dallas were already examined in Phase 6A.1 and Phase 6B; they are not prospectively untouched holdouts. Dallas is activity-based and lacks age/sex fields.",
+    "Feature availability differs by shelter; missingness patterns (age missing, breed missing, condition unknown) can act as unintended shelter identifiers.",
+    "Adoption and care-duration levels are only moderately calibrated; US shelter base rates are not Malaysian base rates.",
+    "Predictions are restricted to an 84-day horizon; durations beyond day 84 are right-censored.",
+    "The suggested target is a planning estimate only: it is not a guarantee of fundraising coverage and never sets eligibility, priority, ranking or funding.",
+    "Daily care cost is operator-supplied; cost is not modelled or validated."
+   ],
+   "name": "Care runway & fundraising target planner (US multi-shelter planning estimate)",
+   "source_population": "US public shelter intake and outcome records from Austin (TX), Long Beach (CA) and Louisville (KY); operators supply daily care cost.",
+   "external_evaluation_domains": [
+    "Sonoma County (CA)",
+    "Dallas (TX)"
+   ],
+   "external_evaluation_note": "External evaluation domains were examined in Phase 6A.1 and Phase 6B; they are previously examined external domains, not prospectively untouched holdouts.",
+   "horizon_days": 84,
+   "horizon_note": "The model horizon is 84 days. Expected days and quantile day estimates describe the modelled 84-day window only; durations beyond day 84 are right-censored.",
+   "target": "weekly competing-risks probabilities of adoption, transfer/other exit, return to owner and euthanasia/died, over an 84-day horizon from intake",
+   "probability_semantics": "The central 80% interval is the 10th-to-90th percentile range of predicted days to exit (its coverage is the share of observed durations inside it). The 80th-percentile fundraising buffer is a different statistic: the share of observed durations at or below the 80th-percentile day estimate. Neither is a guarantee of fundraising coverage. In validation, observed durations were right-censored at day 84 and unreached quantiles were counted at the horizon cap, so quantile coverage and pinball loss describe the restricted 0-84 day horizon only.",
+   "uncertainty_handling": "Low-information profiles abstain from recommending an ML-generated target and offer manual budgeting (operator-selected care days x daily cost). Partially complete profiles are screened for material sensitivity to missing inputs; when plausible alternatives change the typical or conservative target by more than 20% (or an alternative quantile is not reached within 84 days), manual target selection is required.",
+   "not_for": [
+    "eligibility, approval, prioritisation or ranking decisions",
+    "funding, matching or reversion allocation",
+    "a Malaysian adoption, care-cost or fundraising prediction",
+    "a guarantee of fundraising coverage or of future care duration",
+    "individual animal welfare judgements"
+   ],
+   "operator_override": "Any suggested target is a starting planning estimate only. Operators can edit, replace or ignore it before submitting a funding need.",
+   "cross_jurisdiction": "For new jurisdictions (including Malaysia) this is an explicitly labelled planning estimate from US shelter data: supply inputs, or use manual budgeting / an operator override; no local calibration is claimed.",
+   "disclaimer": "Planning estimate trained on US public shelter data. It is not a Malaysian prediction, not a guarantee of fundraising coverage, and it never sets eligibility, priority, ranking or funding.",
+   "canonical_origin": "https://pawdividend.elasticbanana.com",
+   "parent_brand": "Elastic Banana"
+  }
+ },
+ "runtime_seconds": 1.86
+}

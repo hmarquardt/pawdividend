@@ -73,3 +73,4 @@ deploy/cloudflare/.wrangler/
 deploy/cloudflare/pylock.toml
 deploy/cloudflare/uv.lock
 deploy/cloudflare/advisory_artifact.py
+deploy/cloudflare/care_runway_artifact.py

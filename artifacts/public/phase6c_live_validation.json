@@ -1,0 +1,336 @@
+{
+ "generated_at": "2026-12-18T21:39:13.397701+00:00",
+ "runtime": "pywrangler dev (workerd) \u2014 real Python Workers runtime, SQLite-backed Durable Objects, Static Assets",
+ "base_url": "https://pawdividend.elasticbanana.com",
+ "checks_passed": 25,
+ "checks_total": 25,
+ "checks": [
+  {
+   "check": "health 200 and live fundraising disabled",
+   "passed": true,
+   "detail": {
+    "status": "ok",
+    "mode": "sandbox_simulated_only",
+    "live_fundraising_enabled": false
+   }
+  },
+  {
+   "check": "index.html served by Workers Static Assets",
+   "passed": true,
+   "detail": {
+    "bytes": 31701
+   }
+  },
+  {
+   "check": "static app.js served",
+   "passed": true,
+   "detail": {
+    "bytes": 54048
+   }
+  },
+  {
+   "check": "version.json",
+   "passed": true,
+   "detail": {
+    "project": "pawdividend",
+    "parent_brand": "Elastic Banana",
+    "commit": "06cb9ab6c484a8d4030ed6ca9aebc3491c77f227",
+    "mode": "sandbox_simulated_only"
+   }
+  },
+  {
+   "check": "session cookie issued",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "bootstrap served from SQLite-backed Durable Object",
+   "passed": true,
+   "detail": {
+    "needs": 19,
+    "campaigns": 3,
+    "recent_contributions": 3,
+    "need_01_funded_cents": 16000
+   }
+  },
+  {
+   "check": "donor gift: 1:1 match and receipt separation",
+   "passed": true,
+   "detail": {
+    "contribution_id": "cnt_52f317ce042b4d098cf929ee30e77e6c",
+    "matched_cents": 5000,
+    "donor_gift_cents": 5000,
+    "sponsor_match_info_cents": 5000
+   }
+  },
+  {
+   "check": "idempotent replay returns the same contribution",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "failed payment issues no receipt and no match",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "live payment outcome refused (422)",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "sponsor preview with EXP-008 disclaimer",
+   "passed": true,
+   "detail": {
+    "status": 200
+   }
+  },
+  {
+   "check": "sponsor campaign created on Durable Object",
+   "passed": true,
+   "detail": {
+    "campaign_id": "cmp_7373f464f8ce4d368ce5c9e55fae8080",
+    "status": "active"
+   }
+  },
+  {
+   "check": "animal intake with advisory comparator",
+   "passed": true,
+   "detail": {
+    "animal_id": "anm_1fc61b80da8d43769bbec4ecad15c5d5",
+    "band": "Typical non-adoption range (Austin comparator)"
+   }
+  },
+  {
+   "check": "funding need submitted pending review",
+   "passed": true,
+   "detail": {
+    "need_id": "need_309e865dac21492ca442dd56f802186a"
+   }
+  },
+  {
+   "check": "operator approves need",
+   "passed": true,
+   "detail": {
+    "status": 200
+   }
+  },
+  {
+   "check": "official tax receipt toggle refused (400)",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "reconciliation PASS after gift",
+   "passed": true,
+   "detail": {
+    "issues": 0
+   }
+  },
+  {
+   "check": "reversal issues correction notice",
+   "passed": true,
+   "detail": {
+    "receipt_type": "correction_notice",
+    "donor_gift_cents": -5000
+   }
+  },
+  {
+   "check": "early close settles campaign with reversion grants",
+   "passed": true,
+   "detail": {
+    "status": "expired_settled",
+    "grants": 3
+   }
+  },
+  {
+   "check": "reconciliation PASS after reversal and settlement",
+   "passed": true,
+   "detail": {
+    "issues": 0,
+    "currencies": [
+     "MYR",
+     "USD"
+    ]
+   }
+  },
+  {
+   "check": "ledger CSV export contains operating bucket",
+   "passed": true,
+   "detail": {
+    "bytes": 10905
+   }
+  },
+  {
+   "check": "ledger JSON export simulated_only",
+   "passed": true,
+   "detail": {
+    "entries": 43
+   }
+  },
+  {
+   "check": "second browser workspace is isolated",
+   "passed": true,
+   "detail": {
+    "workspace_a_campaign_status": "expired_settled",
+    "workspace_b_campaign_status": "active",
+    "workspace_a_seed_funded": 16000,
+    "workspace_b_need_01_funded_cents": 16000
+   }
+  },
+  {
+   "check": "five concurrent users each get a workspace and a matched gift",
+   "passed": true,
+   "detail": [
+    {
+     "index": 0,
+     "session": 200,
+     "contribute": 200,
+     "matched": 100
+    },
+    {
+     "index": 1,
+     "session": 200,
+     "contribute": 200,
+     "matched": 100
+    },
+    {
+     "index": 2,
+     "session": 200,
+     "contribute": 200,
+     "matched": 100
+    },
+    {
+     "index": 3,
+     "session": 200,
+     "contribute": 200,
+     "matched": 100
+    },
+    {
+     "index": 4,
+     "session": 200,
+     "contribute": 200,
+     "matched": 100
+    }
+   ]
+  },
+  {
+   "check": "local Durable Object state export skipped (remote target)",
+   "passed": true,
+   "detail": {
+    "target": "https://pawdividend.elasticbanana.com"
+   }
+  }
+ ],
+ "timings_ms": [
+  {
+   "label": "health",
+   "ms": 122.8
+  },
+  {
+   "label": "index-html",
+   "ms": 71.0
+  },
+  {
+   "label": "app-js",
+   "ms": 67.9
+  },
+  {
+   "label": "version-json",
+   "ms": 47.4
+  },
+  {
+   "label": "session-create",
+   "ms": 53.9
+  },
+  {
+   "label": "bootstrap-first(warm DO)",
+   "ms": 3698.3
+  },
+  {
+   "label": "donor-gift",
+   "ms": 90.3
+  },
+  {
+   "label": "donor-gift-replay",
+   "ms": 71.5
+  },
+  {
+   "label": "donor-gift-failed",
+   "ms": 78.0
+  },
+  {
+   "label": "donor-gift-live-refused",
+   "ms": 65.6
+  },
+  {
+   "label": "sponsor-preview",
+   "ms": 80.6
+  },
+  {
+   "label": "sponsor-create-campaign",
+   "ms": 54.1
+  },
+  {
+   "label": "rescuer-animal",
+   "ms": 71.6
+  },
+  {
+   "label": "rescuer-need",
+   "ms": 68.8
+  },
+  {
+   "label": "operator-approve-need",
+   "ms": 79.8
+  },
+  {
+   "label": "operator-tax-toggle-refused",
+   "ms": 68.5
+  },
+  {
+   "label": "reconcile-after-gift",
+   "ms": 107.8
+  },
+  {
+   "label": "operator-reversal",
+   "ms": 94.6
+  },
+  {
+   "label": "operator-expire-settle",
+   "ms": 73.7
+  },
+  {
+   "label": "reconcile-after-settle",
+   "ms": 67.7
+  },
+  {
+   "label": "export-csv",
+   "ms": 68.8
+  },
+  {
+   "label": "export-json",
+   "ms": 56.4
+  },
+  {
+   "label": "bootstrap-first-workspace-after-flows",
+   "ms": 186.6
+  },
+  {
+   "label": "session-second-browser",
+   "ms": 661.4
+  },
+  {
+   "label": "bootstrap-second-browser",
+   "ms": 6655.7
+  },
+  {
+   "label": "five-concurrent-users",
+   "ms": 5155.2
+  }
+ ],
+ "detail": {
+  "export": {
+   "skipped": "local workerd state export skipped; see cloud export test"
+  }
+ }
+}

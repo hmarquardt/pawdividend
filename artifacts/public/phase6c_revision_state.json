@@ -1,0 +1,61 @@
+{
+ "generated_at": "2026-12-18T21:38:34.068066+00:00",
+ "base_url": "https://pawdividend.elasticbanana.com",
+ "deployed_code_revision": "06cb9ab6c484a8d4030ed6ca9aebc3491c77f227",
+ "repository_head": "06cb9ab6c484a8d4030ed6ca9aebc3491c77f227",
+ "commits_after_deployed_revision": [],
+ "runtime_files_changed_since_deploy": [],
+ "runtime_file_count": 54,
+ "checks_passed": 6,
+ "checks_total": 6,
+ "checks": [
+  {
+   "check": "live /version.json is sandbox-only",
+   "passed": true,
+   "detail": {
+    "project": "pawdividend",
+    "parent_brand": "Elastic Banana",
+    "commit": "06cb9ab6c484a8d4030ed6ca9aebc3491c77f227",
+    "mode": "sandbox_simulated_only"
+   }
+  },
+  {
+   "check": "deployed commit exists in local git",
+   "passed": true,
+   "detail": {
+    "deployed": "06cb9ab6c484a8d4030ed6ca9aebc3491c77f227"
+   }
+  },
+  {
+   "check": "deployed commit is an ancestor of HEAD",
+   "passed": true,
+   "detail": {
+    "deployed": "06cb9ab6c484a8d4030ed6ca9aebc3491c77f227",
+    "head": "06cb9ab6c484a8d4030ed6ca9aebc3491c77f227"
+   }
+  },
+  {
+   "check": "no runtime-allowlist file changed after the deployed commit",
+   "passed": true,
+   "detail": {
+    "runtime_changed": [],
+    "commits_since_deploy": 0
+   }
+  },
+  {
+   "check": "no uncommitted runtime-allowlist changes",
+   "passed": true,
+   "detail": {
+    "dirty_runtime": []
+   }
+  },
+  {
+   "check": "every commit since the deploy is documentation/evidence/scripting only",
+   "passed": true,
+   "detail": {
+    "commits": []
+   }
+  }
+ ],
+ "statement": "Deployed code revision 06cb9ab6 is an ancestor of HEAD 06cb9ab6; 0 later commit(s) touch documentation/evidence only; no runtime allowlist file changed since deploy."
+}

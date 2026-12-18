@@ -1,12 +1,12 @@
 # PawDividend — care, not popularity.
 
-> **DRAFT for owner review (Phase 5B editorial revision, 2026-12-18).** This is the proposed root README when the repository becomes public at submission. It is not installed as the root `README.md` yet; the developer README remains in place until the owner approves the public release.
+> **DRAFT for owner review (Phase 6C final implementation revision, 2026-12-18).** This is the proposed root README when the repository becomes public at submission. It is not installed as the root `README.md` yet; the developer README remains in place until the owner approves the public release.
 
 **Open-source, simulation-only sponsor-matched fundraising software for animal welfare organizations.** Built for PetFinder.my *AI Fur Good* by Elastic Banana. PawDividend is not a fundraising operator, fiscal sponsor or payment processor, and it does not handle real money.
 
 **Live simulation demo: https://pawdividend.elasticbanana.com/** · `/api/health` → `live_fundraising_enabled: false`
 
-**The 60-second version:** open the live demo → give RM 50 to **Kopi (Fictional)** → read the receipt → switch to **Operator** and see **Reconciliation PASS** → open `notebooks/phase_5a_competition_notebook.ipynb` for the three-layer separation: research-only findings, advisory comparator, and the actual funding rules.
+**The 60-second version:** open the live demo → give RM 50 to **Kopi (Fictional)** → read the receipt → switch to **Operator** and see **Reconciliation PASS** → open the **Rescuer** tab, create a fictional animal with a synthetic portrait, and use the **Care Runway Planner** to turn 14 days × your own RM 25.00/day into a RM 350.00 suggested target you can edit → open `notebooks/phase_5a_competition_notebook.ipynb` (Parts 1–4): research-only findings, advisory comparator, actual funding rules, and the shipped Care Runway Planner.
 
 ## Why this exists
 
@@ -18,9 +18,9 @@ PawDividend makes one documented care need visible, lets a local sponsor match i
 
 1. **Donor:** open the live demo, give RM 50 to **Kopi (Fictional) — Hind-limb fracture stabilization surgery**; the simulated receipt shows **Personal Gift** separately from **Sponsor Matched Separately**, watermarked “not valid for tax filing”.
 2. **Sponsor:** preview the **direct-grant counterfactual**, then see a capped pool with or without **consent** for unused funds.
-3. **Rescuer:** create a fictional animal (e.g. Harimau) → see the **documented-care rules signal** beside the separate **advisory comparator**, labelled “Research comparison only: it never sets eligibility, priority or funding.”
+3. **Rescuer:** create a fictional animal with a bundled synthetic portrait → see the corrected **advisory comparator** (“about 24% adopted within 30 days; research comparison only”) → use the **Care Runway Planner**: enter your own daily cost (e.g. RM 25.00), see `14 days × RM 25.00/day = RM 350.00`, accept or edit the target; set an input to Unknown and the planner withholds a model target, shows sensitivity, and offers manual budgeting (30 days × RM 25.00/day = RM 750.00).
 4. **Operator:** approve the need (an unverified organisation is blocked), then see **Reconciliation PASS** across **MYR** and **USD**.
-5. **Research tab:** the allocation comparison, clearly marked synthetic.
+5. **Research tab:** the allocation comparison (clearly synthetic) and the care-runway methodology and limits card.
 
 ## What is real, what is simulated, and what is AI
 
@@ -28,24 +28,26 @@ PawDividend makes one documented care need visible, lets a local sponsor match i
 |---|---|
 | **Working product** | A deployed simulation at the live URL: donor, sponsor, rescuer, operator and research views; isolated disposable workspaces; simulated receipts; reconciliation; exports |
 | **Simulated** | All money, payments and receipts. `LIVE_FUNDRAISING_ENABLED = False`; `PAWDIVIDEND_LIVE_MODE=1` aborts startup; live payment refused (422); official tax-receipt toggle refused (400); receipt flags constrained to zero |
-| **AI (advisory only)** | A small Austin Animal Center comparator: **AUROC 0.7372, Brier 0.2050** on unseen 2021–2022 animals, beside prevalence and age/species baselines; pure Python ~0.04 ms/animal; abstains on missing inputs; **never decides money** |
+| **AI (shipped): Care Runway Planner** | Weekly competing-risks model trained only on Austin (public domain), Long Beach (CC BY 4.0) and Louisville (PDDL) records — 180,371 episodes; 84-day horizon; compact 336 KB pure-Python artifact (~2.4 ms/profile, no paid API). Internal chronological: adoption by 84 days **Brier 0.173 / AUROC 0.815**, duration error **16.9 days** vs a species × age baseline 0.232 / 0.576 / 21.7 days. External Sonoma 0.123 / 0.863; **Dallas 0.361 / 0.626 (adoption 4.1% predicted vs 39.6% observed)** — documented calibration limit. Operator supplies cost and accepts/edits/ignores the target; low-information profiles abstain; material missing-input sensitivity (>20%) requires manual selection; **never decides eligibility, ranking or funding** |
+| **AI (secondary, research-only)** | Austin Animal Center 30-day comparator: **AUROC 0.7372, Brier 0.2050** on unseen 2021–2022 animals; now displays the adoption probability; pure Python ~0.04 ms/animal; abstains on missing inputs; **never decides money** |
 | **Research-only models** | Phase 0B PetFinder.my adoption-difficulty/Pawpularity experiments and the Karlan–List donor-targeting analysis — reported as historical snapshots; restricted data is not public (SCI-01: no clean rerun claimed) |
 
-**Where AI is — and where it deliberately is not.** Funding is decided by documented-care rules plus human operator approval. Donor gifts are restricted to one need; sponsor matches are capped at 1:1; unused pool funds move only with explicit sponsor consent; every posting reconciles in integer minor units. The advisory comparator shows where a validated open-data model can inform without controlling the money, and the notebook asserts that adding a model score changes allocation not at all. A donor-targeting analysis found no reliable gain for learned targeting over uniform 1:1 (all Holm p = 1.0); donor-targeting ML was removed from the product.
+**Where AI is — and where it deliberately is not.** Funding is decided by documented-care rules plus human operator approval. Donor gifts are restricted to one need; sponsor matches are capped at 1:1; unused pool funds move only with explicit sponsor consent; every posting reconciles in integer minor units. The Care Runway Planner turns a chosen quantile day estimate and the operator's own daily cost into a suggested fundraising target — the operator can accept, edit or ignore it. Low-information profiles abstain from a model target and offer manual budgeting; partially complete profiles require manual selection when plausible alternatives move the typical or conservative target by more than 20% (or a quantile is unreached within the 84-day horizon); unreached quantiles are never presented as an exit at day 84. The notebook asserts that adding any model score changes allocation not at all. A donor-targeting analysis found no reliable gain for learned targeting over uniform 1:1 (all Holm p = 1.0); donor-targeting ML was removed from the product.
 
 ## Evidence at a glance
 
 | Check | Result |
 |---|---|
 | Live simulation demo | https://pawdividend.elasticbanana.com/ — `/api/health` 200, `live_fundraising_enabled: false` (verified 2026-12-18) |
-| Production browser acceptance (public URL, Chromium) | **38/38** — desktop, returning visitor and mobile; receipt, reconciliation PASS and navigation verified |
-| Live functional validation | **25/25** — personas, accounting, live-payment refusal (422), tax-toggle refusal (400), reconciliation, exports, isolation, 5 concurrent users |
-| Repository test suite | **134 passed** |
+| Production browser acceptance (public URL, Chromium) | **64/64** — fresh and returning desktop and mobile; corrected planner (target, sensitivity abstention, manual budgeting, stale invalidation), portrait intake, adoption label, target acceptance/editing, operator approval, sponsor-backed contribution and reconciliation PASS |
+| Live API acceptance on the deployed Worker | **43/43** — arithmetic parity with the local scorer, complete/partial/missing-input/horizon-limited cases, manual budgeting, portrait path, adoption label, currency and workspace isolation, reconciliation, live-payment refusal (422), tax-toggle refusal (400) |
+| Workerd runtime validation (local pywrangler + production) | **30/30 local** (incl. Durable Object SQLite export/restore) and **25/25 live** — personas, accounting, reconciliation, exports, isolation, 5 concurrent users |
+| Repository test suite | **153 passed** (includes Playwright mobile/desktop E2E, release verifier, web-standards checks) |
 | Atomic financial integrity | **12 fault-injection tests** prove a failure at any write point leaves no partial postings |
-| Reproducible public notebook | `notebooks/phase_5a_competition_notebook.ipynb` — hash-checked public-domain CSVs, baselines, calibration/error review, 5 figures, rules walkthrough; **AUROC 0.7372 / Brier 0.2050** (unseen) |
+| Reproducible public notebook | `notebooks/phase_5a_competition_notebook.ipynb` — 30 cells, 6 figures, 0 errors locally: hash-checked public-domain CSVs, baselines, calibration/error review, funding rules, and the Care Runway Planner reproduction; **AUROC 0.7372 / Brier 0.2050** (advisory comparator, unseen) |
 | Adoption toolkit | Nine-part operator toolkit + printable PDF in `doc/adoption-toolkit/` |
 
-**Starting points in the repository:** [final write-up](reports/phase-5a-final-writeup.md) · [hypothesis register](research/hypothesis-register.md) · [advisory model card](doc/advisory-model-card.md) · [Adoption Toolkit](doc/adoption-toolkit/README.md) · [review gate](reports/phase-5a-review-gate.md)
+**Starting points in the repository:** [final write-up](reports/phase-5a-final-writeup.md) · [hypothesis register](research/hypothesis-register.md) · [care-runway model card](doc/care-runway-model-card.md) · [advisory model card](doc/advisory-model-card.md) · [Adoption Toolkit](doc/adoption-toolkit/README.md) · [review gate](reports/phase-5a-review-gate.md)
 
 ## Take it and adapt it
 
@@ -61,7 +63,7 @@ Code is **MIT**; documentation is **CC BY 4.0**. A charity can self-host the doc
 
 ## What PawDividend is not — and what we do not claim
 
-Not a commercial fundraising service, payment processor, registered charity, fiscal sponsor or tax-receipt issuer; not a Malaysian adoption predictor. Every animal profile is fictional and AI-generated images are labelled. We do **not** claim the product raises more money, increases adoption or improves welfare outcomes — none of that has been measured. Any real deployment needs the operator’s own counsel, accountant, payment provider and the separate checklist in [`doc/live-operation-approval-checklist.md`](doc/live-operation-approval-checklist.md).
+Not a commercial fundraising service, payment processor, registered charity, fiscal sponsor or tax-receipt issuer; not a Malaysian adoption or care-cost predictor — the Care Runway Planner is a US multi-shelter planning prior with documented calibration limits. Every animal profile is fictional and AI-generated images are labelled. We do **not** claim the product raises more money, increases adoption or improves welfare outcomes — none of that has been measured. Any real deployment needs the operator’s own counsel, accountant, payment provider and the separate checklist in [`doc/live-operation-approval-checklist.md`](doc/live-operation-approval-checklist.md).
 
 ## Licence
 

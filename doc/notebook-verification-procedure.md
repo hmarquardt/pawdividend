@@ -1,6 +1,6 @@
 # Notebook verification procedure (restart-and-run, Kaggle or local)
 
-Purpose: prove that the public notebook reproduces the advisory comparator's reported numbers from a clean kernel. The competition asks for a public notebook that runs end to end; this procedure is how the owner confirms it before publishing. **Local validation (2026-12-18): the Phase 5A notebook executed end to end with 0 errors and reproduced 0.7372 / 0.2050 on unseen animals and 0.7372 / 0.2042 on the forward window (`artifacts/public/phase5a_notebook_validation.json`).** **Not yet executed on Kaggle** — a Kaggle run from the owner is still the final check.
+Purpose: prove that the public notebook reproduces the advisory comparator's reported numbers from a clean kernel. The competition asks for a public notebook that runs end to end; this procedure is how the owner confirms it before publishing. **Local validation (Phase 6C, 2026-12-18): the refreshed notebook executed end to end with 0 errors (30 cells, 6 figures), reproduced the Phase 5A advisory metrics, and reproduced the shipped Care Runway Planner outputs (`artifacts/public/phase6c_notebook_validation.json`; original Phase 5A record remains at `artifacts/public/phase5a_notebook_validation.json`).** **Not yet executed on Kaggle** — a Kaggle run from the owner is still the final check.
 
 ## Which notebook
 
@@ -21,6 +21,8 @@ Two frozen public CSVs (City of Austin Animal Center intake and outcome records,
 | `aac_outcomes_2013_2025.csv` | `6c4d797df937e0aa51e0857589f5b64fa1fae645f31e3a662e10d2ee644a6c6e` |
 
 Locally they live in `data/external/austin_animal_center/` (not in git). The notebook checks `PAWDIVIDEND_AUSTIN_DATA` first, then searches `/kaggle/input` recursively for a file with the matching name and hash.
+
+**Part 4 (shipped Care Runway Planner) additional inputs** — attach these three public JSON artifacts or set `PAWDIVIDEND_CARE_MODEL` and `PAWDIVIDEND_CARE_ARTIFACTS_DIR`: `src/pawdividend/models/care_runway_release_v1.json`, `artifacts/public/phase6b_release_candidate.json`, `artifacts/public/phase6b_ablation_and_temporal.json`. Part 4 checks the planner arithmetic (e.g. complete Dog 24 mo → 21-day p80 × 2,500 cents = 52,500 cents; horizon-limited profile → p90 `days: None`, `reached_within_horizon: False`), the sensitivity screen (conservative range 87,500–122,500; span 0.333) and the recorded validation metrics; it raises `FileNotFoundError` if the artifacts are missing rather than skipping silently.
 
 ## A. Local run
 
