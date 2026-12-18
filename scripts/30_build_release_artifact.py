@@ -19,6 +19,7 @@ from pathlib import Path
 
 from pawdividend.app import render_404_html, render_index_html
 from pawdividend.config import (
+    STATIC_PREVIEW_MARKER, index_has_static_preview_marker,
     AUSTIN_ADVISORY_MODEL_PATH,
     CANONICAL_ORIGIN,
     PARENT_BRAND,
@@ -96,14 +97,22 @@ def build_runtime_allowlist() -> list[dict[str, str]]:
     return entries
 
 
-def build_dist(destination: Path) -> dict:
+def build_dist(destination: Path, *, static_preview: bool = False) -> dict:
+    """Write the static surface. The static-preview marker is ONLY added when the
+    caller explicitly requests a design-preview build (--static-preview)."""
     destination.mkdir(parents=True, exist_ok=True)
     static_out = destination / "static"
     static_out.mkdir(exist_ok=True)
     request = _Request()
-    index_html = render_index_html(request).replace(
-        "</head>", '  <meta name="pawdividend-static-preview" content="true">\n</head>', 1
-    )
+    index_html = render_index_html(request)
+    if static_preview:
+        index_html = index_html.replace(
+            "</head>", f'  <meta name="{STATIC_PREVIEW_MARKER}" content="true">\n</head>', 1
+        )
+    elif index_has_static_preview_marker(index_html):
+        raise SystemExit(
+            "refusing to build a production artifact containing the static-preview marker"
+        )
     (destination / "index.html").write_text(index_html, encoding="utf-8")
     (destination / "404.html").write_text(render_404_html(request), encoding="utf-8")
     for name in ("manifest.json", "sw.js"):
@@ -145,9 +154,12 @@ def build_dist(destination: Path) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dist", type=Path, default=PROJECT_ROOT / "dist")
+    parser.add_argument("--static-preview", action="store_true",
+                        help="Build a static design preview (adds the pawdividend-static-preview marker). "
+                             "Never use this for deployment.")
     args = parser.parse_args()
     allowlist = build_runtime_allowlist()
-    dist_info = build_dist(args.dist)
+    dist_info = build_dist(args.dist, static_preview=args.static_preview)
     manifest = {
         "schema": "pawdividend.runtime_release_manifest.v1",
         "project": "pawdividend",

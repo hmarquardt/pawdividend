@@ -8,7 +8,7 @@ import re
 import sys
 from pathlib import Path
 
-from pawdividend.config import PROJECT_ROOT
+from pawdividend.config import PROJECT_ROOT, index_has_static_preview_marker
 
 MANIFEST = PROJECT_ROOT / "artifacts" / "public" / "phase2c_runtime_release_manifest.json"
 DIST = PROJECT_ROOT / "dist"
@@ -36,6 +36,13 @@ def sha256(path: Path) -> str:
 
 
 def main() -> int:
+    # Phase 4.1 invariant: a deployable artifact must never be a static preview build.
+    _index = PROJECT_ROOT / "dist" / "index.html"
+    if _index.exists() and index_has_static_preview_marker(_index.read_text(encoding="utf-8", errors="replace")):
+        raise SystemExit(
+            "production dist/index.html contains the static-preview marker; rebuild with "
+            "scripts/30_build_release_artifact.py (without --static-preview)"
+        )
     errors: list[str] = []
     checked = 0
     if not MANIFEST.is_file():

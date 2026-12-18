@@ -105,3 +105,11 @@ def format_minor_units(amount_cents: int, currency: str) -> str:
     abs_val = abs(int(amount_cents))
     prefix = "RM " if code == "MYR" else "$"
     return f"{sign}{prefix}{abs_val // 100:,}.{abs_val % 100:02d}"
+
+
+# Phase 4.1: the static design-preview marker must never appear in a production build.
+STATIC_PREVIEW_MARKER: str = "pawdividend-static-preview"
+
+
+def index_has_static_preview_marker(html: str) -> bool:
+    return STATIC_PREVIEW_MARKER in html

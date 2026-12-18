@@ -46,8 +46,8 @@
   {
    "path": "src/pawdividend/config.py",
    "role": "server",
-   "sha256": "c728818f52f3e99a6ce68daa05e0384573bd690589c5ce39ed05e97c929a0a00",
-   "bytes": "4702"
+   "sha256": "ce428c5cf9dd7c5b5299eac475dc1c0692324d4fe74f66cf12464fa14e0c4305",
+   "bytes": "4948"
   },
   {
    "path": "src/pawdividend/db.py",
@@ -148,8 +148,8 @@
   {
    "path": "src/pawdividend/static/app.js",
    "role": "static",
-   "sha256": "05ece77d46c8da40fb2ec006233d34ed9ba75dccee6cbfb6ed5415a2e3740452",
-   "bytes": "42966"
+   "sha256": "483650a965284c659c6d7f71e6bdb2b27db781e34ac0d8f142c62698502bd410",
+   "bytes": "43418"
   },
   {
    "path": "src/pawdividend/static/analytics.js",
@@ -172,8 +172,8 @@
   {
    "path": "src/pawdividend/static/sw.js",
    "role": "static",
-   "sha256": "1bc2d72ac02a50be4044cbdf27137174f9ddf06e095577bf4fabc6663f737433",
-   "bytes": "770"
+   "sha256": "c739a25bc0f2fe1f39750665c343585ff5154dc8352707c46067c3ac65a18d30",
+   "bytes": "1678"
   },
   {
    "path": "src/pawdividend/static/manifest.json",
@@ -332,12 +332,12 @@
   "files": {
    "404.html": "f533b1935e1a601e69adfac45d55a0ff8bdd6f959c4b526dbca945991a7fc760",
    "LICENSE": "739b13e311a84bac4a03cd43d03ff2580b8d5e733920afa846124dd5c633ce90",
-   "index.html": "ed383ecf6f480d95e00ca13dfcd61a2e0d8481710e93815470864da24d7e0875",
+   "index.html": "f48846fa948a3842d6f5b8bc282b6897107e527e4e76a4d99d7b533c49791332",
    "manifest.json": "a993cd6f78448a57e13a1160efd79dffe10723853a7bf91360198689044ccc38",
    "robots.txt": "a00a33a8b7c759d9498fe14bb649ef7f8e89def76106484751e6478a17df9ac5",
    "sitemap.xml": "13ca75d559656cec8adc5d05bafca6f5959c4d011f60d1454cda328a364631d0",
    "static/analytics.js": "8ac8928ca034c2be9a666bf565acef6fef3efedb0683dbb5c4553a6032f9e9b8",
-   "static/app.js": "05ece77d46c8da40fb2ec006233d34ed9ba75dccee6cbfb6ed5415a2e3740452",
+   "static/app.js": "483650a965284c659c6d7f71e6bdb2b27db781e34ac0d8f142c62698502bd410",
    "static/demo_images/pet_01_bintang.png": "4500cad6e3f7a090d8eeaedbbadce6f58601a7ebb9cb94b240d7dc8ee9fdcc36",
    "static/demo_images/pet_02_mochi.png": "d1a915aa95c4a9fe1ede3afc3f7701910c5c3aedcb1070f50da842ffc21e3830",
    "static/demo_images/pet_03_kopi.png": "2b2b3402a484ce3529c783df2bae8c03bfeda824a048b9e98d0545d55f4f561a",
@@ -360,9 +360,9 @@
    "static/manifest.json": "a993cd6f78448a57e13a1160efd79dffe10723853a7bf91360198689044ccc38",
    "static/social-card.png": "331ea47c2d5eb150da49b8057ed6ea8ad438f93acefe9f09c09b9dca0e1541dd",
    "static/styles.css": "57e250465c04182e39763954fe8e53377c9959e7628634d9a56078d60be0af23",
-   "static/sw.js": "1bc2d72ac02a50be4044cbdf27137174f9ddf06e095577bf4fabc6663f737433",
-   "sw.js": "1bc2d72ac02a50be4044cbdf27137174f9ddf06e095577bf4fabc6663f737433",
-   "version.json": "a59cbdd84ecf54d82a4a4893538bc6cae0a520d0a5aff3b53b9200c7ce127ef5"
+   "static/sw.js": "c739a25bc0f2fe1f39750665c343585ff5154dc8352707c46067c3ac65a18d30",
+   "sw.js": "c739a25bc0f2fe1f39750665c343585ff5154dc8352707c46067c3ac65a18d30",
+   "version.json": "ab2e52e80456db7b960f9a366dde7a7da4f6b389d3662ae94bec6df9ff8815fa"
   }
  }
 }

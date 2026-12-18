@@ -43,7 +43,8 @@ def test_dist_has_no_private_material():
     assert (dist / "sitemap.xml").is_file()
     assert (dist / "static/social-card.png").is_file()
     assert (dist / "static/analytics.js").is_file()
-    assert "pawdividend-static-preview" in (dist / "index.html").read_text()
+    # Phase 4.1: the deployable artifact must NOT be a static design-preview build.
+    assert "pawdividend-static-preview" not in (dist / "index.html").read_text()
 
 
 def test_licences_exist_and_do_not_cover_restricted_material():

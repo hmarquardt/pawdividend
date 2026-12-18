@@ -12,12 +12,27 @@ import hashlib
 import shutil
 from pathlib import Path
 
+from pawdividend.config import index_has_static_preview_marker
+
 ROOT = Path(__file__).resolve().parents[1]
 STAGE = ROOT / "deploy" / "cloudflare"
 SHARED = ("__init__.py", "config.py", "governance.py")
 
 
+def assert_production_dist(root: Path = ROOT, dist: Path | None = None) -> None:
+    """Refuse to stage a deployment whose index.html is a static-preview build."""
+    index = (dist or (root / "dist")) / "index.html"
+    if not index.is_file():
+        raise SystemExit("dist/index.html is missing; run scripts/30_build_release_artifact.py first")
+    if index_has_static_preview_marker(index.read_text(encoding="utf-8", errors="replace")):
+        raise SystemExit(
+            "refusing to stage the Cloudflare Worker from a static design-preview build "
+            "(dist/index.html contains the static-preview marker); rebuild without --static-preview"
+        )
+
+
 def main() -> None:
+    assert_production_dist()
     target_pkg = STAGE / "pawdividend"
     target_shared = STAGE / "aifurgood"
     for path in (target_pkg, target_shared):

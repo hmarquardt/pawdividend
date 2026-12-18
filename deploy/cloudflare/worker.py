@@ -161,8 +161,15 @@ class Default(WorkerEntrypoint):
         headers["cross-origin-opener-policy"] = "same-origin"
         headers["cross-origin-resource-policy"] = "same-origin"
         headers["strict-transport-security"] = "max-age=31536000"
+        shell = path in ("/", "/index.html", "/sw.js", "/manifest.json",
+                         "/static/app.js", "/static/styles.css", "/static/sw.js")
+        if shell or path.endswith(".html"):
+            # Phase 4.1: never let the browser or edge cache pin a stale application shell.
+            headers["cache-control"] = "no-store, max-age=0"
+            headers["cdn-cache-control"] = "no-store"
         if path.startswith("/api/"):
             headers["x-robots-tag"] = "noindex, nofollow"
+            headers.setdefault("cache-control", "no-store")
         return Response(response.body, headers=headers, status=response.status)
 
     async def fetch(self, request):

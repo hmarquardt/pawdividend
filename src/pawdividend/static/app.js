@@ -641,8 +641,19 @@ async function bootWorkspace() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  if ("serviceWorker" in navigator) {
-    if (!STATIC_PREVIEW) navigator.serviceWorker.register("/sw.js").catch(() => {});
+  if ("serviceWorker" in navigator && !STATIC_PREVIEW) {
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    let reloadedForServiceWorker = false;
+    if (hadController) {
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (reloadedForServiceWorker) return;
+        reloadedForServiceWorker = true;
+        window.location.reload();
+      });
+    }
+    navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" })
+      .then((registration) => registration.update().catch(() => {}))
+      .catch(() => {});
   }
 
   document.getElementById("role-select").addEventListener("change", async (e) => {
