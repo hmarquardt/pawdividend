@@ -16,6 +16,15 @@ code { background: #eef2ee; padding: 0 2pt; }
 <p><strong>Status: finalized for Phase 5A owner review (2026-12-18).</strong> Reference simulation demo live and health-checked: https://pawdividend.elasticbanana.com/ (simulation only — no real payments).</p>
 <p>Practical, openly licensed (CC BY 4.0) resources for an animal welfare organization that wants to implement PawDividend for its own fundraising. Start with the one-page marketing guide if you are a shelter or charity operator evaluating the product. These are <strong>advisory resources</strong>, not legal, tax, accounting or regulatory advice; the strategies are suggestions and <strong>not validated</strong> by experiment. Elastic Banana does not run fundraising campaigns, recruit sponsors or act as a fiscal sponsor, and nothing here is legal, tax, accounting or regulatory advice.</p>
 <blockquote><strong>Evidence honesty.</strong> Every strategy below is a <em>suggestion</em> from general fundraising practice and from PawDividend&#x27;s own design. None has been validated by a controlled trial on PawDividend users: no donor, sponsor or partner has been measured (see <code>research/phase-2b-claims-and-economics.md</code>). Where a number appears it is illustrative, not a forecast.</blockquote>
+<h2>At a glance</h2>
+<table>
+<tr><th>Question</th><th>Short answer</th></tr>
+<tr><td><strong>What you get</strong></td><td>An open-source fundraising workspace (MIT code, CC BY 4.0 docs): documented-care need approval, designated-need gifts, capped 1:1 sponsor matching, consented reversion grants, a double-entry ledger and reconciliation, and watermarked simulated receipts</td></tr>
+<tr><td><strong>What you must supply</strong></td><td>A named charity operator (approves needs, closes campaigns, reconciles), your charity&#x27;s legal/registration/tax position, hosting (small container ≈ US$3–5/month or the Cloudflare Workers path), sponsor relationships, and your own payment channel and legal receipts before any live campaign</td></tr>
+<tr><td><strong>What it costs</strong></td><td>No software licence fee. Technical hosting is tiny (≈ US$1.26/month at 1,000 monthly visitors in the illustrative model); human verification and support dominate (≈ US$137/month standalone expected at 1,000 visitors, ≈ US$85 integrated — an explicit gap after a 5% sponsor allowance). Replace every figure with your own quotes</td></tr>
+<tr><td><strong>What it does not do</strong></td><td>No live payments or official tax receipts in this build; no guaranteed match; no Malaysian adoption prediction; no model decides funding</td></tr>
+<tr><td><strong>Where to start</strong></td><td>One-page marketing guide → Deployment quickstart → Launch readiness checklist → Operator implementation guide</td></tr>
+</table>
 <h2>Contents</h2>
 <table>
 <tr><th>#</th><th>Resource</th><th>Use it for</th></tr>
@@ -311,6 +320,8 @@ code { background: #eef2ee; padding: 0 2pt; }
 <tr><td><strong>Sponsor</strong></td><td>Sets a pool: budget, 1:1 cap, dates, eligible states/categories, consent for unspent funds.</td></tr>
 <tr><td><strong>Donor</strong></td><td>Gives to one named need; sees the match preview and a simulated acknowledgment.</td></tr>
 </table>
+<h2>Independent rescuers</h2>
+<p>An independent rescuer does not need its own charitable registration to take part in a simulation, but in any live deployment it must be administered by a verified partner charity. The partner charity is the receiving beneficiary route: it reviews the need, owns the legal and receipting position, and is accountable for the funds. Write down which charity administers each rescuer, keep the agreement, and confirm the charity&#x27;s currency and jurisdiction match the campaign.</p>
 <h2>Implementation in seven steps</h2>
 <div>• <strong>Stand up the software in simulation.</strong> Use the local quickstart (<code>00-deployment-quickstart.md</code>) or the reference demo https://pawdividend.elasticbanana.com/. Decide whether you self-host the standalone FastAPI + SQLite build (works anywhere) or use the Cloudflare Worker path (<code>doc/cloudflare-release-runbook.md</code>).</div>
 <div>• <strong>Name the operator and the reviewer.</strong> The operator role is a governance role, not a technical one: it is the human gate between a need and a donor.</div>
@@ -333,6 +344,13 @@ code { background: #eef2ee; padding: 0 2pt; }
 <tr><td>Session lifetime</td><td>Default 30 minutes; raise only for demo days, never for public production use.</td></tr>
 <tr><td>Analytics</td><td>Off by default; enable only after registering your own approved analytics site.</td></tr>
 </table>
+<h2>Two-week pilot scorecard</h2>
+<p>Record what actually happened — no target numbers, no projections:</p>
+<div>• Needs posted, and how many carried a quote or supporting-document reference.</div>
+<div>• Time from need submission to operator decision (aim for one working day).</div>
+<div>• Sponsor pools opened and closed, with the recorded closing reason and unused-funds outcome.</div>
+<div>• Reconciliation result after every close (<code>PASS</code> or the issue list) and weekly ledger export date.</div>
+<div>• The sponsor&#x27;s answer to &quot;What would have to change for you to do this again?&quot;.</div>
 <h2>Records to keep</h2>
 <div>• Exported ledger CSV/JSON for each closed campaign and the reconciliation result.</div>
 <div>• Evidence notes attached to organisation verification and need approval.</div>

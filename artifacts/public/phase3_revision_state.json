@@ -1,9 +1,40 @@
 {
- "generated_at": "2026-12-18T15:48:15.790081+00:00",
+ "generated_at": "2026-12-18T18:22:31.323809+00:00",
  "base_url": "https://pawdividend.elasticbanana.com",
  "deployed_code_revision": "66a73a145aa8aedca45d929e4dc606bb14a13b12",
- "repository_head": "c9c6a4e5d605f2b1fa4cba2a7d00901cbff82ac9",
+ "repository_head": "0ac41db4e94e510a2379a29ca470e8b75f9df4ff",
  "commits_after_deployed_revision": [
+  {
+   "commit": "0ac41db4e94e510a2379a29ca470e8b75f9df4ff",
+   "subject": "Phase 5A: competition strategy and submission preparation (draft artifacts at owner review gate)",
+   "files": [
+    "README.md",
+    "artifacts/public/phase2c_git_history_audit.json",
+    "artifacts/public/phase3_revision_state.json",
+    "artifacts/public/phase5a_notebook_figures/fig1_metrics_bars.png",
+    "artifacts/public/phase5a_notebook_figures/fig2_roc_unseen.png",
+    "artifacts/public/phase5a_notebook_figures/fig3_calibration_species.png",
+    "artifacts/public/phase5a_notebook_figures/fig4_competing_outcomes.png",
+    "artifacts/public/phase5a_notebook_figures/fig5_reversion_allocation.png",
+    "artifacts/public/phase5a_notebook_validation.json",
+    "doc/adoption-toolkit/00-deployment-quickstart.md",
+    "doc/adoption-toolkit/06-one-page-marketing-guide.md",
+    "doc/adoption-toolkit/README.md",
+    "doc/adoption-toolkit/adoption-toolkit.pdf",
+    "doc/adoption-toolkit/printable/adoption-toolkit-print.html",
+    "doc/notebook-verification-procedure.md",
+    "notebooks/phase_5a_competition_notebook.ipynb",
+    "reports/phase-5a-final-writeup.md",
+    "reports/phase-5a-judge-readme.md",
+    "reports/phase-5a-public-release-checklist.md",
+    "reports/phase-5a-review-gate.md",
+    "reports/phase-5a-rubric-review.md",
+    "reports/phase-5a-video-storyboard.md",
+    "research/competition-official/README.md",
+    "research/competition-official/archive_manifest.json",
+    "research/phase-5a-competition-requirements.md"
+   ]
+  },
   {
    "commit": "c9c6a4e5d605f2b1fa4cba2a7d00901cbff82ac9",
    "subject": "Phase 4.1: production browser acceptance evidence (38/38 on deployed 66a73a1) and correction report",
@@ -53,7 +84,7 @@
    "passed": true,
    "detail": {
     "deployed": "66a73a145aa8aedca45d929e4dc606bb14a13b12",
-    "head": "c9c6a4e5d605f2b1fa4cba2a7d00901cbff82ac9"
+    "head": "0ac41db4e94e510a2379a29ca470e8b75f9df4ff"
    }
   },
   {
@@ -61,7 +92,7 @@
    "passed": true,
    "detail": {
     "runtime_changed": [],
-    "commits_since_deploy": 1
+    "commits_since_deploy": 2
    }
   },
   {
@@ -77,6 +108,10 @@
    "detail": {
     "commits": [
      {
+      "commit": "0ac41db4",
+      "subject": "Phase 5A: competition strategy and submission preparation (draft artifacts at owner review gate)"
+     },
+     {
       "commit": "c9c6a4e5",
       "subject": "Phase 4.1: production browser acceptance evidence (38/38 on deployed 66a73a1) and correction report"
      }
@@ -84,5 +119,5 @@
    }
   }
  ],
- "statement": "Deployed code revision 66a73a14 is an ancestor of HEAD c9c6a4e5; 1 later commit(s) touch documentation/evidence only; no runtime allowlist file changed since deploy."
+ "statement": "Deployed code revision 66a73a14 is an ancestor of HEAD 0ac41db4; 2 later commit(s) touch documentation/evidence only; no runtime allowlist file changed since deploy."
 }

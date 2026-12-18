@@ -1,8 +1,9 @@
 {
-  "generated_utc": "2026-12-18T15:50:00.911393+00:00",
+  "generated_utc": "2026-12-18T18:22:30.319965+00:00",
   "branch": "main",
-  "commit_count": 36,
+  "commit_count": 37,
   "commits": [
+    "0ac41db Phase 5A: competition strategy and submission preparation (draft artifacts at owner review gate)",
     "c9c6a4e Phase 4.1: production browser acceptance evidence (38/38 on deployed 66a73a1) and correction report",
     "66a73a1 Phase 4.1: production build is interactive again; static preview explicit-only + deploy artifact invariant + SW/HTML cache correction",
     "e40042c Add Phase 4 release report",
@@ -21,10 +22,9 @@
     "4f7be08 Record owner provenance confirmation and authorize private push",
     "6520ef4 Refresh git history audit (Phase 2F)",
     "6640302 Refresh private push manifest (Phase 2F)",
-    "ff46ec7 Phase 2F: validate the app on the real local Workers runtime (pywrangler/workerd)",
-    "13b93a2 Refresh git history audit (Phase 2E final)"
+    "ff46ec7 Phase 2F: validate the app on the real local Workers runtime (pywrangler/workerd)"
   ],
-  "tracked_or_stageable_files": 417,
+  "tracked_or_stageable_files": 431,
   "ignored_paths": {
     "data/": true,
     "artifacts/private/": true,

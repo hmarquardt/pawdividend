@@ -2,6 +2,15 @@
 
 This is the short path for a technical volunteer or small IT provider to stand up PawDividend in **simulation mode** for a pilot. It assumes you have read `doc/deployment.md` and `doc/hosting-recommendation.md`. Nothing here enables real payments; live fundraising stays locked until you complete `doc/live-operation-approval-checklist.md` with your own counsel and accountant.
 
+## Before you start — four decisions
+
+1. **Who is the named charity operator?** The person who approves needs, closes campaigns and checks reconciliation.
+2. **Which legal entity owns the campaign?** Registration, donor disclosures and receipts belong to your organization. Independent rescuers must be administered by a verified partner charity.
+3. **What is the first pilot scope?** One currency, a small set of states/categories, and a handful of documented needs.
+4. **Which sponsor pool will you simulate?** Start small (e.g. RM 500–1,000, 1:1, RM 50–100 cap per gift, two weeks) and agree the unused-funds option in writing.
+
+If you only want to explore first, open the reference simulation at https://pawdividend.elasticbanana.com/ (no real payments).
+
 ## 1. Run it locally (5 minutes)
 
 Requirements: Python 3.12 and `uv` (or plain `pip`).

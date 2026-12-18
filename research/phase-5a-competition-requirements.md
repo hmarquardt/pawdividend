@@ -47,6 +47,8 @@ Signed in to Kaggle as the submitting account, save the page (Save Page As → W
 
 Only pages 1–5 are checked by `scripts/36_verify_competition_archive.py` today; if pages 6–8 exist, save them too and record the extra files in the phase-5A owner checklist. `research/competition-official/README.md` names the same five required pages.
 
+**Phase 5B update (2026-12-18):** official access was still blocked on re-check (same 5,963–6,013-byte JavaScript shells; Kaggle API HTTP 401; PetFinder.my HTTP 403). A direct-URL owner checklist with corrected paths (`/overview/evaluation`, `/overview/judges`, `/overview/tracks-and-awards`), exact filenames, a per-page capture guide, the AI-eligibility interpretation cases and a recording template is in `research/phase-5b-official-pages-owner-checklist.md`.
+
 ## 3. Requirement matrix (status at 2026-12-18)
 
 | # | Requirement (working understanding) | Status | Source / conflict | Phase 5A action |

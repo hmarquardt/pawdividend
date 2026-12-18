@@ -6,6 +6,16 @@ Practical, openly licensed (CC BY 4.0) resources for an animal welfare organizat
 
 > **Evidence honesty.** Every strategy below is a *suggestion* from general fundraising practice and from PawDividend's own design. None has been validated by a controlled trial on PawDividend users: no donor, sponsor or partner has been measured (see `research/phase-2b-claims-and-economics.md`). Where a number appears it is illustrative, not a forecast.
 
+## At a glance
+
+| Question | Short answer |
+|---|---|
+| **What you get** | An open-source fundraising workspace (MIT code, CC BY 4.0 docs): documented-care need approval, designated-need gifts, capped 1:1 sponsor matching, consented reversion grants, a double-entry ledger and reconciliation, and watermarked simulated receipts |
+| **What you must supply** | A named charity operator (approves needs, closes campaigns, reconciles), your charity's legal/registration/tax position, hosting (small container ≈ US$3–5/month or the Cloudflare Workers path), sponsor relationships, and your own payment channel and legal receipts before any live campaign |
+| **What it costs** | No software licence fee. Technical hosting is tiny (≈ US$1.26/month at 1,000 monthly visitors in the illustrative model); human verification and support dominate (≈ US$137/month standalone expected at 1,000 visitors, ≈ US$85 integrated — an explicit gap after a 5% sponsor allowance). Replace every figure with your own quotes |
+| **What it does not do** | No live payments or official tax receipts in this build; no guaranteed match; no Malaysian adoption prediction; no model decides funding |
+| **Where to start** | [One-page marketing guide](06-one-page-marketing-guide.md) → [Deployment quickstart](00-deployment-quickstart.md) → [Launch readiness checklist](04-launch-readiness-checklist.md) → [Operator implementation guide](08-operator-implementation-guide.md) |
+
 ## Contents
 
 | # | Resource | Use it for |

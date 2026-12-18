@@ -55,7 +55,7 @@
 - [ ] Research-only packages (pytest, httpx, LightGBM, scikit-learn, pandas, polars, DuckDB, torch, torchvision, onnx, onnxruntime, matplotlib, Jupyter) are not in the runtime requirement set and are not deployed.
 - [ ] Models: `src/pawdividend/models/austin_advisory_adoption_30d.json` is the only served model — MIT export over public-domain City of Austin data, no restricted weights. Excluded from release: `mobilenet_v3_large_emb.onnx` (ImageNet-derived; unverified weight terms), all Phase 0B LightGBM/Ridge/embedding artifacts and `austin_open_adoption_model.json` (research provenance only, not loaded at runtime).
 - [ ] Datasets: Austin Animal Center (public domain, not shipped in git), Karlan–List (CC0, not shipped), PetFinder.my competition data (restricted terms, never shipped).
-- [ ] Adoption Toolkit notices: CC BY 4.0 attribution line and exclusions present; printable HTML/PDF rebuilt after Phase 5A edits (`doc/adoption-toolkit/printable/adoption-toolkit-print.html` 40,868 B; `doc/adoption-toolkit/adoption-toolkit.pdf` 217,002 B).
+- [ ] Adoption Toolkit notices: CC BY 4.0 attribution line and exclusions present; printable HTML/PDF rebuilt after Phase 5A edits (`doc/adoption-toolkit/printable/adoption-toolkit-print.html` 43,540 B; `doc/adoption-toolkit/adoption-toolkit.pdf` 228,660 B).
 - [ ] If a **container image** is ever published: produce an OS package scan and container SBOM (currently recorded as NOT RUN in `phase2c_sbom.json`) and pin the base image. Not required for source release.
 
 ## F. Simulation-only safeguards
@@ -73,7 +73,7 @@
 ## G. Public repository and submission actions (owner only; none done in Phase 5A)
 
 1. [ ] Complete the official pages and requirement conflicts (section A). Record answers in `research/phase-5a-competition-requirements.md`.
-2. [ ] Fill the three placeholders in `reports/phase-5a-final-writeup.md` (public repository URL, Kaggle notebook URL, video URL) and in `reports/phase-5a-judge-readme.md`; recount the write-up with the competition's method (current draft **1,466 words** under the project regex; limit 1,500) and confirm from the official page.
+2. [ ] Fill the three placeholders in `reports/phase-5a-final-writeup.md` (public repository URL, Kaggle notebook URL, video URL) and in `reports/phase-5a-judge-readme.md`; recount the write-up with the competition's method (Phase 5B editorial revision: **1,340 words** under the project regex; limit 1,500) and confirm from the official page.
 3. [ ] Record the video from `reports/phase-5a-video-storyboard.md` (≤ confirmed limit; target 2:55), add captions, upload Unlisted, then set visibility as required at submission.
 4. [ ] Run the notebook on Kaggle and save the version; make it public only at submission; confirm only the two Austin CSVs are attached.
 5. [ ] Decide whether `reports/phase-5a-judge-readme.md` replaces the root `README.md` for the public repository (recommended) and keep the developer README content linked/archived if so.
@@ -94,7 +94,7 @@
 | Notebook execution | `nbconvert --execute notebooks/phase_5a_competition_notebook.ipynb` | exit 0, 0 errors, 5 figures; **0.7372 / 0.2050** unseen, **0.7372 / 0.2042** forward — `artifacts/public/phase5a_notebook_validation.json` |
 | Notebook separation check | inside the executed notebook | printed `Adding an advisory/model score changes the funding allocation: False` |
 | Test suite | `.venv/bin/python -m pytest -q` | see `reports/phase-5a-review-gate.md` (Phase 5A final run) |
-| Adoption Toolkit printable | `scripts/34_build_adoption_toolkit_printable.py` | exit 0; HTML 40,868 B, PDF 217,002 B |
+| Adoption Toolkit printable | `scripts/34_build_adoption_toolkit_printable.py` | exit 0; HTML 43,540 B, PDF 228,660 B |
 
 ## I. Sign-off
 

@@ -11,6 +11,10 @@
 | **Sponsor** | Sets a pool: budget, 1:1 cap, dates, eligible states/categories, consent for unspent funds. |
 | **Donor** | Gives to one named need; sees the match preview and a simulated acknowledgment. |
 
+## Independent rescuers
+
+An independent rescuer does not need its own charitable registration to take part in a simulation, but in any live deployment it must be administered by a verified partner charity. The partner charity is the receiving beneficiary route: it reviews the need, owns the legal and receipting position, and is accountable for the funds. Write down which charity administers each rescuer, keep the agreement, and confirm the charity's currency and jurisdiction match the campaign.
+
 ## Implementation in seven steps
 
 1. **Stand up the software in simulation.** Use the local quickstart (`00-deployment-quickstart.md`) or the reference demo https://pawdividend.elasticbanana.com/. Decide whether you self-host the standalone FastAPI + SQLite build (works anywhere) or use the Cloudflare Worker path (`doc/cloudflare-release-runbook.md`).
@@ -37,6 +41,16 @@
 | Eligible states / categories | Keep narrow in a pilot; broader scope needs more approved needs to avoid an unused pool. |
 | Session lifetime | Default 30 minutes; raise only for demo days, never for public production use. |
 | Analytics | Off by default; enable only after registering your own approved analytics site. |
+
+## Two-week pilot scorecard
+
+Record what actually happened — no target numbers, no projections:
+
+- Needs posted, and how many carried a quote or supporting-document reference.
+- Time from need submission to operator decision (aim for one working day).
+- Sponsor pools opened and closed, with the recorded closing reason and unused-funds outcome.
+- Reconciliation result after every close (`PASS` or the issue list) and weekly ledger export date.
+- The sponsor's answer to "What would have to change for you to do this again?".
 
 ## Records to keep
 

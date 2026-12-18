@@ -1,9 +1,9 @@
 {
-  "phase": "5A",
-  "generated_at": "2026-12-18T15:46:19.298354+00:00",
+  "phase": "5B (revised Phase 5A notebook)",
+  "generated_at": "2026-12-18T18:21:55.885986+00:00",
   "notebook": "notebooks/phase_5a_competition_notebook.ipynb",
   "execution": "nbconvert --execute (local, PAWDIVIDEND_AUSTIN_DATA set); exit 0; 0 cell errors",
-  "cells": 24,
+  "cells": 25,
   "figure_outputs_saved": 5,
   "figures": [
     "artifacts/public/phase5a_notebook_figures/fig1_metrics_bars.png",
@@ -41,8 +41,9 @@
     "aac_outcomes_2013_2025.csv": "6c4d797df937e0aa51e0857589f5b64fa1fae645f31e3a662e10d2ee644a6c6e"
   },
   "notes": [
-    "Only warning observed: sklearn FutureWarning that the logistic C parameter is deprecated in sklearn 1.10 in favour of alpha; C remains supported on older Kaggle sklearn versions.",
-    "Notebook commits without outputs, matching the phase_2b notebook convention; the executed copy is local evidence only.",
+    "Phase 5B editorial revision: baseline commentary corrected; per-species calibration caveat added; judge Q&A cell added.",
+    "Only warning observed: sklearn FutureWarning that logistic C is deprecated in sklearn 1.10; C remains supported on older Kaggle versions.",
+    "Notebook commits without outputs; executed copy is local evidence only.",
     "Funding-allocation separation check printed: Adding an advisory/model score changes the funding allocation: False"
   ]
 }
