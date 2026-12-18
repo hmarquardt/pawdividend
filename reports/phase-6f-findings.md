@@ -40,7 +40,7 @@ Audit of snapshot **v1.0.0** found unnecessary personal information in the raw s
 |---|---|
 | Repository visibility | **PRIVATE** (unchanged) |
 | Release verifier (`scripts/31`) | passed — 54 runtime files, 115 files leak-scanned, 206 needles, errors [] |
-| Git history audit (`scripts/32`) | passed — 543 tracked/stageable files, findings [] |
+| Git history audit (`scripts/32`) | passed — 545 tracked/stageable files, findings [] |
 | Deployed revision (`scripts/44`) | 6/6 — `06cb9ab6` unchanged; docs/evidence-only commits after it |
 | Test suite | **159 passed** |
 | Tracked sensitive paths | none (`data/`, `build/`, `dist/`, `.venv/`, `artifacts/private/` ignored; only `.env.example` tracked) |

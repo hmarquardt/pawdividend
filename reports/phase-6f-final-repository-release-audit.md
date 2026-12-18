@@ -12,7 +12,7 @@
 | Working tree / sync | `git status --short`, `git rev-parse HEAD`, `git ls-remote origin refs/heads/main` | Clean tree; local = remote after commit (recorded in §4) |
 | No ignored/sensitive paths tracked | `git ls-files` filtered for `data/`, `build/`, `dist/`, `.env`, `artifacts/private` | **empty** — those paths are ignored (`.gitignore` lines 2, 6, 9, 62, 79); the only tracked env file is `.env.example` |
 | Release verifier (leaks, allowlist, allowlisted runtime files) | `scripts/31_verify_release_candidate.py` | `passed: true` — 54 runtime files checked, 115 files scanned for leaks, 206 leak needles, **errors []** |
-| Git history audit | `scripts/32_git_history_audit.py` | `passed: true` — 543 tracked/stageable files, **findings []**; ignored `data/`, `artifacts/private/`, `.venv/`, `dist/` confirmed |
+| Git history audit | `scripts/32_git_history_audit.py` | `passed: true` — 545 tracked/stageable files, **findings []**; ignored `data/`, `artifacts/private/`, `.venv/`, `dist/` confirmed |
 | Deployed revision integrity | `scripts/44_verify_deployed_revision.py` | **6/6** — deployed `06cb9ab6` is an ancestor of HEAD; only documentation/evidence commits after it; **no runtime allowlist file changed since deploy** |
 | Repository test suite | `.venv/bin/python -m pytest -q` | **159 passed**, 0 failed (104.9 s; includes Playwright mobile/desktop E2E, release verifier, web-standards checks) |
 | Web-project-standard matrix | `tests/test_phase2c_release_and_docs.py::test_wps_matrix_covers_all_twenty_eight_items` | 28/28 items present, ≥ 22 marked Met |
