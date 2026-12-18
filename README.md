@@ -49,9 +49,11 @@ Runtime-only (no research stack): `pip install -r requirements-serving.txt`.
 - **Phase 3 (live demonstration)** — deployed to **https://pawdividend.elasticbanana.com/** on Cloudflare Python Workers (Durable Objects + Static Assets). Closeout: atomic `transactionSync` transactions (12 fault-injection tests), content-based export freshness verification (20/20), live validation 25/25, deployed-revision check (`scripts/44`), completed Adoption Toolkit. Simulation only. See [iteration 1](reports/phase-3-deployment.md) and [closeout](reports/phase-3-closeout.md).
 - **Phase 2D** — product acceptance (four personas, targeted UX fixes, advisory comparator now visible in the UI), competition-requirements archive scaffolding, private-push readiness, hosting recommendation (Fly.io, ≈US$3–5/month), demo plan/storyboard, write-up draft, notebook verification procedure, Pixel 9a acceptance checklist.
 - **Blocked:** public deployment, competition submission, live fundraising. See [Phase 2C packet](reports/phase-2c-release-approval-packet.md) and [Phase 2D decision brief](reports/phase-2d-decision-brief.md).
+- **Phase 5A (competition strategy and submission preparation)** — stopped at the owner review gate: consolidated requirements, rubric review, final write-up, judge README, reproducible notebook, video storyboard, public-release checklist. See [Phase 5A review gate](reports/phase-5a-review-gate.md).
 
 ## Key documents
 
+- **Phase 5A (review gate):** [Review gate](reports/phase-5a-review-gate.md) · [Final write-up](reports/phase-5a-final-writeup.md) · [Judge README](reports/phase-5a-judge-readme.md) · [Video storyboard](reports/phase-5a-video-storyboard.md) · [Public-release checklist](reports/phase-5a-public-release-checklist.md) · [Rubric review](reports/phase-5a-rubric-review.md) · [Competition requirements](research/phase-5a-competition-requirements.md) · [Competition notebook](notebooks/phase_5a_competition_notebook.ipynb)
 - [Phase 2C findings](reports/phase-2c-findings.md) · [Release approval packet](reports/phase-2c-release-approval-packet.md)
 - [Audit remediation register](doc/audit-remediation-register.md) · [Remaining blockers](reports/phase-2br-remaining-blockers.md)
 - [Competition verification](research/phase-2c-competition-verification.md) · [Compliance checklist](research/competition-compliance-checklist.md)

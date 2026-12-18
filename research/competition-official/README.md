@@ -2,23 +2,20 @@
 
 This folder holds the authoritative competition material the submission depends on. **It is incomplete: the official Kaggle pages have not yet been saved.** Nothing here has been edited to agree with PawDividend; where a source is secondary it is labelled as such.
 
-## Retrieval attempts (2026-12-17, unauthenticated tooling)
+## Retrieval attempts (unauthenticated tooling)
 
-| URL | Result |
-|---|---|
-| `https://www.kaggle.com/competitions/petfinder-ai-fur-good/overview` | JavaScript shell only (5,963 bytes, title only) |
-| `.../data` | JavaScript shell only (5,963 bytes) |
-| `.../rules` | JavaScript shell only (6,013 bytes) |
-| `.../evaluation` | JavaScript shell only (5,963 bytes) |
-| `.../overview/submission-requirements` | JavaScript shell only (6,013 bytes) |
-| `.../discussion/768581` (any id) | JavaScript shell only — identical size, so no content is retrievable |
-| `https://www.petfinder.my/AIFurGood` | HTTP 403 Forbidden |
+| Date | URL | Result |
+|---|---|---|
+| 2026-12-17 | Kaggle `/overview`, `/data`, `/rules`, `/evaluation`, `/overview/submission-requirements`, one `/discussion/<id>` | JavaScript shell only (5,963–6,013 bytes) — no competition content |
+| 2026-12-17 | `https://www.petfinder.my/AIFurGood` | HTTP 403 Forbidden |
+| 2026-12-18 (Phase 5A re-check) | Kaggle `/overview` (5,963 B), `/rules` (6,013 B), `/evaluation` (5,963 B), `/data` (5,963 B), `/overview/submission-requirements` (5,963 B) | Identical JavaScript shells — still no competition content; owner-assisted signed-in saving remains required (see `research/phase-5a-competition-requirements.md`) |
+| 2026-12-18 | `https://www.petfinder.my/AIFurGood` | HTTP 403 Forbidden |
 
 Kaggle renders competition pages client-side and requires a signed-in browser session. No official text could therefore be archived from this environment. **Do not treat any requirement as verified until the owner saves the pages below.**
 
-## Owner action: save the four authoritative pages
+## Owner action: save the authoritative pages
 
-Signed in to Kaggle as the submitting account, open each page, use *Save Page As → Webpage, Complete* (or print to PDF) and place the file in this folder with the exact name:
+Signed in to Kaggle as the submitting account, open each page, use *Save Page As → Webpage, Complete* (or print to PDF) and place the file in this folder with the exact name. `research/phase-5a-competition-requirements.md` lists the same five required pages plus optional extra pages (Judges, Tracks & Awards, clarifications) if the competition has them:
 
 | Page | Save as |
 |---|---|

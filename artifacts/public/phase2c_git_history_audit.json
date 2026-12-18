@@ -1,8 +1,16 @@
 {
-  "generated_utc": "2026-12-17T23:46:33.889355+00:00",
+  "generated_utc": "2026-12-18T15:50:00.911393+00:00",
   "branch": "main",
-  "commit_count": 28,
+  "commit_count": 36,
   "commits": [
+    "c9c6a4e Phase 4.1: production browser acceptance evidence (38/38 on deployed 66a73a1) and correction report",
+    "66a73a1 Phase 4.1: production build is interactive again; static preview explicit-only + deploy artifact invariant + SW/HTML cache correction",
+    "e40042c Add Phase 4 release report",
+    "8c7e295 Record Phase 4 live validation (25/25 on deployed revision 20d059f)",
+    "20d059f Phase 4 final presentation pass: compact mobile chrome, checkbox alignment, hidden empty containers, hero CTA (320-1920 audit; standards 0/0; harness 17/17; 129 tests)",
+    "1029800 Complete Phase 4 report for revised photographic candidate (rev 2)",
+    "2153a90 Phase 4 revision: photographic hero, AI-generated fictional animal imagery, light header, mobile inline checkout",
+    "8febf7a Phase 4: 'Care, not popularity.' redesign candidate (owner approval pending; not deployed)",
     "8547582 Record deployed-revision verification (deployed code 82ba282 vs docs-only commits) and script UA header",
     "865a0fd Phase 3 closeout evidence: local 30/30 after transactionSync, live 25/25, content-based cloud export/restore 20/20, closeout report",
     "82ba282 Phase 3 closeout: Durable Object transactionSync atomicity, fault-injection tests, export freshness verification, toolkit completion",
@@ -14,17 +22,9 @@
     "6520ef4 Refresh git history audit (Phase 2F)",
     "6640302 Refresh private push manifest (Phase 2F)",
     "ff46ec7 Phase 2F: validate the app on the real local Workers runtime (pywrangler/workerd)",
-    "13b93a2 Refresh git history audit (Phase 2E final)",
-    "85e2293 Refresh private push manifest (Phase 2E wrap-up)",
-    "6228a78 Phase 2E wrap-up: track .env.example, document storage backend and Cloudflare files",
-    "a6ef5ea Refresh git history audit (Phase 2E)",
-    "ca56f77 Refresh private push manifest for Phase 2E tracked files",
-    "75bab8a Phase 2E: Cloudflare compatibility spike, storage port and data portability",
-    "e8bc33f Refresh git history audit (Phase 2D final state)",
-    "d883ec3 Document deployment skeleton files; point decision brief at the Phase 2D findings report; refresh push manifest",
-    "ddee381 Refresh git history audit for Phase 2D findings commit"
+    "13b93a2 Refresh git history audit (Phase 2E final)"
   ],
-  "tracked_or_stageable_files": 378,
+  "tracked_or_stageable_files": 417,
   "ignored_paths": {
     "data/": true,
     "artifacts/private/": true,

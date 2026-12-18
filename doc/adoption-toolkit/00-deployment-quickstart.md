@@ -31,16 +31,19 @@ The page opens as a **donor**. Use **Active Role** (top right) to act as sponsor
 
 **Never** set `PAWDIVIDEND_LIVE_MODE=1`: the application refuses to start in live mode by design.
 
-## 3. Container deployment (optional)
+## 3. Container or Cloudflare deployment (optional)
 
-The repository includes a `Dockerfile` (single `uvicorn` process, non-root user, health check at `/api/health`) and a `fly.toml` skeleton for a small Fly.io machine. Both are documented, untested-by-the-owner-account and free of secrets.
+Two documented paths exist for a pilot:
+
+- **Cloudflare Python Workers (the reference deployment used for the live demo)** — a Worker with one SQLite-backed Durable Object per workspace; follow `doc/cloudflare-release-runbook.md` and `deploy/cloudflare/`. The public simulation demo at https://pawdividend.elasticbanana.com/ runs this way (health-checked 2026-12-18).
+- **Container fallback** — the repository includes a `Dockerfile` (single `uvicorn` process, non-root user, health check at `/api/health`) and a `fly.toml` skeleton for a small Fly.io machine (≈ US$3–5/month; documented, not deployed). Both are free of secrets.
 
 ```bash
 docker build -t pawdividend .
 docker run --rm -p 8000:8000 -e PAWDIVIDEND_SECURE_COOKIES=0 pawdividend
 ```
 
-For a public pilot, follow `doc/hosting-recommendation.md`: one small host ≈ US$3–5/month, TLS at the proxy, no database service, no volume. Sandbox workspaces are temporary and disappear on restart — that is intended.
+For a public pilot, follow the chosen runbook: TLS at the proxy, no database service, no volume. Sandbox workspaces are temporary and disappear on restart — that is intended.
 
 **Moving data in or out.** Workspaces are disposable, but nothing is locked to one provider: export and restore a workspace (SQL bundle, or the per-object Cloudflare export) with verification of record counts, currency balances and reconciliation — procedure in `doc/data-portability.md`. The preferred hosted path is Cloudflare Python Workers (`doc/cloudflare-compatibility-spike.md`, `deploy/cloudflare/`); the container/host path in `doc/hosting-recommendation.md` remains a supported fallback.
 

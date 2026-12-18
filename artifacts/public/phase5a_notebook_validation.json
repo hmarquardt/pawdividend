@@ -1,0 +1,48 @@
+{
+  "phase": "5A",
+  "generated_at": "2026-12-18T15:46:19.298354+00:00",
+  "notebook": "notebooks/phase_5a_competition_notebook.ipynb",
+  "execution": "nbconvert --execute (local, PAWDIVIDEND_AUSTIN_DATA set); exit 0; 0 cell errors",
+  "cells": 24,
+  "figure_outputs_saved": 5,
+  "figures": [
+    "artifacts/public/phase5a_notebook_figures/fig1_metrics_bars.png",
+    "artifacts/public/phase5a_notebook_figures/fig2_roc_unseen.png",
+    "artifacts/public/phase5a_notebook_figures/fig3_calibration_species.png",
+    "artifacts/public/phase5a_notebook_figures/fig4_competing_outcomes.png",
+    "artifacts/public/phase5a_notebook_figures/fig5_reversion_allocation.png"
+  ],
+  "errors": [],
+  "lightgbm_platt": {
+    "temporal": {
+      "auroc": 0.7372,
+      "brier": 0.2042,
+      "average_precision": 0.8266
+    },
+    "unseen": {
+      "auroc": 0.7372,
+      "brier": 0.205,
+      "average_precision": 0.8252
+    }
+  },
+  "expected": {
+    "temporal": {
+      "auroc": 0.7372,
+      "brier": 0.2042
+    },
+    "unseen": {
+      "auroc": 0.7372,
+      "brier": 0.205
+    }
+  },
+  "matches_expected_within_0.002": true,
+  "inputs": {
+    "aac_intakes_2013_2025.csv": "51c698410c2f8d45dc1e137d1349178c458064d05495f83fb4faa0d19f31a879",
+    "aac_outcomes_2013_2025.csv": "6c4d797df937e0aa51e0857589f5b64fa1fae645f31e3a662e10d2ee644a6c6e"
+  },
+  "notes": [
+    "Only warning observed: sklearn FutureWarning that the logistic C parameter is deprecated in sklearn 1.10 in favour of alpha; C remains supported on older Kaggle sklearn versions.",
+    "Notebook commits without outputs, matching the phase_2b notebook convention; the executed copy is local evidence only.",
+    "Funding-allocation separation check printed: Adding an advisory/model score changes the funding allocation: False"
+  ]
+}

@@ -1,6 +1,8 @@
 # PawDividend Adoption Toolkit
 
-Practical, openly licensed (CC BY 4.0) resources for an animal welfare organization that wants to implement PawDividend for its own fundraising. These are **advisory resources**, not legal, tax, accounting or regulatory advice; the strategies are suggestions and **not validated** by experiment. Elastic Banana does not run fundraising campaigns, recruit sponsors or act as a fiscal sponsor, and nothing here is legal, tax, accounting or regulatory advice.
+**Status: finalized for Phase 5A owner review (2026-12-18).** Reference simulation demo live and health-checked: https://pawdividend.elasticbanana.com/ (simulation only — no real payments).
+
+Practical, openly licensed (CC BY 4.0) resources for an animal welfare organization that wants to implement PawDividend for its own fundraising. Start with the [one-page marketing guide](06-one-page-marketing-guide.md) if you are a shelter or charity operator evaluating the product. These are **advisory resources**, not legal, tax, accounting or regulatory advice; the strategies are suggestions and **not validated** by experiment. Elastic Banana does not run fundraising campaigns, recruit sponsors or act as a fiscal sponsor, and nothing here is legal, tax, accounting or regulatory advice.
 
 > **Evidence honesty.** Every strategy below is a *suggestion* from general fundraising practice and from PawDividend's own design. None has been validated by a controlled trial on PawDividend users: no donor, sponsor or partner has been measured (see `research/phase-2b-claims-and-economics.md`). Where a number appears it is illustrative, not a forecast.
 

@@ -6,6 +6,15 @@
 
 PawDividend makes small, documented care needs visible, lets a local sponsor double them with a capped 1:1 match, and shows every ringgit/dollar in an exportable ledger — so an overlooked older or medical animal is not left waiting for a viral photo.
 
+## If you are a shelter or charity operator evaluating PawDividend
+
+| Question | Honest answer |
+|---|---|
+| What does it cost? | The software is open source (MIT code, CC BY 4.0 docs) — no licence fee. Hosting a small simulation pilot is roughly US$3–5/month on a small host, or low-cost on Cloudflare Workers; your real cost is one named operator's time to approve needs and close campaigns. |
+| What do we own? | Your charity's registration, donor disclosures, receipts, payment provider and counsel. PawDividend is software, not a fundraising service or fiscal sponsor, and it never handles real money in this build. |
+| What must be true first? | A completed `doc/live-operation-approval-checklist.md` with your own advisers before any real solicitation; in simulation you can start today. |
+| What it does not do? | It does not guarantee a match, does not issue tax receipts, does not predict Malaysian adoption, and does not decide funding with a model. |
+
 ## Who you are talking to
 
 | Audience | What they care about | What to say |
@@ -40,7 +49,7 @@ Track only what you can check: asked-to-funded ratio per need, sponsor renewal c
 
 ## Try it
 
-The reference **simulation** demo lives at https://pawdividend.elasticbanana.com/ (public sandbox, no real payments). Use it for screenshots and sponsor conversations; nothing you enter is a real donation.
+The reference **simulation** demo lives at https://pawdividend.elasticbanana.com/ (public sandbox, no real payments, verified 2026-12-18). Use it for screenshots and sponsor conversations; nothing you enter is a real donation.
 
 ---
 *Adapted from the PawDividend Adoption Toolkit by Elastic Banana, licensed under CC BY 4.0.*

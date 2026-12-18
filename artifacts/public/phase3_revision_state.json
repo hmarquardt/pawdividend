@@ -1,24 +1,33 @@
 {
- "generated_at": "2026-12-17T22:33:42.361632+00:00",
+ "generated_at": "2026-12-18T15:48:15.790081+00:00",
  "base_url": "https://pawdividend.elasticbanana.com",
- "deployed_code_revision": "82ba28270340a08d997b19e5acac8f1d98f906bc",
- "repository_head": "865a0fd4f3a98a91a996f3010118bd2c8acab4a2",
+ "deployed_code_revision": "66a73a145aa8aedca45d929e4dc606bb14a13b12",
+ "repository_head": "c9c6a4e5d605f2b1fa4cba2a7d00901cbff82ac9",
  "commits_after_deployed_revision": [
   {
-   "commit": "865a0fd4f3a98a91a996f3010118bd2c8acab4a2",
-   "subject": "Phase 3 closeout evidence: local 30/30 after transactionSync, live 25/25, content-based cloud export/restore 20/20, closeout report",
+   "commit": "c9c6a4e5d605f2b1fa4cba2a7d00901cbff82ac9",
+   "subject": "Phase 4.1: production browser acceptance evidence (38/38 on deployed 66a73a1) and correction report",
    "files": [
     "README.md",
     "artifacts/public/phase2c_runtime_release_manifest.json",
-    "artifacts/public/phase3_cloud_export_restore.json",
-    "artifacts/public/phase3_live_validation.json",
-    "reports/phase-3-closeout.md",
-    "reports/phase-3-deployment.md"
+    "artifacts/public/phase4_1_production_browser_evidence.json",
+    "artifacts/public/phase4_production_screenshots/1280-01-donor-hero.png",
+    "artifacts/public/phase4_production_screenshots/1280-02-donor-cards.png",
+    "artifacts/public/phase4_production_screenshots/1280-03-sponsor.png",
+    "artifacts/public/phase4_production_screenshots/1280-05-operator.png",
+    "artifacts/public/phase4_production_screenshots/1280-06-research.png",
+    "artifacts/public/phase4_production_screenshots/1280-70-receipt.png",
+    "artifacts/public/phase4_production_screenshots/1280-80-returning-context.png",
+    "artifacts/public/phase4_production_screenshots/390-01-donor-hero.png",
+    "artifacts/public/phase4_production_screenshots/390-11-mobile-inline-checkout.png",
+    "artifacts/public/phase4_production_screenshots/390-12-mobile-receipt.png",
+    "reports/phase-4.1-deployment-correction.md",
+    "scripts/48_production_browser_acceptance.py"
    ]
   }
  ],
  "runtime_files_changed_since_deploy": [],
- "runtime_file_count": 51,
+ "runtime_file_count": 52,
  "checks_passed": 6,
  "checks_total": 6,
  "checks": [
@@ -28,7 +37,7 @@
    "detail": {
     "project": "pawdividend",
     "parent_brand": "Elastic Banana",
-    "commit": "82ba28270340a08d997b19e5acac8f1d98f906bc",
+    "commit": "66a73a145aa8aedca45d929e4dc606bb14a13b12",
     "mode": "sandbox_simulated_only"
    }
   },
@@ -36,15 +45,15 @@
    "check": "deployed commit exists in local git",
    "passed": true,
    "detail": {
-    "deployed": "82ba28270340a08d997b19e5acac8f1d98f906bc"
+    "deployed": "66a73a145aa8aedca45d929e4dc606bb14a13b12"
    }
   },
   {
    "check": "deployed commit is an ancestor of HEAD",
    "passed": true,
    "detail": {
-    "deployed": "82ba28270340a08d997b19e5acac8f1d98f906bc",
-    "head": "865a0fd4f3a98a91a996f3010118bd2c8acab4a2"
+    "deployed": "66a73a145aa8aedca45d929e4dc606bb14a13b12",
+    "head": "c9c6a4e5d605f2b1fa4cba2a7d00901cbff82ac9"
    }
   },
   {
@@ -68,12 +77,12 @@
    "detail": {
     "commits": [
      {
-      "commit": "865a0fd4",
-      "subject": "Phase 3 closeout evidence: local 30/30 after transactionSync, live 25/25, content-based cloud export/restore 20/20, closeout report"
+      "commit": "c9c6a4e5",
+      "subject": "Phase 4.1: production browser acceptance evidence (38/38 on deployed 66a73a1) and correction report"
      }
     ]
    }
   }
  ],
- "statement": "Deployed code revision 82ba2827 is an ancestor of HEAD 865a0fd4; 1 later commit(s) touch documentation/evidence only; no runtime allowlist file changed since deploy."
+ "statement": "Deployed code revision 66a73a14 is an ancestor of HEAD c9c6a4e5; 1 later commit(s) touch documentation/evidence only; no runtime allowlist file changed since deploy."
 }

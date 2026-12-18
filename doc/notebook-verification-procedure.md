@@ -1,12 +1,13 @@
 # Notebook verification procedure (restart-and-run, Kaggle or local)
 
-Purpose: prove that the public notebook reproduces the advisory comparator's reported numbers from a clean kernel. The competition asks for a public notebook that runs end to end; this procedure is how the owner confirms it before publishing. **Not yet executed on Kaggle** — a local run of the workbook is still required from the owner as the final check.
+Purpose: prove that the public notebook reproduces the advisory comparator's reported numbers from a clean kernel. The competition asks for a public notebook that runs end to end; this procedure is how the owner confirms it before publishing. **Local validation (2026-12-18): the Phase 5A notebook executed end to end with 0 errors and reproduced 0.7372 / 0.2050 on unseen animals and 0.7372 / 0.2042 on the forward window (`artifacts/public/phase5a_notebook_validation.json`).** **Not yet executed on Kaggle** — a Kaggle run from the owner is still the final check.
 
 ## Which notebook
 
 | File | Role |
 |---|---|
-| `notebooks/phase_2b_austin_reproducible.ipynb` | **The submission notebook.** Austin Animal Center, 30-day non-adoption, baselines + logistic regression + LightGBM, error/calibration review, rules walkthrough. |
+| `notebooks/phase_5a_competition_notebook.ipynb` | **The Phase 5A submission notebook.** Three clearly separated layers (research-only snapshots, advisory comparator, funding rules), Austin 30-day non-adoption reproduction with baselines + logistic regression + LightGBM, calibration/error review, five figures, and a funding-allocation separation check. |
+| `notebooks/phase_2b_austin_reproducible.ipynb` | Backing study / previous candidate (same protocol, no figures). Keep for provenance; do not submit unless the owner prefers it. |
 | `notebooks/phase_1_kaggle_reproducible.ipynb` | Historical, marked **SUPERSEDED**; do not submit. |
 | `notebooks/phase_0a_eda.ipynb`, `phase_0b_analysis.ipynb` | Research record; not submission artifacts. |
 
@@ -25,17 +26,18 @@ Locally they live in `data/external/austin_animal_center/` (not in git). The not
 
 ```bash
 cd ~/aifurgood
-.venv/bin/python -m jupyter nbconvert --to notebook --execute \
-  notebooks/phase_2b_austin_reproducible.ipynb \
-  --output /tmp/phase2d_notebook_check.ipynb --ExecutePreprocessor.timeout=900
+PAWDIVIDEND_AUSTIN_DATA="$PWD/data/external/austin_animal_center" \
+  .venv/bin/python -m jupyter nbconvert --to notebook --execute \
+  notebooks/phase_5a_competition_notebook.ipynb \
+  --output /tmp/phase5a_notebook_check.ipynb --ExecutePreprocessor.timeout=900
 ```
 
-Or open in Jupyter/VS Code with the project virtualenv and choose **Restart Kernel and Run All Cells**.
+Or open in Jupyter/VS Code with the project virtualenv, set `PAWDIVIDEND_AUSTIN_DATA` to `data/external/austin_animal_center`, and choose **Restart Kernel and Run All Cells**.
 
 ## B. Kaggle run (before publishing)
 
 1. Kaggle → *Datasets* → create a **Private** dataset (e.g. `pawdividend-austin-aac-2013-2025`); upload both CSVs; do not attach PetFinder.my files.
-2. Kaggle → *Code* → *New Notebook* → **File → Import Notebook** → upload `phase_2b_austin_reproducible.ipynb`.
+2. Kaggle → *Code* → *New Notebook* → **File → Import Notebook** → upload `phase_5a_competition_notebook.ipynb`.
 3. In the notebook settings: **Internet off**, accelerator **None**, attach the dataset above.
 4. Confirm the runtime matches `requirements-serving.txt` expectations: `pandas`, `numpy`, `scikit-learn`, `lightgbm` are preinstalled on Kaggle; if a version differs, record it.
 5. **Run → Restart & Run All.** Watch for the hash check in cell 2 — a mismatch means the wrong file was attached.
