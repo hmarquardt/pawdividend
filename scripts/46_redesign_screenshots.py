@@ -17,7 +17,7 @@ from pawdividend.app import create_app
 
 OUT = Path("artifacts/public/phase4_screenshots")
 AUDIT = Path("artifacts/public/phase4_redesign_audit.json")
-WIDTHS = {390: 844, 768: 1024, 1280: 900, 1920: 1080}
+WIDTHS = {320: 720, 390: 844, 768: 1024, 1280: 900, 1920: 1080}
 
 
 def free_port() -> int:

@@ -319,3 +319,40 @@ input[type="checkbox"]:checked::after { content: ""; position: absolute; left: 1
   #donor-checkout-aside { border: 2px solid var(--navy); }
   .tab-nav { padding-left: .5rem; padding-right: .5rem; }
 }
+
+
+/* ==========================================================================
+   Phase 4 final presentation pass
+   ========================================================================== */
+.hidden { display: none !important; }
+#receipt-output:empty, #annual-stmt-output:empty, #reconcile-summary:empty,
+.stack-list:empty, .cards-grid:empty, .campaign-strip:empty, .kpi-grid:empty { display: none !important; }
+
+/* Checkbox: 20px box aligned with the first line, 44px hit area */
+input[type="checkbox"]::before { content: ""; position: absolute; inset: auto; left: 12px; top: 2px; width: 20px; height: 20px; border: 2px solid var(--navy); background: var(--surface); }
+input[type="checkbox"]:checked::before { background: var(--emerald); border-color: var(--emerald-deep); }
+input[type="checkbox"]:checked::after { content: ""; position: absolute; left: 16px; top: 6px; width: 11px; height: 5px; border-left: 3px solid #fff; border-bottom: 3px solid #fff; transform: rotate(-45deg); }
+.checkbox-row { display: flex; align-items: flex-start; gap: .5rem; min-height: 44px; margin-top: .35rem !important; }
+.checkbox-row > span { line-height: 1.3; padding-top: 3px; }
+.form-stack label { line-height: 1.3; }
+
+/* Hero call to action */
+.hero-cta { margin-top: .9rem; align-self: flex-start; background: var(--navy); color: var(--paper); border: 2px solid var(--navy); padding: .7rem 1.25rem; font-size: 1rem; font-weight: 800; }
+.hero-cta:hover { background: var(--emerald-deep); border-color: var(--emerald-deep); color: #fff; }
+#needs-grid { scroll-margin-top: .9rem; }
+
+/* Compact mobile chrome: smaller banner, single brand row, wrapped compact tabs */
+@media (max-width: 640px) {
+  .sandbox-banner { font-size: .7rem; padding: .32rem .75rem; line-height: 1.22; }
+  .header-inner { padding: .28rem .75rem .05rem; gap: .15rem .5rem; flex-wrap: nowrap; }
+  .brand-block { gap: .5rem; min-width: 0; }
+  .brand-mark { padding: .18rem .32rem; font-size: .76rem; }
+  .top-header .brand-title { font-size: 1rem; }
+  .top-header .subtitle { display: none; }
+  .role-controls { width: auto; margin-left: auto; flex: 0 0 auto; }
+  .role-controls label { display: none; }
+  .role-controls select { min-height: 44px; height: 44px; max-width: 142px; font-size: .8rem; padding: .1rem .35rem; }
+  .tab-nav { padding: 0 .5rem; gap: 0; }
+  .tab-btn { padding: .28rem .42rem; min-height: 44px; font-size: .76rem; }
+  .container { padding-top: 1rem; }
+}

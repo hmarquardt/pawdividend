@@ -1,6 +1,12 @@
 {
- "generated_at": "2026-12-18T14:23:52.005391+00:00",
+ "generated_at": "2026-12-18T14:42:46.781208+00:00",
  "widths": {
+  "320": {
+   "overflow": false,
+   "scrollWidth": 320,
+   "innerWidth": 320,
+   "smallTargets": []
+  },
   "390": {
    "overflow": false,
    "scrollWidth": 390,

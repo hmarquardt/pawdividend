@@ -930,6 +930,12 @@ document.addEventListener("DOMContentLoaded", () => {
     asideNode.scrollIntoView({ behavior: "smooth", block: "center" });
   });
 
+  const exploreLink = document.getElementById("btn-explore-needs");
+  if (exploreLink) exploreLink.addEventListener("click", (ev) => {
+    ev.preventDefault();
+    document.getElementById("needs-grid").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
   document.getElementById("btn-retry-boot").addEventListener("click", () => bootWorkspace());
   document.getElementById("btn-open-session-inline").addEventListener("click", async () => {
     try {
