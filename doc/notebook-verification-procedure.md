@@ -1,6 +1,6 @@
 # Notebook verification procedure (restart-and-run, Kaggle or local)
 
-Purpose: prove that the competition notebook runs cleanly from a clean kernel, reproduces the reported metrics and figures, and retrains the shipped Care Runway model from checksum-verified public data. **Phase 6D status:** the final notebook `notebooks/pawdividend_competition_notebook.ipynb` executed locally end to end with **0 errors, 36 cells, 8 figures, 20.6 s wall-clock, 727 MB peak RSS**, reproducing the deployed metrics exactly (max discrepancy **0.0**, retrained compact model vs deployed artifact **0.0**, pure-Python vs LightGBM **2.67e-08**) — evidence in `artifacts/public/phase6d_notebook_execution.json`. **Kaggle-hosted execution is the definitive run and is pending owner authorisation** (no Kaggle credentials on the build host; exact steps in `doc/kaggle-sync-and-reproducibility-guide.md`).
+Purpose: prove that the competition notebook runs cleanly from a clean kernel, reproduces the reported metrics and figures, and retrains the shipped Care Runway model from checksum-verified public data. **Phase 6D status:** the final notebook `notebooks/pawdividend_competition_notebook.ipynb` executed locally end to end with **0 errors, 36 cells, 8 figures, 20.6 s wall-clock, 727 MB peak RSS**, reproducing the deployed metrics exactly (max discrepancy **0.0**, retrained compact model vs deployed artifact **0.0**, pure-Python vs LightGBM **2.67e-08**) — evidence in `artifacts/public/phase6d_notebook_execution.json`. **Kaggle-hosted execution completed (definitive run):** private notebook `hmarquardt/pawdividend-competition-notebook` version **1**, status **COMPLETE** — CPU, internet off, accelerator none, **60.1 s** wall-clock, **667.3 MB** peak RSS, 16/16 checksums, 8 figures, 0 errors, metrics identical (max discrepancy 0.0); evidence in `artifacts/public/phase6d_kaggle_execution.json` and `phase6d_kaggle_execution_log.txt`. Kaggle ran Python 3.13.18 / LightGBM 4.6.0 / pandas 2.3.3 with no compatibility changes. Steps for reruns: `doc/kaggle-sync-and-reproducibility-guide.md`.
 
 ## Which notebook
 
@@ -79,4 +79,4 @@ The notebook retrains in LightGBM and exports compact JSON trees scored in pure 
 
 | Date | Where | What happened | Resolution |
 |---|---|---|---|
-| 2026-12-18 | Build host | Kaggle CLI reports `Authentication required` (no OAuth session/token present) | Owner authorisation required per sync guide; prepared commands and helper ready |
+| 2026-12-18 | Build host | Kaggle CLI reported `Authentication required` (no OAuth session/token present) | Resolved by owner OAuth login; `hmarquardt` authenticated and executed version 1 COMPLETE |

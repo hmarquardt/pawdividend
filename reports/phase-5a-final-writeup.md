@@ -43,7 +43,7 @@ A need is visible only after operator approval; category and urgency set a docum
 
 ## Evidence that the demonstration works
 
-The live simulation demo is at https://pawdividend.elasticbanana.com/. Production browser acceptance passed **64/64** across fresh and returning desktop and mobile sessions: the corrected planner (recommended target, sensitivity abstention, manual budgeting, stale invalidation), portrait intake, adoption label, target acceptance and editing, operator approval, sponsor-backed contribution and reconciliation PASS. Live API acceptance passed **43/43** on the deployed Worker — arithmetic parity, horizon-limited, missing-input and portrait cases, currency and workspace isolation, live-payment refusal (422), tax-toggle refusal (400) — with workerd validation **25/25** and **153 passing tests**.
+The live simulation demo is at https://pawdividend.elasticbanana.com/. Production browser acceptance passed **64/64** across fresh and returning desktop and mobile sessions: the corrected planner (recommended target, sensitivity abstention, manual budgeting, stale invalidation), portrait intake, adoption label, target acceptance and editing, operator approval, sponsor-backed contribution and reconciliation PASS. Live API acceptance passed **43/43** on the deployed Worker — arithmetic parity, horizon-limited, missing-input and portrait cases, currency and workspace isolation, live-payment refusal (422), tax-toggle refusal (400) — with workerd validation **25/25** and **159 passing tests**.
 
 ## Operating cost per 1,000 active users
 

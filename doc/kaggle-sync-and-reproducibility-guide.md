@@ -4,9 +4,9 @@
 
 ## 0. Current status (2026-12-18)
 
-- **Prepared and verified locally:** dataset snapshot `v1.0.0` (16 files, 98 MB, checksum-verified, exact retrain parity), final notebook `notebooks/pawdividend_competition_notebook.ipynb` (36 cells, 8 figures, **0 errors**, 21 seconds local CPU, reproduced metrics identical to the deployed artifact), kernel staging folder and metadata ready.
-- **Blocked at Kaggle execution:** this host has **no Kaggle credentials** (no OAuth session, no `KAGGLE_API_TOKEN`, no `~/.kaggle/access_token`). The official Kaggle CLI (v2.2.5) reports *“Authentication required”*. Per phase constraints no credentials were created, stored or committed.
-- **Owner action required** in §5 before a private Kaggle notebook URL and executed version identifier can be recorded.
+- **Prepared and verified locally:** dataset snapshot `v1.0.0` (16 files, 98 MB, checksum-verified, exact retrain parity), final notebook `notebooks/pawdividend_competition_notebook.ipynb` (36 cells, 8 figures, **0 errors**, 20.6 s local CPU / 727.3 MB RSS, reproduced metrics identical to the deployed artifact).
+- **Executed on Kaggle (definitive run):** OAuth authorised for username `hmarquardt`. Private dataset https://www.kaggle.com/datasets/hmarquardt/pawdividend-care-runway-data created (16 snapshot files, 98.0 MB; **checksums verified 16/16 in the notebook**). Private notebook https://www.kaggle.com/code/hmarquardt/pawdividend-competition-notebook **version 1** pushed and executed: status **COMPLETE**, CPU, internet off, accelerator none, **60.1 s** wall-clock, **667.3 MB** peak RSS, **8 figures**, **0 errors**; metrics identical (Brier 0.1735 / AUROC 0.8154 / MAE 16.8867; max discrepancy **0.0**; retrained vs deployed artifact **0.0**; pure-Python vs LightGBM **2.67e-08**; planner **5/5**). Kaggle environment: Python 3.13.18, numpy 2.1.3, pandas 2.3.3, scikit-learn 1.6.1, LightGBM 4.6.0, matplotlib 3.10.0 — no compatibility changes needed.
+- **Recorded evidence:** `artifacts/public/phase6d_kaggle_execution.json` (12/12 checks) and `phase6d_kaggle_execution_log.txt`; notebook/dataset remain **private**; public release and competition submission are owner-only and not executed (§6).
 
 ## 1. Authoritative repository and privacy
 
@@ -101,9 +101,9 @@ cd ~/aifurgood
     --notes "Definitive Kaggle execution; metrics/parity printed in final cell"
 ```
 
-Every action appends its command and stdout/stderr tail to `artifacts/public/phase6d_kaggle_execution.json` (no secrets are ever printed or stored).
+Every action appends its command and stdout/stderr tail to `artifacts/public/phase6d_kaggle_execution.json` (no secrets are ever printed or stored). **This sequence was executed successfully on 2026-12-18 after owner OAuth login: dataset created privately, kernel version 1 pushed and COMPLETE, identifiers recorded; the Pandas/Kaggle environment details are in the execution artifact.**
 
-## 5. Exact owner instructions (authorization required)
+## 5. Owner-authorised execution — completed run and reusable instructions
 
 **5.0 Local pre-flight (already done on this host; repeat after any rebuild):**
 
@@ -159,6 +159,7 @@ Only after the owner accepts the Kaggle execution evidence:
 | Dataset staging builder + manifest | `scripts/64_phase6d_build_dataset.py` → `artifacts/public/phase6d_dataset_manifest.json` |
 | Dataset provenance / licensing manifest | `research/phase6d-dataset-provenance.md` |
 | Kaggle sync helper | `scripts/65_kaggle_sync.py` → `artifacts/public/phase6d_kaggle_execution.json` |
+| Kaggle execution recorder | `scripts/68_record_kaggle_execution.py` → `artifacts/public/phase6d_kaggle_execution.json`, `phase6d_kaggle_execution_log.txt` |
 | Notebook evidence validator | `scripts/66_validate_phase6d_notebook.py` → `artifacts/public/phase6d_notebook_execution.json` |
 | Local execution evidence | `artifacts/public/phase6d_notebook_execution.json`, `phase6d_notebook_build.json` |
 | Kernel staging (gitignored) | `build/kaggle/pawdividend-competition-notebook/` (`kernel-metadata.json` + notebook) |

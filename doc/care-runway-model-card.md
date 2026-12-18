@@ -59,7 +59,7 @@ An **operator planning estimate** inside the need-submission flow. The operator 
 
 ## Phase 6D — reproducible competition notebook (2026-12-18)
 
-The final notebook `notebooks/pawdividend_competition_notebook.ipynb` retrains this release model from the versioned Kaggle snapshot `hmarquardt/pawdividend-care-runway-data` `v1.0.0` (Austin + Long Beach + Louisville only; checksum-verified), reproduces the internal chronological metrics exactly (max discrepancy 0.0), reproduces this deployed artifact to 0.0 max |Δ probability| and shows the same planner decisions; see `artifacts/public/phase6d_notebook_execution.json`, `doc/kaggle-sync-and-reproducibility-guide.md` and `reports/phase-6d-findings.md`. Kaggle-hosted execution is the definitive run and is pending owner authorisation.
+The final notebook `notebooks/pawdividend_competition_notebook.ipynb` retrains this release model from the versioned Kaggle snapshot `hmarquardt/pawdividend-care-runway-data` `v1.0.0` (Austin + Long Beach + Louisville only; checksum-verified), reproduces the internal chronological metrics exactly (max discrepancy 0.0), reproduces this deployed artifact to 0.0 max |Δ probability| and shows the same planner decisions; see `artifacts/public/phase6d_notebook_execution.json`, `doc/kaggle-sync-and-reproducibility-guide.md` and `reports/phase-6d-findings.md`. Kaggle-hosted execution completed (private notebook version 1, status COMPLETE; CPU, internet off; 60.1 s, 667.3 MB peak RSS): 16/16 checksums verified, metrics identical (max discrepancy 0.0), 8 figures, 0 errors — evidence `artifacts/public/phase6d_kaggle_execution.json`.
 
 ## Phase 6C — shipped uncertainty handling and verification (2026-12-18)
 

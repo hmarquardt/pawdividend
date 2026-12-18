@@ -82,3 +82,20 @@ def test_sync_and_provenance_guides_cover_requirements():
     if state_path.exists():
         state = json.loads(state_path.read_text())
         assert "actions" in state and "generated_at_utc" in state
+
+
+def test_kaggle_execution_recorded_and_verified():
+    state = json.loads((PROJECT_ROOT / "artifacts" / "public" / "phase6d_kaggle_execution.json").read_text())
+    assert state["execution_status"] == "COMPLETE"
+    assert state["executed_version_identifier"] == "1"
+    assert state["kernel_url"] == "https://www.kaggle.com/code/hmarquardt/pawdividend-competition-notebook"
+    assert state["dataset_url"] == "https://www.kaggle.com/datasets/hmarquardt/pawdividend-care-runway-data"
+    assert state["checks_passed"] == state["checks_total"] and all(state["checks"].values())
+    assert state["execution"]["figure_outputs"] == 8
+    meta = state["execution"]["kernel_metadata"]
+    assert meta["is_private"] is True and meta["enable_gpu"] is False and meta["enable_internet"] is False
+    assert state["reproduced"]["max_metric_discrepancy_vs_recorded_phase6b"] == "0.0"
+    assert state["reproduced"]["retrained_vs_deployed_artifact_max_abs_probability_difference"] == "0.0"
+    assert state["reproduced"]["adoption_brier_84"] == "0.1735"
+    assert state["reproduced"]["adoption_auroc_84"] == "0.8154"
+    assert (PROJECT_ROOT / "artifacts" / "public" / "phase6d_kaggle_execution_log.txt").is_file()

@@ -1,8 +1,9 @@
 {
-  "generated_utc": "2026-12-18T22:09:41.639603+00:00",
+  "generated_utc": "2026-12-18T22:24:21.002773+00:00",
   "branch": "main",
-  "commit_count": 46,
+  "commit_count": 47,
   "commits": [
+    "cda7854 Phase 6D: final competition notebook, Kaggle dataset snapshot and sync tooling",
     "6e8fbd6 Phase 6C: record post-deploy revision state (docs-only commits after deployed 06cb9ab6)",
     "cc2c383 Phase 6C: deployed verification evidence, refreshed notebook/write-up/README and findings",
     "06cb9ab Phase 6C: care runway uncertainty handling, usability pass and Worker acceptance tooling",
@@ -21,10 +22,9 @@
     "1029800 Complete Phase 4 report for revised photographic candidate (rev 2)",
     "2153a90 Phase 4 revision: photographic hero, AI-generated fictional animal imagery, light header, mobile inline checkout",
     "8febf7a Phase 4: 'Care, not popularity.' redesign candidate (owner approval pending; not deployed)",
-    "8547582 Record deployed-revision verification (deployed code 82ba282 vs docs-only commits) and script UA header",
-    "865a0fd Phase 3 closeout evidence: local 30/30 after transactionSync, live 25/25, content-based cloud export/restore 20/20, closeout report"
+    "8547582 Record deployed-revision verification (deployed code 82ba282 vs docs-only commits) and script UA header"
   ],
-  "tracked_or_stageable_files": 524,
+  "tracked_or_stageable_files": 526,
   "ignored_paths": {
     "data/": true,
     "artifacts/private/": true,
