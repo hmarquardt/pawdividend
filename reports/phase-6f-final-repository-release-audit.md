@@ -1,5 +1,7 @@
 # Phase 6F — final repository release audit
 
+> **Phase 6G addendum (2026-12-19):** this audit was the pre-release confirmation; the repository was then made public under owner authorisation. See `reports/phase-6g-public-release.md` for the public-release record and unauthenticated verification.
+
 **Date:** 2026-12-18 · **Scope:** audit of the private repository `hmarquardt/pawdividend` against the public-release requirements of the PetFinder.my *AI Fur Good* competition (`research/phase-6f-official-requirements-reconciliation.md`). **Nothing was made public, uploaded or submitted; the deployed application was not changed.**
 
 **Audited revision:** `927b98e` (Phase 6E) plus the Phase 6F content commit **`c4eb06fb036d700bc2d51a6a23e8f9f8a7f154ea`** on `main` (documentation/evidence only; a documentation-only follow-up records this line). **Deployed application revision:** `06cb9ab6c484a8d4030ed6ca9aebc3491c77f227` (unchanged; Worker `46c42184-68da-4a84-a653-13061a4f4e60`).

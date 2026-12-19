@@ -1,5 +1,7 @@
 # Phase 6F — findings: final competition release preparation
 
+> **Phase 6G addendum (2026-12-19):** the authorised public release was executed. The GitHub repository is public; a fresh public Kaggle release dataset (`hmarquardt/pawdividend-care-runway-data-release`, snapshot v1.1.0) and a clean public release notebook (`hmarquardt/pawdividend-competition-notebook-release`, version 1 COMPLETE) are public; the original private dataset and notebook remain private and untouched. See `reports/phase-6g-public-release.md`.
+
 **Phase 6F commit:** `c4eb06fb036d700bc2d51a6a23e8f9f8a7f154ea` (content) · **Date:** 2026-12-18 · **Status: STOPPED BEFORE owner authorisation for visibility changes, video upload or competition submission.** The repository, Kaggle dataset and Kaggle notebook remain **private**; the film is approved but not uploaded; the competition entry is not submitted; the deployed application and model are unchanged (`06cb9ab6`, `sandbox_simulated_only`).
 
 **Hard constraints honoured:** no application changes; no model training changes; no deployment; no repository/dataset/notebook visibility change; no YouTube upload; no Kaggle submission; no new expenses; every dataset/model redistribution boundary preserved.
