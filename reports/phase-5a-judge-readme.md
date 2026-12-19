@@ -60,7 +60,7 @@ Code is **MIT**; documentation is **CC BY 4.0**. A charity can self-host the doc
 - **Competition notebook (Kaggle):** https://www.kaggle.com/code/hmarquardt/pawdividend-competition-notebook-release
 - **Competition dataset (Kaggle):** https://www.kaggle.com/datasets/hmarquardt/pawdividend-care-runway-data-release
 - **Competition write-up:** [reports/phase-5a-final-writeup.md](reports/phase-5a-final-writeup.md) (the Kaggle Writeup link is added when the single entry is submitted)
-- **Demo video (2:55, ≤ 3 minutes):** [VIDEO URL — owner fills after YouTube upload]
+- **Demo video (2:55, ≤ 3 minutes):** https://youtu.be/YerEHjC2dlo
 - **Official requirements reconciliation:** [research/phase-6f-official-requirements-reconciliation.md](research/phase-6f-official-requirements-reconciliation.md)
 - **Dataset privacy audit & licences:** [reports/phase-6f-dataset-privacy-audit.md](reports/phase-6f-dataset-privacy-audit.md) · [dataset provenance](research/phase6d-dataset-provenance.md)
 - **Developer documentation:** [DEVELOPER_README.md](DEVELOPER_README.md)

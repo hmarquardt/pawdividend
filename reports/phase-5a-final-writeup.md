@@ -1,6 +1,6 @@
 # PawDividend — care, not popularity: sponsor-matched pet-care fundraising that shows its arithmetic
 
-*AI Fur Good write-up — Phase 6G public release revision (2026-12-19). Limit 1,500 words. Only the video URL is a placeholder until the film is uploaded; the repository, notebook and dataset links are live.*
+*AI Fur Good write-up — Phase 6G public release revision (2026-12-19). Limit 1,500 words. All links are live: live demo, repository, notebook, dataset and video.*
 
 ## The problem
 
@@ -63,4 +63,4 @@ No real donation, sponsor or adoption outcome has been measured; nothing claims 
 - Code: https://github.com/hmarquardt/pawdividend
 - Competition notebook: https://www.kaggle.com/code/hmarquardt/pawdividend-competition-notebook-release
 - Competition dataset: https://www.kaggle.com/datasets/hmarquardt/pawdividend-care-runway-data-release
-- Video (2:55): [VIDEO URL — owner fills after YouTube upload]
+- Video (2:55): https://youtu.be/YerEHjC2dlo

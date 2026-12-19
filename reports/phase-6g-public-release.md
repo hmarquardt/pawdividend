@@ -14,7 +14,7 @@
 | **Live simulation demo** | https://pawdividend.elasticbanana.com/ | Public HTTP 200; `/api/health` → `sandbox_simulated_only`, `live_fundraising_enabled: false`; `/version.json` → commit `06cb9ab6…` |
 | **Original private research dataset** | `hmarquardt/pawdividend-care-runway-data` | **PRIVATE** (unchanged; unauthenticated view HTTP 403) |
 | **Original private research notebook** | `hmarquardt/pawdividend-competition-notebook` | **PRIVATE** (unchanged; unauthenticated page HTTP 404) |
-| YouTube video | — | **Not uploaded** (owner step; package ready in `reports/phase-6f-youtube-upload-package.md` + `reports/phase-6g-final-submission-package.md`) |
+| YouTube video | https://youtu.be/YerEHjC2dlo | **Uploaded by owner (2026-12-19)** — 2:55.10; URL inserted in README, judge README, write-up and copy-ready write-up |
 
 ## 2. What was done, in order
 
@@ -90,8 +90,8 @@ Updated to the release dataset/notebook URLs and public state: `README.md` (judg
 
 ## 5. Remaining before competition submission (owner steps)
 
-1. Upload the approved film to YouTube using `reports/phase-6f-youtube-upload-package.md` / `reports/phase-6g-final-submission-package.md`; fill the video URL in the write-up and `README.md`.
+1. ~~Upload the approved film to YouTube and insert the URL~~ — **done 2026-12-19:** https://youtu.be/YerEHjC2dlo is in `README.md`, `reports/phase-5a-judge-readme.md`, `reports/phase-5a-final-writeup.md` and `reports/phase-6g-writeup-copy-ready.md`.
 2. Create the single Kaggle Writeup with the copy-ready text (`reports/phase-6g-writeup-copy-ready.md`), attach the release notebook, live demo, GitHub link, video, cover image and product screenshots.
 3. Owner final review, then **Submit** before **2027-02-28 23:59 UTC** (single submission per team).
 
-**Stopped before the competition submission** — no writeup submitted, no video uploaded.
+**Stopped before the competition submission** — no writeup has been created or submitted.

@@ -1,6 +1,6 @@
 # Phase 6F — ordered release and submission checklist
 
-> **Phase 6G status (2026-12-19):** steps 0-3 were executed with a new public release dataset and notebook (`pawdividend-care-runway-data-release`, `pawdividend-competition-notebook-release` v1 COMPLETE); the GitHub repository is public. Remaining: YouTube upload, Kaggle Writeup creation, submission (see `reports/phase-6g-final-submission-package.md`).
+> **Phase 6G status (2026-12-19):** steps 0-3 were executed with a new public release dataset and notebook (`pawdividend-care-runway-data-release`, `pawdividend-competition-notebook-release` v1 COMPLETE); the GitHub repository is public. YouTube upload completed 2026-12-19 (https://youtu.be/YerEHjC2dlo) and its URL was added to README, judge README and the write-up. Remaining: Kaggle Writeup creation and submission (see `reports/phase-6g-final-submission-package.md`).
 
 **Status:** prepared for owner authorisation. **Nothing in this checklist has been executed: the repository, Kaggle dataset and notebook are PRIVATE, the film is not uploaded, and the competition entry is not submitted.** Work through it in order; tick a box only when verified, recording the date.
 

@@ -1,10 +1,10 @@
 # Copy-ready Kaggle write-up text (Phase 6G public release)
 
-**How to use:** in Kaggle open the competition → **Writeups → New Writeup**. Use the suggested title below as the Writeup **title**, then paste everything between the BEGIN and END markers as the body. The only placeholder is the video URL (fill it after the YouTube upload). Word count of the body is under the 1,500-word limit (the full file including the title and revision note is 1,461 words by `wc -w`).
+**How to use:** in Kaggle open the competition → **Writeups → New Writeup**. Use the suggested title below as the Writeup **title**, then paste everything between the BEGIN and END markers as the body. All links are live, including the YouTube video. The body is **1407 words** (the editor word count must stay ≤ 1,500).
 
 **Suggested Writeup title:** `PawDividend — care, not popularity: sponsor-matched pet-care fundraising that shows its arithmetic`
 
-**Links already live:** live demo https://pawdividend.elasticbanana.com/ · repository https://github.com/hmarquardt/pawdividend · notebook https://www.kaggle.com/code/hmarquardt/pawdividend-competition-notebook-release · dataset https://www.kaggle.com/datasets/hmarquardt/pawdividend-care-runway-data-release
+**Live links:** live demo https://pawdividend.elasticbanana.com/ · repository https://github.com/hmarquardt/pawdividend · notebook https://www.kaggle.com/code/hmarquardt/pawdividend-competition-notebook-release · dataset https://www.kaggle.com/datasets/hmarquardt/pawdividend-care-runway-data-release · video https://youtu.be/YerEHjC2dlo
 
 --- BEGIN WRITE-UP BODY ---
 
@@ -69,6 +69,6 @@ No real donation, sponsor or adoption outcome has been measured; nothing claims 
 - Code: https://github.com/hmarquardt/pawdividend
 - Competition notebook: https://www.kaggle.com/code/hmarquardt/pawdividend-competition-notebook-release
 - Competition dataset: https://www.kaggle.com/datasets/hmarquardt/pawdividend-care-runway-data-release
-- Video (2:55): [VIDEO URL — owner fills after YouTube upload]
+- Video (2:55): https://youtu.be/YerEHjC2dlo
 
 --- END WRITE-UP BODY ---

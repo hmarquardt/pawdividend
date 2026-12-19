@@ -1,6 +1,6 @@
 # Phase 6G — final submission package (YouTube + Kaggle Writeup)
 
-**Date:** 2026-12-19 · **Status: ready for the owner; nothing uploaded or submitted.** The public GitHub repository, public Kaggle release dataset and public release notebook are live (see `reports/phase-6g-public-release.md`). The remaining owner steps are: upload the approved film to YouTube → fill the one video URL → create the single Kaggle Writeup → owner final review → submit before **2027-02-28 23:59 UTC**.
+**Date:** 2026-12-19 · **Status: YouTube video uploaded (https://youtu.be/YerEHjC2dlo, 2026-12-19) and inserted into the public README, judge README and write-up; the Kaggle Writeup has not been created and nothing has been submitted — owner final review and submission pending.** The public GitHub repository, public Kaggle release dataset and public release notebook are live (see `reports/phase-6g-public-release.md`). Remaining owner steps: create the single Kaggle Writeup with the copy-ready text and attachments → owner final review → submit before **2027-02-28 23:59 UTC**.
 
 ## 1. Where everything is (exact paths)
 
@@ -24,28 +24,26 @@
 **Required settings:** thumbnail = the file above; subtitles = `captions.srt` (English, with timing); audience = **not made for kids**; **Altered content disclosure = Yes** with the prepared text (“Contains realistic AI-generated images of fictional animals and a synthetic narrator voice. All money and payments shown are simulated…”); visibility **Unlisted → Public** before submission; do not leave Private.
 **Runtime:** 2:55.10 — within the official “3 minutes or less”.
 
-## 3. When the YouTube URL is available (owner)
+## 3. YouTube URL — inserted (2026-12-19)
 
-1. Replace the placeholder in `reports/phase-5a-final-writeup.md` line `- Video (2:55): [VIDEO URL — owner fills after YouTube upload]` with the real `https://youtu.be/…` link, and re-generate `reports/phase-6g-writeup-copy-ready.md` (or edit both consistently).
-2. Replace the same placeholder in `README.md` and `reports/phase-5a-judge-readme.md` (`- **Demo video (2:55, ≤ 3 minutes):** …`).
-3. Commit and push to `main` (the repository is now public; a small docs-only commit is fine).
+Uploaded video: **https://youtu.be/YerEHjC2dlo** (title “PawDividend — Care, not popularity: AI-planned pet-care fundraising (AI Fur Good)”, 2:55.10). The URL is now in `README.md`, `reports/phase-5a-judge-readme.md`, `reports/phase-5a-final-writeup.md` and `reports/phase-6g-writeup-copy-ready.md`; committed and pushed to `main`.
 
 ## 4. Kaggle Writeup creation (owner; single entry)
 
 1. https://www.kaggle.com/competitions/petfinder-ai-fur-good → **Writeups → New Writeup**.
 2. **Title:** the suggested title from `reports/phase-6g-writeup-copy-ready.md`.
-3. **Body:** paste the text between `--- BEGIN WRITE-UP BODY ---` and `--- END WRITE-UP BODY ---` from `reports/phase-6g-writeup-copy-ready.md` (1,414 words; the editor word count must stay ≤ 1,500).
+3. **Body:** paste the text between `--- BEGIN WRITE-UP BODY ---` and `--- END WRITE-UP BODY ---` from `reports/phase-6g-writeup-copy-ready.md` (1407 words; the editor word count must stay ≤ 1,500).
 4. **Project Files:** attach the public notebook **`hmarquardt/pawdividend-competition-notebook-release`** (version 1, status COMPLETE).
 5. **Project Link:** live demo https://pawdividend.elasticbanana.com/ and GitHub https://github.com/hmarquardt/pawdividend.
 6. **Media Gallery:** YouTube video URL, cover image `reports/phase-6f-youtube/thumbnail-1280x720.jpg`, and the recommended product screenshots listed in §1.
 7. Confirm no credentials/API keys appear anywhere (the text and notebook are checked; none do).
-8. Save the draft; verify all four links in an incognito window: live demo, GitHub, Kaggle notebook, YouTube video.
+8. Save the draft; verify all public links in an incognito window: live demo, GitHub, Kaggle notebook, Kaggle dataset and the YouTube video (https://youtu.be/YerEHjC2dlo).
 9. **Owner final review → Submit** before **2027-02-28 23:59 UTC**. One submission per team; the Writeup can still be edited/resubmitted until the deadline, but unsubmitted drafts are not judged.
 
 ## 5. Final checklist before pressing Submit
 
 - [ ] YouTube video is Public (not Private) and ≤ 3 minutes (2:55.10); thumbnail and captions set; AI disclosure = Yes.
-- [ ] Write-up body ≤ 1,500 words; video URL filled; live demo + GitHub + notebook links resolve unauth.
+- [ ] Write-up body ≤ 1,500 words; video URL https://youtu.be/YerEHjC2dlo present; live demo + GitHub + notebook + dataset + video links resolve unauth.
 - [ ] Attached notebook is `hmarquardt/pawdividend-competition-notebook-release` (v1 COMPLETE, public, CPU, internet off).
 - [ ] Media Gallery has video, cover image and product screenshots.
 - [ ] Live demo responds: `GET /api/health` → `live_fundraising_enabled: false`, `mode: sandbox_simulated_only`.

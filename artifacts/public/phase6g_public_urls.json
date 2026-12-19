@@ -7,8 +7,8 @@
     "kaggle_release_dataset": "https://www.kaggle.com/datasets/hmarquardt/pawdividend-care-runway-data-release",
     "kaggle_release_notebook": "https://www.kaggle.com/code/hmarquardt/pawdividend-competition-notebook-release",
     "live_simulation_demo": "https://pawdividend.elasticbanana.com/",
-    "video": null,
-    "video_note": "Not uploaded; owner upload via reports/phase-6f-youtube-upload-package.md; fill the placeholder in reports/phase-5a-final-writeup.md and README.md"
+    "video": "https://youtu.be/YerEHjC2dlo",
+    "video_note": "Uploaded 2026-12-19; URL inserted in README.md, reports/phase-5a-judge-readme.md, reports/phase-5a-final-writeup.md and reports/phase-6g-writeup-copy-ready.md"
   },
   "release_identity": {
     "dataset_snapshot": "v1.1.0",
@@ -60,5 +60,23 @@
     "release_execution_evidence": "artifacts/public/phase6g_release_kaggle_execution.json",
     "release_execution_log": "artifacts/public/phase6g_release_kaggle_execution_log.txt",
     "test_suite": "162 passed"
+  },
+  "final_submission": {
+    "writeup_title": "PawDividend \u2014 care, not popularity: sponsor-matched pet-care fundraising that shows its arithmetic",
+    "writeup_copy_ready": "reports/phase-6g-writeup-copy-ready.md",
+    "writeup_body_words": 1407,
+    "cover_image": "reports/phase-6f-youtube/thumbnail-1280x720.jpg",
+    "screenshots_directory": "artifacts/public/phase6c_production_screenshots/",
+    "recommended_screenshots": [
+      "artifacts/public/phase6c_production_screenshots/1280-planner-complete.png",
+      "artifacts/public/phase6c_production_screenshots/1280-planner-abstain.png",
+      "artifacts/public/phase6c_production_screenshots/1280-manual-budget.png",
+      "artifacts/public/phase6c_production_screenshots/1280-portrait-intake.png",
+      "artifacts/public/phase6c_production_screenshots/1280-target-accepted-edited.png",
+      "artifacts/public/phase6c_production_screenshots/1280-operator-approved.png",
+      "artifacts/public/phase6c_production_screenshots/1280-sponsor-backed-receipt.png",
+      "artifacts/public/phase6c_production_screenshots/1280-operator-reconcile.png"
+    ],
+    "submitted": false
   }
 }
