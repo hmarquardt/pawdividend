@@ -58,15 +58,18 @@ def test_final_notebook_is_complete_and_free_of_local_paths_or_credentials():
     assert len(notebook["cells"]) >= 30
 
 
-def test_kernel_metadata_is_private_and_cpu_only():
+def test_release_kernel_metadata_is_public_cpu_only_and_uses_release_dataset():
     record = json.loads((PROJECT_ROOT / "artifacts" / "public" / "phase6d_notebook_build.json").read_text())
     meta = record["kernel_metadata"]
-    assert meta["is_private"] is True
+    # Phase 6G: the public release kernel is executed on Kaggle CPU with internet disabled
+    # and references only the sanitised release dataset.
+    assert meta["is_private"] is False
     assert meta["enable_gpu"] is False and meta["enable_internet"] is False
-    assert meta["dataset_sources"] == ["hmarquardt/pawdividend-care-runway-data"]
+    assert meta["dataset_sources"] == ["hmarquardt/pawdividend-care-runway-data-release"]
     assert meta["kernel_type"] == "notebook" and meta["language"] == "python"
-    assert meta["title"].lower().replace(" ", "-") == "pawdividend-competition-notebook"
+    assert meta["title"].lower().replace(" ", "-") == "pawdividend-competition-notebook-release"
     assert record["expected_snapshot_files_verified_in_notebook"] == 16
+    assert record["snapshot_version"] == "v1.1.0"
 
 
 def test_executed_notebook_evidence_checks_pass():

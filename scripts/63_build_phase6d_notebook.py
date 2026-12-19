@@ -44,9 +44,14 @@ def git_commit() -> str:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--kaggle-username", default="hmarquardt")
+    parser.add_argument("--kernel-slug", default=KERNEL_SLUG)
+    parser.add_argument("--kernel-title", default="PawDividend competition notebook")
+    parser.add_argument("--kernel-stage", default=str(KERNEL_STAGE))
+    parser.add_argument("--public", action="store_true", help="set kernel metadata is_private false (release)")
     parser.add_argument("--commit", default=None)
     parser.add_argument("--generated", default=None)
     args = parser.parse_args()
+    kernel_stage = Path(args.kernel_stage)
     manifest = json.loads(MANIFEST.read_text())
     commit = args.commit or git_commit()
     generated = args.generated or datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
@@ -141,7 +146,8 @@ def _find_snapshot_file(relative: str) -> Path:
     roots = []
     if os.environ.get("PAWDIVIDEND_KAGGLE_DATA"):
         roots.append(Path(os.environ["PAWDIVIDEND_KAGGLE_DATA"]))
-    roots += [Path("build/kaggle/pawdividend-care-runway-data"), Path("../build/kaggle/pawdividend-care-runway-data")]
+    roots += [Path("build/kaggle/pawdividend-care-runway-data"), Path("../build/kaggle/pawdividend-care-runway-data"),
+              Path("build/kaggle/pawdividend-care-runway-data-release"), Path("../build/kaggle/pawdividend-care-runway-data-release")]
     kaggle_input = Path("/kaggle/input")
     if kaggle_input.is_dir():
         roots += [kaggle_input] + sorted(p for p in kaggle_input.iterdir() if p.is_dir())
@@ -1246,7 +1252,7 @@ display(needs.drop(columns=["model_score_unused"]))
 
 **Excluded from the dataset:** Sonoma and Dallas raw records (licence terms); PetFinder.my competition records, images, identifiers and derivative weights (authorised Kaggle access only); no private GitHub credentials; no production API dependency.
 
-**Reproduce the whole run:** attach the dataset (and optionally the PetFinder competition source), CPU, internet off, **Run all**. Locally: `PAWDIVIDEND_KAGGLE_DATA=$PWD/build/kaggle/pawdividend-care-runway-data jupyter nbconvert --to notebook --execute notebooks/pawdividend_competition_notebook.ipynb`. The notebook records its build commit, snapshot version, wall-clock time, peak memory, and reproduced headline metrics in the final cell.
+**Reproduce the whole run:** attach the dataset (and optionally the PetFinder competition source), CPU, internet off, **Run all**. Locally: `PAWDIVIDEND_KAGGLE_DATA=$PWD/build/kaggle/pawdividend-care-runway-data-release jupyter nbconvert --to notebook --execute notebooks/pawdividend_competition_notebook.ipynb`. The notebook records its build commit, snapshot version, wall-clock time, peak memory, and reproduced headline metrics in the final cell.
 
 **Consistency with the shipped product:** the retrained compact model is numerically compared with the deployed Phase 6C artifact (Section 8) and the reproduced metrics with the recorded Phase 6B evidence (Section 6); any material discrepancy would have to be explained before publication. The write-up (`reports/phase-5a-final-writeup.md`), model card (`doc/care-runway-model-card.md`), judge README and planned video narration use the same claims.
 
@@ -1287,6 +1293,7 @@ print("Retrained compact model vs deployed artifact max abs probability differen
             source = source.replace("__NOTEBOOK_COMMIT__", commit)
         source = source.replace("v1.0.0", manifest["snapshot_version"])
         source = source.replace("16 files, ~98 MB", f"16 files, ~{manifest['total_bytes'] / 1e6:.0f} MB")
+        source = source.replace("hmarquardt/pawdividend-care-runway-data", manifest["kaggle_dataset_id"])
         if cell["cell_type"] == "code":
             compile(source, "<notebook-cell>", "exec")
         cell["source"] = source.splitlines(keepends=True)
@@ -1303,16 +1310,16 @@ print("Retrained compact model vs deployed artifact max abs probability differen
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(notebook, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
-    KERNEL_STAGE.mkdir(parents=True, exist_ok=True)
-    staged_notebook = KERNEL_STAGE / OUT.name
+    kernel_stage.mkdir(parents=True, exist_ok=True)
+    staged_notebook = kernel_stage / OUT.name
     staged_notebook.write_text(OUT.read_text(encoding="utf-8"), encoding="utf-8")
     kernel_metadata = {
-        "id": f"{args.kaggle_username}/{KERNEL_SLUG}",
-        "title": "PawDividend competition notebook",
+        "id": f"{args.kaggle_username}/{args.kernel_slug}",
+        "title": args.kernel_title,
         "code_file": OUT.name,
         "language": "python",
         "kernel_type": "notebook",
-        "is_private": True,
+        "is_private": not args.public,
         "enable_gpu": False,
         "enable_internet": False,
         "dataset_sources": [manifest["kaggle_dataset_id"]],
@@ -1320,7 +1327,7 @@ print("Retrained compact model vs deployed artifact max abs probability differen
         "kernel_sources": [],
         "model_sources": [],
     }
-    (KERNEL_STAGE / "kernel-metadata.json").write_text(json.dumps(kernel_metadata, indent=2) + "\n", encoding="utf-8")
+    (kernel_stage / "kernel-metadata.json").write_text(json.dumps(kernel_metadata, indent=2) + "\n", encoding="utf-8")
 
     build_record = {
         "phase": "6D",
@@ -1334,7 +1341,7 @@ print("Retrained compact model vs deployed artifact max abs probability differen
         "cells": len(CELLS),
         "code_cells": sum(1 for c in CELLS if c["cell_type"] == "code"),
         "markdown_cells": sum(1 for c in CELLS if c["cell_type"] == "markdown"),
-        "kernel_staging_directory": "build/kaggle/pawdividend-competition-notebook (gitignored)",
+        "kernel_staging_directory": (str(kernel_stage.relative_to(ROOT)) if kernel_stage.is_relative_to(ROOT) else str(kernel_stage)) + " (gitignored)",
         "kernel_metadata": kernel_metadata,
         "figures_expected": 8,
         "notes": [
@@ -1347,7 +1354,7 @@ print("Retrained compact model vs deployed artifact max abs probability differen
     build_record_path = ROOT / "artifacts" / "public" / "phase6d_notebook_build.json"
     build_record_path.write_text(json.dumps(build_record, indent=2) + "\n", encoding="utf-8")
     print("notebook ->", OUT, "| cells:", len(CELLS), "| sha256:", build_record["notebook_sha256"][:16] + "...")
-    print("kernel staging ->", KERNEL_STAGE)
+    print("kernel staging ->", kernel_stage)
     print("build record ->", build_record_path)
     return 0
 

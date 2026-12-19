@@ -1,6 +1,6 @@
 # Phase 6F — Kaggle dataset privacy audit and sanitisation (snapshot v1.1.0)
 
-**Date:** 2026-12-18 · **Scope:** the prepared Kaggle dataset `hmarquardt/pawdividend-care-runway-data` and its redistribution rights. **No repository, dataset or notebook visibility was changed; no competition submission; no application or model change.**
+**Date:** 2026-12-18 · **Scope:** the prepared Kaggle dataset `hmarquardt/pawdividend-care-runway-data-release` and its redistribution rights. **No repository, dataset or notebook visibility was changed; no competition submission; no application or model change.**
 
 ## 1. What was audited
 

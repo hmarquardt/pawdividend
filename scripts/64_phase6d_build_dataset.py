@@ -203,6 +203,8 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=Path, default=STAGE_DEFAULT)
     parser.add_argument("--kaggle-username", default="hmarquardt")
+    parser.add_argument("--dataset-slug", default="pawdividend-care-runway-data")
+    parser.add_argument("--dataset-title", default="PawDividend Care Runway public shelter dataset")
     parser.add_argument("--skip-retrain-check", action="store_true")
     args = parser.parse_args()
     started = time.time()
@@ -278,9 +280,9 @@ def main() -> int:
     (stage / "SOURCE_CHECKSUMS.json").write_text(json.dumps(checksums, indent=2) + "\n", encoding="utf-8")
     (stage / "DATASET_README.md").write_text(README.strip() + "\n", encoding="utf-8")
     metadata = {
-        "title": "PawDividend Care Runway public shelter dataset",
+        "title": args.dataset_title,
         "subtitle": "Public-domain and open-licence shelter data, harmonised for reproducible ML",
-        "id": f"{args.kaggle_username}/pawdividend-care-runway-data",
+        "id": f"{args.kaggle_username}/{args.dataset_slug}",
         "licenses": [{"name": "other"}],
         "description": DATASET_DESCRIPTION,
         "keywords": ["animal welfare", "shelter", "tabular classification", "survival analysis"],
@@ -294,7 +296,7 @@ def main() -> int:
         "generated_at_utc": now,
         "snapshot_version": SNAPSHOT_VERSION,
         "kaggle_dataset_id": metadata["id"],
-        "local_staging_directory": "build/kaggle/pawdividend-care-runway-data (gitignored; rebuilt by scripts/64_phase6d_build_dataset.py)",
+        "local_staging_directory": (str(stage.relative_to(ROOT)) if stage.is_relative_to(ROOT) else str(stage)) + " (gitignored; rebuilt by scripts/64_phase6d_build_dataset.py)",
         "kaggle_dataset_licence_field": "other (mixed per-file licences documented in description and DATASET_README.md)",
         "files": files,
         "file_count": len(files),

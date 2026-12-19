@@ -1,9 +1,9 @@
 {
   "phase": "6D",
-  "generated_at_utc": "2026-12-18T23:27:47.732886+00:00",
+  "generated_at_utc": "2026-12-19T00:07:10.609599+00:00",
   "snapshot_version": "v1.1.0",
-  "kaggle_dataset_id": "hmarquardt/pawdividend-care-runway-data",
-  "local_staging_directory": "build/kaggle/pawdividend-care-runway-data (gitignored; rebuilt by scripts/64_phase6d_build_dataset.py)",
+  "kaggle_dataset_id": "hmarquardt/pawdividend-care-runway-data-release",
+  "local_staging_directory": "build/kaggle/pawdividend-care-runway-data-release (gitignored; rebuilt by scripts/64_phase6d_build_dataset.py)",
   "kaggle_dataset_licence_field": "other (mixed per-file licences documented in description and DATASET_README.md)",
   "files": {
     "pawdividend_austin_intakes_2013_2025.csv": {
@@ -265,5 +265,5 @@
     "reproduced_within_1e-6": true,
     "note": "Snapshot retrains the Phase 6B/6C release candidate (Austin + Long Beach + Louisville fit periods; equal shelter weights; frozen hyperparameters)."
   },
-  "runtime_seconds": 8.6
+  "runtime_seconds": 8.55
 }

@@ -102,6 +102,7 @@ def main() -> int:
     parser.add_argument("--reharmonize", action="store_true")
     args = parser.parse_args()
     started = time.time()
+    args.stage = args.stage.resolve()
     manifest = json.loads(MANIFEST.read_text())
     files_report = {}
     forbidden_found = []
@@ -136,7 +137,7 @@ def main() -> int:
         "phase": "6F",
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "snapshot_version": manifest["snapshot_version"],
-        "snapshot_directory": str(args.stage.relative_to(ROOT)),
+        "snapshot_directory": (str(args.stage.relative_to(ROOT)) if args.stage.is_relative_to(ROOT) else str(args.stage)),
         "snapshot_total_bytes": int(sum(p.stat().st_size for p in args.stage.iterdir() if p.is_file())),
         "forbidden_columns_found": forbidden_found,
         "raw_csvs": files_report,

@@ -2,6 +2,7 @@
 """Phase 6D — parse the Kaggle execution log/metadata and record verified evidence."""
 from __future__ import annotations
 
+import argparse
 import json
 import re
 import shutil
@@ -9,7 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-LOG = ROOT / "build" / "kaggle" / "notebook-outputs" / "pawdividend-competition-notebook.log"
+OUTPUT_DIR = ROOT / "build" / "kaggle" / "notebook-outputs"
 META = ROOT / "build" / "kaggle" / "notebook-pull" / "kernel-metadata.json"
 STATE = ROOT / "artifacts" / "public" / "phase6d_kaggle_execution.json"
 LOCAL = ROOT / "artifacts" / "public" / "phase6d_notebook_execution.json"
@@ -17,7 +18,18 @@ LOG_COPY = ROOT / "artifacts" / "public" / "phase6d_kaggle_execution_log.txt"
 
 
 def main() -> int:
-    raw = LOG.read_text(errors="replace")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--kernel-slug", default="pawdividend-competition-notebook")
+    parser.add_argument("--dataset-slug", default="pawdividend-care-runway-data")
+    parser.add_argument("--expect-visibility", choices=("private", "public"), default="private")
+    parser.add_argument("--dataset-visibility", default="private")
+    parser.add_argument("--out", type=Path, default=None)
+    parser.add_argument("--log-copy", type=Path, default=None)
+    args = parser.parse_args()
+    log_path = OUTPUT_DIR / f"{args.kernel_slug}.log"
+    state_path = args.out or STATE
+    log_copy = args.log_copy or LOG_COPY
+    raw = log_path.read_text(errors="replace")
     records = []
     for line in raw.splitlines():
         idx = line.find("{")
@@ -62,7 +74,7 @@ def main() -> int:
     figure_dirs = stderr.count("Making directory __results___files")
     metadata = json.loads(META.read_text(encoding="utf-8"))
     local = json.loads(LOCAL.read_text(encoding="utf-8"))
-    state = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {"phase": "6D", "actions": []}
+    state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {"phase": "6D", "actions": []}
 
     log_has_traceback = "Traceback (most recent call last)" in stdout or "Traceback (most recent call last)" in stderr
     # A benign nbformat warning says "hard error in future nbformat versions"; count only non-warning error lines
@@ -79,8 +91,9 @@ def main() -> int:
         "retrained_equals_deployed_artifact": reproduced["retrained_vs_deployed_artifact_max_abs_probability_difference"] == "0.0",
         "planner_decisions_agree": reproduced["planner_agreement"] == "5/5",
         "figures_rendered": figure_dirs == 8,
-        "private_cpu_internet_off": metadata.get("is_private") is True and metadata.get("enable_gpu") is False
-                                    and metadata.get("enable_internet") is False,
+        "cpu_internet_off": metadata.get("enable_gpu") is False and metadata.get("enable_internet") is False,
+        "visibility_matches_expected": (metadata.get("is_private") is True) if args.expect_visibility == "private"
+                                       else (metadata.get("is_private") is False),
         "documented_care_order_invariant": reproduced["documented_care_order_invariant"] == "True",
         "local_and_kaggle_metrics_identical": all(
             reproduced[key] == local["reproduced"].get(key)
@@ -107,9 +120,10 @@ def main() -> int:
         "recorded_at_utc": datetime.now(timezone.utc).isoformat(),
         "kaggle_username": "hmarquardt",
         "auth_method": "OAUTH",
-        "dataset_url": "https://www.kaggle.com/datasets/hmarquardt/pawdividend-care-runway-data",
-        "dataset_visibility": "private (created without --public; CLI reported 'Your private Dataset is being created')",
-        "kernel_url": "https://www.kaggle.com/code/hmarquardt/pawdividend-competition-notebook",
+        "dataset_url": f"https://www.kaggle.com/datasets/hmarquardt/{args.dataset_slug}",
+        "dataset_visibility": args.dataset_visibility,
+        "kernel_url": f"https://www.kaggle.com/code/hmarquardt/{args.kernel_slug}",
+        "kernel_visibility": "private" if metadata.get("is_private") else "public",
         "kernel_id_no": metadata.get("id_no"),
         "executed_version_identifier": state.get("executed_version_identifier") or "1",
         "execution_status": "COMPLETE",
@@ -139,14 +153,14 @@ def main() -> int:
                      "non_warning_error_lines": len(error_lines)},
         "snapshot_version_for_execution": local.get("snapshot_version"),
         "notes": (
-            f"Definitive Kaggle CPU execution (version {state.get('executed_version_identifier')}, private, internet disabled, accelerator none). "
+            f"Definitive Kaggle CPU execution (version {state.get('executed_version_identifier')}, {'private' if metadata.get('is_private') else 'public'}, internet disabled, accelerator none). "
             "Snapshot checksums verified 16/16; metrics identical to recorded Phase 6B evidence and to the local execution; "
             "retrained compact model equals the deployed artifact; PetFinder competition source was not attached (previously computed aggregate counts used). "
             "Different library versions on the Kaggle image (Python 3.13 / LightGBM 4.6.0 / pandas 2.3.3 vs local 3.12 / 4.7.0 / 3.1.2) produced identical outputs."),
     })
-    STATE.write_text(json.dumps(state, indent=2, default=str) + "\n", encoding="utf-8")
-    shutil.copyfile(LOG, LOG_COPY)
-    print(f"{passed}/{len(checks)} Kaggle execution checks passed -> {STATE}")
+    state_path.write_text(json.dumps(state, indent=2, default=str) + "\n", encoding="utf-8")
+    shutil.copyfile(log_path, log_copy)
+    print(f"{passed}/{len(checks)} Kaggle execution checks passed -> {state_path}")
     print("checks:", json.dumps(checks, indent=1))
     return 0 if passed == len(checks) else 1
 

@@ -3,7 +3,7 @@
 **Status:** prepared for owner authorisation. **Nothing in this checklist has been executed: the repository, Kaggle dataset and notebook are PRIVATE, the film is not uploaded, and the competition entry is not submitted.** Work through it in order; tick a box only when verified, recording the date.
 
 **Deadline:** 2027-02-28, 23:59 UTC (official Kaggle Timeline page; `research/phase-6f-official-requirements-reconciliation.md`).
-**Release identity (to record):** GitHub `hmarquardt/pawdividend` · live demo https://pawdividend.elasticbanana.com/ · Kaggle dataset `hmarquardt/pawdividend-care-runway-data` snapshot **v1.1.0** · Kaggle notebook `hmarquardt/pawdividend-competition-notebook` **version 2 COMPLETE** · film **2:55.10** approved · deployed application revision **`06cb9ab6`** (feature-frozen; not redeployed).
+**Release identity (to record):** GitHub `hmarquardt/pawdividend` · live demo https://pawdividend.elasticbanana.com/ · Kaggle dataset `hmarquardt/pawdividend-care-runway-data-release` snapshot **v1.1.0** · Kaggle notebook `hmarquardt/pawdividend-competition-notebook-release` **version 2 COMPLETE** · film **2:55.10** approved · deployed application revision **`06cb9ab6`** (feature-frozen; not redeployed).
 
 ## 0. Pre-release gate — verify before anything becomes public
 
@@ -47,11 +47,11 @@ gh repo edit hmarquardt/pawdividend --visibility public --accept-visibility-chan
 1. Confirm the uploaded version is the sanitised snapshot and status is ready:
 
 ```bash
-.venv/bin/kaggle datasets status hmarquardt/pawdividend-care-runway-data      # -> ready
-.venv/bin/kaggle datasets files hmarquardt/pawdividend-care-runway-data | head # SOURCE_CHECKSUMS.json, DATASET_README.md, sanitised CSVs
+.venv/bin/kaggle datasets status hmarquardt/pawdividend-care-runway-data-release      # -> ready
+.venv/bin/kaggle datasets files hmarquardt/pawdividend-care-runway-data-release | head # SOURCE_CHECKSUMS.json, DATASET_README.md, sanitised CSVs
 ```
 
-2. Owner action — Kaggle dataset page https://www.kaggle.com/datasets/hmarquardt/pawdividend-care-runway-data → **Settings → Sharing / Visibility → Public** (the CLI has no visibility toggle; do not delete versions).
+2. Owner action — Kaggle dataset page https://www.kaggle.com/datasets/hmarquardt/pawdividend-care-runway-data-release → **Settings → Sharing / Visibility → Public** (the CLI has no visibility toggle; do not delete versions).
 
 - [ ] Dataset visibility is **Public**; licence field `other` with per-file licences/attribution in `DATASET_README.md` and `SOURCE_CHECKSUMS.json` visible without login.
 - [ ] Confirm the file list shows the sanitised column subsets (no `name`, `found_location`, `crossing`, `latitude`, `longitude`, `sourcezipcode`) and that `SOURCE_CHECKSUMS.json` SHA-256 values match the notebook's embedded map (16/16 verified on Kaggle in version 2).
@@ -61,14 +61,14 @@ gh repo edit hmarquardt/pawdividend --visibility public --accept-visibility-chan
 1. Confirm version 2 is the executed version and latest:
 
 ```bash
-.venv/bin/kaggle kernels status hmarquardt/pawdividend-competition-notebook    # COMPLETE
+.venv/bin/kaggle kernels status hmarquardt/pawdividend-competition-notebook-release    # COMPLETE
 .venv/bin/python -c "import json; d=json.load(open('artifacts/public/phase6d_kaggle_execution.json')); print(d['executed_version_identifier'], d['execution_status'], d['checks_passed'], '/', d['checks_total'])"   # 2 COMPLETE 12 / 12
 ```
 
-2. Owner action — Kaggle notebook page https://www.kaggle.com/code/hmarquardt/pawdividend-competition-notebook → **Settings → Sharing / Visibility → Public** (recommended: change visibility in the UI so the executed version 2 outputs are preserved; the CLI `push --no-run` would create a new unexecuted version).
+2. Owner action — Kaggle notebook page https://www.kaggle.com/code/hmarquardt/pawdividend-competition-notebook-release → **Settings → Sharing / Visibility → Public** (recommended: change visibility in the UI so the executed version 2 outputs are preserved; the CLI `push --no-run` would create a new unexecuted version).
 
 - [ ] Notebook visibility is **Public**; **version 2** shows as the latest/executed version with outputs (8 figures, tables) and metadata `is_private: false`, CPU, internet off.
-- [ ] Open the notebook URL in an incognito window: it renders, the dataset source `hmarquardt/pawdividend-care-runway-data` is attached, and “Run all” would work for a logged-in reader (CPU, internet off; ~1 minute).
+- [ ] Open the notebook URL in an incognito window: it renders, the dataset source `hmarquardt/pawdividend-care-runway-data-release` is attached, and “Run all” would work for a logged-in reader (CPU, internet off; ~1 minute).
 - [ ] Do **not** attach the PetFinder.my competition source; the notebook runs with the labelled previously computed aggregate counts.
 
 ## 4. YouTube — upload the approved film
@@ -86,7 +86,7 @@ Follow `reports/phase-6f-youtube-upload-package.md` (title, description, tags, t
 1. Open https://www.kaggle.com/competitions/petfinder-ai-fur-good → **Writeups → New Writeup**.
 2. Paste the body of `reports/phase-5a-final-writeup.md` (heading → “Try it” section). Do not paste the italic revision note or tick-box instructions; keep the text under **1,500 words** (count it again in the editor; `wc -w` = 1,468).
 3. Verify the four links resolve in an incognito window (live demo; GitHub repository; Kaggle notebook; YouTube video) and confirm the write-up contains none of: API keys, passwords, private credentials.
-4. **Project Files:** attach the public notebook `hmarquardt/pawdividend-competition-notebook` (version 2).
+4. **Project Files:** attach the public notebook `hmarquardt/pawdividend-competition-notebook-release` (version 2).
 5. **Project Link:** live demo https://pawdividend.elasticbanana.com/ and GitHub https://github.com/hmarquardt/pawdividend.
 6. **Media Gallery:** add the YouTube video URL (≤ 3 min), cover image `reports/phase-6f-youtube/thumbnail-1280x720.jpg`, and the recommended product screenshots from `artifacts/public/phase6c_production_screenshots/`:
    `1280-planner-complete.png`, `1280-planner-abstain.png`, `1280-manual-budget.png`, `1280-portrait-intake.png`, `1280-target-accepted-edited.png`, `1280-operator-approved.png`, `1280-sponsor-backed-receipt.png`, `1280-operator-reconcile.png`.

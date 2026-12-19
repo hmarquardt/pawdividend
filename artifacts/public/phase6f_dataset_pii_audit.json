@@ -1,9 +1,9 @@
 {
   "phase": "6F",
-  "generated_at_utc": "2026-12-18T23:28:04.711436+00:00",
+  "generated_at_utc": "2026-12-19T00:05:52.409099+00:00",
   "snapshot_version": "v1.1.0",
-  "snapshot_directory": "build/kaggle/pawdividend-care-runway-data",
-  "snapshot_total_bytes": 47763609,
+  "snapshot_directory": "build/kaggle/pawdividend-care-runway-data-release",
+  "snapshot_total_bytes": 47763625,
   "forbidden_columns_found": [],
   "raw_csvs": {
     "pawdividend_austin_intakes_2013_2025.csv": {
@@ -127,5 +127,5 @@
   },
   "checks_passed": 6,
   "checks_total": 6,
-  "runtime_seconds": 23.8
+  "runtime_seconds": 24.1
 }

@@ -1,8 +1,10 @@
 {
-  "generated_utc": "2026-12-18T23:39:30.827664+00:00",
+  "generated_utc": "2026-12-19T00:06:00.109289+00:00",
   "branch": "main",
-  "commit_count": 51,
+  "commit_count": 53,
   "commits": [
+    "b099590 Phase 6F: record final git-audit file count (documentation only)",
+    "38383eb Phase 6F: final git-audit count and evidence refresh (documentation only)",
     "3a0d9cc Phase 6F: record release-audit commit hash (documentation only)",
     "c4eb06f Phase 6F: final competition release preparation",
     "927b98e Phase 6E: final PawDividend film candidate \u2014 narration, soundtrack B, live capture, render and QA evidence",
@@ -20,9 +22,7 @@
     "0ac41db Phase 5A: competition strategy and submission preparation (draft artifacts at owner review gate)",
     "c9c6a4e Phase 4.1: production browser acceptance evidence (38/38 on deployed 66a73a1) and correction report",
     "66a73a1 Phase 4.1: production build is interactive again; static preview explicit-only + deploy artifact invariant + SW/HTML cache correction",
-    "e40042c Add Phase 4 release report",
-    "8c7e295 Record Phase 4 live validation (25/25 on deployed revision 20d059f)",
-    "20d059f Phase 4 final presentation pass: compact mobile chrome, checkbox alignment, hidden empty containers, hero CTA (320-1920 audit; standards 0/0; harness 17/17; 129 tests)"
+    "e40042c Add Phase 4 release report"
   ],
   "tracked_or_stageable_files": 545,
   "ignored_paths": {

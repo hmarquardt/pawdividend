@@ -5,7 +5,7 @@
 ## 0. Current status (2026-12-18)
 
 - **Current snapshot (Phase 6F, privacy-sanitised):** dataset `v1.1.0` — 16 files, **47.7 MB**, raw CSVs reduced to the columns required to reproduce the harmonised episodes (pet names, addresses, coordinates and ZIP codes withheld; re-harmonisation parity verified identical, `artifacts/public/phase6f_dataset_pii_audit.json`). Local rebuild + clean-kernel execution: 36 cells, 8 figures, **0 errors**, 22.9 s local CPU / 638.2 MB RSS, snapshot verified 16 files | 47.7 MB, reproduced metrics identical to the deployed artifact (Brier 0.1735 / AUROC 0.8154 / MAE 16.8867; discrepancy 0.0).
-- **Executed on Kaggle (definitive run, current):** OAuth authorised for username `hmarquardt`. Private dataset https://www.kaggle.com/datasets/hmarquardt/pawdividend-care-runway-data snapshot **v1.1.0** (16 files, 47.7 MB). Private notebook https://www.kaggle.com/code/hmarquardt/pawdividend-competition-notebook **version 2** pushed and executed: status **COMPLETE**, CPU, internet off, accelerator none, **60.9 s** wall-clock, **694.9 MB** peak RSS, **8 figures**, **0 errors**; 16/16 checksums verified; metrics identical (Brier 0.1735 / AUROC 0.8154 / MAE 16.8867; max discrepancy **0.0**; retrained vs deployed artifact **0.0**; pure-Python vs LightGBM **2.67e-08**; planner **5/5**). Kaggle environment: Python 3.13.18, numpy 2.1.3, pandas 2.3.3, scikit-learn 1.6.1, LightGBM 4.6.0, matplotlib 3.10.0. Earlier version 1 (snapshot v1.0.0) remains recorded in `reports/phase-6d-findings.md`.
+- **Executed on Kaggle (definitive run, current):** OAuth authorised for username `hmarquardt`. Private dataset https://www.kaggle.com/datasets/hmarquardt/pawdividend-care-runway-data-release snapshot **v1.1.0** (16 files, 47.7 MB). Private notebook https://www.kaggle.com/code/hmarquardt/pawdividend-competition-notebook-release **version 2** pushed and executed: status **COMPLETE**, CPU, internet off, accelerator none, **60.9 s** wall-clock, **694.9 MB** peak RSS, **8 figures**, **0 errors**; 16/16 checksums verified; metrics identical (Brier 0.1735 / AUROC 0.8154 / MAE 16.8867; max discrepancy **0.0**; retrained vs deployed artifact **0.0**; pure-Python vs LightGBM **2.67e-08**; planner **5/5**). Kaggle environment: Python 3.13.18, numpy 2.1.3, pandas 2.3.3, scikit-learn 1.6.1, LightGBM 4.6.0, matplotlib 3.10.0. Earlier version 1 (snapshot v1.0.0) remains recorded in `reports/phase-6d-findings.md`.
 - **Recorded evidence:** `artifacts/public/phase6d_kaggle_execution.json` (12/12 checks) and `phase6d_kaggle_execution_log.txt`; notebook/dataset remain **private**; public release and competition submission are owner-only and not executed (§6).
 
 ## 1. Authoritative repository and privacy
@@ -46,18 +46,18 @@ Installed for this project in the project virtualenv (`kaggle` 2.2.5, exposes `k
 | Authenticate (preferred, no token to manage) | `kaggle auth login` (browser OAuth; `--no-launch-browser` prints a URL) |
 | Token alternative | `export KAGGLE_API_TOKEN=<token from https://www.kaggle.com/settings/api>` **or** save it to `~/.kaggle/access_token` (file permissions `600`). Never commit it; never put it in the notebook |
 | Auth check | `kaggle datasets list -s pawdividend-care-runway --page-size 1` |
-| Create dataset (first time) | `kaggle datasets create -p build/kaggle/pawdividend-care-runway-data --keep-tabular` |
-| New dataset version | `kaggle datasets version -p build/kaggle/pawdividend-care-runway-data -m "<notes>" --keep-tabular` |
-| Push and execute notebook | `kaggle kernels push -p build/kaggle/pawdividend-competition-notebook --timeout 10800` |
+| Create dataset (first time) | `kaggle datasets create -p build/kaggle/pawdividend-care-runway-data-release --keep-tabular` |
+| New dataset version | `kaggle datasets version -p build/kaggle/pawdividend-care-runway-data-release -m "<notes>" --keep-tabular` |
+| Push and execute notebook | `kaggle kernels push -p build/kaggle/pawdividend-competition-notebook-release --timeout 10800` |
 | Save a version without executing | `kaggle kernels push -p ... --no-run` |
-| Check status | `kaggle kernels status <owner>/pawdividend-competition-notebook` |
+| Check status | `kaggle kernels status <owner>/pawdividend-competition-notebook-release` |
 | Execution logs | `kaggle kernels logs <kernel>` |
 | Retrieve outputs | `kaggle kernels output <kernel> -p <dir>` and `kaggle kernels pull <kernel> -p <dir> -m` |
 
 **Metadata schemas (verified against the installed CLI):**
 
-- Dataset metadata filename is **`dataset-metadata.json`** (API constant `DATASET_METADATA_FILE`; the CLI help text says “datasets-metadata.json” — that is a documentation typo). Fields used: `title` (6–50 chars), `subtitle` (20–80), `description`, `id` (`<username>/pawdividend-care-runway-data`), `licenses` (exactly one entry — `other` here because the snapshot mixes public-domain, CC0, CC BY 4.0, PDDL and MIT terms; `DATASET_README.md` and `SOURCE_CHECKSUMS.json` list each), `keywords`, `expectedUpdateFrequency`.
-- Kernel metadata filename is **`kernel-metadata.json`**: `id`, `title` (must slugify to the id), `code_file`, `language: python`, `kernel_type: notebook`, `is_private: true`, `enable_gpu: false`, `enable_internet: false`, `dataset_sources: ["<username>/pawdividend-care-runway-data"]`, `competition_sources`, `kernel_sources`, `model_sources`.
+- Dataset metadata filename is **`dataset-metadata.json`** (API constant `DATASET_METADATA_FILE`; the CLI help text says “datasets-metadata.json” — that is a documentation typo). Fields used: `title` (6–50 chars), `subtitle` (20–80), `description`, `id` (`<username>/pawdividend-care-runway-data-release`), `licenses` (exactly one entry — `other` here because the snapshot mixes public-domain, CC0, CC BY 4.0, PDDL and MIT terms; `DATASET_README.md` and `SOURCE_CHECKSUMS.json` list each), `keywords`, `expectedUpdateFrequency`.
+- Kernel metadata filename is **`kernel-metadata.json`**: `id`, `title` (must slugify to the id), `code_file`, `language: python`, `kernel_type: notebook`, `is_private: true`, `enable_gpu: false`, `enable_internet: false`, `dataset_sources: ["<username>/pawdividend-care-runway-data-release"]`, `competition_sources`, `kernel_sources`, `model_sources`.
 - **Directory handling:** `kaggle datasets create/version` defaults to `dir_mode=skip` (directories are ignored). The snapshot is deliberately **flat** (all 16 files at the dataset root) so every file appears directly under `/kaggle/input/<dataset-slug>/` and the notebook's checksum-verified path lookup works. `--keep-tabular` prevents Kaggle from rewriting tabular files, preserving byte-for-byte checksums.
 - `is_private` defaults to `true`; our metadata sets it explicitly. `--no-run` creates a version without executing.
 
@@ -94,7 +94,7 @@ cd ~/aifurgood
 .venv/bin/python scripts/65_kaggle_sync.py --collect --kaggle-username <your-kaggle-username>
 
 # 6. Record the identifiers (private URL, executed version, status) for Phase 6D deliverables
-.venv/bin/python scripts/65_kaggle_sync.py --record-url "https://www.kaggle.com/code/<username>/pawdividend-competition-notebook" \
+.venv/bin/python scripts/65_kaggle_sync.py --record-url "https://www.kaggle.com/code/<username>/pawdividend-competition-notebook-release" \
     --record-version "<executed version number/name>" --record-status COMPLETE \
     --record-environment "Kaggle CPU notebook (internet off, accelerator none)" \
     --record-runtime-seconds "<from final cell or Kaggle log>" \
@@ -108,7 +108,7 @@ Every action appends its command and stdout/stderr tail to `artifacts/public/pha
 **5.0 Local pre-flight (already done on this host; repeat after any rebuild):**
 
 ```bash
-PAWDIVIDEND_KAGGLE_DATA="$PWD/build/kaggle/pawdividend-care-runway-data" \
+PAWDIVIDEND_KAGGLE_DATA="$PWD/build/kaggle/pawdividend-care-runway-data-release" \
   .venv/bin/python -m jupyter nbconvert --to notebook --execute notebooks/pawdividend_competition_notebook.ipynb \
   --output /tmp/phase6d_executed.ipynb --ExecutePreprocessor.timeout=1800
 cp /tmp/phase6d_executed.ipynb notebooks/pawdividend_competition_notebook.ipynb
@@ -144,7 +144,7 @@ Only after the owner accepts the Kaggle execution evidence:
 | Symptom | Action |
 |---|---|
 | `Authentication required` | Authenticate (§5.1); never place tokens in repo or notebook |
-| Dataset upload missing files | Ensure the snapshot is flat (`build/kaggle/pawdividend-care-runway-data/*`); `dir_mode` defaults to skipping directories |
+| Dataset upload missing files | Ensure the snapshot is flat (`build/kaggle/pawdividend-care-runway-data-release/*`); `dir_mode` defaults to skipping directories |
 | Checksum mismatch in notebook | The dataset file changed or was converted: ensure `--keep-tabular`; rebuild dataset + notebook from the same commit so embedded SHA-256 values match |
 | LightGBM version difference on Kaggle | Notebook asserts discrepancy `< 0.002`; if it trips, record `lightgbm.__version__` from the first cell and re-run on the pinned environment, or explain the difference before acceptance |
 | Title/slug warning on push | Keep `title` slugifying to the `id` slug (set to “PawDividend competition notebook”) |
@@ -162,4 +162,4 @@ Only after the owner accepts the Kaggle execution evidence:
 | Kaggle execution recorder | `scripts/68_record_kaggle_execution.py` → `artifacts/public/phase6d_kaggle_execution.json`, `phase6d_kaggle_execution_log.txt` |
 | Notebook evidence validator | `scripts/66_validate_phase6d_notebook.py` → `artifacts/public/phase6d_notebook_execution.json` |
 | Local execution evidence | `artifacts/public/phase6d_notebook_execution.json`, `phase6d_notebook_build.json` |
-| Kernel staging (gitignored) | `build/kaggle/pawdividend-competition-notebook/` (`kernel-metadata.json` + notebook) |
+| Kernel staging (gitignored) | `build/kaggle/pawdividend-competition-notebook-release/` (`kernel-metadata.json` + notebook) |

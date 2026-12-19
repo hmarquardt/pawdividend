@@ -44,8 +44,8 @@ CHAPTERS
 LINKS
 Live simulation demo: https://pawdividend.elasticbanana.com/
 Code (MIT) and documentation (CC BY 4.0): https://github.com/hmarquardt/pawdividend
-Competition notebook (Kaggle, CPU-only, reproducible): https://www.kaggle.com/code/hmarquardt/pawdividend-competition-notebook
-Competition dataset: https://www.kaggle.com/datasets/hmarquardt/pawdividend-care-runway-data
+Competition notebook (Kaggle, CPU-only, reproducible): https://www.kaggle.com/code/hmarquardt/pawdividend-competition-notebook-release
+Competition dataset: https://www.kaggle.com/datasets/hmarquardt/pawdividend-care-runway-data-release
 
 WHAT IS REAL AND WHAT IS SIMULATED
 - Working product: the deployed simulation at the link above — donor, sponsor, rescuer, operator and research views, isolated workspaces, exports and reconciliation.

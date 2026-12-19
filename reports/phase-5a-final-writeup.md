@@ -1,6 +1,6 @@
 # PawDividend — care, not popularity: sponsor-matched pet-care fundraising that shows its arithmetic
 
-*AI Fur Good write-up — Phase 6F final release revision (2026-12-18). Limit 1,500 words. Only the video URL is a placeholder until the film is uploaded; repository, notebook and dataset links become public at submission.*
+*AI Fur Good write-up — Phase 6G public release revision (2026-12-19). Limit 1,500 words. Only the video URL is a placeholder until the film is uploaded; the repository, notebook and dataset links are live.*
 
 ## The problem
 
@@ -35,7 +35,7 @@ The model is a weekly discrete-time competing-risks gradient-boosted tree ensemb
 
 Low-information profiles abstain from a model target and offer manual budgeting (operator-selected care days × daily cost). Partially complete profiles are screened for sensitivity; when plausible alternatives move the typical or conservative target by more than 20%, or a quantile is unreached, manual target selection is required. Unknown inputs are never silently imputed. An unreached quantile is shown as not reached, never as an exit at day 84; expected days are restricted to the 84-day horizon; a transfer is not assumed to end all care obligations; and the estimate is from intake, not remaining care time. The rescuer sees the arithmetic — “14 days × RM 25.00/day = RM 350.00” — with cost separated from the model estimate, and changing the animal, currency, daily cost or inputs invalidates a stale recommendation.
 
-The Austin advisory comparator is a secondary research-only comparator (30-day non-adoption, AUROC 0.7372 / Brier 0.2050; displays the adoption probability; abstains on missing species or age); our final competition notebook retrains the care-runway model from the checksum-verified public snapshot (v1.1.0, privacy-sanitised raw columns), reproduces both models, and asserts that adding any model score changes the funding rules not at all. The same notebook ran end to end on Kaggle’s CPU tier with internet disabled — version 2 COMPLETE in 60.9 s: 8 figures, 0 errors, 16/16 checksums verified, metric discrepancy 0.0000, identical retrained model.
+The Austin advisory comparator is a secondary research-only comparator (30-day non-adoption, AUROC 0.7372 / Brier 0.2050; displays the adoption probability; abstains on missing species or age); our final competition notebook retrains the care-runway model from the checksum-verified public snapshot (v1.1.0, privacy-sanitised raw columns), reproduces both models, and asserts that adding any model score changes the funding rules not at all. The same notebook ran end to end on Kaggle’s CPU tier with internet disabled — public release notebook version 1 COMPLETE in 69.2 s: 8 figures, 0 errors, 16/16 checksums verified, metric discrepancy 0.0000, identical retrained model.
 
 ## Documented care, sponsor matching and equitable allocation
 
@@ -60,7 +60,7 @@ No real donation, sponsor or adoption outcome has been measured; nothing claims 
 ## Try it
 
 - Live simulation demo: https://pawdividend.elasticbanana.com/
-- Code (public at submission): https://github.com/hmarquardt/pawdividend
-- Competition notebook (public at submission): https://www.kaggle.com/code/hmarquardt/pawdividend-competition-notebook
-- Competition dataset (public at submission): https://www.kaggle.com/datasets/hmarquardt/pawdividend-care-runway-data
+- Code: https://github.com/hmarquardt/pawdividend
+- Competition notebook: https://www.kaggle.com/code/hmarquardt/pawdividend-competition-notebook-release
+- Competition dataset: https://www.kaggle.com/datasets/hmarquardt/pawdividend-care-runway-data-release
 - Video (2:55): [VIDEO URL — owner fills after YouTube upload]

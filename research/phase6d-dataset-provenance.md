@@ -1,6 +1,6 @@
 # Phase 6D — Kaggle dataset provenance and licensing manifest
 
-**Snapshot:** `v1.1.0` · **Kaggle dataset id:** `hmarquardt/pawdividend-care-runway-data` · **Generated:** 2026-12-18T23:27:47.732886+00:00
+**Snapshot:** `v1.1.0` · **Kaggle dataset id:** `hmarquardt/pawdividend-care-runway-data-release` · **Generated:** 2026-12-19T00:03:29.004815+00:00
 **Local staging:** `build/kaggle/pawdividend-care-runway-data/` (gitignored; 16 files, 47.7 MB; rebuild with `scripts/64_phase6d_build_dataset.py`)
 **Machine-readable manifest:** `artifacts/public/phase6d_dataset_manifest.json`
 **Kaggle dataset licence field:** `other (mixed per-file licences documented in description and DATASET_README.md)` — each file retains its own licence (documented below and in `DATASET_README.md` / `SOURCE_CHECKSUMS.json` inside the dataset).

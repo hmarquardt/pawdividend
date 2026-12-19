@@ -1,6 +1,6 @@
 # Notebook verification procedure (restart-and-run, Kaggle or local)
 
-Purpose: prove that the competition notebook runs cleanly from a clean kernel, reproduces the reported metrics and figures, and retrains the shipped Care Runway model from checksum-verified public data. **Phase 6D status:** the final notebook `notebooks/pawdividend_competition_notebook.ipynb` executed locally end to end with **0 errors, 36 cells, 8 figures, 20.6 s wall-clock, 727 MB peak RSS**, reproducing the deployed metrics exactly (max discrepancy **0.0**, retrained compact model vs deployed artifact **0.0**, pure-Python vs LightGBM **2.67e-08**) — evidence in `artifacts/public/phase6d_notebook_execution.json`. **Kaggle-hosted execution completed (definitive run):** private notebook `hmarquardt/pawdividend-competition-notebook` version **1**, status **COMPLETE** — CPU, internet off, accelerator none, **60.1 s** wall-clock, **667.3 MB** peak RSS, 16/16 checksums, 8 figures, 0 errors, metrics identical (max discrepancy 0.0); evidence in `artifacts/public/phase6d_kaggle_execution.json` and `phase6d_kaggle_execution_log.txt`. Kaggle ran Python 3.13.18 / LightGBM 4.6.0 / pandas 2.3.3 with no compatibility changes. Steps for reruns: `doc/kaggle-sync-and-reproducibility-guide.md`.
+Purpose: prove that the competition notebook runs cleanly from a clean kernel, reproduces the reported metrics and figures, and retrains the shipped Care Runway model from checksum-verified public data. **Phase 6D status:** the final notebook `notebooks/pawdividend_competition_notebook.ipynb` executed locally end to end with **0 errors, 36 cells, 8 figures, 20.6 s wall-clock, 727 MB peak RSS**, reproducing the deployed metrics exactly (max discrepancy **0.0**, retrained compact model vs deployed artifact **0.0**, pure-Python vs LightGBM **2.67e-08**) — evidence in `artifacts/public/phase6d_notebook_execution.json`. **Kaggle-hosted execution completed (definitive run):** private notebook `hmarquardt/pawdividend-competition-notebook-release` version **1**, status **COMPLETE** — CPU, internet off, accelerator none, **60.1 s** wall-clock, **667.3 MB** peak RSS, 16/16 checksums, 8 figures, 0 errors, metrics identical (max discrepancy 0.0); evidence in `artifacts/public/phase6d_kaggle_execution.json` and `phase6d_kaggle_execution_log.txt`. Kaggle ran Python 3.13.18 / LightGBM 4.6.0 / pandas 2.3.3 with no compatibility changes. Steps for reruns: `doc/kaggle-sync-and-reproducibility-guide.md`.
 
 ## Which notebook
 
@@ -14,7 +14,7 @@ Purpose: prove that the competition notebook runs cleanly from a clean kernel, r
 
 ## Inputs (final notebook)
 
-The final notebook consumes the **versioned Kaggle dataset snapshot** `hmarquardt/pawdividend-care-runway-data` `v1.1.0` (built by `scripts/64_phase6d_build_dataset.py`; 16 flat files, 47.7 MB; raw CSVs sanitised to harmonisation-required columns — see `reports/phase-6f-dataset-privacy-audit.md`; provenance `research/phase6d-dataset-provenance.md`, manifest `artifacts/public/phase6d_dataset_manifest.json`):
+The final notebook consumes the **versioned Kaggle dataset snapshot** `hmarquardt/pawdividend-care-runway-data-release` `v1.1.0` (built by `scripts/64_phase6d_build_dataset.py`; 16 flat files, 47.7 MB; raw CSVs sanitised to harmonisation-required columns — see `reports/phase-6f-dataset-privacy-audit.md`; provenance `research/phase6d-dataset-provenance.md`, manifest `artifacts/public/phase6d_dataset_manifest.json`):
 
 - Raw redistributable sources: Austin intakes/outcomes (public domain), Long Beach intakes/outcomes (CC BY 4.0), Louisville intake/outcome (PDDL 1.0), Karlan & List (2007) `AER merged.dta` (CC0).
 - Derived: `pawdividend_shelter_episodes_three_shelters.parquet` (249,262 harmonised episodes from the three training shelters only).
@@ -29,7 +29,7 @@ Every file's SHA-256 is embedded in the notebook at build time; the notebook **f
 cd ~/aifurgood
 python scripts/64_phase6d_build_dataset.py --kaggle-username hmarquardt   # if staging is absent
 python scripts/63_build_phase6d_notebook.py --kaggle-username hmarquardt  # clean notebook + kernel metadata
-PAWDIVIDEND_KAGGLE_DATA="$PWD/build/kaggle/pawdividend-care-runway-data" \
+PAWDIVIDEND_KAGGLE_DATA="$PWD/build/kaggle/pawdividend-care-runway-data-release" \
   .venv/bin/python -m jupyter nbconvert --to notebook --execute \
   notebooks/pawdividend_competition_notebook.ipynb \
   --output /tmp/phase6d_executed.ipynb --ExecutePreprocessor.timeout=1800
@@ -44,7 +44,7 @@ Or open in Jupyter/VS Code with the project virtualenv, set `PAWDIVIDEND_KAGGLE_
 Use the repeatable CLI path in `doc/kaggle-sync-and-reproducibility-guide.md`:
 
 1. Authenticate (`kaggle auth login` or `KAGGLE_API_TOKEN`).
-2. Upload dataset snapshot (`scripts/65_kaggle_sync.py --push-dataset`) — creates or versions `hmarquardt/pawdividend-care-runway-data`.
+2. Upload dataset snapshot (`scripts/65_kaggle_sync.py --push-dataset`) — creates or versions `hmarquardt/pawdividend-care-runway-data-release`.
 3. Push the private notebook (`--push-kernel --timeout 10800`): CPU, internet off, accelerator none, dataset attached, `is_private: true`.
 4. Wait/collect (`--wait --status --collect`) and record the private URL, executed version identifier and environment with `--record-*`.
 5. Optional: attach the PetFinder.my competition dataset in the Kaggle UI (requires owner rule acceptance) for live aggregate counts.

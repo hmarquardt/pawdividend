@@ -1,9 +1,9 @@
 {
   "phase": "6D",
-  "generated_at_utc": "2026-12-18T23:29:34.832671+00:00",
+  "generated_at_utc": "2026-12-19T00:05:22.112364+00:00",
   "notebook": "notebooks/pawdividend_competition_notebook.ipynb",
-  "notebook_sha256": "ce89ecc7245801671f510ce2b10d7a73f26e97a05b2c3123f047e2442d1832e2",
-  "execution_context": "local clean kernel (nbconvert --execute) against the staged Kaggle dataset snapshot v1.0.0; Kaggle-hosted execution is the definitive run and requires owner authorization",
+  "notebook_sha256": "d639d6e06523c5e32e6cbc1a987a7612f6bd86ed03a59ce4f1dc468905b3d8b9",
+  "execution_context": "local clean kernel (nbconvert --execute) against the staged Kaggle dataset snapshot (v1.1.0, privacy-sanitised); Kaggle-hosted execution is the definitive run",
   "cells": 36,
   "code_cells": 18,
   "markdown_cells": 18,
@@ -26,12 +26,12 @@
     "max_metric_discrepancy_vs_recorded_phase6b": "0.0",
     "pure_python_vs_lightgbm_max_abs_probability_difference": "2.67e-08",
     "retrained_vs_deployed_artifact_max_abs_probability_difference": "0.0",
-    "pure_python_ms_per_profile": "2.78",
-    "training_seconds": "4.1",
+    "pure_python_ms_per_profile": "2.24",
+    "training_seconds": "4.3",
     "missingness_rule_accuracy": "1.0",
     "planner_agreement": "5/5",
-    "wall_clock_seconds": "22.9",
-    "peak_process_rss_mb": "638.2"
+    "wall_clock_seconds": "24.3",
+    "peak_process_rss_mb": "609.3"
   },
   "checks": {
     "zero_cell_errors": true,
