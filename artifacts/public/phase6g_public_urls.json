@@ -1,0 +1,64 @@
+{
+  "phase": "6G",
+  "recorded_at_utc": "2026-12-19T00:17:34.408449+00:00",
+  "status": "public_release_complete_stopped_before_competition_submission",
+  "public_urls": {
+    "github_repository": "https://github.com/hmarquardt/pawdividend",
+    "kaggle_release_dataset": "https://www.kaggle.com/datasets/hmarquardt/pawdividend-care-runway-data-release",
+    "kaggle_release_notebook": "https://www.kaggle.com/code/hmarquardt/pawdividend-competition-notebook-release",
+    "live_simulation_demo": "https://pawdividend.elasticbanana.com/",
+    "video": null,
+    "video_note": "Not uploaded; owner upload via reports/phase-6f-youtube-upload-package.md; fill the placeholder in reports/phase-5a-final-writeup.md and README.md"
+  },
+  "release_identity": {
+    "dataset_snapshot": "v1.1.0",
+    "dataset_files": 16,
+    "dataset_bytes": 47748106,
+    "notebook_version": "1",
+    "notebook_status": "COMPLETE",
+    "notebook_kernel_id_no": 153182305,
+    "notebook_runtime": "69.2 s CPU, 677.2 MB peak RSS, 8 figures, 0 errors",
+    "reproduced_metrics": {
+      "adoption_brier_84": 0.1735,
+      "adoption_auroc_84": 0.8154,
+      "duration_mae_days": 16.8867,
+      "max_discrepancy_vs_phase6b": 0.0,
+      "retrained_vs_deployed_max_abs_diff": 0.0
+    },
+    "deployed_application_revision": "06cb9ab6c484a8d4030ed6ca9aebc3491c77f227",
+    "deployed_mode": "sandbox_simulated_only",
+    "live_fundraising_enabled": false
+  },
+  "kept_private": {
+    "original_dataset": "hmarquardt/pawdividend-care-runway-data (snapshots v1.0.0 and v1.1.0)",
+    "original_notebook": "hmarquardt/pawdividend-competition-notebook (versions 1-2)",
+    "unauthenticated_checks": {
+      "dataset_view_http": 403,
+      "notebook_page_http": 404
+    }
+  },
+  "unauthenticated_verification": {
+    "github_api": "private=false, visibility=public, default_branch=main",
+    "github_raw_readme_http": 200,
+    "kaggle_dataset_view_api": "HTTP 200, isPrivate=false",
+    "kaggle_notebook_page": "HTTP 200, title 'PawDividend competition notebook release | Kaggle'",
+    "live_demo_home_http": 200,
+    "live_demo_health": {
+      "status": "ok",
+      "mode": "sandbox_simulated_only",
+      "live_fundraising_enabled": false
+    }
+  },
+  "release_artifacts": {
+    "public_release_record": "reports/phase-6g-public-release.md",
+    "writeup_copy_ready": "reports/phase-6g-writeup-copy-ready.md",
+    "final_submission_package": "reports/phase-6g-final-submission-package.md",
+    "youtube_upload_package": "reports/phase-6f-youtube-upload-package.md",
+    "youtube_thumbnail": "reports/phase-6f-youtube/thumbnail-1280x720.jpg",
+    "video_path": "~/pawdividend-video/out/pawdividend-care-not-popularity-candidate.mp4",
+    "captions_path": "~/pawdividend-video/out/captions.srt",
+    "release_execution_evidence": "artifacts/public/phase6g_release_kaggle_execution.json",
+    "release_execution_log": "artifacts/public/phase6g_release_kaggle_execution_log.txt",
+    "test_suite": "162 passed"
+  }
+}
