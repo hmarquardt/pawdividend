@@ -38,11 +38,11 @@ PawDividend makes one documented care need visible, lets a local sponsor match i
 
 | Check | Result |
 |---|---|
-| Live simulation demo | https://pawdividend.elasticbanana.com/ — `/api/health` 200, `live_fundraising_enabled: false` (verified 2026-12-18) |
-| Production browser acceptance (public URL, Chromium) | **64/64** — fresh and returning desktop and mobile; corrected planner (target, sensitivity abstention, manual budgeting, stale invalidation), portrait intake, adoption label, target acceptance/editing, operator approval, sponsor-backed contribution and reconciliation PASS |
-| Live API acceptance on the deployed Worker | **43/43** — arithmetic parity with the local scorer, complete/partial/missing-input/horizon-limited cases, manual budgeting, portrait path, adoption label, currency and workspace isolation, reconciliation, live-payment refusal (422), tax-toggle refusal (400) |
-| Workerd runtime validation (local pywrangler + production) | **30/30 local** (incl. Durable Object SQLite export/restore) and **25/25 live** — personas, accounting, reconciliation, exports, isolation, 5 concurrent users |
-| Repository test suite | **159 passed** (includes Playwright mobile/desktop E2E, release verifier, web-standards checks) |
+| Live simulation demo | https://pawdividend.elasticbanana.com/ — `/api/health` 200, `live_fundraising_enabled: false` (re-verified 2026-12-23) |
+| Production browser acceptance (public URL, Chromium) | **64/64** — fresh and returning desktop and mobile; corrected planner (target, sensitivity abstention, manual budgeting, stale invalidation), portrait intake, adoption label, target acceptance/editing, operator approval, sponsor-backed contribution and reconciliation PASS (re-verified 2026-12-23) |
+| Live API acceptance on the deployed Worker | **43/43** — arithmetic parity with the local scorer, complete/partial/missing-input/horizon-limited cases, manual budgeting, portrait path, adoption label, currency and workspace isolation, reconciliation, live-payment refusal (422), tax-toggle refusal (400) (re-verified 2026-12-23) |
+| Workerd runtime validation (local pywrangler + production) | **30/30 local** (incl. Durable Object SQLite export/restore) and **25/25 live** — personas, accounting, reconciliation, exports, isolation, 5 concurrent users (live re-verified 2026-12-23) |
+| Repository test suite | **162 passed** (includes Playwright mobile/desktop E2E, release verifier, web-standards checks; run 2026-12-23) |
 | Atomic financial integrity | **12 fault-injection tests** prove a failure at any write point leaves no partial postings |
 | Final competition notebook | `notebooks/pawdividend_competition_notebook.ipynb` — 36 cells, 8 figures, 0 errors: trains the Care Runway release model from the checksum-verified snapshot `hmarquardt/pawdividend-care-runway-data-release` **v1.1.0** (privacy-sanitised raw columns, 16 files, 47.7 MB), validates against Aalen–Johansen baselines, exports compact trees and reproduces the deployed artifact exactly (max discrepancy 0.0); advisory comparator AUROC 0.7372 / Brier 0.2050; **executed on Kaggle** — public notebook `hmarquardt/pawdividend-competition-notebook-release` **version 1, status COMPLETE** (CPU, internet off; 69.2 s, 677 MB RSS, 16/16 checksums, 8 figures, 0 errors, metric discrepancy 0.0, pure-Python vs LightGBM parity 2.67e-08; [sync guide](doc/kaggle-sync-and-reproducibility-guide.md)) |
 | Adoption toolkit | Nine-part operator toolkit + printable PDF in `doc/adoption-toolkit/` |
@@ -62,6 +62,7 @@ Code is **MIT**; documentation is **CC BY 4.0**. A charity can self-host the doc
 - **Competition write-up:** [reports/phase-5a-final-writeup.md](reports/phase-5a-final-writeup.md) (the Kaggle Writeup link is added when the single entry is submitted)
 - **Demo video (2:55, ≤ 3 minutes):** https://youtu.be/YerEHjC2dlo
 - **Official requirements reconciliation:** [research/phase-6f-official-requirements-reconciliation.md](research/phase-6f-official-requirements-reconciliation.md)
+- **Submission-readiness closeout (2026-12-23):** [reports/phase-6h-submission-readiness-closeout.md](reports/phase-6h-submission-readiness-closeout.md)
 - **Dataset privacy audit & licences:** [reports/phase-6f-dataset-privacy-audit.md](reports/phase-6f-dataset-privacy-audit.md) · [dataset provenance](research/phase6d-dataset-provenance.md)
 - **Developer documentation:** [DEVELOPER_README.md](DEVELOPER_README.md)
 

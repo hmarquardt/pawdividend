@@ -1,6 +1,6 @@
 # Phase 6F — YouTube upload package (approved film)
 
-**Status:** uploaded by the owner on 2026-12-19 — **https://youtu.be/YerEHjC2dlo**. The package below is retained as the upload record. The film is approved without revisions; the official competition requirements (Submission Requirements page) require a **YouTube walkthrough video of 3 minutes or less** in the Kaggle Media Gallery, and reviewers use the video to screen the Top-100 shortlist, so it must be easy to watch and honest.
+**Status:** uploaded by the owner on 2026-12-19 — **https://youtu.be/YerEHjC2dlo**; public visibility and embedding re-verified 2026-12-23 (`isUnlisted: false`, `playableInEmbed: true`, length 175 s, matching title). The package below is retained as the upload record. The film is approved without revisions; the official competition requirements (Submission Requirements page) require a **YouTube walkthrough video of 3 minutes or less** in the Kaggle Media Gallery, and reviewers use the video to screen the Top-100 shortlist, so it must be easy to watch and honest.
 
 **Video file (approved candidate):** `~/pawdividend-video/out/pawdividend-care-not-popularity-candidate.mp4` — 1920×1080, 30 fps, H.264 High, **2:55.10**, 81.3 MB, burned-in English captions plus embedded subtitle track.
 

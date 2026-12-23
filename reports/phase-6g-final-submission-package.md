@@ -1,5 +1,7 @@
 # Phase 6G — final submission package (YouTube + Kaggle Writeup)
 
+> **Phase 6H closeout check (2026-12-23):** fresh verification passed (live demo 43/43 API + 25/25 runtime + 64/64 browser; 162 tests; release/git/archive/privacy/revision gates; YouTube public and embeddable). No submission has been made; owner final review and submission remain. See `reports/phase-6h-submission-readiness-closeout.md`.
+
 **Date:** 2026-12-19 · **Status: YouTube video uploaded (https://youtu.be/YerEHjC2dlo, 2026-12-19) and inserted into the public README, judge README and write-up; the Kaggle Writeup has not been created and nothing has been submitted — owner final review and submission pending.** The public GitHub repository, public Kaggle release dataset and public release notebook are live (see `reports/phase-6g-public-release.md`). Remaining owner steps: create the single Kaggle Writeup with the copy-ready text and attachments → owner final review → submit before **2027-02-28 23:59 UTC**.
 
 ## 1. Where everything is (exact paths)

@@ -1,6 +1,8 @@
 # Cloudflare compatibility spike — Python Workers + FastAPI + SQLite Durable Objects
 
-**Status: bounded spike, 2026-12-17. Not deployed. No Cloudflare resource created, no TypeScript rewrite.** This supersedes the Fly.io recommendation in `doc/hosting-recommendation.md`. The standalone FastAPI + SQLite deployment remains the reference implementation, the default, and a supported deployment for anyone outside Cloudflare.
+> **Current status (2026-12-23): executed, deployed and verified.** The Phase 2F/Phase 3 sections below are retained as the historical spike record; items listed there as "still unverified" or "open blocker" were subsequently resolved in Phase 3 and the deployed Worker is live at `https://pawdividend.elasticbanana.com/` (frozen revision `06cb9ab6`, Worker version `46c42184-68da-4a84-a653-13061a4f4e60`). Atomic `transactionSync` (12 fault-injection tests) and real cloud export→standalone restore (20/20) are resolved; see `reports/phase-3-closeout.md`, `doc/cloudflare-release-runbook.md` and `doc/data-portability.md`. Residual scope: export API is beta with ~63–65 s cold-storage lag, per-isolate memory/CPU/billing are dashboard-only, and CI/CD deploy secrets are intentionally unset (not needed for the frozen live demo).
+
+**Status: bounded spike, 2026-12-17 (historical record).** This supersedes the Fly.io recommendation in `doc/hosting-recommendation.md`. The standalone FastAPI + SQLite deployment remains the reference implementation, the default, and a supported deployment for anyone outside Cloudflare.
 
 ## Phase 2F update — validated on the real local Workers runtime (2026-12-17)
 

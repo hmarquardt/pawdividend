@@ -1,6 +1,6 @@
 # Workspace data portability and migration
 
-PawDividend workspaces are **disposable simulated sandboxes**, but the data must never be trapped in one provider. This document defines how a workspace leaves Cloudflare and arrives in the standalone FastAPI + SQLite deployment with its meaning intact, and where the Cloudflare export path is still unverified.
+PawDividend workspaces are **disposable simulated sandboxes**, but the data must never be trapped in one provider. This document defines how a workspace leaves Cloudflare and arrives in the standalone FastAPI + SQLite deployment with its meaning intact. Both export forms are now verified: the portable SQL bundle locally and the cloud object export against the deployed Worker (Phase 3, `artifacts/public/phase3_cloud_export_restore.json`).
 
 Referenced from `doc/adr-0002-hosting-and-runtime-architecture.md` and `doc/deployment.md`.
 
@@ -11,7 +11,7 @@ A workspace is one SQLite database: the tables in `src/pawdividend/db.py` plus t
 | Format | Produced by | Used when |
 |---|---|---|
 | **Portable SQL bundle** (statements + fingerprint) | `pawdividend.portability.export_workspace(adapter)`; demonstrated by `scripts/38_export_restore_roundtrip.py` | Local verification, moving a workspace out of any storage adapter, tests |
-| **Cloudflare object export** (`.zip` with `main.sqlite`, `main.sqlite-wal`) | `cf durable-objects export` or `GET /accounts/{account_id}/workers/durable_objects/namespaces/{id}/export` | Leaving the Cloudflare deployment (procedure below — **unverified live**) |
+| **Cloudflare object export** (`.zip` with `main.sqlite`, `main.sqlite-wal`) | `cf durable-objects export` or `GET /accounts/{account_id}/workers/durable_objects/namespaces/{id}/export` | Leaving the Cloudflare deployment — **verified Phase 3 (20/20 checks)**; content-based freshness check required |
 
 ## A. Move a workspace from the standalone deployment (SQL bundle)
 
@@ -21,7 +21,7 @@ A workspace is one SQLite database: the tables in `src/pawdividend/db.py` plus t
 
 ## Phase 3 — verified against the deployed Worker (2026-12-17)
 
-The Cloudflare export path below is **no longer unverified**. It was executed against `pawdividend.elasticbanana.com`; evidence in `artifacts/public/phase3_cloud_export_restore.json` (17/17 checks).
+The Cloudflare export path below is **no longer unverified**. It was executed against `pawdividend.elasticbanana.com`; evidence in `artifacts/public/phase3_cloud_export_restore.json` (**20/20 checks**, content-based freshness verification from the Phase 3 closeout).
 
 Measured facts that differ from a naive reading of the docs:
 
@@ -39,7 +39,7 @@ Measured facts that differ from a naive reading of the docs:
 
 ## B. Export a Durable Object database (Cloudflare → standalone)
 
-> **Status: procedure documented from Cloudflare documentation on 2026-12-17; not executed.** Running it needs a deployed Worker and Durable Object, which belongs to the authorised deployment phase. Treat every step here as **unverified live** and record the outcome the first time it is run.
+> **Status (verified Phase 3; re-checked 2026-12-23):** executed against the deployed Worker `pawdividend.elasticbanana.com` at frozen revision `06cb9ab6`. Running it again needs `CLOUDFLARE_API_TOKEN` and a live workspace token; it is not required for the competition submission because workspaces are disposable. Record the outcome of any future run in `artifacts/public/phase3_cloud_export_restore.json` or a new evidence file.
 
 ### B1. Pick the object
 
@@ -107,12 +107,12 @@ Options: `--id <64-hex>` instead of `--name`; `--namespace-id` if the worker/cla
 
 No multi-cloud orchestration, no scheduled backup service, no point-in-time retention policy, no cross-region replication. A workspace that matters can be exported; everything else is a sandbox that expires.
 
-## E. Unverified items (deferred to the authorised deployment phase)
+## E. Resolved items and residual scope
 
-| Item | Why deferred |
+| Item | Status |
 |---|---|
 | Running `cf durable-objects export` against a real object | **Verified Phase 3** (REST + CLI, see above). Local equivalent verified in Phase 2F: the workerd Durable Object SQLite file from `pywrangler dev` was located, `PRAGMA integrity_check` = ok, exported through the storage port and restored into a fresh standalone database — record counts, MYR/USD balances and reconciliation matched (`artifacts/public/phase2f_workers_runtime_validation.json`) |
-| `BOOKMARK.txt` / `INCOMPLETE.txt` handling on a real export | **Verified Phase 3** — bookmark present, no `INCOMPLETE.txt`; `INCOMPLETE.txt` path itself not triggered |
-| Cold-storage lag between a write and an export | **Measured Phase 3** — populated archive after 65.4 s idle (empty before) |
-| Account-level export limits | Not published in retrievable docs |
-| Whether `PRAGMA foreign_keys` and trigger DDL behave identically on DO SQLite | Needs live object; locally emulated only |
+| `BOOKMARK.txt` / `INCOMPLETE.txt` handling on a real export | **Verified Phase 3** — bookmark present, no `INCOMPLETE.txt` on complete export; `INCOMPLETE.txt` path itself not triggered, so treat its presence as non-authoritative if ever seen |
+| Cold-storage lag between a write and an export | **Measured Phase 3** — populated archive after ~63–65 s idle (empty before); freshness verified by content on extracted database, not file size |
+| Account-level export limits and beta flag stability | Not published in retrievable docs; API is beta — use `--dry-run` and re-verify flags before any future export automation |
+| `PRAGMA foreign_keys` / trigger DDL on DO SQLite | Exercised through the deployed Worker validation and the real object export/restore; not separately isolated as a standalone test |
